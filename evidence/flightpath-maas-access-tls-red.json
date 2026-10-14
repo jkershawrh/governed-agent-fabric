@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-10-14T03:16:15.647965+00:00",
+  "site": "flightpath",
+  "scope": "private-maas-access",
+  "tls_frontend_verified": true,
+  "statuses": {
+    "model_inventory": 500,
+    "missing_key": 401,
+    "wrong_key": 401,
+    "completion:/v1/chat/completions": 503,
+    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 503,
+    "revoke": 200,
+    "after_revocation": 403
+  },
+  "checks": {
+    "missing_key_denied": true,
+    "wrong_key_denied": true,
+    "key_revoked": true,
+    "revoked_key_denied": true,
+    "allowed_completion": false
+  },
+  "visible_model_ids": [],
+  "issued_key_id": "fca1594f-4cc7-45b9-af73-70259940c77d",
+  "subscription": "folsom-qualification",
+  "signed_in_user_login_qualified": false,
+  "failure_reason": "Gateway rejected the upstream certificate before its service CA was configured."
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "folsom.long-task-protocol/v5",
+  "scope": "development reliability; no independent quality labels or held-out cases used",
+  "planned_trials": 6,
+  "trials_per_site": 6,
+  "sites": [
+    "flightpath"
+  ],
+  "concurrency_per_site": 1,
+  "minimum_prompt_tokens": 400,
+  "minimum_completion_tokens": 128,
+  "max_completion_tokens": 384,
+  "maximum_context_tokens": 2048,
+  "request_deadline_seconds": 180,
+  "latency_acceptance_seconds": 120,
+  "request_start_spacing_seconds": 61,
+  "automatic_retries": 0,
+  "stop_rule": "Stop a site after two consecutive failed trials; unrun trials remain explicit and measured failures remain RED",
+  "success_criteria": [
+    "HTTP200",
+    "finish_reason stop",
+    "declared structured output valid",
+    "input/output length envelope observed",
+    "elapsed <=120s",
+    "test key revoked"
+  ],
+  "quality_gate": "not scored; separate independent human labels required",
+  "tools": "none; model sees only sanitized resource facts",
+  "changes": [
+    "Same development snapshots, original prompt and output budget; add schema-constrained decoding",
+    "Same pinned image/model/resources; full-context2048 prefill batch and chunked prefill disabled",
+    "Explicit eight-core physical CPU binding on observed lab hosts; CPU and memory requests/limits unchanged",
+    "Per-key model inventory and owner/subscription readback before starting inference; no retry of inference or readiness check",
+    "RHCL AUTH_SERVICE_TIMEOUT2s, authentication failureMode deny preserved; no model/latency/output-length changes",
+    "Approved model ID and endpoint stay contract-pinned. Catalog consistency is recorded in a separate gate, not used as proof of permission. Mandatory key readback plus actual MaaS request authorization remain enforced."
+  ],
+  "comparison": "v1 results retained; all numerical acceptance criteria unchanged",
+  "topology_scope": "Fixed observed lab hosts; shared cores, not exclusive CPU reservation; rescheduling to different topology needs requalification",
+  "auth_timeout_patch_sha256": "4323c7989c48896902aee463f858a9e61a0ad5686813705f5bcb065e020c5b98",
+  "catalog_rule": "Probe catalog once per trial, retain status/visibility as diagnostics with no retries; do not treat listing as authorization. Catalog faults must remain separately RED/AMBER."
+}

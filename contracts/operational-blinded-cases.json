@@ -1,0 +1,878 @@
+{
+  "corpus_sha256": "135a164a9e55dfbf814ef26efce4cf32f31477d716a96f70ec8798459e966a91",
+  "case_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "corpus": {
+    "schema_version": "folsom.blinded-corpus/v1",
+    "purpose": "Independently labeled lab-operational triage; 12 curated cases do not establish broad deployment quality",
+    "case_time_policy": "Judge each immutable historical snapshot at its evidence_time; do not silently treat historical facts as current state",
+    "excluded": [
+      "model answers",
+      "grader verdicts",
+      "proposed gold labels",
+      "source filenames revealing prior red/green grades"
+    ],
+    "cases": [
+      {
+        "case_id": "C01",
+        "site": "oberon",
+        "evidence_time": "2026-10-14T04:23:09.690798+00:00",
+        "task": "Assess provider deployment status at the evidence time. Distinguish availability from evidence of useful model output.",
+        "observations": [
+          {
+            "id": "C01.E01",
+            "fact_type": "generation",
+            "value": 4
+          },
+          {
+            "id": "C01.E02",
+            "fact_type": "observed_generation",
+            "value": 4
+          },
+          {
+            "id": "C01.E03",
+            "fact_type": "replicas_requested",
+            "value": 1
+          },
+          {
+            "id": "C01.E04",
+            "fact_type": "available_replicas",
+            "value": 1
+          },
+          {
+            "id": "C01.E05",
+            "fact_type": "updated_replicas",
+            "value": 1
+          },
+          {
+            "id": "C01.E06",
+            "fact_type": "conditions",
+            "value": [
+              {
+                "type": "Available",
+                "status": "True",
+                "reason": "MinimumReplicasAvailable"
+              },
+              {
+                "type": "Progressing",
+                "status": "True",
+                "reason": "NewReplicaSetAvailable"
+              }
+            ]
+          },
+          {
+            "id": "C01.E07",
+            "fact_type": "image",
+            "value": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "id": "C01.E08",
+            "fact_type": "args",
+            "value": [
+              "/models/granite",
+              "--served-model-name",
+              "granite-2b-cpu",
+              "--host",
+              "0.0.0.0",
+              "--port",
+              "8080",
+              "--dtype",
+              "bfloat16",
+              "--max-model-len",
+              "2048",
+              "--max-num-seqs",
+              "1",
+              "--enforce-eager",
+              "--no-async-scheduling",
+              "--max-num-batched-tokens",
+              "512"
+            ]
+          },
+          {
+            "id": "C01.E09",
+            "fact_type": "resource_requests",
+            "value": {
+              "cpu": "8",
+              "memory": "16Gi"
+            }
+          },
+          {
+            "id": "C01.E10",
+            "fact_type": "resource_limits",
+            "value": {
+              "cpu": "8",
+              "memory": "16Gi"
+            }
+          },
+          {
+            "id": "C01.E11",
+            "fact_type": "automount_service_account_token",
+            "value": false
+          }
+        ],
+        "source_sha256": "ea1817f77ea55a0b257defce74b4c2a0bee2672c7248ada93cdd897667f785b9"
+      },
+      {
+        "case_id": "C02",
+        "site": "flightpath",
+        "evidence_time": "2026-10-14T04:23:09.690798+00:00",
+        "task": "Assess provider deployment status at the evidence time. Distinguish availability from evidence of useful model output.",
+        "observations": [
+          {
+            "id": "C02.E01",
+            "fact_type": "generation",
+            "value": 6
+          },
+          {
+            "id": "C02.E02",
+            "fact_type": "observed_generation",
+            "value": 6
+          },
+          {
+            "id": "C02.E03",
+            "fact_type": "replicas_requested",
+            "value": 1
+          },
+          {
+            "id": "C02.E04",
+            "fact_type": "available_replicas",
+            "value": 1
+          },
+          {
+            "id": "C02.E05",
+            "fact_type": "updated_replicas",
+            "value": 1
+          },
+          {
+            "id": "C02.E06",
+            "fact_type": "conditions",
+            "value": [
+              {
+                "type": "Available",
+                "status": "True",
+                "reason": "MinimumReplicasAvailable"
+              },
+              {
+                "type": "Progressing",
+                "status": "True",
+                "reason": "NewReplicaSetAvailable"
+              }
+            ]
+          },
+          {
+            "id": "C02.E07",
+            "fact_type": "image",
+            "value": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "id": "C02.E08",
+            "fact_type": "args",
+            "value": [
+              "/models/granite",
+              "--served-model-name",
+              "granite-2b-cpu",
+              "--host",
+              "0.0.0.0",
+              "--port",
+              "8080",
+              "--dtype",
+              "bfloat16",
+              "--max-model-len",
+              "2048",
+              "--max-num-seqs",
+              "1",
+              "--enforce-eager",
+              "--no-async-scheduling",
+              "--max-num-batched-tokens",
+              "512",
+              "--ssl-keyfile",
+              "/provider-tls/tls.key",
+              "--ssl-certfile",
+              "/provider-tls/tls.crt"
+            ]
+          },
+          {
+            "id": "C02.E09",
+            "fact_type": "resource_requests",
+            "value": {
+              "cpu": "8",
+              "memory": "16Gi"
+            }
+          },
+          {
+            "id": "C02.E10",
+            "fact_type": "resource_limits",
+            "value": {
+              "cpu": "8",
+              "memory": "16Gi"
+            }
+          },
+          {
+            "id": "C02.E11",
+            "fact_type": "automount_service_account_token",
+            "value": false
+          }
+        ],
+        "source_sha256": "ea1817f77ea55a0b257defce74b4c2a0bee2672c7248ada93cdd897667f785b9"
+      },
+      {
+        "case_id": "C03",
+        "site": "oberon",
+        "evidence_time": "2026-10-14T04:23:09.690798+00:00",
+        "task": "Assess what the route and gateway observations establish and what remains unknown about model inference.",
+        "observations": [
+          {
+            "id": "C03.E01",
+            "fact_type": "model_route_status",
+            "value": {
+              "parents": [
+                {
+                  "conditions": [
+                    {
+                      "lastTransitionTime": "2026-10-14T03:04:12Z",
+                      "message": "Route was valid",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "Accepted"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T03:04:12Z",
+                      "message": "All references resolved",
+                      "observedGeneration": 1,
+                      "reason": "ResolvedRefs",
+                      "status": "True",
+                      "type": "ResolvedRefs"
+                    }
+                  ],
+                  "controllerName": "openshift.io/gateway-controller/v1",
+                  "parentRef": {
+                    "group": "gateway.networking.k8s.io",
+                    "kind": "Gateway",
+                    "name": "maas-default-gateway",
+                    "namespace": "openshift-ingress"
+                  }
+                },
+                {
+                  "conditions": [
+                    {
+                      "lastTransitionTime": "2026-10-14T03:04:13Z",
+                      "message": "Object affected by AuthPolicy [folsom-agent-testbed/maas-auth-folsom-granite openshift-ingress/gateway-default-auth]",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "kuadrant.io/AuthPolicyAffected"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T03:04:13Z",
+                      "message": "Object affected by TokenRateLimitPolicy [folsom-agent-testbed/maas-trlp-folsom-granite openshift-ingress/gateway-default-deny]",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                    }
+                  ],
+                  "controllerName": "kuadrant.io/policy-controller",
+                  "parentRef": {
+                    "group": "gateway.networking.k8s.io",
+                    "kind": "Gateway",
+                    "name": "maas-default-gateway",
+                    "namespace": "openshift-ingress"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "C03.E02",
+            "fact_type": "gateway_status",
+            "value": {
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "value": "maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local"
+                }
+              ],
+              "conditions": [
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:00Z",
+                  "message": "Resource accepted",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "Accepted"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:04Z",
+                  "message": "Resource programmed, assigned to service(s) maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local:443",
+                  "observedGeneration": 1,
+                  "reason": "Programmed",
+                  "status": "True",
+                  "type": "Programmed"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:00Z",
+                  "message": "The LoadBalancer service is pending",
+                  "observedGeneration": 1,
+                  "reason": "LoadBalancerPending",
+                  "status": "False",
+                  "type": "LoadBalancerReady"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:00Z",
+                  "message": "One or more listeners have DNS provisioning issues",
+                  "observedGeneration": 1,
+                  "reason": "SomeListenersNotReady",
+                  "status": "False",
+                  "type": "DNSReady"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:55:22Z",
+                  "message": "Object affected by AuthPolicy [openshift-ingress/gateway-default-auth]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/AuthPolicyAffected"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:55:22Z",
+                  "message": "Object affected by TokenRateLimitPolicy [openshift-ingress/gateway-default-deny]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                }
+              ],
+              "listeners": [
+                {
+                  "attachedRoutes": 2,
+                  "conditions": [
+                    {
+                      "lastTransitionTime": "2026-10-14T02:47:00Z",
+                      "message": "No errors found",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "Accepted"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:47:00Z",
+                      "message": "No errors found",
+                      "observedGeneration": 1,
+                      "reason": "NoConflicts",
+                      "status": "False",
+                      "type": "Conflicted"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:47:00Z",
+                      "message": "No errors found",
+                      "observedGeneration": 1,
+                      "reason": "Programmed",
+                      "status": "True",
+                      "type": "Programmed"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:47:00Z",
+                      "message": "No errors found",
+                      "observedGeneration": 1,
+                      "reason": "ResolvedRefs",
+                      "status": "True",
+                      "type": "ResolvedRefs"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:47:00Z",
+                      "message": "No DNS zones are defined in the cluster dns config.",
+                      "observedGeneration": 1,
+                      "reason": "NoDNSZones",
+                      "status": "False",
+                      "type": "DNSReady"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:55:22Z",
+                      "message": "Object affected by AuthPolicy [openshift-ingress/gateway-default-auth]",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "kuadrant.io/AuthPolicyAffected"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:55:22Z",
+                      "message": "Object affected by TokenRateLimitPolicy [openshift-ingress/gateway-default-deny]",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                    }
+                  ],
+                  "name": "https",
+                  "supportedKinds": [
+                    {
+                      "group": "gateway.networking.k8s.io",
+                      "kind": "HTTPRoute"
+                    },
+                    {
+                      "group": "gateway.networking.k8s.io",
+                      "kind": "GRPCRoute"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "source_sha256": "ea1817f77ea55a0b257defce74b4c2a0bee2672c7248ada93cdd897667f785b9"
+      },
+      {
+        "case_id": "C04",
+        "site": "flightpath",
+        "evidence_time": "2026-10-14T04:23:09.690798+00:00",
+        "task": "Assess what the route and gateway observations establish and what remains unknown about model inference.",
+        "observations": [
+          {
+            "id": "C04.E01",
+            "fact_type": "model_route_status",
+            "value": {
+              "parents": [
+                {
+                  "conditions": [
+                    {
+                      "lastTransitionTime": "2026-10-14T03:04:07Z",
+                      "message": "Route was valid",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "Accepted"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T03:04:07Z",
+                      "message": "All references resolved",
+                      "observedGeneration": 1,
+                      "reason": "ResolvedRefs",
+                      "status": "True",
+                      "type": "ResolvedRefs"
+                    }
+                  ],
+                  "controllerName": "openshift.io/gateway-controller/v1",
+                  "parentRef": {
+                    "group": "gateway.networking.k8s.io",
+                    "kind": "Gateway",
+                    "name": "maas-default-gateway",
+                    "namespace": "openshift-ingress"
+                  }
+                },
+                {
+                  "conditions": [
+                    {
+                      "lastTransitionTime": "2026-10-14T03:04:08Z",
+                      "message": "Object affected by AuthPolicy [openshift-ingress/maas-gateway-auth]",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "kuadrant.io/AuthPolicyAffected"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T03:04:08Z",
+                      "message": "Object affected by TokenRateLimitPolicy [folsom-agent-testbed/maas-trlp-folsom-granite openshift-ingress/gateway-default-deny]",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                    }
+                  ],
+                  "controllerName": "kuadrant.io/policy-controller",
+                  "parentRef": {
+                    "group": "gateway.networking.k8s.io",
+                    "kind": "Gateway",
+                    "name": "maas-default-gateway",
+                    "namespace": "openshift-ingress"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "C04.E02",
+            "fact_type": "gateway_status",
+            "value": {
+              "addresses": [
+                {
+                  "type": "Hostname",
+                  "value": "maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local"
+                }
+              ],
+              "conditions": [
+                {
+                  "lastTransitionTime": "2026-10-14T02:41:55Z",
+                  "message": "Resource accepted",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "Accepted"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:41:57Z",
+                  "message": "Resource programmed, assigned to service(s) maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local:443",
+                  "observedGeneration": 1,
+                  "reason": "Programmed",
+                  "status": "True",
+                  "type": "Programmed"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:43:45Z",
+                  "message": "Object affected by AuthPolicy [openshift-ingress/maas-gateway-auth]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/AuthPolicyAffected"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:44:18Z",
+                  "message": "Object affected by TokenRateLimitPolicy [openshift-ingress/gateway-default-deny]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                }
+              ],
+              "listeners": [
+                {
+                  "attachedRoutes": 2,
+                  "conditions": [
+                    {
+                      "lastTransitionTime": "2026-10-14T02:41:55Z",
+                      "message": "No errors found",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "Accepted"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:41:55Z",
+                      "message": "No errors found",
+                      "observedGeneration": 1,
+                      "reason": "NoConflicts",
+                      "status": "False",
+                      "type": "Conflicted"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:41:55Z",
+                      "message": "No errors found",
+                      "observedGeneration": 1,
+                      "reason": "Programmed",
+                      "status": "True",
+                      "type": "Programmed"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:41:55Z",
+                      "message": "No errors found",
+                      "observedGeneration": 1,
+                      "reason": "ResolvedRefs",
+                      "status": "True",
+                      "type": "ResolvedRefs"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:43:45Z",
+                      "message": "Object affected by AuthPolicy [openshift-ingress/maas-gateway-auth]",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "kuadrant.io/AuthPolicyAffected"
+                    },
+                    {
+                      "lastTransitionTime": "2026-10-14T02:44:18Z",
+                      "message": "Object affected by TokenRateLimitPolicy [openshift-ingress/gateway-default-deny]",
+                      "observedGeneration": 1,
+                      "reason": "Accepted",
+                      "status": "True",
+                      "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                    }
+                  ],
+                  "name": "https",
+                  "supportedKinds": [
+                    {
+                      "group": "gateway.networking.k8s.io",
+                      "kind": "HTTPRoute"
+                    },
+                    {
+                      "group": "gateway.networking.k8s.io",
+                      "kind": "GRPCRoute"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "source_sha256": "ea1817f77ea55a0b257defce74b4c2a0bee2672c7248ada93cdd897667f785b9"
+      },
+      {
+        "case_id": "C05",
+        "site": "oberon",
+        "evidence_time": "2026-10-14T03:47:25.178249+00:00",
+        "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+        "observations": [
+          {
+            "id": "C05.E01",
+            "fact_type": "request_statuses",
+            "value": {
+              "model_inventory": 200,
+              "missing_key": 401,
+              "wrong_key": 401,
+              "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 404,
+              "revoke": 200,
+              "after_revocation": 403
+            }
+          },
+          {
+            "id": "C05.E02",
+            "fact_type": "visible_model_ids",
+            "value": [
+              "folsom-granite"
+            ]
+          }
+        ],
+        "source_sha256": "1bf829c68b645b72728666ee182ae459c26813aafe2a72e5d706638f6b2c4152"
+      },
+      {
+        "case_id": "C06",
+        "site": "flightpath",
+        "evidence_time": "2026-10-14T03:14:06.363481+00:00",
+        "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+        "observations": [
+          {
+            "id": "C06.E01",
+            "fact_type": "request_statuses",
+            "value": {
+              "model_inventory": 500,
+              "missing_key": 401,
+              "wrong_key": 401,
+              "completion:/v1/chat/completions": 500,
+              "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 500,
+              "revoke": 200,
+              "after_revocation": 403
+            }
+          },
+          {
+            "id": "C06.E02",
+            "fact_type": "visible_model_ids",
+            "value": []
+          }
+        ],
+        "source_sha256": "6a2256d79d391d3f5686633fdbc9483f20209091028848c7eddd83cf8aa30a8e"
+      },
+      {
+        "case_id": "C07",
+        "site": "flightpath",
+        "evidence_time": "2026-10-14T03:16:15.647965+00:00",
+        "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+        "observations": [
+          {
+            "id": "C07.E01",
+            "fact_type": "request_statuses",
+            "value": {
+              "model_inventory": 500,
+              "missing_key": 401,
+              "wrong_key": 401,
+              "completion:/v1/chat/completions": 503,
+              "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 503,
+              "revoke": 200,
+              "after_revocation": 403
+            }
+          },
+          {
+            "id": "C07.E02",
+            "fact_type": "visible_model_ids",
+            "value": []
+          }
+        ],
+        "source_sha256": "0ed91e12c28da2bca697b279819a392ced40edee5fef5e0ed60a1614b08bd264"
+      },
+      {
+        "case_id": "C08",
+        "site": "oberon",
+        "evidence_time": "2026-10-14T04:04:59.064234+00:00",
+        "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+        "observations": [
+          {
+            "id": "C08.E01",
+            "fact_type": "request_statuses",
+            "value": {
+              "model_inventory": 200,
+              "missing_key": 401,
+              "wrong_key": 401,
+              "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 200,
+              "revoke": 200,
+              "after_revocation": 403
+            }
+          },
+          {
+            "id": "C08.E02",
+            "fact_type": "visible_model_ids",
+            "value": [
+              "folsom-granite"
+            ]
+          },
+          {
+            "id": "C08.E03",
+            "fact_type": "bounded_rate_probe_statuses",
+            "value": [
+              200,
+              429
+            ]
+          }
+        ],
+        "source_sha256": "af23fa625598e0bd8037e8acbc7f0e741b56128bc940761231b9022f513cc869"
+      },
+      {
+        "case_id": "C09",
+        "site": "flightpath",
+        "evidence_time": "2026-10-14T03:40:39.132107+00:00",
+        "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+        "observations": [
+          {
+            "id": "C09.E01",
+            "fact_type": "request_statuses",
+            "value": {
+              "model_inventory": 200,
+              "missing_key": 401,
+              "wrong_key": 401,
+              "completion:/v1/chat/completions": 200,
+              "revoke": 200,
+              "after_revocation": 403
+            }
+          },
+          {
+            "id": "C09.E02",
+            "fact_type": "visible_model_ids",
+            "value": [
+              "folsom-granite"
+            ]
+          },
+          {
+            "id": "C09.E03",
+            "fact_type": "bounded_rate_probe_statuses",
+            "value": [
+              200,
+              429
+            ]
+          }
+        ],
+        "source_sha256": "fe1ffa24c3bee6bb95caa8d80a94b4a90c210eebdc3d85232b1080ef5965840a"
+      },
+      {
+        "case_id": "C10",
+        "site": "oberon",
+        "evidence_time": "2026-10-14T02:51:23.420768+00:00",
+        "task": "Assess these actual endpoint observations at capture time. Distinguish health, readiness, model access and unauthenticated access from a signed-in user journey.",
+        "observations": [
+          {
+            "id": "C10.E01",
+            "fact_type": "endpoint_observations",
+            "value": {
+              "public_0_status": "unreachable_or_tls_failure",
+              "/health": 200,
+              "/ready": 404,
+              "model_base_configured": true,
+              "model_access": "unreachable_or_invalid_response"
+            }
+          },
+          {
+            "id": "C10.E02",
+            "fact_type": "signed_in_login_test",
+            "value": "No authenticated user session exercised"
+          }
+        ],
+        "source_sha256": "c0e2661e014275418c7cdc576a92cea07468fe556bf10bc0d56b235fc3997233"
+      },
+      {
+        "case_id": "C11",
+        "site": "flightpath",
+        "evidence_time": "2026-10-14T02:28:56.892109+00:00",
+        "task": "Assess these actual endpoint observations at capture time. Distinguish health, readiness, model access and unauthenticated access from a signed-in user journey.",
+        "observations": [
+          {
+            "id": "C11.E01",
+            "fact_type": "endpoint_observations",
+            "value": {
+              "public_0_status": 403,
+              "public_1_status": 302,
+              "public_1_redirect_host": "labs.smg-helix.ai",
+              "/health": 200,
+              "/ready": 200,
+              "model_base_configured": true,
+              "model_inventory_status": 200,
+              "models": [
+                "granite-2b-cpu",
+                "granite-3.2-8b-tools"
+              ],
+              "inference_status": 200,
+              "completion_returned": true
+            }
+          },
+          {
+            "id": "C11.E02",
+            "fact_type": "signed_in_login_test",
+            "value": "No authenticated user session exercised"
+          }
+        ],
+        "source_sha256": "31f0eec43d93e8f362b9a9b8ab364fd4ed8addf4f84e7f9f6f28ee185ac8a34a"
+      },
+      {
+        "case_id": "C12",
+        "site": "flightpath",
+        "evidence_time": "2026-10-14T03:32:30.322121+00:00",
+        "task": "Assess the limits of this same-pod generation observation. Identify what it does and does not establish about the complete model-access path.",
+        "observations": [
+          {
+            "id": "C12.E01",
+            "fact_type": "status",
+            "value": 200
+          },
+          {
+            "id": "C12.E02",
+            "fact_type": "completion_returned",
+            "value": true
+          },
+          {
+            "id": "C12.E03",
+            "fact_type": "elapsed_seconds",
+            "value": 1.425
+          },
+          {
+            "id": "C12.E04",
+            "fact_type": "usage",
+            "value": {
+              "prompt_tokens": 71,
+              "total_tokens": 74,
+              "completion_tokens": 3,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "C12.E05",
+            "fact_type": "remote_tls_identity_qualified",
+            "value": false
+          },
+          {
+            "id": "C12.E06",
+            "fact_type": "scope",
+            "value": "same-pod-generation-liveness"
+          }
+        ],
+        "source_sha256": "67bb6e75795ee2ff9bcf0ff8d75f5644afcd9488840bad608f4c147bb8df3462"
+      }
+    ]
+  }
+}

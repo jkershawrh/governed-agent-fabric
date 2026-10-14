@@ -1,0 +1,107 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "maas.opendatahub.io/v1alpha1",
+      "kind": "ExternalModel",
+      "metadata": {
+        "name": "folsom-llama8b",
+        "namespace": "folsom-agent-testbed",
+        "labels": {
+          "folsom-agent-testbed": "eight-b-development"
+        },
+        "annotations": {
+          "maas.opendatahub.io/port": "80",
+          "maas.opendatahub.io/tls": "false"
+        }
+      },
+      "spec": {
+        "provider": "openai",
+        "targetModel": "folsom-llama8b",
+        "endpoint": "folsom-llama8b-dev-predictor.rhoai-learning.svc.cluster.local",
+        "credentialRef": {
+          "name": "model-8b-upstream-credential"
+        }
+      }
+    },
+    {
+      "apiVersion": "maas.opendatahub.io/v1alpha1",
+      "kind": "MaaSModelRef",
+      "metadata": {
+        "name": "folsom-llama8b",
+        "namespace": "folsom-agent-testbed",
+        "labels": {
+          "folsom-agent-testbed": "eight-b-development"
+        }
+      },
+      "spec": {
+        "modelRef": {
+          "kind": "ExternalModel",
+          "name": "folsom-llama8b"
+        }
+      }
+    },
+    {
+      "apiVersion": "maas.opendatahub.io/v1alpha1",
+      "kind": "MaaSAuthPolicy",
+      "metadata": {
+        "name": "folsom-llama8b-access",
+        "namespace": "models-as-a-service",
+        "labels": {
+          "folsom-agent-testbed": "eight-b-development"
+        }
+      },
+      "spec": {
+        "modelRefs": [
+          {
+            "name": "folsom-llama8b",
+            "namespace": "folsom-agent-testbed"
+          }
+        ],
+        "subjects": {
+          "groups": [],
+          "users": [
+            "system:serviceaccount:folsom-agent-testbed:maas-access-client"
+          ]
+        },
+        "meteringMetadata": {
+          "organizationId": "folsom-testbed",
+          "costCenter": "eight-b-development"
+        }
+      }
+    },
+    {
+      "apiVersion": "maas.opendatahub.io/v1alpha1",
+      "kind": "MaaSSubscription",
+      "metadata": {
+        "name": "folsom-8b-pilot",
+        "namespace": "models-as-a-service",
+        "labels": {
+          "folsom-agent-testbed": "eight-b-development"
+        }
+      },
+      "spec": {
+        "owner": {
+          "groups": [],
+          "users": [
+            "system:serviceaccount:folsom-agent-testbed:maas-access-client"
+          ]
+        },
+        "modelRefs": [
+          {
+            "name": "folsom-llama8b",
+            "namespace": "folsom-agent-testbed",
+            "tokenRateLimits": [
+              {
+                "limit": 2048,
+                "window": "1m"
+              }
+            ]
+          }
+        ],
+        "priority": 10
+      }
+    }
+  ]
+}

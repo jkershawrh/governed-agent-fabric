@@ -1,0 +1,49 @@
+{
+  "observed_at": "2026-10-14T15:00:45.822626+00:00",
+  "scope": "8B candidate upgrade",
+  "candidate_model": "Llama 3.1 8B Instruct W8A8",
+  "served_alias": "folsom-llama8b",
+  "state": "8b_selected_development_comparison_complete_quality_red",
+  "governed_access": "GREEN; reverified after auth deadline repair",
+  "fresh_heldout_quality": "AMBER; unrun",
+  "previous_2b_heldout_quality": "RED; retained",
+  "shared_8b_unchanged": true,
+  "existing_2b_unchanged": true,
+  "exposed_development_cases": [
+    "C13",
+    "C08",
+    "C06",
+    "C14"
+  ],
+  "temporary_test_keys_revoked_after_each_trial": true,
+  "no_automatic_retry": true,
+  "registration_manifest": "../deploy/oberon-eight-b-isolated-access.json",
+  "runtime_manifest": "../deploy/oberon-eight-b-isolated-runtime.json",
+  "initial_shared_8b_timeouts_retained": "oberon-eight-b-development-answers.json",
+  "development_graded_cases": [
+    "C06",
+    "C08",
+    "C13",
+    "C14"
+  ],
+  "development_quality": "RED; all four cases failed at least one substantive criterion",
+  "development_failure_counts": {
+    "critical_miss_findings": 6,
+    "unsupported_claim_findings": 6
+  },
+  "unresolved_transport_cases": [],
+  "auth_deadline_repair": "verified 2s, failureMode deny",
+  "quality_scope": "development only; previous 2B held-out RED retained; 8B fresh held-out not run",
+  "successful_development_calls": 4,
+  "elapsed_seconds_range": [
+    18.546,
+    43.889
+  ],
+  "source_comparison": "eight-b-development-comparison.json",
+  "promotion_authorized": false,
+  "next_step": "Repair prompt/rubric alignment and add deterministic fact checks on development data; use fresh unexposed cases before any quality promotion.",
+  "launchpad_oberon_configurations_unchanged": true,
+  "launchpad_flightpath_fresh_check": "unavailable: client authentication expired; no Flightpath mutations in 8B upgrade",
+  "harness_tests": 84,
+  "active_private_endpoint": "https://folsom-maas.apps.oberon.fm2aihpcsed.com/folsom-agent-testbed/folsom-llama8b"
+}

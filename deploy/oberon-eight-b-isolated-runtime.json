@@ -1,0 +1,210 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "serving.kserve.io/v1alpha1",
+      "kind": "ServingRuntime",
+      "metadata": {
+        "name": "folsom-eight-b-cpu",
+        "namespace": "rhoai-learning",
+        "labels": {
+          "folsom-agent-testbed": "eight-b-development"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "args": [
+              "--port=8080",
+              "--model=/mnt/models",
+              "--served-model-name=folsom-llama8b",
+              "--max-model-len=2048",
+              "--max-num-batched-tokens=2048",
+              "--max-num-seqs=1",
+              "--enforce-eager",
+              "--no-async-scheduling",
+              "--no-enable-chunked-prefill",
+              "--api-key=$(FOLSOM_8B_UPSTREAM_KEY)"
+            ],
+            "command": [
+              "python",
+              "-m",
+              "vllm.entrypoints.openai.api_server"
+            ],
+            "env": [
+              {
+                "name": "HF_HOME",
+                "value": "/tmp/hf_home"
+              },
+              {
+                "name": "HF_HUB_OFFLINE",
+                "value": "1"
+              },
+              {
+                "name": "TRANSFORMERS_OFFLINE",
+                "value": "1"
+              },
+              {
+                "name": "VLLM_CPU_OMP_THREADS_BIND",
+                "value": "128,129,130,131,132,133,134,135"
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "8"
+              },
+              {
+                "name": "VLLM_CPU_KVCACHE_SPACE",
+                "value": "4"
+              },
+              {
+                "name": "FOLSOM_8B_UPSTREAM_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "folsom-eight-b-upstream-key",
+                    "key": "key"
+                  }
+                }
+              }
+            ],
+            "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:dd104214095322ca92fb71149ae2bea8cfff54d6d261079740f673a840ed0795",
+            "name": "kserve-container",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "protocol": "TCP"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "8",
+                "memory": "16Gi"
+              },
+              "limits": {
+                "cpu": "8",
+                "memory": "24Gi"
+              }
+            }
+          }
+        ],
+        "multiModel": false,
+        "supportedModelFormats": [
+          {
+            "autoSelect": false,
+            "name": "vLLM"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "serving.kserve.io/v1beta1",
+      "kind": "InferenceService",
+      "metadata": {
+        "name": "folsom-llama8b-dev",
+        "namespace": "rhoai-learning",
+        "labels": {
+          "folsom-agent-testbed": "eight-b-development"
+        },
+        "annotations": {
+          "serving.kserve.io/deploymentMode": "RawDeployment"
+        }
+      },
+      "spec": {
+        "predictor": {
+          "automountServiceAccountToken": false,
+          "maxReplicas": 1,
+          "minReplicas": 1,
+          "model": {
+            "modelFormat": {
+              "name": "vLLM"
+            },
+            "name": "",
+            "resources": {
+              "requests": {
+                "cpu": "8",
+                "memory": "16Gi"
+              },
+              "limits": {
+                "cpu": "8",
+                "memory": "24Gi"
+              }
+            },
+            "runtime": "folsom-eight-b-cpu",
+            "storageUri": "pvc://model-store/llama31-8b-w8a8"
+          },
+          "nodeSelector": {
+            "kubernetes.io/hostname": "oberon"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "folsom-llama8b-dev-gateway-only",
+        "namespace": "rhoai-learning",
+        "labels": {
+          "folsom-agent-testbed": "eight-b-development"
+        }
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "isvc.folsom-llama8b-dev-predictor"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "openshift-ingress"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "gateway.networking.k8s.io/gateway-name": "maas-default-gateway"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        ],
+        "egress": [
+          {
+            "ports": [
+              {
+                "protocol": "UDP",
+                "port": 53
+              },
+              {
+                "protocol": "UDP",
+                "port": 5353
+              },
+              {
+                "protocol": "TCP",
+                "port": 53
+              },
+              {
+                "protocol": "TCP",
+                "port": 5353
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

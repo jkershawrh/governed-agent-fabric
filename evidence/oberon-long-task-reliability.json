@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-10-14T04:26:37.229874+00:00",
+  "site": "oberon",
+  "scope": "bounded-long-task-reliability",
+  "dataset": "development operational configuration; held-out corpus not submitted",
+  "protocol_sha256": "cad1046607b311c85e747c38132a3f39cda125da9c6168b87dffc0c359782943",
+  "procedure_sha256": "ada5ecb25beff3113f4db1d6881b874b49021bdaea27254661743c4cf0b02a85",
+  "input_sha256": "40fda3c9e331eb821ea576367b309e8e3e59cb3a3351859ce819ec624da117d7",
+  "trials": [
+    {
+      "trial": 1,
+      "started_at": "2026-10-14T04:26:37.230291+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "elapsed_seconds": 143.3,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_id\": \"D01\",\n      \"summary\": \"Deployment of model service (granite-2b-cpu) is operational, with 1 replica available, using specified image and resource limits.\"\n    },\n    {\n      \"evidence_id\": \"D02\",\n      \"summary\": \"Model route parent conditions indicate valid route with references resolved, governed by AuthPolicy and TokenRateLimitPolicy.\"\n    },\n    {\n      \"evidence_id\": \"D03\",\n      \"summary\": \"Gateway resource accepted, programmed for service maas-default-gateway-data-science-gateway-class, with LoadBalancer service pending DNS provisioning issues.\"\n    }\n  ],\n  \"unknowns\": [\"Resource readiness alone does not guarantee end-to-end task quality; observations refer only to their collection times.\"],\n  \"recommended_next_action\": \"Monitor DNS provisioning issues for listeners and ensure proper authentication and rate limiting policies are in place.\"\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1452,
+        "total_tokens": 1669,
+        "completion_tokens": 217,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_id": "D01",
+            "summary": "Deployment of model service (granite-2b-cpu) is operational, with 1 replica available, using specified image and resource limits."
+          },
+          {
+            "evidence_id": "D02",
+            "summary": "Model route parent conditions indicate valid route with references resolved, governed by AuthPolicy and TokenRateLimitPolicy."
+          },
+          {
+            "evidence_id": "D03",
+            "summary": "Gateway resource accepted, programmed for service maas-default-gateway-data-science-gateway-class, with LoadBalancer service pending DNS provisioning issues."
+          }
+        ],
+        "unknowns": [
+          "Resource readiness alone does not guarantee end-to-end task quality; observations refer only to their collection times."
+        ],
+        "recommended_next_action": "Monitor DNS provisioning issues for listeners and ensure proper authentication and rate limiting policies are in place."
+      },
+      "schema_valid": false,
+      "length_envelope_met": true,
+      "key_revocation_status": 200
+    },
+    {
+      "trial": 2,
+      "started_at": "2026-10-14T04:29:02.201162+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "elapsed_seconds": 170.748,
+      "http_status": null,
+      "outcome": "timeout",
+      "key_revocation_status": 200
+    }
+  ],
+  "quality_status": "not_scored",
+  "cluster_mutation_tools": [],
+  "verdict": {
+    "color": "RED",
+    "scope": "bounded-long-task-reliability",
+    "required_trials": 6,
+    "observed_trials": 2,
+    "failures": [
+      {
+        "trial": 0,
+        "reason": "truncated or invalid structured output"
+      },
+      {
+        "trial": 1,
+        "reason": "timeout"
+      }
+    ],
+    "quality_status": "not_scored",
+    "production_reliability_proven": false
+  },
+  "unrun_trials": 4,
+  "stopped_early": true
+}

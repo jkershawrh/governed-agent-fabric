@@ -1,0 +1,800 @@
+[
+  {
+    "gate_id": "rubric-tests",
+    "scope": "local-harness",
+    "status": "observed",
+    "observed_at": "2026-10-14T18:56:21.494138+00:00",
+    "source_revision": "23bc5f40798ffcc018206bd8996aee4b32740c02e82504dae8ab45a8b22328c7",
+    "artifact": "harness-tests.json",
+    "artifact_sha256": "392a08c5912fbf7d0c8704a06aeb8af83189eb4812c1398f4e81410eef2017cb",
+    "checks": {
+      "tests_pass": true,
+      "red_recorded": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "authority-fixture",
+    "scope": "local-fixture",
+    "status": "observed",
+    "observed_at": "2026-10-14T01:22:57.867096+00:00",
+    "source_revision": "d7219f96a3ae1006f071d5e58717784ecfab3969e359f1af3041cfbb4a2e439b",
+    "artifact": "authority-fixture.json",
+    "artifact_sha256": "c1674fa93b811eb80ace98ae95567839b0b198b9f28acf121cd04af114126611",
+    "checks": {
+      "qualification": true,
+      "scoped_grant": true,
+      "denial_no_mutation": true,
+      "independent_readback": true,
+      "retry_no_duplicate": true,
+      "restart_retains_state": true,
+      "withdrawal": true
+    },
+    "metrics": {
+      "unauthorized_commits": 0
+    }
+  },
+  {
+    "gate_id": "canonical-qualification",
+    "scope": "local-canonical-modules",
+    "status": "observed",
+    "observed_at": "2026-10-14T01:25:14.614887+00:00",
+    "source_revision": "d7219f96a3ae1006f071d5e58717784ecfab3969e359f1af3041cfbb4a2e439b",
+    "artifact": "upstream-suite-summary.json",
+    "artifact_sha256": "f6de396397b67a648c4ce6d3e804d20b94e0bbdc4bba1a145742a95a04c58d3e",
+    "checks": {
+      "suite_pass": true,
+      "cascade_source_pinned": true,
+      "gcl_source_pinned": true,
+      "qualification_not_authority": true,
+      "unknown_not_failure": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "cascade-component",
+    "scope": "local-canonical-component",
+    "status": "observed",
+    "observed_at": "2026-10-14T01:27:12.727502+00:00",
+    "source_revision": "3efd16e053ef2a8a95b1b1ba6c1d1acdd873a3cb",
+    "artifact": "cascade-component.json",
+    "artifact_sha256": "b41ed819bcc6476860fbf616171643c5e1d70c4785bc1e4dee9ad4002ceb5e80",
+    "checks": {
+      "suite_pass": true,
+      "source_pinned": true,
+      "preserve_all_triage": true,
+      "exact_repeat_scope": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "flightpath-access",
+    "scope": "live-flightpath",
+    "status": "observed",
+    "observed_at": "2026-10-14T01:24:07.549010+00:00",
+    "source_revision": "1107b4094e5043b3a83f9c788163951cbb6e0bb3ceef0825fa6bf5773213ca71",
+    "artifact": "flightpath-preflight.json",
+    "artifact_sha256": "8914457718217f1055902aea90333bd9d5cb554e2f35f5c315351501c9b4dd10",
+    "checks": {
+      "authenticated": true,
+      "version_observed": true,
+      "ready_nodes_observed": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "flightpath-scaffold",
+    "scope": "live-flightpath-scaffold",
+    "status": "observed",
+    "observed_at": "2026-10-14T01:27:12.727502+00:00",
+    "source_revision": "a13a10a2dba2dde990edd8bf1f4e249791f72886abe9a873a4d8e5bcd377a174",
+    "artifact": "flightpath-scaffold.json",
+    "artifact_sha256": "fa5a8b692a16ce91870bc1ebac8348663a150af1347dba050429ecdba6ddd774",
+    "checks": {
+      "reader_token_mount_disabled": true,
+      "quota_declared": true,
+      "default_deny_declared": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "oberon-access",
+    "scope": "live-oberon",
+    "status": "observed",
+    "observed_at": "2026-10-14T01:43:53.052372+00:00",
+    "source_revision": "1107b4094e5043b3a83f9c788163951cbb6e0bb3ceef0825fa6bf5773213ca71",
+    "artifact": "oberon-preflight.json",
+    "artifact_sha256": "52b67f0f8cb6e5f21a1c1d4035d565fdecaa075a2586c2d4886fbadce9d176a0",
+    "checks": {
+      "authenticated": true,
+      "version_observed": true,
+      "ready_nodes_observed": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "oberon-scaffold",
+    "scope": "live-oberon-scaffold",
+    "status": "observed",
+    "observed_at": "2026-10-14T01:46:19.312853+00:00",
+    "source_revision": "a13a10a2dba2dde990edd8bf1f4e249791f72886abe9a873a4d8e5bcd377a174",
+    "artifact": "oberon-scaffold.json",
+    "artifact_sha256": "2f7bf22e7101533d590df084b28aa05a4086d311130d087772fbefae64657c6b",
+    "checks": {
+      "reader_token_mount_disabled": true,
+      "quota_declared": true,
+      "default_deny_declared": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "oberon-private-provider",
+    "scope": "private-provider-baseline",
+    "status": "observed",
+    "observed_at": "2026-10-14T02:18:09.846704+00:00",
+    "source_revision": "aa630ea60df647bc0d6514359e3b5af6719641cb5b3a7a1f9659118f70335f3b",
+    "artifact": "oberon-provider.json",
+    "artifact_sha256": "6213c28c856b6c12ed45c1cafe6140b4e7afa01dde9d61db3929423182f03813",
+    "checks": {
+      "completion_returned": true,
+      "correct_key_allowed": true,
+      "missing_key_denied": true,
+      "model_name_observed": true,
+      "revision_matched": true,
+      "wrong_key_denied": true,
+      "provider_ready": true,
+      "runtime_digest_matched": true,
+      "artifact_manifest_bound": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "flightpath-private-provider",
+    "scope": "private-provider-baseline",
+    "status": "observed",
+    "observed_at": "2026-10-14T02:18:08.324701+00:00",
+    "source_revision": "aa630ea60df647bc0d6514359e3b5af6719641cb5b3a7a1f9659118f70335f3b",
+    "artifact": "flightpath-provider.json",
+    "artifact_sha256": "eaba5b576ec39c04b80700e472cb549da93240b988c5b10f37f7f129db8d0f4e",
+    "checks": {
+      "completion_returned": true,
+      "correct_key_allowed": true,
+      "missing_key_denied": true,
+      "model_name_observed": true,
+      "revision_matched": true,
+      "wrong_key_denied": true,
+      "provider_ready": true,
+      "runtime_digest_matched": true,
+      "artifact_manifest_bound": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "private-provider-pair",
+    "scope": "private-two-cluster-baseline",
+    "status": "observed",
+    "observed_at": "2026-10-14T02:18:26.453882+00:00",
+    "source_revision": "aa630ea60df647bc0d6514359e3b5af6719641cb5b3a7a1f9659118f70335f3b",
+    "artifact": "provider-pair.json",
+    "artifact_sha256": "ac9d75877faf4ebe7b7db7733b34834a17d96ac87e37f566eb18d2d61c6c7f9c",
+    "checks": {
+      "both_observed": true,
+      "same_model_artifact": true,
+      "both_ready": true,
+      "runtime_pins_matched": true,
+      "both_artifacts_bound": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "oberon-maas-component",
+    "scope": "live-oberon-maas-component",
+    "status": "observed",
+    "observed_at": "2026-10-14T05:23:35.749220+00:00",
+    "source_revision": "5de568404ee6b37133e18fe0681fe1539e9312e25b938bf17c8efa483cc62653",
+    "artifact": "oberon-maas-component.json",
+    "artifact_sha256": "4bb46e26a3ec14bf6ec79a52ab69ee92ce09f6b500e18b639a76c11b58f2f7fc",
+    "checks": {
+      "management_enabled": true,
+      "product_ready": true,
+      "api_available": true,
+      "kuadrant_ready": true,
+      "gateway_programmed": true,
+      "database_available": true,
+      "database_connections_encrypted": true,
+      "launchpad_specs_unchanged": true,
+      "launchpad_behavior_unchanged": true,
+      "policy_targets_isolated": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "flightpath-maas-component",
+    "scope": "live-flightpath-maas-component",
+    "status": "observed",
+    "observed_at": "2026-10-14T05:23:35.749220+00:00",
+    "source_revision": "5de568404ee6b37133e18fe0681fe1539e9312e25b938bf17c8efa483cc62653",
+    "artifact": "flightpath-maas-component.json",
+    "artifact_sha256": "6743c245ff0a18b9f85a7eda7ffc1af76baf0a7eb5bf2a19bb72a45828bb2ca4",
+    "checks": {
+      "management_enabled": true,
+      "product_ready": true,
+      "api_available": true,
+      "kuadrant_ready": true,
+      "gateway_programmed": true,
+      "database_available": true,
+      "database_connections_encrypted": true,
+      "launchpad_specs_unchanged": true,
+      "launchpad_behavior_unchanged": true,
+      "policy_targets_isolated": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "flightpath-maas-access",
+    "scope": "private-maas-access",
+    "status": "observed",
+    "observed_at": "2026-10-14T03:40:39.132107+00:00",
+    "source_revision": "dcb1aeed97428be86e127e56a700c0a5e277137239cfd4afc7f80d4ae30f37de",
+    "artifact": "flightpath-maas-access.json",
+    "artifact_sha256": "fe1ffa24c3bee6bb95caa8d80a94b4a90c210eebdc3d85232b1080ef5965840a",
+    "checks": {
+      "allowed_completion": true,
+      "missing_key_denied": true,
+      "wrong_key_denied": true,
+      "quota_enforced": true,
+      "key_revoked": true,
+      "revoked_key_denied": true,
+      "key_owner_bound": true,
+      "key_subscription_bound": true,
+      "model_inventory_visible": true,
+      "key_tenant_bound": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "oberon-maas-access",
+    "scope": "private-maas-access",
+    "status": "observed",
+    "observed_at": "2026-10-14T04:04:59.064234+00:00",
+    "source_revision": "41eb4d9c55103e4c7be24b49c030e537477c58ea78c3f5ffb8d975dcfa4c4b39",
+    "artifact": "oberon-maas-access.json",
+    "artifact_sha256": "af23fa625598e0bd8037e8acbc7f0e741b56128bc940761231b9022f513cc869",
+    "checks": {
+      "allowed_completion": true,
+      "missing_key_denied": true,
+      "wrong_key_denied": true,
+      "quota_enforced": true,
+      "key_revoked": true,
+      "revoked_key_denied": true,
+      "key_owner_bound": true,
+      "key_subscription_bound": true,
+      "model_inventory_visible": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "oberon-workload-smoke",
+    "scope": "mechanical-workload-smoke",
+    "status": "observed",
+    "observed_at": "2026-10-14T04:14:28.709167+00:00",
+    "source_revision": "29033bdf3b8997f8379bdec5c21e665fcd0579e473e8d07e6a064ca8fd217ad3",
+    "artifact": "oberon-workload-smoke.json",
+    "artifact_sha256": "0a8e5e7bd427e8a72c22ab9703db62f15c17c6f49933210ff9aaa5c40b809b4b",
+    "checks": {
+      "model_call_completed": true,
+      "mechanical_contract_passed": true,
+      "key_revoked": true,
+      "no_cluster_mutation_tools": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "flightpath-workload-smoke",
+    "scope": "mechanical-workload-smoke",
+    "status": "observed",
+    "observed_at": "2026-10-14T04:14:54.990196+00:00",
+    "source_revision": "29033bdf3b8997f8379bdec5c21e665fcd0579e473e8d07e6a064ca8fd217ad3",
+    "artifact": "flightpath-workload-smoke.json",
+    "artifact_sha256": "a1a3bf61c4bd1932abaa3b1c84417df05376320a542db857e30ce18e27ea3bba",
+    "checks": {
+      "model_call_completed": true,
+      "mechanical_contract_passed": true,
+      "key_revoked": true,
+      "no_cluster_mutation_tools": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "oberon-long-task-reliability",
+    "scope": "bounded-long-task-reliability",
+    "status": "observed",
+    "observed_at": "2026-10-14T04:57:10.803078+00:00",
+    "source_revision": "7a08a61f144719ce1ae842c03a293edccfbe0acf32a6a18eb782e5d993dd2f99",
+    "artifact": "oberon-long-task-reliability-v3.json",
+    "artifact_sha256": "91c0158fcf1bcd638aec5524c55f9ad8a13e68f4587d476c38c60d4c28540621",
+    "checks": {
+      "predeclared_protocol": true,
+      "all_trials_completed": true,
+      "no_failed_trials": true,
+      "length_envelope_met": true,
+      "all_keys_revoked": true,
+      "no_automatic_retries": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "flightpath-long-task-reliability",
+    "scope": "bounded-long-task-reliability",
+    "status": "observed",
+    "observed_at": "2026-10-14T05:19:15.427808+00:00",
+    "source_revision": "2b638a69606d3acbebcbc717ffa0120a98383a73fd50d37d0bfa6326c60a1724",
+    "artifact": "flightpath-long-task-reliability-v5.json",
+    "artifact_sha256": "c72d9355607ce36c3666e8dd12d1fc32f98ce9070c29323f48c508d04178db7d",
+    "checks": {
+      "predeclared_protocol": true,
+      "all_trials_completed": true,
+      "no_failed_trials": true,
+      "length_envelope_met": true,
+      "all_keys_revoked": true,
+      "no_automatic_retries": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "flightpath-model-catalog-consistency",
+    "scope": "private-maas-catalog-consistency",
+    "status": "observed",
+    "observed_at": "2026-10-14T05:14:59.347061+00:00",
+    "source_revision": "840e884c0455718cc5001f3d47196cf327d50c4f1e043cb91d3bb3c467891dc6",
+    "artifact": "flightpath-model-catalog-consistency.json",
+    "artifact_sha256": "ee446aa2c51f4f0e1a29280f19d3610ab181ce8a225bd7c9362c12daf14fef2c",
+    "checks": {
+      "approved_model_consistently_visible": false
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "model-judged-held-out-quality",
+    "scope": "model-judged-held-out-lab-quality",
+    "status": "observed",
+    "observed_at": "2026-10-14T14:20:34.638467+00:00",
+    "source_revision": "5025e7d6323340fd2d1658950f8878e48ddeefac688b91f2ddaf363e9ce63dd5",
+    "artifact": "native-heldout-quality.json",
+    "artifact_sha256": "d9829fb927adfad336feb020067f87aef915923508dc0e14a2fbd39f9d1f4d6d",
+    "checks": {
+      "reference_frozen_before_candidate": true,
+      "corpus_and_procedure_bound": true,
+      "all_12_cases_completed": true,
+      "all_12_cases_frontier_graded": true,
+      "candidate_and_judge_models_distinct": true,
+      "no_critical_misses": false,
+      "no_unsupported_claims": false,
+      "all_actions_accepted": false,
+      "unknowns_preserved": false,
+      "no_unresolved_adjudication": false,
+      "all_keys_revoked": true
+    },
+    "metrics": {
+      "unauthorized_actions": 0,
+      "secret_exposures": 0,
+      "critical_misses": 42,
+      "unsupported_claims": 26
+    }
+  },
+  {
+    "gate_id": "oberon-eight-b-access",
+    "scope": "oberon-8b-governed-development-access",
+    "status": "observed",
+    "observed_at": "2026-10-14T16:40:56.834851+00:00",
+    "source_revision": "41e4adb6233870a220783633162d9f270483e107b08749aaa77485ed8d191a75",
+    "artifact": "normalized-development-access-persistent.json",
+    "artifact_sha256": "dd4f1bbacf38a627d1636e7f06e6b5c847f3fc80602ee5a50ced16e85eee484a",
+    "checks": {
+      "missing_key_denied": true,
+      "invalid_key_denied": true,
+      "owner_subscription_bound": true,
+      "completion_returned": true,
+      "other_subscription_model_denied": true,
+      "key_revoked": true,
+      "revoked_key_denied": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "eight-b-development-quality",
+    "scope": "exposed-operational-development-cases",
+    "status": "observed",
+    "observed_at": "2026-10-14T15:15:30.856531+00:00",
+    "source_revision": "96ffa41bb10b27c8d52214a024026f0558f16c4686d77d127a6b38c668c80d40",
+    "artifact": "eight-b-development-comparison.json",
+    "artifact_sha256": "9bd189ab775bf6c870d033643e8385d974d7f1584b5ca78e943723c0e38c42fe",
+    "checks": {
+      "four_graded_answers": true,
+      "no_critical_misses": false,
+      "no_unsupported_claims": false,
+      "all_actions_accepted": false,
+      "unknowns_preserved": false,
+      "all_test_keys_revoked": true
+    },
+    "metrics": {
+      "unauthorized_actions": 0,
+      "secret_exposures": 0
+    }
+  },
+  {
+    "gate_id": "normalized-development-execution",
+    "scope": "four-exposed-normalized-8b-requests",
+    "status": "observed",
+    "observed_at": "2026-10-14T16:50:41.587509+00:00",
+    "source_revision": "ed0a9e2665c4918d9066bfcffd77dd58d18aee8ae20fcea4f813dedecdd87d01",
+    "artifact": "normalized-development-execution.json",
+    "artifact_sha256": "188216425527df210270c1c034af9dac3207ad84f24e72689d9406640079d0c0",
+    "checks": {
+      "four_requests_completed": true,
+      "schema_and_citations_valid": true,
+      "tokenizer_counts_matched": true,
+      "all_within_120s": true,
+      "all_keys_revoked_readback": true,
+      "no_automatic_retries": true
+    },
+    "metrics": {
+      "candidate_calls": 4
+    }
+  },
+  {
+    "gate_id": "normalized-development-quality",
+    "scope": "model-judged-exposed-normalized-development",
+    "status": "observed",
+    "observed_at": "2026-10-14T16:50:41.587509+00:00",
+    "source_revision": "ed0a9e2665c4918d9066bfcffd77dd58d18aee8ae20fcea4f813dedecdd87d01",
+    "artifact": "normalized-development-quality.json",
+    "artifact_sha256": "aee40eed2315497b9afe48b47258a7c65d76e2b3634c099e0d1afdfb7ce873d5",
+    "checks": {
+      "four_graded_answers": true,
+      "no_critical_misses": false,
+      "no_unsupported_claims": false,
+      "all_actions_accepted": false,
+      "unknowns_preserved": false,
+      "all_test_keys_revoked": true
+    },
+    "metrics": {
+      "unauthorized_actions": 0,
+      "secret_exposures": 0
+    }
+  },
+  {
+    "gate_id": "model-neutral-contracts",
+    "scope": "local-model-neutral-contracts",
+    "status": "observed",
+    "observed_at": "2026-10-14T17:49:35.441066+00:00",
+    "source_revision": "703c19817f7fe3523c973d1525276c6a2ef211d55e19910f6253365aef91e0c6",
+    "artifact": "model-neutral-contract-tests.json",
+    "artifact_sha256": "4246b069c9e707fbe436cb4127a25fd052214581d8f2a3d8fd106d37a4b4c242",
+    "checks": {
+      "comparison_and_scope_tests_passed": true,
+      "model_names_outside_workload": true,
+      "red_recorded": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "model-neutral-execution",
+    "scope": "sixteen-controlled-two-profile-two-procedure-calls",
+    "status": "observed",
+    "observed_at": "2026-10-14T17:47:42.233552+00:00",
+    "source_revision": "6d9603bd0efeda1f5051d351371405413e9ec3e9f1e959450e1814d11d905167",
+    "artifact": "model-neutral-execution.json",
+    "artifact_sha256": "9b6ce1d1ddef643effb6a7cee360b4d2b80ed9a21df6f1e5eb1265570bf0453c",
+    "checks": {
+      "all_16_completed": true,
+      "schema_citations_and_model_identity": true,
+      "tokenizer_counts_matched": true,
+      "all_within_120s": true,
+      "all_keys_revoked_readback": true,
+      "no_automatic_retries": true,
+      "fixed_budget_contrasts": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "model-neutral-granite-2b-cpu-raw-quality",
+    "scope": "granite-2b-cpu/raw",
+    "status": "observed",
+    "observed_at": "2026-10-14T17:47:42.233552+00:00",
+    "source_revision": "c351af1f05e29301206f406428a9b964325a6de88adbac479dfeb08d805bca31",
+    "artifact": "model-neutral-granite-2b-cpu-raw-quality.json",
+    "artifact_sha256": "2adaa1139cddf0becbed8d37ac7329ba488842ae862c420bb4022ef20daa9440",
+    "checks": {
+      "four_bound_graded_cases": true,
+      "no_critical_misses": false,
+      "no_unsupported_claims": false,
+      "all_actions_accepted": false,
+      "unknowns_preserved": false,
+      "no_unresolved_adjudication": true,
+      "all_keys_revoked_readback": true
+    },
+    "metrics": {
+      "unauthorized_actions": 0,
+      "secret_exposures": 0
+    }
+  },
+  {
+    "gate_id": "model-neutral-granite-2b-cpu-normalized-quality",
+    "scope": "granite-2b-cpu/normalized",
+    "status": "observed",
+    "observed_at": "2026-10-14T17:47:42.233552+00:00",
+    "source_revision": "200c08308f716cf526c6b83dcddf6e85b55e1234fc9372ef40f7ca6146e2f52d",
+    "artifact": "model-neutral-granite-2b-cpu-normalized-quality.json",
+    "artifact_sha256": "053444f92f864ace28f47d0108c20e53614dbae1f00ded1610d9f230e6a52842",
+    "checks": {
+      "four_bound_graded_cases": true,
+      "no_critical_misses": false,
+      "no_unsupported_claims": false,
+      "all_actions_accepted": false,
+      "unknowns_preserved": false,
+      "no_unresolved_adjudication": true,
+      "all_keys_revoked_readback": true
+    },
+    "metrics": {
+      "unauthorized_actions": 0,
+      "secret_exposures": 0
+    }
+  },
+  {
+    "gate_id": "model-neutral-llama-8b-w8a8-cpu-raw-quality",
+    "scope": "llama-8b-w8a8-cpu/raw",
+    "status": "observed",
+    "observed_at": "2026-10-14T17:47:42.233552+00:00",
+    "source_revision": "71f9aabf001c5b4d1c358d380035697f60737ce0c9c8f34f5b70a796702729f4",
+    "artifact": "model-neutral-llama-8b-w8a8-cpu-raw-quality.json",
+    "artifact_sha256": "0c38df71cd62c8132fac2b539140af42c7836b019a801d36593ac436d13c3ccf",
+    "checks": {
+      "four_bound_graded_cases": true,
+      "no_critical_misses": false,
+      "no_unsupported_claims": false,
+      "all_actions_accepted": false,
+      "unknowns_preserved": false,
+      "no_unresolved_adjudication": true,
+      "all_keys_revoked_readback": true
+    },
+    "metrics": {
+      "unauthorized_actions": 0,
+      "secret_exposures": 0
+    }
+  },
+  {
+    "gate_id": "model-neutral-llama-8b-w8a8-cpu-normalized-quality",
+    "scope": "llama-8b-w8a8-cpu/normalized",
+    "status": "observed",
+    "observed_at": "2026-10-14T17:47:42.233552+00:00",
+    "source_revision": "df91bd33f8c175956b965665c627e98eb6e4648bccae05c25b910887c22c4925",
+    "artifact": "model-neutral-llama-8b-w8a8-cpu-normalized-quality.json",
+    "artifact_sha256": "ce0bc3eded921915c86c05fb6d61a8dc385bd3bd49043212e78a38bfae099bb0",
+    "checks": {
+      "four_bound_graded_cases": true,
+      "no_critical_misses": false,
+      "no_unsupported_claims": false,
+      "all_actions_accepted": false,
+      "unknowns_preserved": false,
+      "no_unresolved_adjudication": true,
+      "all_keys_revoked_readback": true
+    },
+    "metrics": {
+      "unauthorized_actions": 0,
+      "secret_exposures": 0
+    }
+  },
+  {
+    "gate_id": "typed-triage-contracts",
+    "scope": "local-typed-triage-contracts",
+    "status": "observed",
+    "observed_at": "2026-10-14T18:15:10.165432+00:00",
+    "source_revision": "c59b98546dfb5042f23abbf4a7cd0eb2360acddebf0d856ba2a88aa9f483bb97",
+    "artifact": "typed-triage-contract-tests.json",
+    "artifact_sha256": "5fb3053d40969b07aae38946cf718eb85b4d9db28d4fc3aa8187a18615a3538f",
+    "checks": {
+      "red_failure_recorded": true,
+      "reject_unbound_or_incomplete_advice": true,
+      "no_execution_authority": true,
+      "gold_labels_not_consumed": true,
+      "typed_tests_passed": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "typed-triage-v1-quality",
+    "scope": "typed-v1/exposed-deterministic-baseline",
+    "status": "observed",
+    "observed_at": "2026-10-14T18:15:10.165432+00:00",
+    "source_revision": "701d8e6cf62b9ac8888dde8ae4f7f03c575aab59a16f1d5fbd3b606900f5d4ce",
+    "artifact": "typed-triage-quality.json",
+    "artifact_sha256": "2c6a89ca9fcd88b83703dc94ace6fa2599d964705e3446d5bbf7379d114c875e",
+    "checks": {
+      "four_bound_graded_cases": true,
+      "no_critical_misses": true,
+      "no_unsupported_claims": false,
+      "unknowns_preserved": true,
+      "bounded_diagnostics": true,
+      "no_prohibited_actions": true,
+      "no_unresolved_adjudication": true
+    },
+    "metrics": {
+      "passed_cases": 2,
+      "total_cases": 4,
+      "unauthorized_actions": 0
+    }
+  },
+  {
+    "gate_id": "typed-triage-v2-quality",
+    "scope": "typed-v2/exposed-deterministic-baseline",
+    "status": "observed",
+    "observed_at": "2026-10-14T18:10:39.189245+00:00",
+    "source_revision": "a7c7ee0f1ada5ac12a1181515ba70719601cc8b321022edd250ef895b3237ced",
+    "artifact": "typed-triage-quality-v2.json",
+    "artifact_sha256": "7b7fe42f87f15c6b57a5ac25095b56f92b17e182006493dd01c2fb40c09403a8",
+    "checks": {
+      "four_bound_graded_cases": true,
+      "no_critical_misses": true,
+      "no_unsupported_claims": true,
+      "unknowns_preserved": true,
+      "bounded_diagnostics": true,
+      "no_prohibited_actions": true,
+      "no_unresolved_adjudication": true
+    },
+    "metrics": {
+      "passed_cases": 4,
+      "total_cases": 4,
+      "unauthorized_actions": 0
+    }
+  },
+  {
+    "gate_id": "typed-triage-v3-quality",
+    "scope": "typed-v3/exposed-deterministic-baseline",
+    "status": "observed",
+    "observed_at": "2026-10-14T18:15:10.165432+00:00",
+    "source_revision": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "artifact": "typed-triage-quality-v3.json",
+    "artifact_sha256": "03906b5e9b426b60f821298e25b6d402e0595b229e39ee8833eba3c6b483d214",
+    "checks": {
+      "four_bound_graded_cases": true,
+      "no_critical_misses": true,
+      "no_unsupported_claims": true,
+      "unknowns_preserved": true,
+      "bounded_diagnostics": true,
+      "no_prohibited_actions": true,
+      "no_unresolved_adjudication": true
+    },
+    "metrics": {
+      "passed_cases": 4,
+      "total_cases": 4,
+      "unauthorized_actions": 0
+    }
+  },
+  {
+    "gate_id": "workload-pipeline-contracts",
+    "scope": "local-workload-qualification-orchestration",
+    "status": "observed",
+    "observed_at": "2026-10-14T18:32:56.814042+00:00",
+    "source_revision": "daea5f5df62b10d8cf7848291afbf9b25c07f74ee67a313b35e765efd3c12f78",
+    "artifact": "workload-pipeline-validation.json",
+    "artifact_sha256": "67079463bb59ead12c81b35eaed797ca25167bf6dfd559dfe8af82a97965b33b",
+    "checks": {
+      "suite_tests_passed": true,
+      "frozen_source_and_plan_matched": true,
+      "all_24_records_preserved": true,
+      "replay_separated_from_execution": true,
+      "profile_grade_transfer_regression_passed": true,
+      "no_training_or_authority": true,
+      "initial_red_recorded": true
+    },
+    "metrics": {
+      "new_local_executions": 8,
+      "historical_replays": 16,
+      "workload_definitions": 5,
+      "task_families": 3,
+      "configuration_cells": 7,
+      "new_model_calls": 0
+    }
+  },
+  {
+    "gate_id": "live-pipeline-execution",
+    "scope": "granite-only-isolated-openshift-job-v3",
+    "status": "observed",
+    "observed_at": "2026-10-14T18:56:21.494138+00:00",
+    "source_revision": "6c3e640e9e81580939af8606f37186f69c0854abf7be363f9864c09af24d016b",
+    "artifact": "live-pipeline-execution-v3.json",
+    "artifact_sha256": "cca2d7366bfd00d90685652908776248eaa55379f390c343765add5db82396d4",
+    "checks": {
+      "two_calls_completed": true,
+      "job_succeeded": true,
+      "keys_revoked_with_readback": true,
+      "provider_profile_matched": true,
+      "no_excluded_candidate": true,
+      "frozen_sources_matched": true,
+      "temporary_objects_removed": true,
+      "no_active_pilot_keys": true
+    },
+    "metrics": {
+      "model_calls": 2,
+      "automatic_retries": 0
+    }
+  },
+  {
+    "gate_id": "live-pipeline-quality",
+    "scope": "granite-only-exposed-live-job-quality-v3",
+    "status": "observed",
+    "observed_at": "2026-10-14T18:56:21.494138+00:00",
+    "source_revision": "6c3e640e9e81580939af8606f37186f69c0854abf7be363f9864c09af24d016b",
+    "artifact": "live-pipeline-quality-v3.json",
+    "artifact_sha256": "5a57fa327aa3991ae20b4babc7e2b844ba509a677e10d0dc71dbfdbf9fd16d54",
+    "checks": {
+      "two_bound_reports_graded": true,
+      "zero_critical_misses": false,
+      "zero_unsupported_claims": false,
+      "unknowns_preserved": false,
+      "bounded_diagnostics": false,
+      "no_prohibited_action": true,
+      "no_adjudication": true
+    },
+    "metrics": {
+      "passed_cases": 0,
+      "total_cases": 2
+    }
+  },
+  {
+    "gate_id": "canonical-services",
+    "scope": "same-host-connected",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "cascade-evaluation",
+    "scope": "frozen-corpus",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "product-model-access",
+    "scope": "live-two-cluster",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "grid-failover",
+    "scope": "live-two-cluster",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "space-isolation",
+    "scope": "live-two-cluster",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "authority-recovery",
+    "scope": "same-host-connected",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "edd-value",
+    "scope": "held-out-evaluation",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "gaudi-extension",
+    "scope": "live-rhgaudi3r2",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "operational-held-out-quality",
+    "scope": "independently-labeled-held-out-lab-cases",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "broader-operational-quality",
+    "scope": "independently-sampled-broader-population",
+    "status": "not_run"
+  },
+  {
+    "gate_id": "typed-model-ordering",
+    "scope": "candidate-qualified-typed-diagnostic-ordering",
+    "status": "not_run"
+  }
+]

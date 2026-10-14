@@ -1,0 +1,16 @@
+{
+  "observed_at": "2026-10-14T15:03:52.835087+00:00",
+  "scope": "Oberon 8B gateway authentication diagnosis",
+  "ext_authz_stats": [],
+  "auth_services": [],
+  "active_wasm_auth_services": [
+    {
+      "endpoint": "kuadrant-auth-service",
+      "type": "auth",
+      "failureMode": "deny",
+      "timeout": "200ms"
+    }
+  ],
+  "provider_http_500_observed_in_inspected_logs": false,
+  "scope_limit": "Available provider logs did not show the two HTTP500 requests; distributed request tracing was not performed."
+}

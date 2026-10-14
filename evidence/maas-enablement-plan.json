@@ -1,0 +1,39 @@
+{
+  "scope": "shared-product-configuration",
+  "state": "both_enabled_readiness_observed",
+  "oberon": {
+    "release": "OpenShift AI 3.4.0",
+    "field": "spec.components.kserve.modelsAsService.managementState",
+    "current": "Removed",
+    "proposed": "Managed",
+    "server_dry_run_passed": true,
+    "guarded_server_dry_run_passed": true,
+    "first_guard_rejected_after_version_changed": true,
+    "applied": true
+  },
+  "flightpath": {
+    "release": "OpenShift AI 3.5.1",
+    "api_version": "v2",
+    "field": "spec.components.aigateway.modelsAsAService.managementState",
+    "current": "absent",
+    "proposed": "Managed",
+    "old_path_reenable_blocked_by_schema": true,
+    "server_dry_run_passed": true,
+    "guarded_server_dry_run_passed": true,
+    "applied": true
+  },
+  "prerequisites": [
+    "Connectivity Link ready",
+    "Gateway API and TLS configuration",
+    "MaaS database",
+    "approved provider mapping",
+    "access/subscription policy",
+    "usage attribution and revocation qualification"
+  ],
+  "boundary": "Enabling shared product components is a platform change beyond isolated namespace deployment. Recheck current configuration before applying; do not replace an existing AI Gateway block.",
+  "concurrency_guards": "Oberon tests the exact Removed field before replacing it; Flightpath tests resourceVersion and the legacy Removed field before adding the verified-absent AI Gateway block. Re-read configuration immediately before apply.",
+  "launchpad_impact_gate": "AMBER: Flightpath baseline inference passes; Oberon failures predate changes; authenticated user login remains unqualified",
+  "protected_launchpad_resources": "Existing application endpoints, identity, credentials, database, catalogs, MaaS adapter and model providers",
+  "progress_artifact": "maas-prerequisite-progress.json",
+  "current_status_artifact": "maas-live-status.json"
+}

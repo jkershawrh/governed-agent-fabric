@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-10-14T04:58:12.837032+00:00",
+  "site": "oberon",
+  "scope": "same-pod runtime diagnostic; no remote TLS identity claim",
+  "metrics": {
+    "vllm:num_requests_running{engine=\"0\",model_name=\"granite-2b-cpu\"}": 0.0,
+    "vllm:num_requests_waiting{engine=\"0\",model_name=\"granite-2b-cpu\"}": 0.0,
+    "vllm:e2e_request_latency_seconds_sum{engine=\"0\",model_name=\"granite-2b-cpu\"}": 32.05299782752991,
+    "vllm:request_prefill_time_seconds_count{engine=\"0\",model_name=\"granite-2b-cpu\"}": 1.0,
+    "vllm:request_prefill_time_seconds_sum{engine=\"0\",model_name=\"granite-2b-cpu\"}": 3.7162105408497155,
+    "vllm:request_decode_time_seconds_count{engine=\"0\",model_name=\"granite-2b-cpu\"}": 1.0,
+    "vllm:request_decode_time_seconds_sum{engine=\"0\",model_name=\"granite-2b-cpu\"}": 28.18102350877598
+  },
+  "observation_exit": 0
+}

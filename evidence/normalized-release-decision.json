@@ -1,0 +1,26 @@
+{
+  "schema_version": "folsom.release-decision/v1",
+  "release_id": "oberon-normalized-read-only-pilot",
+  "color": "RED",
+  "ready": false,
+  "blockers": [
+    {
+      "gate_id": "normalized-development-quality",
+      "color": "RED",
+      "reason": "required behavior failed: no_critical_misses"
+    },
+    {
+      "gate_id": "eight-b-fresh-held-out-quality",
+      "color": "AMBER",
+      "reason": "missing or duplicate gate evidence"
+    },
+    {
+      "gate_id": "eight-b-qualified-profile",
+      "color": "AMBER",
+      "reason": "missing or duplicate gate evidence"
+    }
+  ],
+  "authorizes_execution": false,
+  "scope": "local-advisory-release-aggregation",
+  "boundary": "Consumes an upstream-verified matrix; does not prove evidence truth, grant authority, or deploy anything."
+}

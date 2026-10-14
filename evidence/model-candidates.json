@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-10-14T01:45:19.088304+00:00",
+  "scope": "declared-deployment-inventory",
+  "candidates": [
+    {
+      "cluster": "oberon",
+      "namespace": "fleet-llm-d",
+      "deployment": "ovms-granite-2b",
+      "available_replicas": "1",
+      "images": "docker.io/openvino/model_server@sha256:069a1c1191995e2b1338879137efc9551829e47f1d2e97049004453a6076d898,docker.io/nginxinc/nginx-unprivileged@sha256:0ae19f15f7aac55c1c6d3019009d7d5a83ad1ee2af90ad9f04a89aaab0baf85b",
+      "eligible_for_testbed": false,
+      "reason": "Discovery only; exact model artifact, product support and access still unqualified. Fleet-controller namespace is excluded from the proposed dependency graph."
+    },
+    {
+      "cluster": "oberon",
+      "namespace": "fleet-llm-d",
+      "deployment": "praxis-ai",
+      "available_replicas": "2",
+      "images": "image-registry.openshift-image-registry.svc:5000/fleet-llm-d/praxis-ai@sha256:fc33e12166005d5ad57216a35f5162dab6711cb947f89b47392bd299a657c33c",
+      "eligible_for_testbed": false,
+      "reason": "Discovery only; exact model artifact, product support and access still unqualified. Fleet-controller namespace is excluded from the proposed dependency graph."
+    },
+    {
+      "cluster": "oberon",
+      "namespace": "praxis-ai-gateway",
+      "deployment": "praxis-ai",
+      "available_replicas": "1",
+      "images": "ghcr.io/praxis-proxy/ai@sha256:ef1f8e216f3428e15bc5953f5938562658edc9232ebfce5f946f05cddd34a0e6",
+      "eligible_for_testbed": false,
+      "reason": "Discovery only; exact model artifact, product support and access still unqualified. Fleet-controller namespace is excluded from the proposed dependency graph."
+    },
+    {
+      "cluster": "oberon",
+      "namespace": "rhoai-learning",
+      "deployment": "llama31-8b-w8a8-predictor",
+      "available_replicas": "1",
+      "images": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:dd104214095322ca92fb71149ae2bea8cfff54d6d261079740f673a840ed0795",
+      "eligible_for_testbed": false,
+      "reason": "Discovery only; exact model artifact, product support and access still unqualified. Fleet-controller namespace is excluded from the proposed dependency graph."
+    },
+    {
+      "cluster": "flightpath",
+      "namespace": "launchpad-model-candidate",
+      "deployment": "vllm-granite-2b-cpu",
+      "available_replicas": "1",
+      "images": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+      "eligible_for_testbed": false,
+      "reason": "Discovery only; exact model artifact, product support and access still unqualified. Fleet-controller namespace is excluded from the proposed dependency graph."
+    },
+    {
+      "cluster": "flightpath",
+      "namespace": "launchpad-model-candidate",
+      "deployment": "vllm-granite-3-2-8b-tools",
+      "available_replicas": "1",
+      "images": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+      "eligible_for_testbed": false,
+      "reason": "Discovery only; exact model artifact, product support and access still unqualified. Fleet-controller namespace is excluded from the proposed dependency graph."
+    }
+  ],
+  "same_model_pair_qualified": false
+}

@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-10-14T04:06:58.861394+00:00",
+  "site": "flightpath",
+  "scope": "mechanical-workload-smoke",
+  "synthetic_input": true,
+  "snapshot": {
+    "observed_at": "2026-10-14T04:06:58.861394+00:00",
+    "site": "flightpath",
+    "scope": "synthetic-workload-smoke",
+    "checks": {
+      "provider_ready": false,
+      "model_artifacts_match": true,
+      "usage_attribution_qualified": null
+    }
+  },
+  "snapshot_sha256": "3226c3d633ea71ada4d4cd42825b73f689354031eabda3112aa8ce77785a7e6d",
+  "procedure_sha256": "a56e25eca387bc0a02101b3449c0a74d1518dba16511ee5b80caac6760140273",
+  "model_calls": 1,
+  "cluster_mutation_tools": [],
+  "independent_quality_review": "not_run",
+  "key_creation_status": 201,
+  "inference_status": 500,
+  "elapsed_seconds": 1.028,
+  "usage": null,
+  "mechanical_verdict": {
+    "color": "AMBER",
+    "scope": "mechanical-workload-smoke",
+    "reason": "ValueError: inference unavailable"
+  },
+  "key_revocation_status": 200
+}

@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-10-14T14:34:13.213840+00:00",
+  "site": "oberon",
+  "candidate": "llama31-8b-w8a8",
+  "runtime_spec_sha256": "0b086124a2989b01a7f32c14eb6b18df5aff531dfb0abb6c05681235ab752fae",
+  "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:dd104214095322ca92fb71149ae2bea8cfff54d6d261079740f673a840ed0795",
+  "available_replicas": 1,
+  "model_weights_revision": "not yet independently hash-qualified",
+  "shared_runtime_changed": false,
+  "development_only": true,
+  "source_namespace": "rhoai-learning"
+}

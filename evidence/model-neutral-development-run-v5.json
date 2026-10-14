@@ -1,0 +1,128 @@
+{
+  "observed_at": "2026-10-14T17:29:49.954768+00:00",
+  "scope": "controlled two-candidate two-procedure exposed development",
+  "protocol_sha256": "6d9603bd0efeda1f5051d351371405413e9ec3e9f1e959450e1814d11d905167",
+  "profile_bindings": {
+    "granite-2b-cpu": {
+      "id": "granite-2b-cpu",
+      "site": "oberon",
+      "model_family": "IBM Granite 3.2 2B Instruct",
+      "served_model": "granite-2b-cpu",
+      "maas_model_ref": "folsom-granite",
+      "subscription": "folsom-triage-pilot",
+      "namespace": "folsom-agent-testbed",
+      "pod": "granite-provider-64b5d48cf5-zq8n6",
+      "container": "model-server",
+      "tokenizer_path": "/models/granite",
+      "pod_uid": "59c1803e-8f63-4a5d-88f6-3edefa391706",
+      "pod_spec_sha256": "bcaaa30d11619b6fdb7dea2870b08ca65b8c7e00a88c37b653efb6d0f1583960",
+      "model_identity": {
+        "revision": "de37a2ed8ca9d5998813abd8e379b6a5d1aee87c",
+        "proof": "retained 11-file artifact hash qualification; fresh full rehash unrun"
+      },
+      "runtime": {
+        "image_ids": [
+          "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "memory": "16Gi"
+          },
+          "requests": {
+            "cpu": "8",
+            "memory": "16Gi"
+          }
+        },
+        "node": "oberon",
+        "context_tokens": 2048,
+        "max_sequences": 1,
+        "omp": {
+          "VLLM_CPU_KVCACHE_SPACE": "4",
+          "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+          "OMP_NUM_THREADS": "8"
+        }
+      },
+      "backend_transport": "internal HTTP; backend TLS not qualified",
+      "auto_placement_eligible": false,
+      "request_model": "granite-2b-cpu",
+      "request_path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+      "gateway_model_name": "folsom-granite",
+      "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+    },
+    "llama-8b-w8a8-cpu": {
+      "id": "llama-8b-w8a8-cpu",
+      "site": "oberon",
+      "model_family": "Llama 3.1 8B Instruct W8A8",
+      "served_model": "folsom-llama8b",
+      "maas_model_ref": "folsom-llama8b",
+      "subscription": "folsom-8b-pilot",
+      "namespace": "rhoai-learning",
+      "pod": "folsom-llama8b-dev-predictor-66858b846f-qzxtk",
+      "container": "kserve-container",
+      "tokenizer_path": "/mnt/models",
+      "pod_uid": "09bef42a-599b-4353-9d19-3793a53797b1",
+      "pod_spec_sha256": "3aecf2cebf13d33215b34a52625cb485d96a3aec8a907e7558b21ff0ec15ae95",
+      "model_identity": {
+        "revision": null,
+        "proof": "existing PVC; full model weight revision not independently hash-qualified"
+      },
+      "runtime": {
+        "image_ids": [
+          "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "memory": "24Gi"
+          },
+          "requests": {
+            "cpu": "8",
+            "memory": "16Gi"
+          }
+        },
+        "node": "oberon",
+        "context_tokens": 2048,
+        "max_sequences": 1,
+        "omp": {
+          "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+          "OMP_NUM_THREADS": "8",
+          "VLLM_CPU_KVCACHE_SPACE": "4"
+        }
+      },
+      "backend_transport": "internal HTTP; backend TLS not qualified",
+      "auto_placement_eligible": false,
+      "request_model": "folsom-llama8b",
+      "request_path": "/folsom-agent-testbed/folsom-llama8b/v1/chat/completions",
+      "gateway_model_name": "folsom-llama8b",
+      "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+    }
+  },
+  "budgets": {
+    "output_tokens": 640,
+    "context_tokens": 2048,
+    "deadline_seconds": 120,
+    "concurrency": 1,
+    "temperature": 0,
+    "calls_per_case": 1,
+    "automatic_retries": 0
+  },
+  "preflight": [
+    {
+      "candidate_id": "granite-2b-cpu",
+      "checks": {
+        "missing_denied": true,
+        "invalid_denied": true
+      }
+    }
+  ],
+  "trials": [],
+  "automatic_retries": 0,
+  "runtime_mutations": [],
+  "forwarding_transport": "SPDY requested via KUBECTL_PORT_FORWARD_WEBSOCKETS=false",
+  "runner_sha256": "4e1a7f81c8d3c6a3334dacc684eeaee74848fdbbfa7b01b4ad0d9d003701823b",
+  "updated_at": "2026-10-14T17:29:51.536939+00:00",
+  "stopped_early": true,
+  "error_type": "RemoteDisconnected",
+  "finished_at": "2026-10-14T17:29:51.536933+00:00"
+}

@@ -1,0 +1,16 @@
+....F........
+======================================================================
+FAIL: test_gateway_alias_and_runtime_model_are_separate (test_model_neutral.ModelNeutralTests.test_gateway_alias_and_runtime_model_are_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_model_neutral.py", line 48, in test_gateway_alias_and_runtime_model_are_separate
+    self.assertEqual('gateway-alias',build_candidate_request(case,profile,'normalized',640)['model'])
+AssertionError: 'gateway-alias' != 'runtime-name'
+- gateway-alias
++ runtime-name
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-10-14T02:57:10.439335+00:00",
+  "scope": "oberon-maas-bootstrap",
+  "historical_failures": [
+    {
+      "component": "kuadrant-operator",
+      "reason": "OOMKilled",
+      "old_limit": "300Mi",
+      "new_limit": "1Gi"
+    },
+    {
+      "component": "limitador-reconciliation",
+      "reason": "metricLabelsDefault missing from schema",
+      "repair": "guarded optional field addition, server-side probe and fresh Kuadrant observability reconciliation"
+    },
+    {
+      "component": "maas-controller",
+      "reason": "OOMKilled",
+      "old_limit": "512Mi",
+      "new_limit": "2Gi",
+      "memory_request": "512Mi"
+    }
+  ],
+  "current_recovery_checks": {
+    "management_enabled": true,
+    "product_ready": true,
+    "api_available": true,
+    "kuadrant_ready": true,
+    "gateway_programmed": true,
+    "database_available": true,
+    "database_connections_encrypted": true,
+    "launchpad_specs_unchanged": true,
+    "launchpad_behavior_unchanged": true,
+    "policy_targets_isolated": true
+  },
+  "note": "The operator-specific memory override and documented OpenShift AI deployment-resource customization are retained. Existing community subscriptions were not removed; long-term ownership cleanup remains to review."
+}

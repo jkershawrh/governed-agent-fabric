@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-10-14T11:34:30.497232+00:00",
+  "scope": "model-judge-implementation-readiness",
+  "harness_tests": 77,
+  "new_model_judge_tests": 16,
+  "checks": {
+    "local_tests_pass": true,
+    "red_then_green_recorded": true,
+    "original_review_packet_preserved": true,
+    "replacement_corpus_frozen": true,
+    "unconfigured_endpoint_refused_before_network": true
+  },
+  "quality_verdict": "RED",
+  "judge_model_selected": true,
+  "judge_calls": null,
+  "candidate_quality_calls": 12,
+  "reference_labels": 12,
+  "pending": [
+    "Adjudicate C12 assessment-scope ambiguity",
+    "Use exposed cases only for development; no repeat held-out promotion on this corpus",
+    "Improve candidate evidence interpretation using development cases",
+    "Freeze fresh unexposed cases before the next quality qualification"
+  ],
+  "model_judge_protocol_sha256": "d828dde89358d2ae8f78faf7a935aa6a438e53c870403cb8def61aa60af5f6a8",
+  "heldout_corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "judge_inventory_artifact": "model-judge-inventory.json",
+  "judge_endpoint_constraint": "Native session path authorized; no external API credential required.",
+  "selected_judge_model": "gpt-6-astra",
+  "frontier_selection_artifact": "frontier-judge-selection.json",
+  "judge_execution_path": "fresh native Codex subagent session; no inherited conversation",
+  "judge_session": "/root/blind_frontier_reference",
+  "native_judge_session_started": true,
+  "native_frontier_sessions_completed": 2,
+  "judge_call_count_note": "Two fresh native sessions; separate API call/token counts are unavailable",
+  "quality_artifact": "native-heldout-quality.json"
+}

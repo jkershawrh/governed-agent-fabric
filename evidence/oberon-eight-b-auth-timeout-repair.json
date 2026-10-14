@@ -1,0 +1,16 @@
+{
+  "scope": "Oberon gateway auth deadline repair",
+  "actual_auth_services": [
+    {
+      "endpoint": "kuadrant-auth-service",
+      "type": "auth",
+      "failureMode": "deny",
+      "timeout": "2s"
+    }
+  ],
+  "source": "https://github.com/opendatahub-io/models-as-a-service/blob/main/docs/content/install/platform-setup.md",
+  "failure_mode_preserved": "deny",
+  "patch": "../deploy/oberon-eight-b-auth-timeout-repair.json",
+  "model_permissions_changed": false,
+  "operator_resources_preserved": true
+}

@@ -1,0 +1,22 @@
+{
+  "spec": {
+    "template": {
+      "spec": {
+        "nodeSelector": {
+          "kubernetes.io/hostname": "oberon"
+        },
+        "containers": [
+          {
+            "name": "model-server",
+            "env": [
+              {
+                "name": "VLLM_CPU_OMP_THREADS_BIND",
+                "value": "128,129,130,131,132,133,134,135"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

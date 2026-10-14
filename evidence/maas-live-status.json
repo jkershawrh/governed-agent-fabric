@@ -1,0 +1,80 @@
+{
+  "observed_at": "2026-10-14T05:23:35.749220+00:00",
+  "scope": "maas-component-enablement",
+  "sites": {
+    "flightpath": {
+      "legacy_management_state": "Removed",
+      "aigateway_configuration": {
+        "managementState": "Managed",
+        "modelsAsAService": {
+          "managementState": "Managed"
+        }
+      },
+      "maas_ready_condition": {
+        "lastTransitionTime": "2026-10-14T02:44:38Z",
+        "message": "modelsAsAService is Managed and deployments are available",
+        "reason": "Ready",
+        "status": "True",
+        "type": "ModelsAsAServiceReady"
+      },
+      "kuadrant_ready": true,
+      "database_available": true,
+      "gateway_programmed": true,
+      "api_available": true,
+      "launchpad_resource_specs_unchanged": true,
+      "launchpad_checks_unchanged": true,
+      "auth_policy_targets": [
+        {
+          "namespace": "openshift-ingress",
+          "name": "maas-gateway-auth",
+          "kind": "Gateway",
+          "target": "maas-default-gateway"
+        }
+      ],
+      "database_remote_connections": 2,
+      "database_remote_connections_tls": true
+    },
+    "oberon": {
+      "legacy_management_state": "Managed",
+      "aigateway_configuration": null,
+      "maas_ready_condition": {
+        "lastTransitionTime": "2026-10-14T05:23:43Z",
+        "message": "MaaS platform manifests applied and maas-api deployment is available",
+        "reason": "Reconciled",
+        "status": "True",
+        "type": "ModelsAsServiceReady"
+      },
+      "kuadrant_ready": true,
+      "database_available": true,
+      "gateway_programmed": true,
+      "api_available": true,
+      "launchpad_resource_specs_unchanged": true,
+      "launchpad_checks_unchanged": true,
+      "auth_policy_targets": [
+        {
+          "namespace": "folsom-agent-testbed",
+          "name": "maas-auth-folsom-granite",
+          "kind": "HTTPRoute",
+          "target": "folsom-granite"
+        },
+        {
+          "namespace": "openshift-ingress",
+          "name": "gateway-default-auth",
+          "kind": "Gateway",
+          "target": "maas-default-gateway"
+        },
+        {
+          "namespace": "redhat-ods-applications",
+          "name": "maas-api-auth-policy",
+          "kind": "HTTPRoute",
+          "target": "maas-api-route"
+        }
+      ],
+      "database_remote_connections": 1,
+      "database_remote_connections_tls": true
+    }
+  },
+  "public_route_created": false,
+  "product_access_qualified": false,
+  "login_scope": "Redirect only; no signed-in user session"
+}

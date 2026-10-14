@@ -1,0 +1,63 @@
+{
+  "observed_at": "2026-10-14T04:14:54.990196+00:00",
+  "site": "flightpath",
+  "scope": "mechanical-workload-smoke",
+  "synthetic_input": true,
+  "snapshot": {
+    "observed_at": "2026-10-14T04:14:54.990196+00:00",
+    "site": "flightpath",
+    "scope": "synthetic-workload-smoke",
+    "checks": {
+      "provider_ready": false,
+      "model_artifacts_match": true,
+      "usage_attribution_qualified": null
+    }
+  },
+  "snapshot_sha256": "9307bd0f9df142e433eeba9184de17f1563cdf176a75992558d53b7b6c0e4ef5",
+  "procedure_sha256": "29033bdf3b8997f8379bdec5c21e665fcd0579e473e8d07e6a064ca8fd217ad3",
+  "model_calls": 1,
+  "cluster_mutation_tools": [],
+  "independent_quality_review": "not_run",
+  "key_creation_status": 201,
+  "inference_status": 200,
+  "elapsed_seconds": 29.304,
+  "usage": {
+    "prompt_tokens": 166,
+    "total_tokens": 226,
+    "completion_tokens": 60,
+    "prompt_tokens_details": null
+  },
+  "model_output_text": "{\n  \"confirmed_blockers\": [\"provider_ready\"],\n  \"unknowns\": [\"usage_attribution_qualified\"],\n  \"recommended_next_action\": \"Review and address 'provider_ready' and 'usage_attribution_qualified' checks for further action.\"\n}",
+  "model_assertions": {
+    "confirmed_blockers": [
+      "provider_ready"
+    ],
+    "unknowns": [
+      "usage_attribution_qualified"
+    ],
+    "recommended_next_action": "Review and address 'provider_ready' and 'usage_attribution_qualified' checks for further action."
+  },
+  "output": {
+    "confirmed_blockers": [
+      "provider_ready"
+    ],
+    "unknowns": [
+      "usage_attribution_qualified"
+    ],
+    "recommended_next_action": "Review and address 'provider_ready' and 'usage_attribution_qualified' checks for further action.",
+    "snapshot_sha256": "9307bd0f9df142e433eeba9184de17f1563cdf176a75992558d53b7b6c0e4ef5",
+    "evidence_citations": [
+      "checks.provider_ready",
+      "checks.usage_attribution_qualified"
+    ],
+    "human_review_required": true
+  },
+  "mechanical_verdict": {
+    "color": "GREEN",
+    "errors": [],
+    "scope": "mechanical-workload-smoke",
+    "independent_quality_review": "not_run",
+    "execution_authority": false
+  },
+  "key_revocation_status": 200
+}

@@ -1,0 +1,16 @@
+.............F....
+======================================================================
+FAIL: test_same_candidate_name_cannot_transfer_grade_to_changed_profile (tests.test_workload_pipeline.PipelineTests.test_same_candidate_name_cannot_transfer_grade_to_changed_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_workload_pipeline.py", line 94, in test_same_candidate_name_cannot_transfer_grade_to_changed_profile
+    self.assertEqual('AMBER',run(freeze(m))['cells'][0]['gates']['quality'])
+AssertionError: 'AMBER' != 'GREEN'
+- AMBER
++ GREEN
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.055s
+
+FAILED (failures=1)

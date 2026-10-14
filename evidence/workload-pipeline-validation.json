@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-10-14T18:32:56.814042+00:00",
+  "scope": "local-workload-qualification-orchestration",
+  "source_revision": "daea5f5df62b10d8cf7848291afbf9b25c07f74ee67a313b35e765efd3c12f78",
+  "checks": {
+    "suite_tests_passed": true,
+    "frozen_source_and_plan_matched": true,
+    "all_24_records_preserved": true,
+    "replay_separated_from_execution": true,
+    "profile_grade_transfer_regression_passed": true,
+    "no_training_or_authority": true,
+    "initial_red_recorded": true
+  },
+  "tests": 19,
+  "suite_tests": 156,
+  "metrics": {
+    "new_local_executions": 8,
+    "historical_replays": 16,
+    "workload_definitions": 5,
+    "task_families": 3,
+    "configuration_cells": 7,
+    "new_model_calls": 0
+  },
+  "overall_operational_qualification": "RED",
+  "scope_boundary": "GREEN certifies only local orchestration and replay bookkeeping. Current operational eligibility always false; all missing measurement gates stay amber. No live model transport or cluster deployment.",
+  "model_expansion": "Candidate recommendations only; no installations",
+  "RL": "Roadmap only; no training, model update or training export",
+  "authorizes_execution": false,
+  "report_sha256": "5f4c9705d1a8f4c05753e41d43b6fa6ee1384d34ec00df54d9e44b6e47bd7a48",
+  "bundle_sha256": "94d905dd99bde1512f391a5ed556fa6a3c0bcaf41951f0cd61b5f5387c100d0c"
+}

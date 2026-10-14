@@ -1,0 +1,42 @@
+{
+  "schema_version": "folsom.suite-summary/v1",
+  "observed_at": "2026-10-14T01:25:14.614887+00:00",
+  "scope": "local-fixture",
+  "lifecycle_bdd": {
+    "tests": 52,
+    "exit_code": 0,
+    "scenarios": "BDD-001 through BDD-037 plus coverage test and outline cases"
+  },
+  "canonical_qualification": {
+    "tests": 17,
+    "exit_code": 0,
+    "scope": "local-canonical-modules"
+  },
+  "source_snapshot_sha256": "d7219f96a3ae1006f071d5e58717784ecfab3969e359f1af3041cfbb4a2e439b",
+  "capture": "Observed terminal completion; source snapshot recorded after runs. No connected-service claim.",
+  "source_revisions": {
+    "cascade": {
+      "declared_upstream_revision": "3efd16e053ef2a8a95b1b1ba6c1d1acdd873a3cb",
+      "binding": "exact module-file SHA-256 pins from QualificationClient; not a full-repository certification",
+      "files": {
+        "cascade_compression/cascade/promotion.py": "e9aac54a4ed7fab236d87337fc627bcb62ecae7c83f693590c1592fc7c63f443"
+      },
+      "matched": true
+    },
+    "gcl": {
+      "declared_upstream_revision": "a8ae67ee1198e8b86bf7458119723c0af2d74792",
+      "binding": "exact module-file SHA-256 pins from QualificationClient; not a full-repository certification",
+      "files": {
+        "gcl/falsification/gate.py": "b062a429a326d885d0093147e7f32430e25d109868df065b334a646e0c250231",
+        "gcl/falsification/checks.py": "7393cea6ab6c897ace296c653f6f052ac689e76fc09b28c505fbfbb8f19cc9fb",
+        "gcl/domain/contracts.py": "3b759bf69b7ebbf007459dd3c2b1add48241cdf51789143b0f6a0276d30c30d3",
+        "gcl/domain/enums.py": "e4d45cdea95678df1b5722ca3318ab923111328a6df13f92dc6aca780a9be91c",
+        "gcl/config.py": "30b26da0fb95772a5c1120347808d4e1429ebc4e4346bd3d258c31edbff2f508",
+        "gcl/inference/client.py": "776d8afa7b4af6942a9b7481dfe29a14bff884dd587fff7c2f49d85d7b6550b6",
+        "gcl/falsification/llm_adversary.py": "b59ae332c74a599462df91d287371577a862f6ec8d3caaa914a2f3ef8410bbde",
+        "config/defaults/loop.yaml": "4cfe968794c666c943a157096e76f08306da67ec53c7d56f34e6bd2e57b5f895"
+      },
+      "matched": true
+    }
+  }
+}

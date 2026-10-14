@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-10-14T14:35:26.609428+00:00",
+  "model": "llama31-8b-w8a8",
+  "execution_site": "oberon",
+  "scope": "exposed-development-case-comparison",
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "protocol_sha256": "57a49860873cb97db5bd169ec29e473d756d45860c42fa3ffc564abd75323504",
+  "procedure_sha256": "9431a6cbbc3aa61d20010995fcecef25f1545300197460e4eb1076ba5b1d7e16",
+  "trials": [
+    {
+      "case_id": "C13",
+      "started_at": "2026-10-14T14:35:26.609734+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_owner_subscription_bound": true,
+      "request_sha256": "3075ddf3248ef3b8ad214b80cf7a44434c7b2db4ef5fbdc46d0b7a6862c1ddf4",
+      "outcome": "invalid_or_failed_operation",
+      "error_type": "timeout",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C08",
+      "started_at": "2026-10-14T14:38:19.881984+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_owner_subscription_bound": true,
+      "request_sha256": "6bed5522dae12fe7e1b98d1d5a4800ac74286b51033d84f3b34d26775cc7d328",
+      "outcome": "invalid_or_failed_operation",
+      "error_type": "timeout",
+      "key_revocation_status": 200
+    }
+  ],
+  "answers": [],
+  "automatic_retries": 0,
+  "cluster_mutation_tools": [],
+  "finished_at": "2026-10-14T14:41:13.627717+00:00",
+  "stopped_early": true
+}

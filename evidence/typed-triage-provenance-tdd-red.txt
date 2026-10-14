@@ -1,0 +1,13 @@
+......F.........
+======================================================================
+FAIL: test_interpretation_policy_does_not_claim_unobserved_collector_provenance (tests.test_typed_triage.TypedTriageTests.test_interpretation_policy_does_not_claim_unobserved_collector_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_typed_triage.py", line 111, in test_interpretation_policy_does_not_claim_unobserved_collector_provenance
+    self.assertNotIn('collector expectation',rendered)
+AssertionError: 'collector expectation' unexpectedly found in "{'assessment': 'blocked', 'findings': [{'evidence_ids': ['E1'], 'summary': 'completion:/a: observed HTTP 500; role=authorized completion; expected=[200]; unexpected status for collector expectation.'}, {'evidence_ids': ['E1'], 'summary': 'missing_key: observed HTTP 401; role=intentional missing-credential probe; expected=[401, 403]; matched collector expectation.'}], 'unknowns': ['Root cause, failure duration or persistence, sustained availability and capacity are unmeasured by these bounded statuses.', 'Successful HTTP status does not establish response-body correctness, requested model identity or semantic answer quality.'], 'recommended_next_action': 'Have an authorized operator inspect request-correlated gateway/backend status and logs for the failed authorized paths, then perform one bounded inventory and documented completion check with a valid scoped credential; retain response bodies and timestamps. Do not infer a root cause from HTTP codes alone.'}"
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.002s
+
+FAILED (failures=1)

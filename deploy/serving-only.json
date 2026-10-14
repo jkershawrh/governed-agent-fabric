@@ -1,0 +1,200 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "granite-provider",
+        "namespace": "folsom-agent-testbed",
+        "labels": {
+          "app.kubernetes.io/part-of": "folsom-agent-testbed"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "role": "granite-provider"
+          }
+        },
+        "strategy": {
+          "type": "Recreate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "role": "granite-provider"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "testbed-reader",
+            "automountServiceAccountToken": false,
+            "initContainers": [
+              {
+                "name": "model-ready",
+                "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+                "command": [
+                  "python",
+                  "-c",
+                  "import pathlib,time,json; p=pathlib.Path('/models/granite/artifact-manifest.json');\nwhile not p.exists(): time.sleep(5)\nm=json.loads(p.read_text()); assert m['revision']=='de37a2ed8ca9d5998813abd8e379b6a5d1aee87c'"
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "256Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "models",
+                    "mountPath": "/models",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "name": "model-server",
+                "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+                "command": [
+                  "vllm",
+                  "serve"
+                ],
+                "args": [
+                  "/models/granite",
+                  "--served-model-name",
+                  "granite-2b-cpu",
+                  "--host",
+                  "0.0.0.0",
+                  "--port",
+                  "8080",
+                  "--dtype",
+                  "bfloat16",
+                  "--max-model-len",
+                  "2048",
+                  "--max-num-seqs",
+                  "4"
+                ],
+                "env": [
+                  {
+                    "name": "VLLM_API_KEY",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "model-api-key",
+                        "key": "key"
+                      }
+                    }
+                  },
+                  {
+                    "name": "HF_HUB_OFFLINE",
+                    "value": "1"
+                  },
+                  {
+                    "name": "TRANSFORMERS_OFFLINE",
+                    "value": "1"
+                  },
+                  {
+                    "name": "VLLM_CPU_KVCACHE_SPACE",
+                    "value": "4"
+                  },
+                  {
+                    "name": "VLLM_CPU_OMP_THREADS_BIND",
+                    "value": "auto"
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "8"
+                  },
+                  {
+                    "name": "VLLM_NO_USAGE_STATS",
+                    "value": "1"
+                  }
+                ],
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080
+                  }
+                ],
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 8080
+                  },
+                  "periodSeconds": 10,
+                  "failureThreshold": 90
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health",
+                    "port": 8080
+                  },
+                  "periodSeconds": 10
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "16Gi"
+                  },
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "16Gi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "models",
+                    "mountPath": "/models",
+                    "readOnly": true
+                  },
+                  {
+                    "name": "shm",
+                    "mountPath": "/dev/shm"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "models",
+                "persistentVolumeClaim": {
+                  "claimName": "granite-model"
+                }
+              },
+              {
+                "name": "shm",
+                "emptyDir": {
+                  "medium": "Memory",
+                  "sizeLimit": "2Gi"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-10-14T16:40:56.834851+00:00",
+  "scope": "Oberon 8B governed access development qualification",
+  "model": "folsom-llama8b",
+  "subscription": "folsom-8b-pilot",
+  "checks": {
+    "missing_key_denied": true,
+    "invalid_key_denied": true,
+    "owner_subscription_bound": true,
+    "completion_returned": true,
+    "other_subscription_model_denied": true,
+    "key_revoked": true,
+    "revoked_key_denied": true
+  },
+  "statuses": {
+    "missing_key": 401,
+    "invalid_key": 403,
+    "key_creation": 201,
+    "authorized_generation": 200,
+    "other_subscription_model": 403,
+    "revoke": 200,
+    "revoked_key": 403
+  },
+  "model_calls": 1,
+  "runtime_mutations": [],
+  "backend_transport": "existing internal HTTP; end-to-end backend TLS not claimed",
+  "elapsed_seconds": 0.572,
+  "usage": {
+    "prompt_tokens": 39,
+    "total_tokens": 42,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null
+  },
+  "finish_reason": "stop",
+  "reported_model": "folsom-llama8b",
+  "verdict": "GREEN",
+  "source_revision": "41e4adb6233870a220783633162d9f270483e107b08749aaa77485ed8d191a75",
+  "source_revision_description": "SHA256 of the executed access checker and persistent TLS client; does not attest producer identity"
+}

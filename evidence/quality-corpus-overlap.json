@@ -1,0 +1,23 @@
+{
+  "scope": "evaluation-corpus-integrity",
+  "development_overlap_case_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+  ],
+  "reason": "These cases and the longer-task development input derive resource facts from the same operational-resource-capture.json. Different packaging does not make shared source evidence held out.",
+  "existing_review_packet": "Keep unchanged so user drafts and independent labels remain valid for calibration/lab acceptance.",
+  "held_out_eligible_current_case_ids": [
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "required_before_held_out_quality_green": "Add four independently labeled unexposed cases, freeze a new evaluation-only corpus, and retain the original12-case review as calibration plus held-out source material. Do not lower the required12-case held-out count.",
+  "quality_verdict": "AMBER"
+}

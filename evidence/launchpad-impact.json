@@ -1,0 +1,589 @@
+{
+  "observed_at": "2026-10-14T02:22:47.578158+00:00",
+  "scope": "launchpad-read-only-impact-check",
+  "shared_maas_applied": false,
+  "sites": {
+    "oberon": {
+      "namespaces": {
+        "partner-ai-launchpad": {
+          "deployments": [
+            {
+              "name": "admin",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "backend",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": [
+                {
+                  "name": "DATABASE_URL",
+                  "endpoint_host": null,
+                  "from_reference": true
+                }
+              ]
+            },
+            {
+              "name": "backend-public-test",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": [
+                {
+                  "name": "DATABASE_URL",
+                  "endpoint_host": null,
+                  "from_reference": true
+                }
+              ]
+            },
+            {
+              "name": "lifecycle-worker",
+              "desired": 0,
+              "available": 0,
+              "endpoint_references": [
+                {
+                  "name": "DATABASE_URL",
+                  "endpoint_host": null,
+                  "from_reference": true
+                }
+              ]
+            },
+            {
+              "name": "partner-portal",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "postgres",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "public-access-gateway",
+              "desired": 0,
+              "available": 0,
+              "endpoint_references": [
+                {
+                  "name": "OAUTH2_PROXY_OIDC_ISSUER_URL",
+                  "endpoint_host": "spaces-firewire-contributors-knowing.trycloudflare.com",
+                  "from_reference": false
+                },
+                {
+                  "name": "OAUTH2_PROXY_OIDC_ISSUER_URL",
+                  "endpoint_host": "keycloak.example.invalid",
+                  "from_reference": false
+                }
+              ]
+            },
+            {
+              "name": "public-access-gateway-quicktest",
+              "desired": 1,
+              "available": 0,
+              "endpoint_references": [
+                {
+                  "name": "OAUTH2_PROXY_OIDC_ISSUER_URL",
+                  "endpoint_host": "criticism-gained-coverage-screw.trycloudflare.com",
+                  "from_reference": false
+                },
+                {
+                  "name": "OAUTH2_PROXY_OIDC_ISSUER_URL",
+                  "endpoint_host": "criticism-gained-coverage-screw.trycloudflare.com",
+                  "from_reference": false
+                }
+              ]
+            }
+          ],
+          "routes": [
+            {
+              "name": "launchpad",
+              "host": "launchpad.apps.oberon.fm2aihpcsed.com",
+              "service": "partner-portal"
+            },
+            {
+              "name": "launchpad-admin",
+              "host": "launchpad-admin.apps.oberon.fm2aihpcsed.com",
+              "service": "admin"
+            },
+            {
+              "name": "launchpad-api",
+              "host": "launchpad-api.apps.oberon.fm2aihpcsed.com",
+              "service": "backend"
+            }
+          ],
+          "services": [
+            {
+              "name": "admin",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "backend",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "backend-public-test",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "partner-portal",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "postgres",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "public-access-gateway",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "public-access-gateway-quicktest",
+              "type": "ClusterIP"
+            }
+          ]
+        }
+      },
+      "dsc": {
+        "managementState": "Removed"
+      }
+    },
+    "flightpath": {
+      "namespaces": {
+        "launchpad-flightpath-candidate": {
+          "deployments": [
+            {
+              "name": "admin",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "backend",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": [
+                {
+                  "name": "DATABASE_URL",
+                  "endpoint_host": null,
+                  "from_reference": true
+                }
+              ]
+            },
+            {
+              "name": "cloudflare-tunnel",
+              "desired": 2,
+              "available": 2,
+              "endpoint_references": [
+                {
+                  "name": "BACKEND_URL",
+                  "endpoint_host": "backend.launchpad-flightpath-candidate.svc",
+                  "from_reference": false
+                },
+                {
+                  "name": "OPENSHIFT_CONSOLE_CALLBACK_URL",
+                  "endpoint_host": "labs.smg-helix.ai",
+                  "from_reference": false
+                },
+                {
+                  "name": "OPENSHIFT_CONSOLE_CALLBACK_URL",
+                  "endpoint_host": "labs.smg-helix.ai",
+                  "from_reference": false
+                }
+              ]
+            },
+            {
+              "name": "launchpad-candidate-maas",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "lifecycle-worker",
+              "desired": 2,
+              "available": 2,
+              "endpoint_references": [
+                {
+                  "name": "DATABASE_URL",
+                  "endpoint_host": null,
+                  "from_reference": true
+                }
+              ]
+            },
+            {
+              "name": "partner-portal",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "postgres",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "public-access-gateway",
+              "desired": 2,
+              "available": 2,
+              "endpoint_references": [
+                {
+                  "name": "OAUTH2_PROXY_OIDC_ISSUER_URL",
+                  "endpoint_host": "labs.smg-helix.ai",
+                  "from_reference": false
+                },
+                {
+                  "name": "OAUTH2_PROXY_LOGIN_URL",
+                  "endpoint_host": "labs.smg-helix.ai",
+                  "from_reference": false
+                },
+                {
+                  "name": "OAUTH2_PROXY_REDEEM_URL",
+                  "endpoint_host": "keycloak.launchpad-stage.svc",
+                  "from_reference": false
+                },
+                {
+                  "name": "OAUTH2_PROXY_OIDC_JWKS_URL",
+                  "endpoint_host": "keycloak.launchpad-stage.svc",
+                  "from_reference": false
+                },
+                {
+                  "name": "OAUTH2_PROXY_REDIRECT_URL",
+                  "endpoint_host": "labs.smg-helix.ai",
+                  "from_reference": false
+                }
+              ]
+            },
+            {
+              "name": "sales-ai-strategy",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "sales-governed-agentic",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "sales-intel-xeon",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "sales-sovereign-ai",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "sales-virtualization-ai",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            }
+          ],
+          "routes": [
+            {
+              "name": "launchpad",
+              "host": "launchpad-candidate.apps.flightpath.fm2aihpcsed.com",
+              "service": "partner-portal"
+            },
+            {
+              "name": "launchpad-admin",
+              "host": "launchpad-admin-candidate.apps.flightpath.fm2aihpcsed.com",
+              "service": "admin"
+            },
+            {
+              "name": "launchpad-api",
+              "host": "launchpad-api-candidate.apps.flightpath.fm2aihpcsed.com",
+              "service": "backend"
+            },
+            {
+              "name": "sales-ai-strategy",
+              "host": "sales-ai-strategy.apps.flightpath.fm2aihpcsed.com",
+              "service": "sales-ai-strategy"
+            },
+            {
+              "name": "sales-governed-agentic",
+              "host": "sales-governed-agentic.apps.flightpath.fm2aihpcsed.com",
+              "service": "sales-governed-agentic"
+            },
+            {
+              "name": "sales-intel-xeon",
+              "host": "sales-intel-xeon.apps.flightpath.fm2aihpcsed.com",
+              "service": "sales-intel-xeon"
+            },
+            {
+              "name": "sales-sovereign-ai",
+              "host": "sales-sovereign-ai.apps.flightpath.fm2aihpcsed.com",
+              "service": "sales-sovereign-ai"
+            },
+            {
+              "name": "sales-virtualization-ai",
+              "host": "sales-virtualization-ai.apps.flightpath.fm2aihpcsed.com",
+              "service": "sales-virtualization-ai"
+            }
+          ],
+          "services": [
+            {
+              "name": "admin",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "backend",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "launchpad-candidate-maas",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "partner-portal",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "postgres",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "public-access-gateway",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "sales-ai-strategy",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "sales-governed-agentic",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "sales-intel-xeon",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "sales-sovereign-ai",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "sales-virtualization-ai",
+              "type": "ClusterIP"
+            }
+          ]
+        },
+        "launchpad-model-candidate": {
+          "deployments": [
+            {
+              "name": "vllm-granite-2b-cpu",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            },
+            {
+              "name": "vllm-granite-3-2-8b-tools",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            }
+          ],
+          "routes": [],
+          "services": [
+            {
+              "name": "vllm-granite-2b-cpu",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "vllm-granite-3-2-8b-tools",
+              "type": "ClusterIP"
+            }
+          ]
+        },
+        "launchpad-stage": {
+          "deployments": [
+            {
+              "name": "backend",
+              "desired": 2,
+              "available": 2,
+              "endpoint_references": [
+                {
+                  "name": "DATABASE_URL",
+                  "endpoint_host": null,
+                  "from_reference": true
+                }
+              ]
+            },
+            {
+              "name": "keycloak",
+              "desired": 2,
+              "available": 2,
+              "endpoint_references": [
+                {
+                  "name": "KC_DB_URL",
+                  "endpoint_host": null,
+                  "from_reference": false
+                },
+                {
+                  "name": "LAUNCHPAD_ACCESS_VALIDATION_URL",
+                  "endpoint_host": "backend.launchpad-flightpath-candidate.svc",
+                  "from_reference": false
+                }
+              ]
+            },
+            {
+              "name": "postgres",
+              "desired": 1,
+              "available": 1,
+              "endpoint_references": []
+            }
+          ],
+          "routes": [],
+          "services": [
+            {
+              "name": "backend",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "keycloak",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "postgres",
+              "type": "ClusterIP"
+            }
+          ]
+        },
+        "partner-ai-launchpad": {
+          "deployments": [
+            {
+              "name": "admin",
+              "desired": 0,
+              "available": 0,
+              "endpoint_references": []
+            },
+            {
+              "name": "backend",
+              "desired": 0,
+              "available": 0,
+              "endpoint_references": [
+                {
+                  "name": "DATABASE_URL",
+                  "endpoint_host": null,
+                  "from_reference": true
+                }
+              ]
+            },
+            {
+              "name": "lifecycle-worker",
+              "desired": 0,
+              "available": 0,
+              "endpoint_references": [
+                {
+                  "name": "DATABASE_URL",
+                  "endpoint_host": null,
+                  "from_reference": true
+                }
+              ]
+            },
+            {
+              "name": "partner-portal",
+              "desired": 0,
+              "available": 0,
+              "endpoint_references": []
+            },
+            {
+              "name": "postgres",
+              "desired": 0,
+              "available": 0,
+              "endpoint_references": []
+            },
+            {
+              "name": "public-access-gateway",
+              "desired": 0,
+              "available": 0,
+              "endpoint_references": [
+                {
+                  "name": "OAUTH2_PROXY_OIDC_ISSUER_URL",
+                  "endpoint_host": "keycloak.example.invalid",
+                  "from_reference": false
+                }
+              ]
+            }
+          ],
+          "routes": [
+            {
+              "name": "launchpad",
+              "host": "launchpad-partner-ai-launchpad.apps.flightpath.fm2aihpcsed.com",
+              "service": "partner-portal"
+            },
+            {
+              "name": "launchpad-admin",
+              "host": "launchpad-admin-partner-ai-launchpad.apps.flightpath.fm2aihpcsed.com",
+              "service": "admin"
+            },
+            {
+              "name": "launchpad-api",
+              "host": "launchpad-api-partner-ai-launchpad.apps.flightpath.fm2aihpcsed.com",
+              "service": "backend"
+            }
+          ],
+          "services": [
+            {
+              "name": "admin",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "backend",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "partner-portal",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "postgres",
+              "type": "ClusterIP"
+            },
+            {
+              "name": "public-access-gateway",
+              "type": "ClusterIP"
+            }
+          ]
+        }
+      },
+      "dsc": {
+        "managementState": "Removed"
+      }
+    }
+  },
+  "flightpath_config_endpoint_hosts": [
+    {
+      "configmap": "launchpad-config",
+      "endpoint_hosts": [
+        "console-openshift-console.apps.flightpath.fm2aihpcsed.com",
+        "github.com",
+        "labs.smg-helix.ai",
+        "launchpad-candidate-maas.launchpad-flightpath-candidate.svc",
+        "launchpad-candidate.apps.flightpath.fm2aihpcsed.com,https"
+      ]
+    },
+    {
+      "configmap": "launchpad-candidate-maas-config",
+      "endpoint_hosts": [
+        "vllm-granite-2b-cpu.launchpad-model-candidate.svc",
+        "vllm-granite-3-2-8b-tools.launchpad-model-candidate.svc"
+      ]
+    }
+  ],
+  "assessment": "No shared MaaS change applied. Launchpad candidate has an existing adapter and providers; shared enablement impact is unqualified. Readiness is not an end-to-end user/inference check.",
+  "required_release_gates": [
+    "Launchpad portal, API, login and existing inference smoke checks before and after shared change",
+    "No changes to Launchpad namespaces, routes, credentials, database, catalogs or provider mapping",
+    "Separate testbed gateway host/listeners, database and access policies; verify no shared policy selector overlap",
+    "Qualify spare capacity and controller interactions",
+    "Reviewed recovery procedure for newly added shared components; do not assume Removed reverses database or gateway changes"
+  ]
+}

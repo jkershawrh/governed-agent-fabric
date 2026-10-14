@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "completion_returned": true,
+  "usage": {
+    "prompt_tokens": 71,
+    "total_tokens": 74,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null
+  },
+  "elapsed_seconds": 1.425,
+  "observed_at": "2026-10-14T03:32:30.322121+00:00",
+  "scope": "same-pod-generation-liveness",
+  "remote_tls_identity_qualified": false
+}

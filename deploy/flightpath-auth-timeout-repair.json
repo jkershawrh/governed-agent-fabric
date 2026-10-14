@@ -1,0 +1,19 @@
+[
+  {
+    "op": "test",
+    "path": "/spec/name",
+    "value": "rhcl-operator"
+  },
+  {
+    "op": "add",
+    "path": "/spec/config",
+    "value": {
+      "env": [
+        {
+          "name": "AUTH_SERVICE_TIMEOUT",
+          "value": "2s"
+        }
+      ]
+    }
+  }
+]

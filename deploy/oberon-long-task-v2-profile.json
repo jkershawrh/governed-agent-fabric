@@ -1,0 +1,54 @@
+[
+  {
+    "op": "test",
+    "path": "/spec/template/spec/containers/0/name",
+    "value": "model-server"
+  },
+  {
+    "op": "test",
+    "path": "/spec/template/spec/containers/0/args",
+    "value": [
+      "/models/granite",
+      "--served-model-name",
+      "granite-2b-cpu",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8080",
+      "--dtype",
+      "bfloat16",
+      "--max-model-len",
+      "2048",
+      "--max-num-seqs",
+      "1",
+      "--enforce-eager",
+      "--no-async-scheduling",
+      "--max-num-batched-tokens",
+      "512"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/spec/template/spec/containers/0/args",
+    "value": [
+      "/models/granite",
+      "--served-model-name",
+      "granite-2b-cpu",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8080",
+      "--dtype",
+      "bfloat16",
+      "--max-model-len",
+      "2048",
+      "--max-num-seqs",
+      "1",
+      "--enforce-eager",
+      "--no-async-scheduling",
+      "--max-num-batched-tokens",
+      "2048",
+      "--no-enable-chunked-prefill"
+    ]
+  }
+]

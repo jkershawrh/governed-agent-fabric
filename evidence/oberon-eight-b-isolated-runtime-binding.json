@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-10-14T14:58:13.488135+00:00",
+  "scope": "8B isolated development runtime binding",
+  "replica": "rhoai-learning/folsom-llama8b-dev",
+  "requested_model": "Llama 3.1 8B Instruct W8A8",
+  "served_alias": "folsom-llama8b",
+  "shared_service_unchanged": true,
+  "backend_tls": false,
+  "shared_spec_sha256": "0b086124a2989b01a7f32c14eb6b18df5aff531dfb0abb6c05681235ab752fae",
+  "shared_available_replicas": 1,
+  "isolated_spec_sha256": "d7cb627998362fbde1d46183d07157fea349c353be9326fc8e53a1f2083bae69",
+  "isolated_available_replicas": 1
+}

@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-10-14T14:55:23.957194+00:00",
+  "scope": "Oberon 8B governed access development qualification",
+  "model": "folsom-llama8b",
+  "subscription": "folsom-8b-pilot",
+  "checks": {
+    "missing_key_denied": true,
+    "invalid_key_denied": true,
+    "owner_subscription_bound": true,
+    "completion_returned": false,
+    "key_revoked": true,
+    "revoked_key_denied": true
+  },
+  "statuses": {
+    "missing_key": 401,
+    "invalid_key": 403,
+    "key_creation": 201,
+    "authorized_generation": 401,
+    "revoke": 200,
+    "revoked_key": 403
+  },
+  "model_calls": 1,
+  "runtime_mutations": [],
+  "backend_transport": "existing internal HTTP; end-to-end backend TLS not claimed",
+  "elapsed_seconds": 0.876,
+  "usage": {},
+  "finish_reason": null,
+  "reported_model": null,
+  "operation_error_type": "ValueError",
+  "verdict": "RED"
+}

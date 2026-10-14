@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_maas_live (unittest.loader._FailedTest.test_maas_live)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_maas_live
+Traceback (most recent call last):
+  File "/Users/jkershaw/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_maas_live.py", line 2, in <module>
+    from maas_live import Lease, validate_profile
+ModuleNotFoundError: No module named 'maas_live'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

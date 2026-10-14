@@ -1,0 +1,12 @@
+[
+  {
+    "op": "test",
+    "path": "/spec/components/kserve/modelsAsService/managementState",
+    "value": "Removed"
+  },
+  {
+    "op": "replace",
+    "path": "/spec/components/kserve/modelsAsService/managementState",
+    "value": "Managed"
+  }
+]

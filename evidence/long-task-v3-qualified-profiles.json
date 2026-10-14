@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-10-14T05:03:05.302828+00:00",
+  "scope": "pinned-host-long-task-v3-runtime",
+  "sites": {
+    "oberon": {
+      "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+      "cpu_binding": "128,129,130,131,132,133,134,135",
+      "node_selector": {
+        "kubernetes.io/hostname": "oberon"
+      },
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "16Gi"
+        }
+      },
+      "available_replicas": 1,
+      "generation": 6,
+      "observed_generation": 6,
+      "profile_artifact_sha256": "d118381af46a92ad957bf7ba375ab739504ffb47a956cfb13d1fcc4fdd6a5bbd"
+    },
+    "flightpath": {
+      "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+      "cpu_binding": "128,129,130,131,132,133,134,135",
+      "node_selector": {
+        "kubernetes.io/hostname": "fp2.fm2aihpcsed.com"
+      },
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "16Gi"
+        }
+      },
+      "available_replicas": 1,
+      "generation": 8,
+      "observed_generation": 8,
+      "profile_artifact_sha256": "62b2d739ca2f6a703cfeb94f171ae94b273320bd0d063e822aa5386ee98f43ef"
+    }
+  }
+}

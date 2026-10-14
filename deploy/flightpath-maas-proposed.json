@@ -1,0 +1,22 @@
+[
+  {
+    "op": "test",
+    "path": "/metadata/resourceVersion",
+    "value": "129118306"
+  },
+  {
+    "op": "test",
+    "path": "/spec/components/kserve/modelsAsService/managementState",
+    "value": "Removed"
+  },
+  {
+    "op": "add",
+    "path": "/spec/components/aigateway",
+    "value": {
+      "managementState": "Managed",
+      "modelsAsAService": {
+        "managementState": "Managed"
+      }
+    }
+  }
+]

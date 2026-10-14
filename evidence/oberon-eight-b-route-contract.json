@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-10-14T14:52:34.867082+00:00",
+  "scope": "8B gateway model-alias request contract diagnosis",
+  "probes": [
+    {
+      "path": "/v1/chat/completions",
+      "body_model": "folsom-llama8b",
+      "status": 404,
+      "completion_returned": false,
+      "reported_model": null,
+      "elapsed_seconds": 0.882,
+      "response_fields": [
+        "non_json_response"
+      ]
+    },
+    {
+      "path": "/folsom-agent-testbed/folsom-llama8b/v1/chat/completions",
+      "body_model": "folsom-llama8b",
+      "status": 404,
+      "completion_returned": false,
+      "reported_model": null,
+      "elapsed_seconds": 0.843,
+      "response_fields": [
+        "non_json_response"
+      ]
+    }
+  ],
+  "key_revocation_status": 200
+}

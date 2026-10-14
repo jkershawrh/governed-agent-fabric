@@ -1,0 +1,56 @@
+{
+  "observed_at": "2026-10-14T04:04:59.064234+00:00",
+  "site": "oberon",
+  "scope": "private-maas-access",
+  "tls_frontend_verified": true,
+  "statuses": {
+    "model_inventory": 200,
+    "missing_key": 401,
+    "wrong_key": 401,
+    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 200,
+    "revoke": 200,
+    "after_revocation": 403
+  },
+  "checks": {
+    "allowed_completion": true,
+    "missing_key_denied": true,
+    "wrong_key_denied": true,
+    "quota_enforced": true,
+    "key_revoked": true,
+    "revoked_key_denied": true,
+    "key_owner_bound": true,
+    "key_subscription_bound": true,
+    "model_inventory_visible": true
+  },
+  "visible_model_ids": [
+    "folsom-granite"
+  ],
+  "response_model": "granite-2b-cpu",
+  "usage": {
+    "prompt_tokens": 71,
+    "total_tokens": 74,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null
+  },
+  "quota_probe_statuses": [
+    200,
+    429
+  ],
+  "key_metadata_status": 200,
+  "key_metadata": {
+    "id": "328e7bda-b49b-45b2-9edc-2da13608c003",
+    "username": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+    "subscription": "folsom-qualification",
+    "status": "revoked"
+  },
+  "issued_key_id": "328e7bda-b49b-45b2-9edc-2da13608c003",
+  "subscription": "folsom-qualification",
+  "signed_in_user_login_qualified": false,
+  "source_revision": "41eb4d9c55103e4c7be24b49c030e537477c58ea78c3f5ffb8d975dcfa4c4b39",
+  "backend_tls_qualified": false,
+  "compatibility_repairs": [
+    "testbed-scoped EnvoyFilter after installed wasm filter",
+    "processor ingress/DNS/exact API endpoint network allowance",
+    "legacy inference.networking.k8s.io/bbr-managed credential label"
+  ]
+}

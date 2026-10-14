@@ -1,0 +1,17 @@
+[
+  {
+    "op": "test",
+    "path": "/spec/configPatches/0/match/listener/filterChain/filter/subFilter/name",
+    "value": "extensions.istio.io/wasmplugin/openshift-ingress.kuadrant-maas-default-gateway"
+  },
+  {
+    "op": "test",
+    "path": "/spec/targetRefs/0/name",
+    "value": "maas-default-gateway"
+  },
+  {
+    "op": "replace",
+    "path": "/spec/configPatches/0/match/listener/filterChain/filter/subFilter/name",
+    "value": "envoy.filters.http.wasm"
+  }
+]

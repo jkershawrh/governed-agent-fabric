@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-10-14T02:18:26.453882+00:00",
+  "scope": "private-two-cluster-baseline",
+  "source_revision": "aa630ea60df647bc0d6514359e3b5af6719641cb5b3a7a1f9659118f70335f3b",
+  "checks": {
+    "both_observed": true,
+    "same_model_artifact": true,
+    "both_ready": true,
+    "runtime_pins_matched": true,
+    "both_artifacts_bound": true
+  },
+  "providers": {
+    "oberon": "6213c28c856b6c12ed45c1cafe6140b4e7afa01dde9d61db3929423182f03813",
+    "flightpath": "eaba5b576ec39c04b80700e472cb549da93240b988c5b10f37f7f129db8d0f4e"
+  },
+  "model_artifact_sha256": "82ccd487dac01967741496be19d6f4884fd66a30809f28827d5e1189c4775b56",
+  "maas_qualified": false
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.kubeconfig
+*kubeconfig*
+*.token
+*.key
+*.pem
+*.sqlite*
+*.db
+runs/
+work/
+.DS_Store

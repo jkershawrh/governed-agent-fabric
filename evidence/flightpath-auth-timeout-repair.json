@@ -1,0 +1,17 @@
+{
+  "scope": "authentication-deadline-repair",
+  "observed_original_timeout": "200ms",
+  "observed_original_failure_mode": "deny",
+  "documented_target_timeout": "2s",
+  "source": "https://github.com/opendatahub-io/models-as-a-service/blob/main/docs/content/install/platform-setup.md",
+  "source_file_sha256": "73960a67b76f37791696abeb61ff00d78fc0e8b259d9b2463326b61ec26acdb4",
+  "patch_sha256": "4323c7989c48896902aee463f858a9e61a0ad5686813705f5bcb065e020c5b98",
+  "security_boundary": "Same identity/model/tool permissions and failureMode deny; no model retry; latency threshold120s unchanged",
+  "readback_state": "2s and failureMode deny observed",
+  "actual_auth_service": {
+    "endpoint": "kuadrant-auth-service",
+    "failureMode": "deny",
+    "timeout": "2s",
+    "type": "auth"
+  }
+}

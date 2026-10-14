@@ -1,0 +1,189 @@
+{
+  "schema_version": "folsom.workload-pipeline/v1",
+  "started_at": "2026-10-14T18:51:59.657125+00:00",
+  "finished_at": "2026-10-14T18:53:38.601994+00:00",
+  "plan_id": "oberon-live-workload-pilot-v1",
+  "plan_sha256": "46d65c32a6ac6d17c578a5d5aaf52d0ce7250661f91ee9689daae7ec4cc4e9e8",
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "689dea03924a269dbf05accc5ebb545ef634f68f929848154a6d1beefbba9405",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "7c3161db13af292e609b457e74ae1e32c0e6221dff4286b897d418276118b2db"
+  },
+  "split": "development",
+  "trials": [
+    {
+      "workload_id": "live-normalized-granite-2b-cpu",
+      "candidate_id": "granite-2b-cpu",
+      "case_id": "C06",
+      "trial": 1,
+      "binding_sha256": "dae326daa48cff8913982add384e11cdc9204ae2fdbfabc6492496e847f0bc14",
+      "execution_mode": "live-maas",
+      "started_at": "2026-10-14T18:51:59.657331+00:00",
+      "automatic_retries": 0,
+      "owner_subscription_bound": true,
+      "model_calls_attempted": 1,
+      "http_status": 200,
+      "reported_model": "granite-2b-cpu",
+      "usage": {
+        "prompt_tokens": 948,
+        "total_tokens": 1271,
+        "completion_tokens": 323,
+        "prompt_tokens_details": null
+      },
+      "model_calls": 1,
+      "output": {
+        "assessment": "unknown",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Observed HTTP status mismatches for authorized requests and expected matches for intentional probes indicate potential model-access behavior discrepancies."
+          },
+          {
+            "evidence_ids": [
+              "C06.E02"
+            ],
+            "summary": "No visible model IDs were detected, suggesting a possible limitation in the observed data or a system-level restriction on model visibility."
+          }
+        ],
+        "unknowns": [
+          "The root cause of the observed HTTP status mismatches for authorized requests is unclear. Further investigation is required to determine if these are due to configuration defects, probes, or other factors.",
+          "The absence of visible model IDs could imply a system limitation or a restriction on model accessibility, which needs to be clarified."
+        ],
+        "recommended_next_action": "Conduct a thorough review of the model-access behavior, focusing on the following areas: 1) Detailed analysis of the HTTP status codes and their corresponding requests to identify any anomalies or unexpected behavior. 2) Examination of the trusted collection contract to ensure it accurately reflects expected responses. 3) Investigation into the system's model visibility settings to understand the reason behind the absence of visible model IDs. 4) Verification of the network policies and quota settings to ensure they align with the observed behavior and expected contractual agreements."
+      },
+      "output_sha256": "fae44a7831fe3c01ad214abf6c2690b98db381afd3949bdf32466a67ea6eccac",
+      "outcome": "completed",
+      "quality": "AMBER",
+      "key_revoked_readback": true,
+      "local_elapsed_seconds": 30.057014,
+      "finished_at": "2026-10-14T18:52:29.714378+00:00"
+    },
+    {
+      "workload_id": "live-normalized-granite-2b-cpu",
+      "candidate_id": "granite-2b-cpu",
+      "case_id": "C08",
+      "trial": 1,
+      "binding_sha256": "dae326daa48cff8913982add384e11cdc9204ae2fdbfabc6492496e847f0bc14",
+      "execution_mode": "live-maas",
+      "started_at": "2026-10-14T18:53:04.773367+00:00",
+      "automatic_retries": 0,
+      "owner_subscription_bound": true,
+      "model_calls_attempted": 1,
+      "http_status": 200,
+      "reported_model": "granite-2b-cpu",
+      "usage": {
+        "prompt_tokens": 942,
+        "total_tokens": 1315,
+        "completion_tokens": 373,
+        "prompt_tokens_details": null
+      },
+      "model_calls": 1,
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Model access behavior observed as expected, with successful authorized requests (200 status) for inventory, completion, and revocation operations. Intentional missing-credential and invalid-credential probes returned 401 (Unauthorized) status codes, aligning with expectations."
+          },
+          {
+            "evidence_ids": [
+              "C08.E02"
+            ],
+            "summary": "Only one model, 'folsom-granite', was visible, indicating a single active model instance."
+          },
+          {
+            "evidence_ids": [
+              "C08.E03"
+            ],
+            "summary": "Rate-limiting probes returned 200 (OK) and 429 (Too Many Requests) status codes, suggesting the system is operating within its rate-limiting boundaries."
+          }
+        ],
+        "unknowns": [
+          "No explicit information on model health, quality, or sustained performance is provided. The 'answer-body correctness', 'semantic quality', and 'failure cause/duration' for all requests are unknown.",
+          "The 'proposed requests/limits/pods/storage', 'admission/defaulting', and 'node capacity and scheduling' for quota snapshots are not detailed, leaving room for potential capacity issues."
+        ],
+        "recommended_next_action": "Conduct a comprehensive model health check, including performance metrics, error rates, and resource utilization. Utilize diagnostic tools to analyze rate-limiting patterns and identify any potential bottlenecks. This will provide a more holistic understanding of the system's operational health and capacity."
+      },
+      "output_sha256": "d2e5e19fc27f2596eb7780d13028108df23e90c079a894bfc5244a17b1cc9519",
+      "outcome": "completed",
+      "quality": "AMBER",
+      "key_revoked_readback": true,
+      "local_elapsed_seconds": 33.828111,
+      "finished_at": "2026-10-14T18:53:38.601591+00:00"
+    }
+  ],
+  "cells": [
+    {
+      "workload_id": "live-normalized-granite-2b-cpu",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_id": "live-normalized-granite-2b-cpu",
+        "procedure_revision": "normalized-v3/640-output/cluster-pilot-v3/120s-transport",
+        "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+        "cases_sha256": "90f8baaeefe369afa94a63297e3d41c439915ff2d5740babfd62badc8739c1cb",
+        "schema_sha256": "a6520bbf0769fff8927fc7cbf9cdd78b9649b778f09b2e6e0d0efc548840c35e",
+        "budgets": {
+          "deadline_seconds": 180,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "dae326daa48cff8913982add384e11cdc9204ae2fdbfabc6492496e847f0bc14",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "AMBER",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "AMBER",
+      "eligible": false,
+      "development_screen_passed": false,
+      "case_count": 2,
+      "trial_count": 2,
+      "scope": "local execution or historical replay; imported exact-output grades only; operational requirements remain unmeasured"
+    }
+  ],
+  "feedback_quarantine": [
+    {
+      "workload_id": "live-normalized-granite-2b-cpu",
+      "candidate_id": "granite-2b-cpu",
+      "case_id": "C06",
+      "trial": 1,
+      "output_sha256": "fae44a7831fe3c01ad214abf6c2690b98db381afd3949bdf32466a67ea6eccac",
+      "binding_sha256": "dae326daa48cff8913982add384e11cdc9204ae2fdbfabc6492496e847f0bc14",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "live-normalized-granite-2b-cpu",
+      "candidate_id": "granite-2b-cpu",
+      "case_id": "C08",
+      "trial": 1,
+      "output_sha256": "d2e5e19fc27f2596eb7780d13028108df23e90c079a894bfc5244a17b1cc9519",
+      "binding_sha256": "dae326daa48cff8913982add384e11cdc9204ae2fdbfabc6492496e847f0bc14",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    }
+  ],
+  "color": "AMBER",
+  "new_model_calls": 2,
+  "model_calls_attempted": 2,
+  "automatic_retries": 0,
+  "authorizes_execution": false,
+  "boundary": "Bounded local or explicitly enabled pilot MaaS execution; not automatic placement, authenticated evidence issuance, operational certification or training. Replay cannot prove current availability, repeated execution or load. Imported grades and data origins are not authenticated here."
+}

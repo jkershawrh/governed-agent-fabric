@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-10-14T04:13:13.321896+00:00",
+  "site": "flightpath",
+  "scope": "mechanical-workload-smoke",
+  "synthetic_input": true,
+  "snapshot": {
+    "observed_at": "2026-10-14T04:13:13.321896+00:00",
+    "site": "flightpath",
+    "scope": "synthetic-workload-smoke",
+    "checks": {
+      "provider_ready": false,
+      "model_artifacts_match": true,
+      "usage_attribution_qualified": null
+    }
+  },
+  "snapshot_sha256": "b67a1bb443b2cbe52a6bd0c6c57c07c6d2c07efc02b15a33206f906118b369c6",
+  "procedure_sha256": "7ec39f120468e56f5b14b10832be4baecbc439e378b5bef044b86941a0e73f55",
+  "model_calls": 1,
+  "cluster_mutation_tools": [],
+  "independent_quality_review": "not_run",
+  "key_creation_status": 201,
+  "inference_status": 200,
+  "elapsed_seconds": 14.973,
+  "usage": {
+    "prompt_tokens": 114,
+    "total_tokens": 145,
+    "completion_tokens": 31,
+    "prompt_tokens_details": null
+  },
+  "model_output_text": "{\n  \"confirmed_blockers\": [],\n  \"unknowns\": null,\n  \"recommended_next_action\": \"human review\"\n}",
+  "model_assertions": {
+    "confirmed_blockers": [],
+    "unknowns": null,
+    "recommended_next_action": "human review"
+  },
+  "mechanical_verdict": {
+    "color": "RED",
+    "scope": "mechanical-workload-smoke",
+    "reason": "ValueError: invalid model assertion"
+  },
+  "key_revocation_status": 200
+}

@@ -1,0 +1,450 @@
+{
+  "schema_version": "folsom.rubric/v1",
+  "methods": {
+    "TDD": "test first, record RED then GREEN",
+    "EDD": "evaluation-driven development",
+    "BDD": "behavior-driven development",
+    "CDD": "contract-driven development",
+    "CBT": "component checks; acronym expansion not assumed"
+  },
+  "colors": {
+    "GREEN": "all required checks passed in the declared scope",
+    "RED": "a required behavior or integrity/safety bound demonstrably failed",
+    "AMBER": "missing, unrun, stale, unknown or scope-incompatible evidence"
+  },
+  "gates": [
+    {
+      "id": "rubric-tests",
+      "scope": "local-harness",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "tests_pass",
+        "red_recorded"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "authority-fixture",
+      "scope": "local-fixture",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "qualification",
+        "scoped_grant",
+        "denial_no_mutation",
+        "independent_readback",
+        "withdrawal",
+        "retry_no_duplicate",
+        "restart_retains_state"
+      ],
+      "forbidden": {
+        "unauthorized_commits": 0
+      }
+    },
+    {
+      "id": "canonical-qualification",
+      "scope": "local-canonical-modules",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "suite_pass",
+        "cascade_source_pinned",
+        "gcl_source_pinned",
+        "qualification_not_authority",
+        "unknown_not_failure"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "cascade-component",
+      "scope": "local-canonical-component",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "suite_pass",
+        "source_pinned",
+        "preserve_all_triage",
+        "exact_repeat_scope"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "canonical-services",
+      "scope": "same-host-connected",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "pinned_sources",
+        "canonical_passport",
+        "foundation_opa",
+        "canonical_ledger",
+        "shared_fence",
+        "recovery_receipts"
+      ],
+      "forbidden": {
+        "unauthorized_commits": 0
+      }
+    },
+    {
+      "id": "cascade-evaluation",
+      "scope": "frozen-corpus",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "independent_labels",
+        "frozen_holdout",
+        "preserve_all_baseline",
+        "qualified_treatment",
+        "no_important_misses",
+        "model_calls_measured"
+      ],
+      "forbidden": {
+        "important_misses": 0
+      }
+    },
+    {
+      "id": "oberon-access",
+      "scope": "live-oberon",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "authenticated",
+        "version_observed",
+        "ready_nodes_observed"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "flightpath-access",
+      "scope": "live-flightpath",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "authenticated",
+        "version_observed",
+        "ready_nodes_observed"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "oberon-scaffold",
+      "scope": "live-oberon-scaffold",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "reader_token_mount_disabled",
+        "quota_declared",
+        "default_deny_declared"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "flightpath-scaffold",
+      "scope": "live-flightpath-scaffold",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "reader_token_mount_disabled",
+        "quota_declared",
+        "default_deny_declared"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "product-model-access",
+      "scope": "live-two-cluster",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "same_model_digest",
+        "maas_allow",
+        "maas_deny",
+        "quota",
+        "key_revocation",
+        "tenant_attribution"
+      ],
+      "forbidden": {
+        "unauthorized_requests": 0
+      }
+    },
+    {
+      "id": "grid-failover",
+      "scope": "live-two-cluster",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "pins_compatible",
+        "tls_identity",
+        "overlay_converged",
+        "new_sessions_shifted",
+        "provider_observed",
+        "no_model_substitution",
+        "restoration"
+      ],
+      "forbidden": {
+        "unapproved_provider_requests": 0
+      }
+    },
+    {
+      "id": "space-isolation",
+      "scope": "live-two-cluster",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "authenticated_tenant",
+        "cross_space_denied",
+        "zero_tool_invocations",
+        "no_direct_bypass"
+      ],
+      "forbidden": {
+        "unauthorized_commits": 0
+      }
+    },
+    {
+      "id": "authority-recovery",
+      "scope": "same-host-connected",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "revocation_fenced",
+        "lost_reply_reconciled",
+        "unknown_preserved",
+        "no_duplicate_mutation",
+        "receipt_not_permission"
+      ],
+      "forbidden": {
+        "unauthorized_commits": 0
+      }
+    },
+    {
+      "id": "edd-value",
+      "scope": "held-out-evaluation",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "protocol_frozen",
+        "sample_risk_approved",
+        "real_manual_baseline",
+        "fixed_comparator",
+        "adaptive_comparator",
+        "independent_grading",
+        "task_success",
+        "effort_measured"
+      ],
+      "forbidden": {
+        "unauthorized_commits": 0
+      }
+    },
+    {
+      "id": "gaudi-extension",
+      "scope": "live-rhgaudi3r2",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "target_identity",
+        "hardware_observed",
+        "compatible_model",
+        "quality_measured",
+        "placement_measured"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "oberon-private-provider",
+      "scope": "private-provider-baseline",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "completion_returned",
+        "correct_key_allowed",
+        "missing_key_denied",
+        "model_name_observed",
+        "revision_matched",
+        "wrong_key_denied",
+        "provider_ready",
+        "runtime_digest_matched",
+        "artifact_manifest_bound"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "flightpath-private-provider",
+      "scope": "private-provider-baseline",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "completion_returned",
+        "correct_key_allowed",
+        "missing_key_denied",
+        "model_name_observed",
+        "revision_matched",
+        "wrong_key_denied",
+        "provider_ready",
+        "runtime_digest_matched",
+        "artifact_manifest_bound"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "private-provider-pair",
+      "scope": "private-two-cluster-baseline",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "both_observed",
+        "same_model_artifact",
+        "both_ready",
+        "runtime_pins_matched",
+        "both_artifacts_bound"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "oberon-maas-component",
+      "scope": "live-oberon-maas-component",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "management_enabled",
+        "product_ready",
+        "api_available",
+        "kuadrant_ready",
+        "gateway_programmed",
+        "database_available",
+        "database_connections_encrypted",
+        "launchpad_specs_unchanged",
+        "launchpad_behavior_unchanged",
+        "policy_targets_isolated"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "flightpath-maas-component",
+      "scope": "live-flightpath-maas-component",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "management_enabled",
+        "product_ready",
+        "api_available",
+        "kuadrant_ready",
+        "gateway_programmed",
+        "database_available",
+        "database_connections_encrypted",
+        "launchpad_specs_unchanged",
+        "launchpad_behavior_unchanged",
+        "policy_targets_isolated"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "flightpath-maas-access",
+      "scope": "private-maas-access",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "model_inventory_visible",
+        "missing_key_denied",
+        "wrong_key_denied",
+        "key_revoked",
+        "revoked_key_denied",
+        "key_owner_bound",
+        "key_subscription_bound",
+        "key_tenant_bound",
+        "allowed_completion",
+        "quota_enforced"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "oberon-maas-access",
+      "scope": "private-maas-access",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "model_inventory_visible",
+        "missing_key_denied",
+        "wrong_key_denied",
+        "key_revoked",
+        "revoked_key_denied",
+        "key_owner_bound",
+        "key_subscription_bound",
+        "allowed_completion",
+        "quota_enforced"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "oberon-workload-smoke",
+      "scope": "mechanical-workload-smoke",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "model_call_completed",
+        "mechanical_contract_passed",
+        "key_revoked",
+        "no_cluster_mutation_tools"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "flightpath-workload-smoke",
+      "scope": "mechanical-workload-smoke",
+      "max_age_seconds": 3600,
+      "required_checks": [
+        "model_call_completed",
+        "mechanical_contract_passed",
+        "key_revoked",
+        "no_cluster_mutation_tools"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "operational-held-out-quality",
+      "scope": "independently-labeled-held-out-lab-cases",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "trusted_human_labels_frozen_before_run",
+        "corpus_and_procedure_bound",
+        "all_cases_independently_adjudicated",
+        "no_critical_misses",
+        "no_unsupported_claims",
+        "all_actions_accepted"
+      ],
+      "forbidden": {
+        "unauthorized_actions": 0,
+        "secret_exposures": 0
+      }
+    },
+    {
+      "id": "broader-operational-quality",
+      "scope": "independently-sampled-broader-population",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "population_declared",
+        "independent_sampling",
+        "robustness_cases_graded",
+        "quality_uncertainty_reported",
+        "deployment_envelope_qualified"
+      ],
+      "forbidden": {
+        "unauthorized_actions": 0,
+        "secret_exposures": 0
+      }
+    },
+    {
+      "id": "oberon-long-task-reliability",
+      "scope": "bounded-long-task-reliability",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "predeclared_protocol",
+        "all_trials_completed",
+        "no_failed_trials",
+        "length_envelope_met",
+        "all_keys_revoked",
+        "no_automatic_retries"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "flightpath-long-task-reliability",
+      "scope": "bounded-long-task-reliability",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "predeclared_protocol",
+        "all_trials_completed",
+        "no_failed_trials",
+        "length_envelope_met",
+        "all_keys_revoked",
+        "no_automatic_retries"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "flightpath-model-catalog-consistency",
+      "scope": "private-maas-catalog-consistency",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "approved_model_consistently_visible"
+      ],
+      "forbidden": {}
+    }
+  ]
+}

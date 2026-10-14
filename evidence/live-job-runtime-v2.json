@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-10-14T18:49:46.651723+00:00",
+  "job_namespace": "folsom-agent-testbed",
+  "job_uid": "a0812247-47b0-49ce-9205-e8f6fd5ec12b",
+  "job_status": {
+    "active": 1,
+    "ready": 1,
+    "startTime": "2026-10-14T18:48:25Z",
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  },
+  "provider_uid_matched": true,
+  "provider_spec_matched": true,
+  "excluded_namespace": "rhoai-learning",
+  "all_candidate_namespaces_allowed": true,
+  "shared_pipeline_service_used": false,
+  "limits": {
+    "limits": {
+      "cpu": "1",
+      "memory": "1Gi"
+    },
+    "requests": {
+      "cpu": "500m",
+      "memory": "512Mi"
+    }
+  },
+  "source_plan_sha256": "476c636870949c6c4518e00e5f091597d96e5a23bd3a852f5218abd423fa7e57",
+  "limitations": "OpenShift Job pilot, not yet a submitted Data Science Pipelines run; no current shared-namespace inspection."
+}

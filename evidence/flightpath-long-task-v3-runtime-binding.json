@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-10-14T05:00:40.302191+00:00",
+  "site": "flightpath",
+  "scope": "pinned-host-cpu-runtime-binding",
+  "omp_threads": 8,
+  "thread_binding_observed": true,
+  "binding": {
+    "auto_omp_cores": 64,
+    "selected_physical_cpu_ids": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+    ],
+    "explicit_binding": "128,129,130,131,132,133,134,135"
+  },
+  "cpu_request": 8,
+  "cpu_limit": 8,
+  "memory_limit": "16Gi",
+  "host": "fp2.fm2aihpcsed.com",
+  "shared_not_exclusive_cores": true,
+  "startup_log_sha256": "c0534e1ac611f2395d66280f4789ed4733f15926536860f60a304ce15c4c6eab"
+}

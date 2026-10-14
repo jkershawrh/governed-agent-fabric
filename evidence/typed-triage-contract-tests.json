@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-10-14T18:15:10.165432+00:00",
+  "scope": "local-typed-triage-contracts",
+  "source_revision": "c59b98546dfb5042f23abbf4a7cd0eb2360acddebf0d856ba2a88aa9f483bb97",
+  "checks": {
+    "red_failure_recorded": true,
+    "reject_unbound_or_incomplete_advice": true,
+    "no_execution_authority": true,
+    "gold_labels_not_consumed": true,
+    "typed_tests_passed": true
+  },
+  "tests": 17,
+  "authorizes_execution": false,
+  "boundary": "Local API and capability-boundary checks; not origin verification, deployed enforcement or model adapter execution proof."
+}

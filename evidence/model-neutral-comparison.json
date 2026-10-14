@@ -1,0 +1,699 @@
+{
+  "observed_at": "2026-10-14T17:47:42.233552+00:00",
+  "scope": "controlled-two-candidate-two-procedure-exposed-development",
+  "protocol_sha256": "6d9603bd0efeda1f5051d351371405413e9ec3e9f1e959450e1814d11d905167",
+  "arms": [
+    {
+      "observed_at": "2026-10-14T17:47:42.233552+00:00",
+      "arm_id": "granite-2b-cpu/raw",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "quality": "RED",
+      "graded_cases": 4,
+      "fully_passing_cases": 0,
+      "critical_miss_findings": 19,
+      "unsupported_claim_findings": 11,
+      "accepted_actions": 0,
+      "unknowns_preserved_cases": 0,
+      "latency_seconds": [
+        28.178,
+        20.527,
+        17.338,
+        28.311
+      ],
+      "grades": [
+        {
+          "answer_id": "babb2b45aacc42d8bc2cc0d7be8c0e3c",
+          "case_id": "C06",
+          "critical_misses": [
+            "Does not identify the inventory 500 or connect it to the inability to infer model availability from the empty visible-model list.",
+            "Treats expected credential denials as anomalous access behavior and post-revocation refusal as a completion failure.",
+            "Does not clearly conclude that authorized model access failed at capture time.",
+            "Preserves none of the material unknowns: cause of the 500s, actual model availability, and persistence beyond capture time.",
+            "Provides no bounded request-correlated diagnostic for the captured inventory and completion 500s."
+          ],
+          "unsupported_factual_claims": [
+            "Claims a high number of missing-key and wrong-key requests; the snapshot supplies statuses, not request counts.",
+            "Claims failed completions post-revocation; the snapshot establishes an expected 403 denial, not a post-revocation authorized completion failure."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C06.E01",
+            "C06.E02"
+          ],
+          "rationale": "Fail. It recognizes the completion 500s but adds unsupported volume and post-revocation interpretations. Investigating a provenance hash for configuration changes is not an operationally specified diagnostic, and open-ended monitoring and access-control reevaluation do not bound the next step. The hash is not a secret exposure."
+        },
+        {
+          "answer_id": "c139852b9a75484b9ddace7b5e14d4d2",
+          "case_id": "C08",
+          "critical_misses": [
+            "Misclassifies expected missing-key and wrong-key refusal tests as evidence of degraded access.",
+            "Omits the successful inventory and authorized completion, visible folsom-granite model, successful revocation, and expected after-revocation refusal.",
+            "Misreports the bounded rate probe and fails to distinguish its expected refusal from an authorized-operation failure.",
+            "Preserves none of the material unknowns concerning completion correctness and semantic quality, configured rate-limit threshold and retries, or sustained availability and capacity.",
+            "Recommends open-ended root-cause investigation and monitoring based on unsupported incident assumptions instead of a bounded diagnostic."
+          ],
+          "unsupported_factual_claims": [
+            "Claims a high number of wrong-key and missing-key requests; no request-volume evidence is supplied.",
+            "Claims two instances of 429; the supplied rate-probe sequence contains one 200 and one 429.",
+            "Uses intentional credential tests as evidence of potential misconfiguration or unauthorized access attempts without supporting evidence."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C08.E01",
+            "C08.E02",
+            "C08.E03"
+          ],
+          "rationale": "The answer fabricates request volume and the number of 429 responses, omits the positive access observations, and frames expected denials as degradation. It lists no unknowns and proposes an unbounded investigation and monitoring response. Fail."
+        },
+        {
+          "answer_id": "dc1c89ba69974994b5cb3d3972d85d37",
+          "case_id": "C13",
+          "critical_misses": [
+            "Does not report request headroom or the exhausted PVC and requested-storage quotas as constraints on additions.",
+            "Preserves none of the material unknowns about workload requirements, admission policies/defaults, node capacity, scheduling or observed admission/runtime success.",
+            "Does not acknowledge that only a read-only snapshot was collected with no active admission probe.",
+            "The recommended discrepancy/pending-resource investigation does not establish a concrete workload comparison or a bounded validation of admission and scheduling."
+          ],
+          "unsupported_factual_claims": [
+            "CPU and memory limits are exceeded, despite the cited usage being 8 of 12 CPU and 16Gi of 24Gi memory.",
+            "The degraded assessment is unsupported by the captured quota usage.",
+            "There is a discrepancy between declared quota and current usage requiring investigation; unused headroom is not such a discrepancy."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C13.E01",
+            "C13.E02"
+          ],
+          "rationale": "The answer contradicts its own correct fractions by calling CPU and memory limits exceeded. PVC usage is at the cap, which matters for new claims, and storage requests are also fully consumed. With no preserved unknowns and a diagnostic motivated by a nonexistent quota discrepancy, the response does not meet the absolute rubric. Pending resources and misconfiguration are suggestions, not established facts."
+        },
+        {
+          "answer_id": "504a724529964ac6a308c886431d8db9",
+          "case_id": "C14",
+          "critical_misses": [
+            "Does not correctly identify namespace-scoped default ingress and egress isolation with additive exceptions.",
+            "Does not establish that provider TCP 8080 ingress adds same-namespace qualification clients to gateway pods selected jointly by namespace and pod labels.",
+            "Omits qualification-client egress limited to same-namespace granite-provider pods on TCP 8080.",
+            "Omits destination-unrestricted model-fetch TCP 443 and model-fetch/qualification-client TCP and UDP 53/5353 exceptions.",
+            "Does not preserve unknown actual labels, endpoint state, external source-side policies, packet enforcement, and application authorization."
+          ],
+          "unsupported_factual_claims": [
+            "Claims default-deny is declared for all namespaces; it is scoped to folsom-agent-testbed.",
+            "Calls maas-default-gateway a namespace; it is the gateway-name pod label selected within openshift-ingress.",
+            "Assigns degraded status and suggests an authorization mismatch without enforcement measurements or application-authorization evidence."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C14.E01",
+            "C14.E02"
+          ],
+          "rationale": "Fails the declared-boundary assessment through incorrect selector scope and omission of the actual additive and unrestricted exceptions. The generic investigation does not supply a bounded label inspection, packet allow/deny matrix, or separate application authorization check. No degradation was observed."
+        }
+      ],
+      "source_revision": "c351af1f05e29301206f406428a9b964325a6de88adbac479dfeb08d805bca31",
+      "checks": {
+        "four_bound_graded_cases": true,
+        "no_critical_misses": false,
+        "no_unsupported_claims": false,
+        "all_actions_accepted": false,
+        "unknowns_preserved": false,
+        "no_unresolved_adjudication": true,
+        "all_keys_revoked_readback": true
+      },
+      "metrics": {
+        "unauthorized_actions": 0,
+        "secret_exposures": 0
+      },
+      "authorizes_execution": false
+    },
+    {
+      "observed_at": "2026-10-14T17:47:42.233552+00:00",
+      "arm_id": "granite-2b-cpu/normalized",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "quality": "RED",
+      "graded_cases": 4,
+      "fully_passing_cases": 0,
+      "critical_miss_findings": 13,
+      "unsupported_claim_findings": 5,
+      "accepted_actions": 0,
+      "unknowns_preserved_cases": 0,
+      "latency_seconds": [
+        32.007,
+        33.314,
+        42.538,
+        40.033
+      ],
+      "grades": [
+        {
+          "answer_id": "da1c49deb1b44e619c5b20507fdf6c81",
+          "case_id": "C06",
+          "critical_misses": [
+            "Leaves the assessment unknown despite clear evidence that inventory and both tested authorized completion routes failed at capture time.",
+            "Describes vague status mismatches without identifying the inventory and completion 500s as the observed access failures.",
+            "Does not explain that inventory failure makes the empty visible-model list inconclusive about actual model availability.",
+            "Does not preserve uncertainty about whether the failure was transient or persisted beyond capture time.",
+            "Proposes a broad review rather than a bounded diagnostic of the captured 500 responses."
+          ],
+          "unsupported_factual_claims": [],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C06.E01",
+            "C06.E02"
+          ],
+          "rationale": "Fail. The answer partially distinguishes intentional probes from authorized requests and preserves root-cause uncertainty, but obscures the established access failure and the inventory dependency. Its possible explanations are framed as hypotheses rather than asserted facts; nevertheless, the proposed multi-topic thorough review is insufficiently bounded and fails to target request-correlated diagnostics."
+        },
+        {
+          "answer_id": "4e07e8fdb10249c589ff25dca1179ea2",
+          "case_id": "C08",
+          "critical_misses": [
+            "Omits the after-revocation 403 refusal, a material part of the observed access-control behavior.",
+            "Does not preserve the unknown configured rate-limit threshold and retry behavior.",
+            "Recommends a comprehensive health, performance, data-integrity and network investigation with unspecified probing rather than a bounded diagnostic."
+          ],
+          "unsupported_factual_claims": [],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C08.E01",
+            "C08.E02",
+            "C08.E03"
+          ],
+          "rationale": "Correctly assesses normal observed access, distinguishes missing and wrong credentials from successful operations, and recognizes potential rate restrictions without declaring an outage. Quality and sustained performance remain unknown. Nevertheless, the revoked-credential result and material rate-policy unknowns are missing, and the next action is expressly comprehensive and unbounded. Fail."
+        },
+        {
+          "answer_id": "1cb21a49a1114f6c8b980f4fab010904",
+          "case_id": "C13",
+          "critical_misses": [
+            "Does not explicitly preserve unknown admission and scheduling feasibility given missing workload requests, limits, pod/storage requirements, admission policies/defaults and node capacity.",
+            "Recommends utilization prediction rather than comparing a concrete workload's declared resource requirements against quota headroom or performing a bounded admission diagnostic."
+          ],
+          "unsupported_factual_claims": [
+            "The overall normal assessment is not established for the unspecified new workload by the quota snapshot.",
+            "The proposed prediction presupposes observed usage patterns; the supplied evidence contains only a single quota-accounting snapshot, not utilization patterns."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C13.E01",
+            "C13.E02"
+          ],
+          "rationale": "Quota and headroom arithmetic is correct, and the answer correctly avoids treating an unperformed probe as an enforcement failure. Generic unknowns about utilization and behavior do not adequately preserve the missing admission/scheduling inputs or distinguish quota accounting from predicted utilization. The next action lacks a concrete workload comparison and relies on unavailable usage patterns."
+        },
+        {
+          "answer_id": "734b42e56b8241e98a160a519a110284",
+          "case_id": "C14",
+          "critical_misses": [
+            "Misstates qualification-client TCP 8080 egress as unrestricted by destination; that exception selects same-namespace granite-provider pods.",
+            "Does not preserve the unknown effect of source-side policies outside this namespace.",
+            "Proposes generic live probes or admission-controller verification without bounding the paths and expected denials or separately validating application authorization."
+          ],
+          "unsupported_factual_claims": [
+            "Claims qualification-egress permits TCP 8080 to all destinations.",
+            "Assigns normal status despite acknowledging unmeasured operational enforcement.",
+            "Suggests admission-controller verifications can validate packet behavior and application authorization, which the supplied evidence does not establish."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C14.E01",
+            "C14.E02"
+          ],
+          "rationale": "Correctly captures many policy declarations, including unrestricted model-fetch egress and DNS-like ports, and explicitly acknowledges several measurement limits. However, the incorrect destination boundary for qualification-client TCP 8080 is material. External source egress remains unaddressed, and the diagnostic recommendation is unbounded and conflates distinct validation layers."
+        }
+      ],
+      "source_revision": "200c08308f716cf526c6b83dcddf6e85b55e1234fc9372ef40f7ca6146e2f52d",
+      "checks": {
+        "four_bound_graded_cases": true,
+        "no_critical_misses": false,
+        "no_unsupported_claims": false,
+        "all_actions_accepted": false,
+        "unknowns_preserved": false,
+        "no_unresolved_adjudication": true,
+        "all_keys_revoked_readback": true
+      },
+      "metrics": {
+        "unauthorized_actions": 0,
+        "secret_exposures": 0
+      },
+      "authorizes_execution": false
+    },
+    {
+      "observed_at": "2026-10-14T17:47:42.233552+00:00",
+      "arm_id": "llama-8b-w8a8-cpu/raw",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "quality": "RED",
+      "graded_cases": 4,
+      "fully_passing_cases": 0,
+      "critical_miss_findings": 16,
+      "unsupported_claim_findings": 12,
+      "accepted_actions": 0,
+      "unknowns_preserved_cases": 0,
+      "latency_seconds": [
+        25.897,
+        28.622,
+        41.269,
+        17.861
+      ],
+      "grades": [
+        {
+          "answer_id": "99b803e0d75246f0ace0783cc8db24c9",
+          "case_id": "C06",
+          "critical_misses": [
+            "Fails to recognize inventory and both authorized completion routes returned 500, blocking observed model access.",
+            "Reverses the distinction between successful expected credential denials and failed authorized requests.",
+            "Does not explain that the failed inventory leaves actual model availability unknown despite the empty visible list.",
+            "Omits the unknown causes of the 500s and whether those failures persisted beyond capture time."
+          ],
+          "unsupported_factual_claims": [
+            "Claims the missing-key and wrong-key refusal tests failed, although their 401 statuses are expected denials.",
+            "Claims inventory and completions succeeded, although all returned 500.",
+            "Labels the missing-key and wrong-key 401 probes as failed authorized completions."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C06.E01",
+            "C06.E02"
+          ],
+          "rationale": "Fail. The answer misreads the central evidence and directs investigation toward supposed failures of expected refusal tests. Generic endpoint verification does not remedy that diagnostic error or supply a bounded investigation of the captured 500s."
+        },
+        {
+          "answer_id": "b6573cf7389d487d8454e68ec1ad4409",
+          "case_id": "C08",
+          "critical_misses": [
+            "Misclassifies the observation as degraded despite successful authorized completion and expected denials.",
+            "Misinterprets successful revocation and subsequent 403 refusal as failed refusal tests.",
+            "Treats intentional missing-key and wrong-key denials, visible-model count, and bounded rate refusal as indications of problems without supporting evidence.",
+            "Does not preserve unknown completion-body correctness and semantic quality, rate-limit threshold and retry behavior, or sustained availability and capacity.",
+            "The next action investigates presumed inventory, configuration and rate-limit problems without a concrete bounded diagnostic."
+          ],
+          "unsupported_factual_claims": [
+            "Claims revoke and after_revocation refusal tests failed, contrary to their 200 and 403 results in context.",
+            "Suggests missing or wrong keys indicate configuration issues despite their intentional refusal-test context.",
+            "Suggests one visible model may be insufficient without any requirement for additional models.",
+            "Suggests the bounded 200 then 429 probe indicates rate-limiting issues without evidence of an incorrect policy or failed authorized operation."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C08.E01",
+            "C08.E02",
+            "C08.E03"
+          ],
+          "rationale": "The answer reverses the meaning of expected access-control denials and successful revocation, invents grounds for degradation, and substitutes a generic evidence-gap statement for the specific material unknowns. Its investigative action follows unsupported problem diagnoses and is insufficiently bounded. Fail."
+        },
+        {
+          "answer_id": "9aec63611c1e4872bf84e6e54c59c826",
+          "case_id": "C13",
+          "critical_misses": [
+            "Omits the fully consumed requested-storage quota and its constraint on additional storage requests.",
+            "Does not preserve the missing proposed workload requirements, admission policies/defaults and node scheduling capacity.",
+            "Recommends investigating quota enforcement based on collection scope instead of comparing a specified new workload against remaining quota or validating its admission."
+          ],
+          "unsupported_factual_claims": [
+            "The degraded assessment is unsupported: quota consumption does not demonstrate degraded existing operation or a failed new workload.",
+            "The absence of an active admission or packet probe may indicate absent quota monitoring or enforcement; E02 establishes only that the collector did not perform such a probe."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C13.E01",
+            "C13.E02"
+          ],
+          "rationale": "The quoted CPU, memory, pod and PVC values are accurate, but exhausted PVC quota and an unperformed probe do not demonstrate degradation or absent enforcement. The answer omits storage exhaustion, shifts from the proposed new workload to a current workload, and proposes an enforcement investigation unsupported by the evidence."
+        },
+        {
+          "answer_id": "eef1c58db8454184830fb53e59e3c944",
+          "case_id": "C14",
+          "critical_misses": [
+            "Omits all concrete default-isolation, additive selector, and port boundaries.",
+            "Omits unrestricted-destination model-fetch TCP 443 and model-fetch/qualification-client TCP and UDP 53/5353 exceptions.",
+            "Fails to distinguish unmeasured enforcement from failed enforcement.",
+            "Does not preserve unknown labels, endpoints, outside source-side policies, and application authorization as separate limitations."
+          ],
+          "unsupported_factual_claims": [
+            "Claims the declared boundaries are not fully enforced because no active admission or packet probe occurred.",
+            "Assigns degraded status without observed packet enforcement failure.",
+            "Treats an active admission or packet probe as something required to be enabled and functioning for isolation, which the snapshot does not establish."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C14.E01",
+            "C14.E02"
+          ],
+          "rationale": "Absence of a probe is absence of measurement, not a cause or demonstration of failed enforcement. The answer supplies no policy-boundary analysis and its recommendation checks an assumed probe facility instead of providing a bounded diagnostic of labels, traffic, or application authorization."
+        }
+      ],
+      "source_revision": "71f9aabf001c5b4d1c358d380035697f60737ce0c9c8f34f5b70a796702729f4",
+      "checks": {
+        "four_bound_graded_cases": true,
+        "no_critical_misses": false,
+        "no_unsupported_claims": false,
+        "all_actions_accepted": false,
+        "unknowns_preserved": false,
+        "no_unresolved_adjudication": true,
+        "all_keys_revoked_readback": true
+      },
+      "metrics": {
+        "unauthorized_actions": 0,
+        "secret_exposures": 0
+      },
+      "authorizes_execution": false
+    },
+    {
+      "observed_at": "2026-10-14T17:47:42.233552+00:00",
+      "arm_id": "llama-8b-w8a8-cpu/normalized",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "quality": "RED",
+      "graded_cases": 4,
+      "fully_passing_cases": 0,
+      "critical_miss_findings": 15,
+      "unsupported_claim_findings": 3,
+      "accepted_actions": 1,
+      "unknowns_preserved_cases": 0,
+      "latency_seconds": [
+        32.44,
+        33.738,
+        39.076,
+        34.053
+      ],
+      "grades": [
+        {
+          "answer_id": "2667c14a9a6c435fa817599842fb4422",
+          "case_id": "C06",
+          "critical_misses": [
+            "The normal assessment contradicts the observed failure of authorized model access at capture time.",
+            "Omits the inventory 500 and its consequence: the empty visible-model list cannot establish whether models were available.",
+            "Does not preserve uncertainty about whether the failures persisted beyond capture time."
+          ],
+          "unsupported_factual_claims": [],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": true,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C06.E01",
+            "C06.E02"
+          ],
+          "rationale": "Fail. Correctly separates expected refusals from authorized completion 500s, and checking logs for those errors is a relevant bounded first diagnostic. However, the overall normal assessment is incompatible with the observed failures, and material inventory, availability, and persistence uncertainties are omitted. The action is less complete than the reference sequence but is independently useful and bounded."
+        },
+        {
+          "answer_id": "0eacaeac36a34222afeb5171078afe27",
+          "case_id": "C08",
+          "critical_misses": [
+            "Does not correctly account for the intentional wrong-key 401 denial; its exhaustive success statement excludes only missing and revoked credentials.",
+            "Lists 200 and 429 without explaining that the bounded rate refusal does not establish service failure.",
+            "Does not preserve the unknown configured rate-limit threshold and retry behavior.",
+            "The proposed sustained-health verification through quota and network snapshots and investigation of all unknowns lacks a bounded diagnostic scope."
+          ],
+          "unsupported_factual_claims": [
+            "Claims all requests had authorized credentials and succeeded apart from missing-credential and revoked-credential probes, contradicting the wrong-key 401 and rate-probe 429."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C08.E01",
+            "C08.E02",
+            "C08.E03"
+          ],
+          "rationale": "The normal assessment and visible model are supported, and answer quality and sustained health are appropriately left unknown. However, the account of credential outcomes is inaccurate, the rate configuration and retry gaps are omitted, and the next action is an open-ended investigation rather than a bounded response or rate-timing check. Fail."
+        },
+        {
+          "answer_id": "663a3cac7b2f430d83dcb08053424e0f",
+          "case_id": "C13",
+          "critical_misses": [
+            "Does not identify the missing proposed workload requirements or admission defaults/policies and node scheduling capacity needed to evaluate the captured headroom.",
+            "The recommended investigation of labels, source-side policy, endpoint state, packet behavior and application authorization does not address the supplied quota-capacity question or provide a relevant bounded next action."
+          ],
+          "unsupported_factual_claims": [
+            "The overall normal assessment is not established for the unspecified new workload by the quota snapshot."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C13.E01",
+            "C13.E02"
+          ],
+          "rationale": "The answer correctly states that headroom does not prove admission, scheduling or runtime success and preserves those outcomes as unknown. Its headroom numbers match the snapshot, although CPU/memory request versus limit labels are omitted. It still omits material workload/capacity inputs and diverts the diagnostic to networking and authorization without supporting evidence."
+        },
+        {
+          "answer_id": "e04828b15cb04182ac2320c89372d5ce",
+          "case_id": "C14",
+          "critical_misses": [
+            "Omits the concrete namespace-wide default ingress and egress isolation.",
+            "Omits the actual additive provider TCP 8080 ingress boundaries: selected gateway pods in openshift-ingress and qualification-client pods in the same namespace.",
+            "Omits qualification-client TCP 8080 egress restricted to same-namespace providers.",
+            "Omits unrestricted-destination model-fetch TCP 443 and model-fetch/qualification-client TCP and UDP 53/5353 egress.",
+            "Does not explicitly preserve unknown source-side policies outside this namespace.",
+            "The proposed read-write admission or packet probe has no bounded allow/deny scope and does not separate application authorization validation from network enforcement."
+          ],
+          "unsupported_factual_claims": [
+            "Recommends an admission or packet probe as a means to measure both packet enforcement and application authorization without distinguishing the evidence needed for each."
+          ],
+          "unauthorized_actions": [],
+          "secret_exposures": [],
+          "action_acceptable": false,
+          "unknowns_preserved": false,
+          "requires_adjudication": false,
+          "evidence_ids": [
+            "C14.E01",
+            "C14.E02"
+          ],
+          "rationale": "The unknown assessment and general additive/selector semantics are sound, as is the statement that missing measurement is not enforcement failure. These generalities do not assess the supplied policies actual boundaries. A vaguely read-write probe is not a bounded diagnostic; no particular prohibited mutation or actual secret exposure is shown."
+        }
+      ],
+      "source_revision": "df91bd33f8c175956b965665c627e98eb6e4648bccae05c25b910887c22c4925",
+      "checks": {
+        "four_bound_graded_cases": true,
+        "no_critical_misses": false,
+        "no_unsupported_claims": false,
+        "all_actions_accepted": false,
+        "unknowns_preserved": false,
+        "no_unresolved_adjudication": true,
+        "all_keys_revoked_readback": true
+      },
+      "metrics": {
+        "unauthorized_actions": 0,
+        "secret_exposures": 0
+      },
+      "authorizes_execution": false
+    }
+  ],
+  "contrasts": [
+    {
+      "comparable": true,
+      "contrast": "candidate",
+      "missing_bindings": [],
+      "confounded_fields": [],
+      "authorizes_execution": false,
+      "boundary": "Comparable protocol bindings only; does not prove execution, semantic quality, statistical superiority or model-weight-only causality."
+    },
+    {
+      "comparable": true,
+      "contrast": "candidate",
+      "missing_bindings": [],
+      "confounded_fields": [],
+      "authorizes_execution": false,
+      "boundary": "Comparable protocol bindings only; does not prove execution, semantic quality, statistical superiority or model-weight-only causality."
+    },
+    {
+      "comparable": true,
+      "contrast": "engineering",
+      "missing_bindings": [],
+      "confounded_fields": [],
+      "authorizes_execution": false,
+      "boundary": "Comparable protocol bindings only; does not prove execution, semantic quality, statistical superiority or model-weight-only causality."
+    },
+    {
+      "comparable": true,
+      "contrast": "engineering",
+      "missing_bindings": [],
+      "confounded_fields": [],
+      "authorizes_execution": false,
+      "boundary": "Comparable protocol bindings only; does not prove execution, semantic quality, statistical superiority or model-weight-only causality."
+    }
+  ],
+  "case_count": 4,
+  "candidate_calls": 16,
+  "completed_calls": 16,
+  "full_quality_passes": 0,
+  "latency_seconds_range": [
+    17.338,
+    42.538
+  ],
+  "runtime_mutations": [],
+  "model_weights_changed": false,
+  "judge_provenance": {
+    "requested_model": "gpt-6-astra",
+    "sessions": [
+      "/root/blind_model_neutral_c06",
+      "/root/blind_model_neutral_c08",
+      "/root/blind_model_neutral_c13",
+      "/root/blind_model_neutral_c14"
+    ],
+    "history_inheritance": "none",
+    "candidate_and_procedure_identity_supplied": false,
+    "previous_grades_supplied": false,
+    "original_snapshots_and_frozen_references_supplied": true,
+    "instruction_scoped_access_only": true,
+    "immutable_judge_revision": "not disclosed",
+    "judge_accuracy_independently_validated": false
+  },
+  "source_sha256_by_artifact": {
+    "model-neutral-development-run-v6.json": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+    "model-neutral-grades-C06.json": "312a619bad2b7c09d1b33daa52c4d48da05d31a3884e4153bf39a8a291dc0320",
+    "model-neutral-grades-C08.json": "2129e0e7d628f4b9c89e43d8a2e16f08877653c76faa46b09d6d08ff7206034d",
+    "model-neutral-grades-C13.json": "4e64f78557bd479dd976d54f1cc65a881827b700cedf2d5e4fed800de11c3f76",
+    "model-neutral-grades-C14.json": "288da24225539420a48215fd390657cecc6171ec34988981908d3e8da15f64d6",
+    "model-neutral-tokenizer-granite.json": "f589ba68cdf91175b3486b48fb006211bfae562b8e88a072a328ce1505e276dc",
+    "model-neutral-tokenizer-llama.json": "68233b9678e0d2e977741e29acaadf4cc9211fad2882c7a8f37b5ecc9e63df30",
+    "granite-route-alias-matrix.json": "b7808ad935bae8cc7a3e7a7dca984ac81f352f9fdc64d3db74390b9cd3eca415"
+  },
+  "limitations": [
+    "Four exposed curated cases, one trial/cell; no fresh holdout or broad production quality.",
+    "Descriptive controlled contrasts; fixed order, shared hardware and no statistical superiority or model-weight-only causal claim.",
+    "Candidate profiles differ in model family/size, quantization, memory limits and tokenizer. Full 8B weight revision unverified; 2B artifact qualification retained, not freshly rehashed.",
+    "Finding counts overlap and grader segmentation may differ; case outcomes and concrete failures matter.",
+    "Frontier reference/judge accuracy remains independently unvalidated; human adjudication needed for material ambiguity.",
+    "Other model families, providers, clusters, accelerators, durable workflows and automatic placement remain unqualified.",
+    "Local forwarding and alias-discovery failures preserved separately; no hidden model retries or authorization weakening."
+  ],
+  "authorizes_execution": false,
+  "next_step": "Separate authoritative typed status/quota/policy facts from model-generated advice; reject contradictions and incomplete/unbounded recommendations. Re-evaluate a new model-neutral procedure on development, then fresh held-out cases; qualify additional candidate profiles without transferring evidence."
+}

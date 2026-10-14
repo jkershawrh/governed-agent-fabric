@@ -1,0 +1,13 @@
+...........F.....
+======================================================================
+FAIL: test_prepared_status_metadata_also_labels_its_interpretation_basis (tests.test_typed_triage.TypedTriageTests.test_prepared_status_metadata_also_labels_its_interpretation_basis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_typed_triage.py", line 116, in test_prepared_status_metadata_also_labels_its_interpretation_basis
+    self.assertNotIn('collector_contract_role',str(d['prepared_facts']))
+AssertionError: 'collector_contract_role' unexpectedly found in "{'schema_version': 'folsom.evidence-preparation/v1-development', 'case_id': 'synthetic', 'site': 'lab', 'evidence_time': '2026-10-14T00:00:00Z', 'task': 'Read-only operational triage', 'source_sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'canonical_input_sha256': '262492732913e2414698acf77ede279553b5ad8d034f7060e787fe90ca5bde3a', 'facts': [{'evidence_id': 'E1', 'fact_type': 'request_statuses', 'value': [{'request': 'completion:/a', 'observed_http_status': 500, 'collector_contract_role': 'authorized completion', 'expected_http_statuses': [200], 'expectation_result': 'mismatched'}], 'semantics': 'Expectations come from the trusted collection contract, not the HTTP status alone. A match says nothing about answer quality or sustained health.'}], 'boundary': 'Development fact preparation only. No gold labels, model verdict, live probe, authority or deployment decision.'}"
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.002s
+
+FAILED (failures=1)

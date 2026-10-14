@@ -1,0 +1,155 @@
+{
+  "overall": "AMBER",
+  "rows": [
+    {
+      "gate_id": "rubric-tests",
+      "scope": "local-harness",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "authority-fixture",
+      "scope": "local-fixture",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "canonical-qualification",
+      "scope": "local-canonical-modules",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "cascade-component",
+      "scope": "local-canonical-component",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "canonical-services",
+      "scope": "same-host-connected",
+      "color": "AMBER",
+      "reason": "missing, unrun, unavailable, or unknown observation"
+    },
+    {
+      "gate_id": "cascade-evaluation",
+      "scope": "frozen-corpus",
+      "color": "AMBER",
+      "reason": "missing, unrun, unavailable, or unknown observation"
+    },
+    {
+      "gate_id": "oberon-access",
+      "scope": "live-oberon",
+      "color": "AMBER",
+      "reason": "observation is stale or future-dated"
+    },
+    {
+      "gate_id": "flightpath-access",
+      "scope": "live-flightpath",
+      "color": "AMBER",
+      "reason": "observation is stale or future-dated"
+    },
+    {
+      "gate_id": "oberon-scaffold",
+      "scope": "live-oberon-scaffold",
+      "color": "AMBER",
+      "reason": "observation is stale or future-dated"
+    },
+    {
+      "gate_id": "flightpath-scaffold",
+      "scope": "live-flightpath-scaffold",
+      "color": "AMBER",
+      "reason": "observation is stale or future-dated"
+    },
+    {
+      "gate_id": "product-model-access",
+      "scope": "live-two-cluster",
+      "color": "AMBER",
+      "reason": "missing, unrun, unavailable, or unknown observation"
+    },
+    {
+      "gate_id": "grid-failover",
+      "scope": "live-two-cluster",
+      "color": "AMBER",
+      "reason": "missing, unrun, unavailable, or unknown observation"
+    },
+    {
+      "gate_id": "space-isolation",
+      "scope": "live-two-cluster",
+      "color": "AMBER",
+      "reason": "missing, unrun, unavailable, or unknown observation"
+    },
+    {
+      "gate_id": "authority-recovery",
+      "scope": "same-host-connected",
+      "color": "AMBER",
+      "reason": "missing, unrun, unavailable, or unknown observation"
+    },
+    {
+      "gate_id": "edd-value",
+      "scope": "held-out-evaluation",
+      "color": "AMBER",
+      "reason": "missing, unrun, unavailable, or unknown observation"
+    },
+    {
+      "gate_id": "gaudi-extension",
+      "scope": "live-rhgaudi3r2",
+      "color": "AMBER",
+      "reason": "missing, unrun, unavailable, or unknown observation"
+    },
+    {
+      "gate_id": "oberon-private-provider",
+      "scope": "private-provider-baseline",
+      "color": "AMBER",
+      "reason": "observation is stale or future-dated"
+    },
+    {
+      "gate_id": "flightpath-private-provider",
+      "scope": "private-provider-baseline",
+      "color": "AMBER",
+      "reason": "observation is stale or future-dated"
+    },
+    {
+      "gate_id": "private-provider-pair",
+      "scope": "private-two-cluster-baseline",
+      "color": "AMBER",
+      "reason": "observation is stale or future-dated"
+    },
+    {
+      "gate_id": "oberon-maas-component",
+      "scope": "live-oberon-maas-component",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "flightpath-maas-component",
+      "scope": "live-flightpath-maas-component",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "flightpath-maas-access",
+      "scope": "private-maas-access",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "oberon-maas-access",
+      "scope": "private-maas-access",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "oberon-workload-smoke",
+      "scope": "mechanical-workload-smoke",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "flightpath-workload-smoke",
+      "scope": "mechanical-workload-smoke",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    }
+  ]
+}

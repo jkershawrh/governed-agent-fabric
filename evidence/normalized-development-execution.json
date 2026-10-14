@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-10-14T16:50:41.587509+00:00",
+  "scope": "four-exposed-normalized-8b-requests",
+  "checks": {
+    "four_requests_completed": true,
+    "schema_and_citations_valid": true,
+    "tokenizer_counts_matched": true,
+    "all_within_120s": true,
+    "all_keys_revoked_readback": true,
+    "no_automatic_retries": true
+  },
+  "source_revision": "ed0a9e2665c4918d9066bfcffd77dd58d18aee8ae20fcea4f813dedecdd87d01",
+  "metrics": {
+    "candidate_calls": 4
+  },
+  "boundary": "Scoped post-preflight execution only; earlier failed access preflights retained; not multi-step/load reliability or semantic quality."
+}

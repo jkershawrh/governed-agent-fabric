@@ -1,0 +1,63 @@
+{
+  "observed_at": "2026-10-14T02:44:05.987197+00:00",
+  "scope": "limitador-schema-compatibility",
+  "sites": {
+    "oberon": {
+      "versions": {
+        "v1alpha1": {
+          "metricLabelsDefault": null,
+          "spec_property_names": [
+            "affinity",
+            "image",
+            "imagePullSecrets",
+            "limits",
+            "listener",
+            "pdb",
+            "rateLimitHeaders",
+            "replicas",
+            "resourceRequirements",
+            "storage",
+            "telemetry",
+            "tracing",
+            "verbosity",
+            "version"
+          ]
+        }
+      },
+      "labels": {
+        "operators.coreos.com/limitador-operator.kuadrant-system": "",
+        "operators.coreos.com/limitador-operator.openshift-operators": ""
+      }
+    },
+    "flightpath": {
+      "versions": {
+        "v1alpha1": {
+          "metricLabelsDefault": {
+            "description": "MetricLabelsDefault is an optional string that specifies the default metric-labels\nselector used by Limitador when automatically discovering custom metrics.\nWhen set the operator passes this value to the Limitador process as the\n`--metric-labels-default` command-line flag.",
+            "type": "string"
+          },
+          "spec_property_names": [
+            "affinity",
+            "image",
+            "imagePullSecrets",
+            "limits",
+            "listener",
+            "metricLabelsDefault",
+            "pdb",
+            "rateLimitHeaders",
+            "replicas",
+            "resourceRequirements",
+            "storage",
+            "telemetry",
+            "tracing",
+            "verbosity",
+            "version"
+          ]
+        }
+      },
+      "labels": {
+        "operators.coreos.com/limitador-operator.openshift-operators": ""
+      }
+    }
+  }
+}

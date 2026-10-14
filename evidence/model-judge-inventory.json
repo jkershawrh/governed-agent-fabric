@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-10-14T11:36:18.758258+00:00",
+  "scope": "read-only stronger-judge inventory",
+  "sites": {
+    "oberon": {
+      "inference_service": "rhoai-learning/llama31-8b-w8a8",
+      "ready": true,
+      "service": "llama31-8b-w8a8-predictor",
+      "service_type": "ClusterIP",
+      "port": 80,
+      "protocol": "HTTP",
+      "dedicated_model_route_observed": false,
+      "runtime_image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:dd104214095322ca92fb71149ae2bea8cfff54d6d261079740f673a840ed0795",
+      "judge_quality_qualified": false,
+      "authorization_qualified": false,
+      "immutable_model_revision_observed": false
+    },
+    "flightpath": {
+      "inferenceservices_inventory": [],
+      "scope_limit": "does not enumerate every possible inference deployment"
+    }
+  },
+  "cluster_mutations": [],
+  "model_calls": 0,
+  "conclusion": "No existing approved secured stronger-judge endpoint has been established. The Oberon 8B service is an inventory candidate requiring owner/access, exact model revision and judge calibration qualification."
+}

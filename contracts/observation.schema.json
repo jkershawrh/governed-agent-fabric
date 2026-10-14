@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:folsom:observation:v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["gate_id","scope","status"],
+  "properties":{
+    "gate_id":{"type":"string","minLength":1},
+    "scope":{"type":"string","minLength":1},
+    "status":{"enum":["observed","not_run","unknown","unavailable"]},
+    "observed_at":{"type":"string","format":"date-time"},
+    "source_revision":{"type":"string","pattern":"^([a-f0-9]{40}|[a-f0-9]{64})$"},
+    "artifact":{"type":"string","minLength":1},
+    "artifact_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "checks":{"type":"object","additionalProperties":{"type":"boolean"}},
+    "metrics":{"type":"object","additionalProperties":{"type":"number","minimum":0}},
+    "note":{"type":"string"}
+  },
+  "allOf":[{"if":{"properties":{"status":{"const":"observed"}}},"then":{"required":["observed_at","source_revision","artifact","artifact_sha256","checks","metrics"]}}]
+}

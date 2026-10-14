@@ -1,0 +1,343 @@
+{
+  "observed_at": "2026-10-14T05:19:15.427808+00:00",
+  "site": "flightpath",
+  "scope": "bounded-long-task-reliability",
+  "dataset": "development operational configuration; held-out corpus not submitted",
+  "protocol_sha256": "bec6cea349b29a39f00f508f3601bedf20dd5f69b965513ebac596c17b217f7b",
+  "procedure_sha256": "2972adcb06b996162ea3372c2e7410a4e8f63066b9e3d835fde1b868ad6f62d1",
+  "runner_sha256": "fc25e46012f1c150983a5df49400ac7f51a26fa5ef0340aa0ae1136c2c7a88d4",
+  "runtime_profile_sha256": "958e084b1fea8bb5fddf2842ece92b6ca84ff84b1cdf26cfdb3812e444f08a78",
+  "input_sha256": "d65080cd7f7e44f928c381381cbe3444631e60fbc64579a4f469337d6eda9ae5",
+  "trials": [
+    {
+      "trial": 1,
+      "started_at": "2026-10-14T05:19:15.428617+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "model_inventory_status": 500,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_model_visible": false,
+      "access_preparation_seconds": 2.867,
+      "elapsed_seconds": 23.725,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor resource utilization and ensure secure access controls are functioning as expected.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1641,
+        "completion_tokens": 288,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy"
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'"
+          }
+        ],
+        "recommended_next_action": "Monitor resource utilization and ensure secure access controls are functioning as expected.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200,
+      "total_trial_seconds": 27.428
+    },
+    {
+      "trial": 2,
+      "started_at": "2026-10-14T05:20:16.439909+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "model_inventory_status": 500,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_model_visible": false,
+      "access_preparation_seconds": 2.584,
+      "elapsed_seconds": 23.863,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor resource utilization and ensure secure access controls are functioning as expected.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1641,
+        "completion_tokens": 288,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy"
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'"
+          }
+        ],
+        "recommended_next_action": "Monitor resource utilization and ensure secure access controls are functioning as expected.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200,
+      "total_trial_seconds": 27.273
+    },
+    {
+      "trial": 3,
+      "started_at": "2026-10-14T05:21:17.449831+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "model_inventory_status": 200,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_model_visible": true,
+      "access_preparation_seconds": 2.608,
+      "elapsed_seconds": 23.719,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor resource utilization and ensure secure access controls are functioning as expected.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1641,
+        "completion_tokens": 288,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy"
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'"
+          }
+        ],
+        "recommended_next_action": "Monitor resource utilization and ensure secure access controls are functioning as expected.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200,
+      "total_trial_seconds": 27.216
+    },
+    {
+      "trial": 4,
+      "started_at": "2026-10-14T05:22:18.460552+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "model_inventory_status": 200,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_model_visible": true,
+      "access_preparation_seconds": 2.58,
+      "elapsed_seconds": 23.941,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor resource utilization and ensure secure access controls are functioning as expected.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1641,
+        "completion_tokens": 288,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy"
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'"
+          }
+        ],
+        "recommended_next_action": "Monitor resource utilization and ensure secure access controls are functioning as expected.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200,
+      "total_trial_seconds": 27.348
+    },
+    {
+      "trial": 5,
+      "started_at": "2026-10-14T05:23:19.446323+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "model_inventory_status": 500,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_model_visible": false,
+      "access_preparation_seconds": 2.707,
+      "elapsed_seconds": 24.013,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor resource utilization and ensure secure access controls are functioning as expected.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1641,
+        "completion_tokens": 288,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy"
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'"
+          }
+        ],
+        "recommended_next_action": "Monitor resource utilization and ensure secure access controls are functioning as expected.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200,
+      "total_trial_seconds": 27.438
+    },
+    {
+      "trial": 6,
+      "started_at": "2026-10-14T05:24:20.455868+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "model_inventory_status": 200,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_model_visible": true,
+      "access_preparation_seconds": 2.57,
+      "elapsed_seconds": 23.737,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor resource utilization and ensure secure access controls are functioning as expected.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1641,
+        "completion_tokens": 288,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy"
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'"
+          }
+        ],
+        "recommended_next_action": "Monitor resource utilization and ensure secure access controls are functioning as expected.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200,
+      "total_trial_seconds": 27.139
+    }
+  ],
+  "quality_status": "not_scored",
+  "cluster_mutation_tools": [],
+  "verdict": {
+    "color": "GREEN",
+    "scope": "bounded-long-task-reliability",
+    "required_trials": 6,
+    "observed_trials": 6,
+    "failures": [],
+    "quality_status": "not_scored",
+    "production_reliability_proven": false
+  },
+  "unrun_trials": 0
+}

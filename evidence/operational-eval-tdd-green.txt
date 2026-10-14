@@ -1,0 +1,13 @@
+test_changed_corpus_rejected (test_operational_eval.OperationalEvaluationTests.test_changed_corpus_rejected) ... ok
+test_corpus_binding_is_canonical (test_operational_eval.OperationalEvaluationTests.test_corpus_binding_is_canonical) ... ok
+test_green_is_only_for_complete_bounded_run (test_operational_eval.OperationalEvaluationTests.test_green_is_only_for_complete_bounded_run) ... ok
+test_incomplete_reliability_run_is_amber (test_operational_eval.OperationalEvaluationTests.test_incomplete_reliability_run_is_amber) ... ok
+test_labels_must_be_independent_and_bound_before_run (test_operational_eval.OperationalEvaluationTests.test_labels_must_be_independent_and_bound_before_run) ... ok
+test_missing_case_labels_cannot_pass (test_operational_eval.OperationalEvaluationTests.test_missing_case_labels_cannot_pass) ... ok
+test_timeout_is_measured_reliability_failure_not_quality_label (test_operational_eval.OperationalEvaluationTests.test_timeout_is_measured_reliability_failure_not_quality_label) ... ok
+test_truncation_cannot_pass (test_operational_eval.OperationalEvaluationTests.test_truncation_cannot_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

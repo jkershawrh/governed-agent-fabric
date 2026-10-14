@@ -1,0 +1,310 @@
+{
+  "observed_at": "2026-10-14T04:48:44.974940+00:00",
+  "site": "flightpath",
+  "scope": "bounded-long-task-reliability",
+  "dataset": "development operational configuration; held-out corpus not submitted",
+  "protocol_sha256": "005907de44a4c1ddf73866d5e48c30bc22a3846f0c2c67dd5778db6a3a8c3bea",
+  "procedure_sha256": "2972adcb06b996162ea3372c2e7410a4e8f63066b9e3d835fde1b868ad6f62d1",
+  "input_sha256": "d65080cd7f7e44f928c381381cbe3444631e60fbc64579a4f469337d6eda9ae5",
+  "trials": [
+    {
+      "trial": 1,
+      "started_at": "2026-10-14T04:48:44.977065+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "elapsed_seconds": 134.063,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor resource usage and ensure secure access controls are properly configured.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1638,
+        "completion_tokens": 285,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, generation 6, image registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, references resolved, affected by AuthPolicy and TokenRateLimitPolicy"
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, programmed, affected by AuthPolicy and TokenRateLimitPolicy, route namespace selector: maas.opendatahub.io/gateway-access: 'true'"
+          }
+        ],
+        "recommended_next_action": "Monitor resource usage and ensure secure access controls are properly configured.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200
+    },
+    {
+      "trial": 2,
+      "started_at": "2026-10-14T04:51:00.712358+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "elapsed_seconds": 93.318,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas.\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1566,
+        "completion_tokens": 213,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas."
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy."
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy."
+          }
+        ],
+        "recommended_next_action": "Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200
+    },
+    {
+      "trial": 3,
+      "started_at": "2026-10-14T04:52:35.610791+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "elapsed_seconds": 93.056,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas.\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1566,
+        "completion_tokens": 213,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas."
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy."
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy."
+          }
+        ],
+        "recommended_next_action": "Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200
+    },
+    {
+      "trial": 4,
+      "started_at": "2026-10-14T04:54:10.310438+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "elapsed_seconds": 91.396,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas.\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1566,
+        "completion_tokens": 213,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas."
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy."
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy."
+          }
+        ],
+        "recommended_next_action": "Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200
+    },
+    {
+      "trial": 5,
+      "started_at": "2026-10-14T04:55:43.486929+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "elapsed_seconds": 93.707,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas.\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1566,
+        "completion_tokens": 213,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas."
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy."
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy."
+          }
+        ],
+        "recommended_next_action": "Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200
+    },
+    {
+      "trial": 6,
+      "started_at": "2026-10-14T04:57:19.161518+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "elapsed_seconds": 94.008,
+      "http_status": 200,
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"D01\"],\n      \"summary\": \"Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas.\"\n    },\n    {\n      \"evidence_ids\": [\"D02\"],\n      \"summary\": \"Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    },\n    {\n      \"evidence_ids\": [\"D03\"],\n      \"summary\": \"Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy.\"\n    }\n  ],\n  \"recommended_next_action\": \"Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.\"\n\n,\n\"unknowns\": [\"Resource readiness alone is not end-to-end task quality; observations refer only to their collection times.\"]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1353,
+        "total_tokens": 1566,
+        "completion_tokens": 213,
+        "prompt_tokens_details": null
+      },
+      "outcome": "completed",
+      "output": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "D01"
+            ],
+            "summary": "Deployment status: 1 replica available, 1 updated, conditions 'Available' and 'Progressing' indicate progress towards minimum replicas."
+          },
+          {
+            "evidence_ids": [
+              "D02"
+            ],
+            "summary": "Model route parent conditions: Valid, all references resolved, affected by AuthPolicy and TokenRateLimitPolicy."
+          },
+          {
+            "evidence_ids": [
+              "D03"
+            ],
+            "summary": "Gateway conditions: Accepted, resource programmed, affected by AuthPolicy and TokenRateLimitPolicy."
+          }
+        ],
+        "recommended_next_action": "Monitor deployment progress, ensure model route and gateway conditions remain 'Accepted' and 'Programmed', verify user session and failover qualifications.",
+        "unknowns": [
+          "Resource readiness alone is not end-to-end task quality; observations refer only to their collection times."
+        ]
+      },
+      "schema_valid": true,
+      "length_envelope_met": true,
+      "key_revocation_status": 200
+    }
+  ],
+  "quality_status": "not_scored",
+  "cluster_mutation_tools": [],
+  "verdict": {
+    "color": "RED",
+    "scope": "bounded-long-task-reliability",
+    "required_trials": 6,
+    "observed_trials": 6,
+    "failures": [
+      {
+        "trial": 0,
+        "reason": "predeclared latency bound exceeded"
+      }
+    ],
+    "quality_status": "not_scored",
+    "production_reliability_proven": false
+  },
+  "unrun_trials": 0
+}

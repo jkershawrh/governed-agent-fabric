@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-10-14T11:29:02.924512+00:00",
+  "original_review_packet_unchanged": true,
+  "calibration_case_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04"
+  ],
+  "new_case_ids": [
+    "C13",
+    "C14",
+    "C15",
+    "C16"
+  ],
+  "heldout_case_ids": [
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16"
+  ],
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "labels_received": 0,
+  "candidate_calls": 0,
+  "sampling": "curated lab configurations; not independent random sampling or broad production coverage",
+  "replacement_exposure": "new source snapshots were not provided to the candidate; do not use them for tuning",
+  "scope_limit": "deployed configuration observations; active admission and packet enforcement were not tested",
+  "quality_verdict": "AMBER"
+}

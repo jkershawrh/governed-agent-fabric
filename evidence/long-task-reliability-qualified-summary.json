@@ -1,0 +1,97 @@
+{
+  "observed_at": "2026-10-14T05:25:52.786591+00:00",
+  "scope": "configured-model bounded-long-task-reliability",
+  "verdict": "GREEN",
+  "required_trials": 12,
+  "executed_trials": 12,
+  "failures": 0,
+  "latency_acceptance_seconds": 120,
+  "length_bounds_unchanged": true,
+  "no_automatic_model_retries": true,
+  "all_trial_keys_revoked": true,
+  "sites": {
+    "oberon": {
+      "artifact": "oberon-long-task-reliability-v3.json",
+      "trials": 6,
+      "latency_seconds_min": 27.63,
+      "latency_seconds_max": 33.135,
+      "latency_seconds_mean": 29.507,
+      "all_finish_reason_stop": true,
+      "all_schema_valid": true,
+      "input_tokens": [
+        1452,
+        1452,
+        1452,
+        1452,
+        1452,
+        1452
+      ],
+      "output_tokens": [
+        301,
+        301,
+        301,
+        301,
+        301,
+        301
+      ],
+      "maximum_total_trial_seconds": 36.857,
+      "runtime_binding_artifact": "oberon-long-task-v3-runtime-binding.json"
+    },
+    "flightpath": {
+      "artifact": "flightpath-long-task-reliability-v5.json",
+      "trials": 6,
+      "latency_seconds_min": 23.719,
+      "latency_seconds_max": 24.013,
+      "latency_seconds_mean": 23.833,
+      "all_finish_reason_stop": true,
+      "all_schema_valid": true,
+      "input_tokens": [
+        1353,
+        1353,
+        1353,
+        1353,
+        1353,
+        1353
+      ],
+      "output_tokens": [
+        288,
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "maximum_total_trial_seconds": 27.438,
+      "runtime_binding_artifact": "flightpath-long-task-v3-runtime-binding.json"
+    }
+  },
+  "catalog_consistency": "RED; separate diagnostic gate, not treated as authorization or silently erased",
+  "independent_quality": "AMBER; labels and unexposed corpus replacements pending",
+  "production_reliability_proven": false,
+  "scope_limit": "Six repetitions of one fixed real-evidence development snapshot per site, single sequence on pinned lab hosts; no broader population/concurrency claim",
+  "repairs": [
+    "64 auto OpenMP worker bindings under eight-CPU limit replaced with eight observed physical cores",
+    "Schema-constrained response format with original validator",
+    "Documented RHCL2s auth RPC deadline, deny mode retained",
+    "Pinned approved model through original MaaS authorization; key owner/subscription checked, catalog fault separately retained"
+  ],
+  "historical_evidence": [
+    "long-task-reliability-summary.json",
+    "oberon-long-task-reliability-v2.json",
+    "flightpath-long-task-reliability-v3.json",
+    "flightpath-long-task-reliability-v4.json"
+  ],
+  "auth_denial_artifact": "flightpath-auth-deadline-denials.json",
+  "launchpad_regression": {
+    "oberon": {
+      "checks_unchanged": true,
+      "protected_configuration_unchanged": true,
+      "authenticated_user_login_qualified": false
+    },
+    "flightpath": {
+      "checks_unchanged": true,
+      "protected_configuration_unchanged": true,
+      "authenticated_user_login_qualified": false
+    }
+  }
+}

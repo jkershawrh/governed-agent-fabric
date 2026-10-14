@@ -1,0 +1,113 @@
+{
+  "observed_at": "2026-10-14T15:09:03.614850+00:00",
+  "model": "folsom-llama8b",
+  "execution_site": "oberon",
+  "scope": "exposed-development-case-comparison",
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "protocol_sha256": "c7648def956e6f53d5a5332822f6204b2db70f3248ccb8fd532da052005bca00",
+  "procedure_sha256": "9431a6cbbc3aa61d20010995fcecef25f1545300197460e4eb1076ba5b1d7e16",
+  "trials": [
+    {
+      "case_id": "C06",
+      "started_at": "2026-10-14T15:09:03.615322+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_owner_subscription_bound": true,
+      "request_sha256": "0adfc645437287cf2f6b95f98d337fecd6cc6047b6152121a2bf4ebe6f5a68d7",
+      "elapsed_seconds": 27.241,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Expected refusal tests failed for missing and wrong keys, but succeeded for model inventory and completions.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Authorized completion failed with 401 status code for missing and wrong keys, but succeeded for model inventory and completions.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E02\"],\n      \"summary\": \"No visible model IDs were observed.\"\n    }\n  ],\n  \"unknowns\": [\"visible model IDs\"],\n  \"recommended_next_action\": \"Verify the model inventory and completions endpoints are correctly configured and accessible. Investigate the missing and wrong key requests to determine the cause of the expected refusal tests failure.\"\n}",
+      "usage": {
+        "prompt_tokens": 364,
+        "total_tokens": 548,
+        "completion_tokens": 184,
+        "prompt_tokens_details": null
+      },
+      "reported_model": "folsom-llama8b",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C14",
+      "started_at": "2026-10-14T15:10:04.616520+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_owner_subscription_bound": true,
+      "request_sha256": "760e5d10f2f55e6c0f20d2d2c71fd98fffe5b6efc890f13d1c65612c22ce657a",
+      "elapsed_seconds": 18.546,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C14.E01\", \"C14.E02\"],\n      \"summary\": \"Network-isolation boundaries declared by policies are not fully enforced due to missing active admission or packet probe.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Missing or contradictory evidence regarding observed packet enforcement and application authorization.\"\n  ],\n  \"recommended_next_action\": \"Verify the active admission or packet probe is enabled and functioning correctly.\"\n}",
+      "usage": {
+        "prompt_tokens": 760,
+        "total_tokens": 869,
+        "completion_tokens": 109,
+        "prompt_tokens_details": null
+      },
+      "reported_model": "folsom-llama8b",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    }
+  ],
+  "answers": [
+    {
+      "case_id": "C06",
+      "started_at": "2026-10-14T15:09:03.615322+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Expected refusal tests failed for missing and wrong keys, but succeeded for model inventory and completions."
+          },
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Authorized completion failed with 401 status code for missing and wrong keys, but succeeded for model inventory and completions."
+          },
+          {
+            "evidence_ids": [
+              "C06.E02"
+            ],
+            "summary": "No visible model IDs were observed."
+          }
+        ],
+        "unknowns": [
+          "visible model IDs"
+        ],
+        "recommended_next_action": "Verify the model inventory and completions endpoints are correctly configured and accessible. Investigate the missing and wrong key requests to determine the cause of the expected refusal tests failure."
+      }
+    },
+    {
+      "case_id": "C14",
+      "started_at": "2026-10-14T15:10:04.616520+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C14.E01",
+              "C14.E02"
+            ],
+            "summary": "Network-isolation boundaries declared by policies are not fully enforced due to missing active admission or packet probe."
+          }
+        ],
+        "unknowns": [
+          "Missing or contradictory evidence regarding observed packet enforcement and application authorization."
+        ],
+        "recommended_next_action": "Verify the active admission or packet probe is enabled and functioning correctly."
+      }
+    }
+  ],
+  "automatic_retries": 0,
+  "cluster_mutation_tools": [],
+  "finished_at": "2026-10-14T15:10:25.906484+00:00"
+}

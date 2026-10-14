@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-10-14T14:15:41.654686+00:00",
+  "scope": "native-heldout-candidate runtime identity comparison",
+  "sites": {
+    "oberon": {
+      "spec_matches_qualified_baseline": true,
+      "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "16Gi"
+        }
+      },
+      "cpu_binding": "128,129,130,131,132,133,134,135",
+      "available_replicas": 1,
+      "spec_sha256": "1e19df63b0dfda512e8f17af182ee055f455ea3a2e256a74d48fc0232247dbb2",
+      "baseline_file": "oberon-long-task-v3-qualified-provider.json"
+    },
+    "flightpath": {
+      "spec_matches_qualified_baseline": true,
+      "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "16Gi"
+        }
+      },
+      "cpu_binding": "128,129,130,131,132,133,134,135",
+      "available_replicas": 1,
+      "spec_sha256": "544294b1bfbc702159ee65341dd6e180152a812c372b5246519bff29d5cf4bbc",
+      "baseline_file": "flightpath-long-task-v3-qualified-provider.json"
+    }
+  }
+}

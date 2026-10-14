@@ -1,0 +1,45 @@
+{
+  "site": "oberon",
+  "observed_at": "2026-10-14T11:29:00.407065+00:00",
+  "resource_kind": "resourcequota",
+  "items": [
+    {
+      "name": "testbed-budget",
+      "namespace": "folsom-agent-testbed",
+      "resource_version": "265741336",
+      "spec": {
+        "hard": {
+          "limits.cpu": "12",
+          "limits.memory": "24Gi",
+          "persistentvolumeclaims": "1",
+          "pods": "8",
+          "requests.cpu": "10",
+          "requests.memory": "20Gi",
+          "requests.storage": "12Gi"
+        }
+      },
+      "status": {
+        "hard": {
+          "limits.cpu": "12",
+          "limits.memory": "24Gi",
+          "persistentvolumeclaims": "1",
+          "pods": "8",
+          "requests.cpu": "10",
+          "requests.memory": "20Gi",
+          "requests.storage": "12Gi"
+        },
+        "used": {
+          "limits.cpu": "8",
+          "limits.memory": "16Gi",
+          "persistentvolumeclaims": "1",
+          "pods": "1",
+          "requests.cpu": "8",
+          "requests.memory": "16Gi",
+          "requests.storage": "12Gi"
+        }
+      }
+    }
+  ],
+  "collection": "read-only Kubernetes API",
+  "probe_performed": false
+}

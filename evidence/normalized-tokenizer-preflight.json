@@ -1,0 +1,47 @@
+{
+  "tokenizer_class": "PreTrainedTokenizerFast",
+  "tokenizer_file_sha256": {
+    "special_tokens_map.json": "1b1835caa5b4d70acaa210fa222b0036f1882f9525c4660fd4810fb3e1e40ff8",
+    "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "tokenizer_config.json": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+  },
+  "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+  "rows": [
+    {
+      "case_id": "C06",
+      "input_tokens": 788,
+      "output_budget": 640,
+      "total_reserved_tokens": 1428,
+      "context_fit": true,
+      "input_token_ids_sha256": "01f9399322c4b8d1e207944e8599cf4286dc8ac50aae02634600aadc23130cff"
+    },
+    {
+      "case_id": "C08",
+      "input_tokens": 775,
+      "output_budget": 640,
+      "total_reserved_tokens": 1415,
+      "context_fit": true,
+      "input_token_ids_sha256": "a8f8a3390f874f9099fe3868b557516a1c41790af918f482e28a2b5d6662b0f9"
+    },
+    {
+      "case_id": "C13",
+      "input_tokens": 774,
+      "output_budget": 640,
+      "total_reserved_tokens": 1414,
+      "context_fit": true,
+      "input_token_ids_sha256": "dcb7bf987520dfbba8952f92979a3548c8ba68e1348a7da1671219d553df0c15"
+    },
+    {
+      "case_id": "C14",
+      "input_tokens": 1129,
+      "output_budget": 640,
+      "total_reserved_tokens": 1769,
+      "context_fit": true,
+      "input_token_ids_sha256": "fb75ff68dd8e400c2931a7795108a44f5cc83e42d4dbb38b090c6214012a1530"
+    }
+  ],
+  "scope": "isolated provider mounted tokenizer, exact chat-template counts; full model weights hash remains unknown",
+  "configuration_mutations": [],
+  "recorded_at": "2026-10-14T16:43:05.151210+00:00",
+  "collection_time_note": "Exact collection timestamp was not emitted by the tokenizer command; occurred after runtime reads and before the first access preflight."
+}

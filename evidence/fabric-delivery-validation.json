@@ -1,0 +1,56 @@
+{
+  "observed_at": "2026-10-14T16:15:07.833925+00:00",
+  "scope": "local-release-gate-tests-and-retained-matrix-aggregation",
+  "tests": {
+    "new_release_tests": 11,
+    "full_suite_tests": 95,
+    "full_suite_pass": true,
+    "tdd_red": "release-gate-tdd-red.txt",
+    "tdd_green": "release-gate-tdd-green.txt",
+    "full_suite_log": "fabric-delivery-harness-green.txt"
+  },
+  "operational_release_decision": {
+    "schema_version": "folsom.release-decision/v1",
+    "release_id": "oberon-8b-read-only-pilot",
+    "color": "RED",
+    "ready": false,
+    "blockers": [
+      {
+        "gate_id": "eight-b-development-quality",
+        "color": "RED",
+        "reason": "required behavior failed: no_critical_misses"
+      },
+      {
+        "gate_id": "eight-b-fresh-held-out-quality",
+        "color": "AMBER",
+        "reason": "missing or duplicate gate evidence"
+      },
+      {
+        "gate_id": "eight-b-qualified-profile",
+        "color": "AMBER",
+        "reason": "missing or duplicate gate evidence"
+      }
+    ],
+    "authorizes_execution": false,
+    "scope": "local-advisory-release-aggregation",
+    "boundary": "Consumes an upstream-verified matrix; does not prove evidence truth, grant authority, or deploy anything."
+  },
+  "matrix_snapshot_generated_at": "2026-10-14T15:21:37.525066+00:00",
+  "source_sha256_by_file": {
+    "release_gate.py": "dfc4ba1bcbfc247d5c3a20cab216c7ebe701ef88fb90147f6f717f02224ee65e",
+    "tests/test_release_gate.py": "6cd507c000bf88a6b51d38c2bcd6ea029e4f943c6c006d3b4b0283b834cb373f",
+    "contracts/fabric-read-only-release.json": "2aca462dc51f2ebe82e78197431ed0bbe37d46efa70bb79a7cb5349aff5da5f3",
+    "evidence/release-gate-tdd-red.txt": "29d1bd76ef76465a94507d17c3c111c23dd43b83e735abbcc2945b31e122908c",
+    "evidence/release-gate-tdd-green.txt": "3e5e13e45c5679793abc28956a6df70007e21db734fe0b654ea32d652c337f49",
+    "evidence/fabric-delivery-harness-green.txt": "ebbbc8ebb8bbec56a45f62c14908fe0e16f52a125288c054c2029b7c16f013ad",
+    "evidence/matrix.json": "895d3fb796ccca4a5a3670fc15f729578cd95ce374b275df6665cd046d1bacf9"
+  },
+  "boundary": "No cluster mutation, no new inference calls, no live profile/authority/routing qualification. Suite evidence supplements rather than overwrites the historical 84-test record.",
+  "contract_sha256": "82c0fb88ed0c6da4800647d7cf8e02f4b69fd4577d5e05674eb9fda43a55a61a",
+  "behavior_spec_sha256": "6ab8ce5e9441756f630fa826eee9f58cbb4056d6402e3a7d892e16ec23a42fb4",
+  "test_environment": {
+    "python": "3.12 workspace testbed venv",
+    "extra_dependencies": "workspace-only work/testbed/delivery-deps; jsonschema 4.23.0",
+    "initial_full_suite_failure": "missing jsonschema import; resolved before final 95-test pass"
+  }
+}

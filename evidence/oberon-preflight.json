@@ -1,0 +1,126 @@
+{
+  "schema_version": "folsom.preflight/v1",
+  "observed_at": "2026-10-14T01:43:53.052372+00:00",
+  "checks": {
+    "authenticated": true,
+    "version_observed": true,
+    "ready_nodes_observed": true
+  },
+  "observations": {
+    "version": {
+      "state": "observed",
+      "version": "4.22.1"
+    },
+    "nodes": {
+      "state": "observed",
+      "nodes": [
+        {
+          "name": "oberon",
+          "ready": true,
+          "allocatable": {
+            "cpu": "255500m",
+            "memory": "526391492Ki"
+          }
+        }
+      ]
+    },
+    "operators": {
+      "state": "observed",
+      "operators": [
+        {
+          "name": "amqstreams.v3.2.1-8",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "argocd-operator.v0.18.0",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "authorino-operator.v1.4.2",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "cert-manager-operator.v1.19.0",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "cluster-observability-operator.v1.5.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "dns-operator.v1.4.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "intel-device-plugins-operator.v0.36.0",
+          "phase": "Installing"
+        },
+        {
+          "name": "intel-tdx-dcap-operator.v0.1.0",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "kernel-module-management.v2.6.0",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "limitador-operator.v1.4.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "loki-operator.v6.6.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "o-cloud-manager.v4.22.1",
+          "phase": "Installing"
+        },
+        {
+          "name": "openshift-pipelines-operator-rh.v1.23.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "opentelemetry-operator.v0.158.0-3",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "quay-operator.v3.14.8",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "rhacs-operator.v4.11.5",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "rhcl-operator.v1.4.2",
+          "phase": "Installing"
+        },
+        {
+          "name": "rhods-operator.3.4.0",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "serverless-operator.v1.37.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "servicemeshoperator3.v3.4.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "tempo-operator.v0.22.0-3",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "topology-aware-lifecycle-manager.v4.22.0",
+          "phase": "Installing"
+        },
+        {
+          "name": "topology-aware-lifecycle-manager.v4.22.1",
+          "phase": "Pending"
+        }
+      ]
+    }
+  },
+  "read_only": true
+}

@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-10-14T16:37:30.732638+00:00",
+  "scope": "Oberon 8B governed access development qualification",
+  "model": "folsom-llama8b",
+  "subscription": "folsom-8b-pilot",
+  "checks": {
+    "missing_key_denied": true,
+    "invalid_key_denied": true
+  },
+  "statuses": {
+    "missing_key": 401,
+    "invalid_key": 403
+  },
+  "model_calls": 0,
+  "runtime_mutations": [],
+  "backend_transport": "existing internal HTTP; end-to-end backend TLS not claimed",
+  "operation_error_type": "SSLEOFError",
+  "verdict": "RED"
+}

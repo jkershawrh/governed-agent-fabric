@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-10-14T14:17:42.140373+00:00",
+  "scope": "heldout candidate execution, not semantic quality",
+  "cases": 12,
+  "model_calls": 12,
+  "all_http_200": true,
+  "all_schema_valid": true,
+  "all_keys_revoked": true,
+  "automatic_retries": 0,
+  "elapsed_seconds_range": [
+    13.227,
+    29.519
+  ],
+  "native_grading_packet_sha256": "3073f800843832d8aa486ad4ec80e866b4b10448e6a9dc711bcbf2a7b3062419",
+  "execution_verdict": "GREEN",
+  "semantic_quality_verdict": "RED; separate fresh frontier grading found substantive failures in all 12 answers",
+  "production_reliability_proven": false,
+  "semantic_quality_artifact": "native-heldout-quality.json"
+}

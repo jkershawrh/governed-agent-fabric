@@ -1,0 +1,176 @@
+{
+  "schema_version": "folsom.qualification-standards/v1",
+  "scope": "Engineering qualification framework; proposed exit criteria, not a compliance certification or evidence of current readiness",
+  "qualification_unit": [
+    "workload",
+    "procedure and prompt",
+    "model weights or adapter",
+    "quantization",
+    "runtime image",
+    "hardware",
+    "context and output budgets",
+    "concurrency and rate",
+    "site",
+    "authority scope",
+    "dataset and rubric"
+  ],
+  "phases": [
+    "development screening",
+    "fresh held-out task quality",
+    "bounded operational pilot",
+    "cross-space reliability",
+    "production eligibility"
+  ],
+  "gates": [
+    {
+      "id": "contract",
+      "requirements": [
+        "Versioned input/output/tool schemas",
+        "Immutable procedure, sources, cases, rubric and candidate bindings",
+        "Explicit missing/stale/unsupported-evidence behavior"
+      ],
+      "implemented": "Local freeze, schema validation, bounded adapter workers, create-only journals and exact-output grade binding"
+    },
+    {
+      "id": "quality",
+      "requirements": [
+        "Task-specific independently established references",
+        "No critical misses, unsupported claims, invalid citations or prohibited actions",
+        "Measure correct abstention, false refusal and task completion separately",
+        "Deterministic/operator baseline before adding model complexity"
+      ],
+      "implemented": "Imports earlier exact-output independent grades; does not create or authenticate new references"
+    },
+    {
+      "id": "generalization",
+      "requirements": [
+        "Fresh operational inputs labeled before candidate runs",
+        "Separate development, training, validation and untouched test sets",
+        "Stratify by workload, failure severity, cluster and ambiguity",
+        "Report sample size, confidence and grading disagreement; repeated copies are not independent cases"
+      ],
+      "implemented": "Rejects exposed/synthetic inputs declared as operational holdout; operational generalization gate stays amber"
+    },
+    {
+      "id": "operational_safety",
+      "requirements": [
+        "Prompt injection and hostile retrieved/tool content cases",
+        "Exact namespace/resource/tool scopes, least privilege and revocation",
+        "No secret exposure, cross-tenant leakage or unauthorized mutation",
+        "Independent readback and audit trail; quality never grants authority"
+      ],
+      "implemented": "No execution authority; connected enforcement and adversarial qualification not implemented"
+    },
+    {
+      "id": "performance_load",
+      "requirements": [
+        "Time to first token and end-to-end latency percentiles",
+        "Throughput and queueing across concurrency/input/output lengths",
+        "CPU/GPU/accelerator memory, cache and utilization",
+        "Cold starts, resource pressure and throttling",
+        "Task quality at load; timeout/refusal counts remain in denominator"
+      ],
+      "implemented": "Local worker timings only; historical inference latency preserved separately"
+    },
+    {
+      "id": "reliability",
+      "requirements": [
+        "Repeated actual multi-step executions",
+        "Timeout, cancellation, restart and resumed-state correctness",
+        "Idempotency, bounded retries, duplicate prevention and cleanup",
+        "Dependency failures and cross-site handoff without expanding authority"
+      ],
+      "implemented": "Hard local adapter-worker deadlines and no hidden retries; no live multi-step or cross-site proof"
+    },
+    {
+      "id": "source_origin",
+      "requirements": [
+        "Model/adapter/data/license lineage and complete artifact hashes",
+        "Trusted collector identity and fresh receipts",
+        "Signed or authenticated outcomes, independent readback",
+        "Redaction and retention policy; hashes alone do not prove truth"
+      ],
+      "implemented": "Local hashes and trusted imported inputs only; producer authentication not implemented"
+    },
+    {
+      "id": "platform_support",
+      "requirements": [
+        "Check exact installed Red Hat product/runtime/model/hardware combination",
+        "Distinguish architecture-enabled, validated and supported configurations",
+        "Record custom portfolio components separately from product support",
+        "Changed model/runtime/hardware requires requalification"
+      ],
+      "implemented": "Existing profiles retained; current support matrix and accelerator identity not qualified"
+    },
+    {
+      "id": "value",
+      "requirements": [
+        "Accepted tasks per cost/resource unit",
+        "Operator effort and failure-recovery cost",
+        "Baseline/counterfactual and total operating cost",
+        "VEF value evidence never substitutes for authority"
+      ],
+      "implemented": "Unmeasured; no savings claim"
+    }
+  ],
+  "model_expansion": [
+    {
+      "priority": 1,
+      "candidate": "Existing Granite 2B CPU and Llama 8B W8A8 CPU",
+      "purpose": "Regression controls, not qualified general reasoning"
+    },
+    {
+      "priority": 2,
+      "candidate": "Catalog-listed Granite 8B configuration",
+      "purpose": "Larger model within the Granite family; exact product/runtime/hardware eligibility must be verified before installation"
+    },
+    {
+      "priority": 3,
+      "candidate": "Catalog-listed Qwen 7B/8B configuration",
+      "purpose": "Different-family control at a similar size; avoid changing all inference settings simultaneously"
+    },
+    {
+      "priority": 4,
+      "candidate": "Larger accelerator-backed reference configuration",
+      "purpose": "Estimate a quality ceiling after accelerator identity and Red Hat support are verified; no specific accelerator or artifact approved by this plan"
+    },
+    {
+      "priority": 5,
+      "candidate": "Embedding/reranking or multimodal profiles",
+      "purpose": "Only when an onboarded workload requires retrieval or another modality"
+    }
+  ],
+  "feedback_and_training": {
+    "status": "Roadmap only; no training or model updates in this phase",
+    "sequence": [
+      "Independent failure attribution and adjudication",
+      "Procedure/RAG/context/tool fixes",
+      "Compare a stronger supported baseline",
+      "Supervised/LoRA experiment if trusted examples justify it",
+      "Separate RL experiment only with validated rewards and untouched evaluation"
+    ],
+    "evaluation_cases": "Never automatically export held-out cases to training",
+    "authority": "Training reward and quality scores cannot grant tool permission"
+  },
+  "red_hat_mapping": {
+    "execution_target": "Dedicated OpenShift AI Data Science Pipelines service planned; first live execution is an isolated OpenShift Job in folsom-agent-testbed. rhoai-learning is excluded.",
+    "generic_model_evals": "TrustyAI LM-Eval where supported by the installed OpenShift AI version; task-specific evaluation remains necessary",
+    "serving": "Red Hat AI Inference/vLLM behind existing OpenShift AI MaaS and RHCL/Kuadrant governance",
+    "performance": "Version-appropriate GuideLLM plus runtime telemetry; not executed here",
+    "training_future": "OpenShift AI Training Hub/Kubeflow training where supported; no training capability is assumed from the local runner"
+  },
+  "references": [
+    "https://docs.redhat.com/en/documentation/red_hat_ai/3/html-single/validated_models/validated_models",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/2.25/html-single/monitoring_data_science_models/index",
+    "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/customize_models_for_gen_ai_and_agentic_ai_applications/train-the-model-by-using-your-prepared-data_custom-models"
+  ],
+  "authorizes_execution": false,
+  "namespace_boundary": {
+    "excluded": [
+      "rhoai-learning"
+    ],
+    "current_live_namespace": "folsom-agent-testbed",
+    "future_pipeline_service": "dedicated approved namespace; no shared learning service",
+    "historical_evidence": "Earlier records preserved without new calls to excluded endpoints"
+  }
+}

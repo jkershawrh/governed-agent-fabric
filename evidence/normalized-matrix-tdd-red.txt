@@ -1,0 +1,20 @@
+.....E.......
+======================================================================
+ERROR: test_malformed_source_revision_is_amber_not_a_crash (test_matrix.EvidenceRubric.test_malformed_source_revision_is_amber_not_a_crash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_matrix.py", line 56, in test_malformed_source_revision_is_amber_not_a_crash
+    self.assertEqual("AMBER", self.grade())
+                              ^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_matrix.py", line 28, in grade
+    return grade_gate(self.gate, self.record, self.root, self.now)["color"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/matrix.py", line 52, in grade_gate
+    if len(revision) not in (40, 64) or any(c not in "0123456789abcdef" for c in revision):
+       ^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.009s
+
+FAILED (errors=1)

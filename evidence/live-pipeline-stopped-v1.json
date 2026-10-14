@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-10-14T18:54:46.171489+00:00",
+  "stopped_at_user_request": true,
+  "reason": "Exclude rhoai-learning including its model endpoint",
+  "matching_keys": [
+    {
+      "id": "bed7e03c-b351-41c9-bedf-4f13a3c1ebf5",
+      "name": "pipeline-0707be175e3a43eab0f0b6c9a6bcb5cb",
+      "subscription": "folsom-triage-pilot",
+      "status": "revoked",
+      "creationDate": "2026-10-14T18:53:04Z"
+    },
+    {
+      "id": "d6a6f14a-ea92-4cdc-9d7d-aa7e4b3b2d7f",
+      "name": "pipeline-183892843de84ef58015ae66a171c018",
+      "subscription": "folsom-triage-pilot",
+      "status": "revoked",
+      "creationDate": "2026-10-14T18:51:59Z"
+    },
+    {
+      "id": "26f86039-e02d-4769-80ff-eb2584712928",
+      "name": "pipeline-739830785e73476db596231d0d8c6ea8",
+      "subscription": "folsom-triage-pilot",
+      "status": "revoked",
+      "creationDate": "2026-10-14T18:49:32Z"
+    },
+    {
+      "id": "b8687b24-7ae4-4e5d-be31-d7d926d01ec8",
+      "name": "pipeline-3197f84213c74e1fb7ea592f2d3cfc31",
+      "subscription": "folsom-triage-pilot",
+      "status": "revoked",
+      "creationDate": "2026-10-14T18:48:27Z"
+    },
+    {
+      "id": "ea7d511d-1d8f-48f2-8ec0-ef02a461f890",
+      "name": "pipeline-0b712b5073be4cc4b71d1fe524023434",
+      "subscription": "folsom-triage-pilot",
+      "status": "revoked",
+      "creationDate": "2026-10-14T18:47:02Z"
+    },
+    {
+      "id": "a36575b1-e401-4e9f-b3a1-74ffcc019105",
+      "name": "pipeline-d34761f73b384fd6bb9893a07724514d",
+      "subscription": "folsom-triage-pilot",
+      "status": "revoked",
+      "creationDate": "2026-10-14T18:45:57Z"
+    }
+  ],
+  "cleanup_confirmed": true,
+  "source_plan_started_at": "2026-10-14T18:45:53.100710+00:00",
+  "limitations": "Interrupted job may not have emitted a final inference report; calls completed before termination are unknown without retained trial journal."
+}

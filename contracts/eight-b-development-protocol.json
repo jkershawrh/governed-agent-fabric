@@ -1,0 +1,32 @@
+{
+  "schema_version": "folsom.eight-b-development/v1",
+  "frozen_at": "2026-10-14T14:35:26.463957+00:00",
+  "candidate_model": "llama31-8b-w8a8",
+  "gateway_alias": "folsom-llama8b",
+  "execution_site": "oberon",
+  "subscription": "folsom-8b-pilot",
+  "case_ids": [
+    "C13",
+    "C08",
+    "C06",
+    "C14"
+  ],
+  "population": "four exposed operational development cases; no fresh held-out claim",
+  "input_corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "procedure": "operational_triage_request_v2.py",
+  "procedure_sha256": "9431a6cbbc3aa61d20010995fcecef25f1545300197460e4eb1076ba5b1d7e16",
+  "max_tokens": 384,
+  "temperature": 0,
+  "tools": [],
+  "per_call_timeout_seconds": 170,
+  "acceptance_latency_seconds": 120,
+  "spacing_seconds": 61,
+  "concurrency": 1,
+  "automatic_retries": 0,
+  "stop_after_consecutive_operation_failures": 2,
+  "test_key_ttl": "10m",
+  "revoke_every_key": true,
+  "model_identity": "runtime served-model ID verified; immutable weights hashes not independently qualified",
+  "grading": "fresh frontier session sees only snapshots, frozen references and anonymous answers; preserve ambiguities",
+  "scope_boundary": "development comparison only; previous 2B held-out RED is retained; new corpus required for qualification"
+}

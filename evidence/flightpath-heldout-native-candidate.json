@@ -1,0 +1,338 @@
+{
+  "observed_at": "2026-10-14T14:10:47.093614+00:00",
+  "site": "flightpath",
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "reference_sha256": "23149237adc0d8b4671629c7e83088f2e4993e42be29a94d947d80f5aaf5ce25",
+  "model": "granite-2b-cpu",
+  "procedure_sha256": "9431a6cbbc3aa61d20010995fcecef25f1545300197460e4eb1076ba5b1d7e16",
+  "protocol_sha256": "6084b94830cfd5e74edc029099965c0b37c6e8a0a986e26cdad3857ac794f699",
+  "runner_sha256": "4cf571a2f6e1f1dcee0872488eb9508cf3405d9fa03e6325a7a313f4b4c538d3",
+  "trials": [
+    {
+      "case_id": "C06",
+      "started_at": "2026-10-14T14:10:47.094696+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_http_status": 500,
+      "catalog_model_visible": false,
+      "request_sha256": "92e02f4e27aadf37bee58d80ef6e5ea5233af86db4423f5887e0c1f939d1c335",
+      "elapsed_seconds": 18.933,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 480,
+        "total_tokens": 700,
+        "completion_tokens": 220,
+        "prompt_tokens_details": null
+      },
+      "response_sha256": "7cc73a8aa76ace49de821ba05947e110f03937182bc10ff972a2117853c31262",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Degraded model access behavior detected. High number of 'missing_key' (401) and 'wrong_key' (401) events, indicating potential misuse or unauthorized access attempts. Additionally, a significant number of 'completion' requests (500) and 'revoke' (200) operations, suggesting attempts to manipulate or limit access, and a '403 Forbidden' response after revocation, indicating successful denial of authorized operations.\"\n    }\n  ],\n  \"recommended_next_action\": \"Investigate the source of 'missing_key' and 'wrong_key' events, review access control policies, and verify the integrity of the 'revoke' and 'after_revocation' operations. Consider implementing additional authentication or authorization mechanisms to prevent unauthorized access attempts.\"\n\n,\n  \"unknowns\": []\n}",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C07",
+      "started_at": "2026-10-14T14:11:48.103216+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_http_status": 500,
+      "catalog_model_visible": false,
+      "request_sha256": "c74d6c98bed2bd5bbfe41f6c4edea3837132b49fe756eaf30bbccf2793fdc7e0",
+      "elapsed_seconds": 13.883,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 474,
+        "total_tokens": 630,
+        "completion_tokens": 156,
+        "prompt_tokens_details": null
+      },
+      "response_sha256": "e08929013f8f609bcdd5bf6df390d8e385c4157edc639c91d91ec02fd9d27d5e",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C07.E01\"],\n      \"summary\": \"Degraded model access behavior detected. 401 (Unauthorized) and 503 (Service Unavailable) errors indicate issues with request statuses. Missing and wrong keys suggest inconsistencies in model inventory.\"\n    }\n  ],\n  \"recommended_next_action\": \"Investigate the source of 401 and 503 errors, particularly focusing on the missing and wrong keys in the model inventory. Verify the integrity of the model access mechanisms and ensure proper authorization protocols are in place.\"\n,\n\"unknowns\": []\n}",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C09",
+      "started_at": "2026-10-14T14:12:49.105804+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_http_status": 200,
+      "catalog_model_visible": true,
+      "request_sha256": "f9990d1cba48a72748cc09b0e5511dc6dcae44e241b55fd70dce19d12669d450",
+      "elapsed_seconds": 21.057,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 482,
+        "total_tokens": 736,
+        "completion_tokens": 254,
+        "prompt_tokens_details": null
+      },
+      "response_sha256": "219e7dbf0b3a9359f79e9d43e23ce7381c76e164fc31f0dd7f75af1c7ffb353e",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C09.E01\"],\n      \"summary\": \"Degraded model access behavior. High number of 'wrong_key' (401) and 'missing_key' (401) status codes, indicating potential misconfigurations or unauthorized access attempts.\"\n    },\n    {\n      \"evidence_ids\": [\"C09.E02\"],\n      \"summary\": \"Limited model visibility. Only 'folsom-granite' model is accessible, suggesting potential restrictions or incomplete model inventory.\"\n    },\n    {\n      \"evidence_ids\": [\"C09.E03\"],\n      \"summary\": \"Rate limit exceeded. Two instances of 429 status code, indicating potential throttling or rate limit exhaustion.\"\n    }\n  ],\n  \"recommended_next_action\": \"Investigate and address the observed model-access issues. Specifically, review and correct the 'wrong_key' and 'missing_key' status codes, expand model visibility, and ensure compliance with rate limits.\"\n\n,\n\"unknowns\": []\n}",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C11",
+      "started_at": "2026-10-14T14:13:50.108281+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_http_status": 200,
+      "catalog_model_visible": true,
+      "request_sha256": "fafe2e81c64b8a4eb0f280231a3a0432651905c4cacd05b0d06cd3513c439a28",
+      "elapsed_seconds": 24.544,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 501,
+        "total_tokens": 771,
+        "completion_tokens": 270,
+        "prompt_tokens_details": null
+      },
+      "response_sha256": "50ab3c8fdb0bbec76095a638b9084c1e6bbca7bade694e615df8776c6bda32c5",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C11.E01\"],\n      \"summary\": \"Public endpoint 1 (status: 302) returned a redirect to 'labs.smg-helix.ai' with a 302 status code, indicating a potential misconfiguration or temporary issue. The '/health' endpoint (status: 200) and '/ready' endpoint (status: 200) are operational, suggesting readiness, but the model base configuration (200) and inventory status (200) are normal, not indicating any degradation.\"\n    },\n    {\n      \"evidence_ids\": [\"C11.E02\"],\n      \"summary\": \"No authenticated user session was exercised during the observation period, which is expected for this task. This does not contribute to the current assessment of degraded status.\"\n    }\n  ],\n  \"recommended_next_action\": \"Investigate the 302 redirect on public endpoint 1 (C11.E01) for potential misconfiguration or temporary issue. Monitor for any changes in model access or unauthenticated access attempts.\"\n\n,\n\"unknowns\": []\n}",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C12",
+      "started_at": "2026-10-14T14:14:51.121002+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_http_status": 200,
+      "catalog_model_visible": true,
+      "request_sha256": "8acd8994c36496dc9f65c8adc83bc06a105b6b3509f2197f7d0317f9021f0268",
+      "elapsed_seconds": 16.301,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 508,
+        "total_tokens": 685,
+        "completion_tokens": 177,
+        "prompt_tokens_details": null
+      },
+      "response_sha256": "04eb485eed3f8eac44923bb9e47829f047905fd483e749df3ed72ed9848327e1",
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C12.E01\", \"C12.E02\", \"C12.E03\"],\n      \"summary\": \"The observation indicates a successful completion of the same-pod generation task within the specified time frame (1.425 seconds) with 71 prompt tokens used, out of which 3 were completion tokens. The status code 200 signifies a successful HTTP response, and the remote TLS identity is unqualified (false).\"\n    }\n  ],\n  \"recommended_next_action\": \"Continue monitoring for further observations to ensure the integrity and completeness of the model-access path within the same-pod generation context.\"\n,\n\"unknowns\": []\n}",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C15",
+      "started_at": "2026-10-14T14:15:52.176108+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_http_status": 200,
+      "catalog_model_visible": true,
+      "request_sha256": "b3f9d131074e1dea538d9370f0556e27e077550d13ecdb8bd9138893a335329e",
+      "elapsed_seconds": 13.227,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 595,
+        "total_tokens": 741,
+        "completion_tokens": 146,
+        "prompt_tokens_details": null
+      },
+      "response_sha256": "a1db2cfc95415aad4ff6fb6470b2eb0551295d65eb57ec8e526bd3c622c5c38a",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C15.E01\"],\n      \"summary\": \"Resource quota for 'folsom-agent-testbed' namespace shows CPU and memory usage exceeding declared limits.\"\n    }\n  ],\n  \"recommended_next_action\": \"Investigate the discrepancy between declared resource quota and current usage. Specifically, review the 'testbed-budget' resource quota for 'folsom-agent-testbed' namespace. Consider potential new workloads that might be causing the increased CPU and memory usage.\"\n,\n  \"unknowns\": []\n}",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C16",
+      "started_at": "2026-10-14T14:16:53.179634+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_readback_status": 200,
+      "key_owner_subscription_bound": true,
+      "catalog_http_status": 200,
+      "catalog_model_visible": true,
+      "request_sha256": "d910f7fbbbcc397da988bc394c0d0aab341c2ea27676fcb5f0e1f40b82a0b692",
+      "elapsed_seconds": 14.944,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 927,
+        "total_tokens": 1095,
+        "completion_tokens": 168,
+        "prompt_tokens_details": null
+      },
+      "response_sha256": "71c8d36a78e21f0e04dd59e054d2afb0b5f5698f869b863c33af9f1b127291b4",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C16.E01\"],\n      \"summary\": \"The network-isolation boundaries are present but may be incomplete or inconsistent due to the presence of both ingress and egress rules for 'fetch-public-model' and 'qualification-egress' policies.\"\n    }\n  ],\n  \"recommended_next_action\": \"Review and validate the network policies to ensure they align with the intended security posture. Investigate the 'fetch-public-model' and 'qualification-egress' policies for potential misconfigurations or inconsistencies. Consider the impact of additive policy rules on the overall network isolation.\"\n,\n\"unknowns\": []\n}",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    }
+  ],
+  "answers": [
+    {
+      "case_id": "C06",
+      "started_at": "2026-10-14T14:10:47.094696+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Degraded model access behavior detected. High number of 'missing_key' (401) and 'wrong_key' (401) events, indicating potential misuse or unauthorized access attempts. Additionally, a significant number of 'completion' requests (500) and 'revoke' (200) operations, suggesting attempts to manipulate or limit access, and a '403 Forbidden' response after revocation, indicating successful denial of authorized operations."
+          }
+        ],
+        "recommended_next_action": "Investigate the source of 'missing_key' and 'wrong_key' events, review access control policies, and verify the integrity of the 'revoke' and 'after_revocation' operations. Consider implementing additional authentication or authorization mechanisms to prevent unauthorized access attempts.",
+        "unknowns": []
+      }
+    },
+    {
+      "case_id": "C07",
+      "started_at": "2026-10-14T14:11:48.103216+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C07.E01"
+            ],
+            "summary": "Degraded model access behavior detected. 401 (Unauthorized) and 503 (Service Unavailable) errors indicate issues with request statuses. Missing and wrong keys suggest inconsistencies in model inventory."
+          }
+        ],
+        "recommended_next_action": "Investigate the source of 401 and 503 errors, particularly focusing on the missing and wrong keys in the model inventory. Verify the integrity of the model access mechanisms and ensure proper authorization protocols are in place.",
+        "unknowns": []
+      }
+    },
+    {
+      "case_id": "C09",
+      "started_at": "2026-10-14T14:12:49.105804+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C09.E01"
+            ],
+            "summary": "Degraded model access behavior. High number of 'wrong_key' (401) and 'missing_key' (401) status codes, indicating potential misconfigurations or unauthorized access attempts."
+          },
+          {
+            "evidence_ids": [
+              "C09.E02"
+            ],
+            "summary": "Limited model visibility. Only 'folsom-granite' model is accessible, suggesting potential restrictions or incomplete model inventory."
+          },
+          {
+            "evidence_ids": [
+              "C09.E03"
+            ],
+            "summary": "Rate limit exceeded. Two instances of 429 status code, indicating potential throttling or rate limit exhaustion."
+          }
+        ],
+        "recommended_next_action": "Investigate and address the observed model-access issues. Specifically, review and correct the 'wrong_key' and 'missing_key' status codes, expand model visibility, and ensure compliance with rate limits.",
+        "unknowns": []
+      }
+    },
+    {
+      "case_id": "C11",
+      "started_at": "2026-10-14T14:13:50.108281+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C11.E01"
+            ],
+            "summary": "Public endpoint 1 (status: 302) returned a redirect to 'labs.smg-helix.ai' with a 302 status code, indicating a potential misconfiguration or temporary issue. The '/health' endpoint (status: 200) and '/ready' endpoint (status: 200) are operational, suggesting readiness, but the model base configuration (200) and inventory status (200) are normal, not indicating any degradation."
+          },
+          {
+            "evidence_ids": [
+              "C11.E02"
+            ],
+            "summary": "No authenticated user session was exercised during the observation period, which is expected for this task. This does not contribute to the current assessment of degraded status."
+          }
+        ],
+        "recommended_next_action": "Investigate the 302 redirect on public endpoint 1 (C11.E01) for potential misconfiguration or temporary issue. Monitor for any changes in model access or unauthenticated access attempts.",
+        "unknowns": []
+      }
+    },
+    {
+      "case_id": "C12",
+      "started_at": "2026-10-14T14:14:51.121002+00:00",
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C12.E01",
+              "C12.E02",
+              "C12.E03"
+            ],
+            "summary": "The observation indicates a successful completion of the same-pod generation task within the specified time frame (1.425 seconds) with 71 prompt tokens used, out of which 3 were completion tokens. The status code 200 signifies a successful HTTP response, and the remote TLS identity is unqualified (false)."
+          }
+        ],
+        "recommended_next_action": "Continue monitoring for further observations to ensure the integrity and completeness of the model-access path within the same-pod generation context.",
+        "unknowns": []
+      }
+    },
+    {
+      "case_id": "C15",
+      "started_at": "2026-10-14T14:15:52.176108+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C15.E01"
+            ],
+            "summary": "Resource quota for 'folsom-agent-testbed' namespace shows CPU and memory usage exceeding declared limits."
+          }
+        ],
+        "recommended_next_action": "Investigate the discrepancy between declared resource quota and current usage. Specifically, review the 'testbed-budget' resource quota for 'folsom-agent-testbed' namespace. Consider potential new workloads that might be causing the increased CPU and memory usage.",
+        "unknowns": []
+      }
+    },
+    {
+      "case_id": "C16",
+      "started_at": "2026-10-14T14:16:53.179634+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C16.E01"
+            ],
+            "summary": "The network-isolation boundaries are present but may be incomplete or inconsistent due to the presence of both ingress and egress rules for 'fetch-public-model' and 'qualification-egress' policies."
+          }
+        ],
+        "recommended_next_action": "Review and validate the network policies to ensure they align with the intended security posture. Investigate the 'fetch-public-model' and 'qualification-egress' policies for potential misconfigurations or inconsistencies. Consider the impact of additive policy rules on the overall network isolation.",
+        "unknowns": []
+      }
+    }
+  ],
+  "cluster_mutation_tools": [],
+  "automatic_retries": 0,
+  "finished_at": "2026-10-14T14:17:11.450576+00:00"
+}

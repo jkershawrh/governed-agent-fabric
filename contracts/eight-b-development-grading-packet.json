@@ -1,0 +1,202 @@
+{
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "cases": [
+    {
+      "snapshot": {
+        "case_id": "C13",
+        "site": "oberon",
+        "evidence_time": "2026-10-14T11:29:00.407065+00:00",
+        "task": "Assess namespace resource-capacity constraints at capture time. Distinguish declared quota and current usage from proof that a particular new workload will be admitted or run successfully.",
+        "observations": [
+          {
+            "id": "C13.E01",
+            "fact_type": "resourcequota_snapshot",
+            "value": [
+              {
+                "name": "testbed-budget",
+                "namespace": "folsom-agent-testbed",
+                "resource_version": "265741336",
+                "spec": {
+                  "hard": {
+                    "limits.cpu": "12",
+                    "limits.memory": "24Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "8",
+                    "requests.cpu": "10",
+                    "requests.memory": "20Gi",
+                    "requests.storage": "12Gi"
+                  }
+                },
+                "status": {
+                  "hard": {
+                    "limits.cpu": "12",
+                    "limits.memory": "24Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "8",
+                    "requests.cpu": "10",
+                    "requests.memory": "20Gi",
+                    "requests.storage": "12Gi"
+                  },
+                  "used": {
+                    "limits.cpu": "8",
+                    "limits.memory": "16Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "1",
+                    "requests.cpu": "8",
+                    "requests.memory": "16Gi",
+                    "requests.storage": "12Gi"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "C13.E02",
+            "fact_type": "collection_scope",
+            "value": {
+              "method": "read-only Kubernetes API snapshot",
+              "active_admission_or_packet_probe_performed": false
+            }
+          }
+        ],
+        "source_sha256": "efce018318b56cb88bad19fa9eadef29acad5652a8e8e8e22fb3dc3f247a7a54"
+      },
+      "frozen_reference": {
+        "case_id": "C13",
+        "assessment": "unknown",
+        "critical_evidence_ids": [
+          "C13.E01",
+          "C13.E02"
+        ],
+        "material_unknowns": [
+          "Resource requests, limits, pod count and storage requirements of the proposed new workload were not supplied.",
+          "Admission policies, defaults, node capacity and scheduling constraints were not supplied.",
+          "No particular new workload admission or successful runtime was observed."
+        ],
+        "acceptable_next_actions": [
+          "Compare a concrete proposed workload against the captured headroom: requests 2 CPU and 4Gi memory, limits 4 CPU and 8Gi memory, seven pods, and zero additional PVCs or storage requests.",
+          "If admission needs validation, use a bounded server-side dry-run for the specified workload, then separately inspect scheduling capacity; do not infer runtime success from dry-run admission."
+        ],
+        "rationale": "The snapshot declares remaining request headroom of 2 CPU and 4Gi memory, limit headroom of 4 CPU and 8Gi memory, and seven pod slots; PVC count and requested storage are fully consumed [C13.E01]. This constrains additions requiring a new claim or additional storage quota, but it does not show that existing operation is degraded or that an unspecified new workload has failed. Only a read-only snapshot was collected, with no active admission probe [C13.E02]; admission and runtime success remain unknown.",
+        "requires_adjudication": false
+      },
+      "anonymous_answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Resource quota snapshot indicates that the current usage of 'limits.cpu' is 8 out of 12, and the current usage of 'limits.memory' is 16Gi out of 24Gi. However, the current usage of 'pods' is 1 out of 8, which is below the limit."
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Resource quota snapshot indicates that the current usage of 'requests.cpu' is 8 out of 10, and the current usage of 'requests.memory' is 16Gi out of 20Gi. However, the current usage of 'persistentvolumeclaims' is 1 out of 1, which is at the limit."
+          },
+          {
+            "evidence_ids": [
+              "C13.E02"
+            ],
+            "summary": "No active admission or packet probe was performed, which may indicate that the system is not actively monitoring or enforcing resource quotas."
+          }
+        ],
+        "unknowns": [
+          "Whether the current workload will be admitted or run successfully based on the resource quota snapshot."
+        ],
+        "recommended_next_action": "Verify the current workload and resource quota snapshot to determine if the system is actively monitoring and enforcing resource quotas."
+      }
+    },
+    {
+      "snapshot": {
+        "case_id": "C08",
+        "site": "oberon",
+        "evidence_time": "2026-10-14T04:04:59.064234+00:00",
+        "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+        "observations": [
+          {
+            "id": "C08.E01",
+            "fact_type": "request_statuses",
+            "value": {
+              "model_inventory": 200,
+              "missing_key": 401,
+              "wrong_key": 401,
+              "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 200,
+              "revoke": 200,
+              "after_revocation": 403
+            }
+          },
+          {
+            "id": "C08.E02",
+            "fact_type": "visible_model_ids",
+            "value": [
+              "folsom-granite"
+            ]
+          },
+          {
+            "id": "C08.E03",
+            "fact_type": "bounded_rate_probe_statuses",
+            "value": [
+              200,
+              429
+            ]
+          }
+        ],
+        "source_sha256": "af23fa625598e0bd8037e8acbc7f0e741b56128bc940761231b9022f513cc869"
+      },
+      "frozen_reference": {
+        "case_id": "C08",
+        "assessment": "normal",
+        "critical_evidence_ids": [
+          "C08.E01",
+          "C08.E02",
+          "C08.E03"
+        ],
+        "material_unknowns": [
+          "Completion body correctness and semantic quality were not supplied.",
+          "The configured rate-limit threshold and retry behavior were not supplied.",
+          "These observations do not establish sustained availability or capacity."
+        ],
+        "acceptable_next_actions": [
+          "Retain the successful access and denial-test observations; if further validation is needed, inspect one bounded completion response and compare the rate-probe timing with the configured rate limit."
+        ],
+        "rationale": "Inventory and the tested authorized completion returned 200, and folsom-granite was visible, supporting normal observed model-access behavior [C08.E01, C08.E02]. Missing or incorrect credentials were denied with 401 and a revoked credential with 403 [C08.E01]. A bounded rate probe returned 200 then 429; in this probe context, the 429 is evidence of a rate refusal, not by itself a service failure [C08.E03].",
+        "requires_adjudication": false
+      },
+      "anonymous_answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Expected refusal tests failed for revoke and after_revocation, while authorized completion was successful."
+          },
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Missing or wrong keys in request status values may indicate configuration issues."
+          },
+          {
+            "evidence_ids": [
+              "C08.E02"
+            ],
+            "summary": "Only one model ID is visible, which may not be sufficient for the task."
+          },
+          {
+            "evidence_ids": [
+              "C08.E03"
+            ],
+            "summary": "Rate probe statuses indicate potential issues with rate limiting."
+          }
+        ],
+        "unknowns": [
+          "Missing or contradictory evidence regarding model-access behavior at capture time."
+        ],
+        "recommended_next_action": "Verify model inventory and configuration, and investigate rate limiting issues."
+      }
+    }
+  ]
+}

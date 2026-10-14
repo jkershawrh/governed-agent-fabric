@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-10-14T18:15:10.165432+00:00",
+  "procedure_revision": "folsom.typed-triage/v3-development",
+  "development_baseline_quality": "GREEN",
+  "passed_cases": 4,
+  "total_cases": 4,
+  "previous_v1_passed_cases": 2,
+  "local_tests": 17,
+  "model_calls": 0,
+  "cluster_mutations": 0,
+  "launchpad_changes": 0,
+  "current_cluster_state_measured": false,
+  "model_ordering_adapter": "AMBER; implemented and locally checked, not executed or quality-qualified",
+  "planned_eight_model_calls": "Not executed: each case has one required diagnostic bundle, making model ordering redundant. Frozen proposed protocol retained; no failed or successful model trial is claimed.",
+  "fresh_heldout_quality": "AMBER; unrun",
+  "long_task_agent_reliability": "AMBER; durable multi-step, restart, timeout and scoped handoff remain unproved",
+  "historical_open_ended_model_quality": "RED; prior candidate/procedure results unchanged",
+  "source_revision": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+  "limitations": [
+    "Four exposed cases with rules developed after examining failure evidence; no fresh holdout or generalization claim.",
+    "Deterministic interpretation uses procedure rules inferred from named probes; collector expectations are not independently supplied in the snapshots.",
+    "Sanitized collector input is trusted at this local boundary; hashes do not authenticate origin or establish truth.",
+    "The model adapter only ranks complete catalog diagnostics; it cannot qualify open-ended model reasoning or decide execution permission.",
+    "Frontier reviewers were requested as gpt-6-astra in fresh sessions with no history. Access restrictions are instructions, not filesystem isolation; immutable judge weights and independent judge correctness unavailable.",
+    "No new cluster inference, deployment, protected-resource verification, broader quality measurement or durable agent execution occurred in this increment."
+  ],
+  "judge_sessions": [
+    "/root/blind_typed_baseline",
+    "/root/blind_typed_v2",
+    "/root/blind_typed_v3"
+  ],
+  "artifacts": {
+    "typed-triage-baseline.json": "d94cd7ebd013bec10d77e939b0c3b2f4daf71f0e5d187ccc80dd608525847912",
+    "typed-triage-baseline-v3.json": "c7b4da242c48ebd7babd33d26de99ac77c3cb6725d7bae5def72d97cce5e3627",
+    "typed-triage-independent-grades.json": "e2355c4b789e124d013d72cea2fd36250b5645106ea7413a10deb2b4a66679a1",
+    "typed-triage-independent-grades-v3.json": "40f6b61230f0e97abe69aab0a98c74d474f1551060afff5c613b9b8df57a5a1f",
+    "typed-triage-v1-source.py": "701d8e6cf62b9ac8888dde8ae4f7f03c575aab59a16f1d5fbd3b606900f5d4ce"
+  },
+  "authorizes_execution": false,
+  "next_step": "Freeze the task-aware baseline, obtain independent references for fresh actual operational cases before candidate evaluation, and test ambiguous/contradictory/stale and longer multi-step cases. Compare optional model advice only where the task actually needs it; qualify each profile separately."
+}

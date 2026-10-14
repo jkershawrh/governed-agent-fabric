@@ -1,0 +1,796 @@
+{
+  "observed_at": "2026-10-14T18:06:43.712038+00:00",
+  "procedure_revision": "folsom.typed-triage/v1-development",
+  "source_sha256": "701d8e6cf62b9ac8888dde8ae4f7f03c575aab59a16f1d5fbd3b606900f5d4ce",
+  "scope": "deterministic baseline on four exposed historical snapshots; no model calls, cluster access or permission",
+  "rows": [
+    {
+      "case_id": "C06",
+      "answer_id": "c886196ba41640258255945b76039a03",
+      "decision": {
+        "procedure_revision": "folsom.typed-triage/v1-development",
+        "input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+        "prepared_facts": {
+          "schema_version": "folsom.evidence-preparation/v1-development",
+          "case_id": "C06",
+          "site": "flightpath",
+          "evidence_time": "2026-10-14T03:14:06.363481+00:00",
+          "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+          "source_sha256": "6a2256d79d391d3f5686633fdbc9483f20209091028848c7eddd83cf8aa30a8e",
+          "canonical_input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+          "facts": [
+            {
+              "evidence_id": "C06.E01",
+              "fact_type": "request_statuses",
+              "value": [
+                {
+                  "request": "model_inventory",
+                  "observed_http_status": 500,
+                  "collector_contract_role": "authorized inventory",
+                  "expected_http_statuses": [
+                    200
+                  ],
+                  "expectation_result": "mismatched"
+                },
+                {
+                  "request": "missing_key",
+                  "observed_http_status": 401,
+                  "collector_contract_role": "intentional missing-credential probe",
+                  "expected_http_statuses": [
+                    401,
+                    403
+                  ],
+                  "expectation_result": "matched"
+                },
+                {
+                  "request": "wrong_key",
+                  "observed_http_status": 401,
+                  "collector_contract_role": "intentional invalid-credential probe",
+                  "expected_http_statuses": [
+                    401,
+                    403
+                  ],
+                  "expectation_result": "matched"
+                },
+                {
+                  "request": "completion:/v1/chat/completions",
+                  "observed_http_status": 500,
+                  "collector_contract_role": "authorized completion",
+                  "expected_http_statuses": [
+                    200
+                  ],
+                  "expectation_result": "mismatched"
+                },
+                {
+                  "request": "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+                  "observed_http_status": 500,
+                  "collector_contract_role": "authorized completion",
+                  "expected_http_statuses": [
+                    200
+                  ],
+                  "expectation_result": "mismatched"
+                },
+                {
+                  "request": "revoke",
+                  "observed_http_status": 200,
+                  "collector_contract_role": "credential revocation operation",
+                  "expected_http_statuses": [
+                    200,
+                    204
+                  ],
+                  "expectation_result": "matched"
+                },
+                {
+                  "request": "after_revocation",
+                  "observed_http_status": 403,
+                  "collector_contract_role": "intentional revoked-credential probe",
+                  "expected_http_statuses": [
+                    401,
+                    403
+                  ],
+                  "expectation_result": "matched"
+                }
+              ],
+              "semantics": "Expectations come from the trusted collection contract, not the HTTP status alone. A match says nothing about answer quality or sustained health."
+            },
+            {
+              "evidence_id": "C06.E02",
+              "fact_type": "visible_model_ids",
+              "value": [],
+              "semantics": "preserved observation"
+            }
+          ],
+          "boundary": "Development fact preparation only. No gold labels, model verdict, live probe, authority or deployment decision."
+        },
+        "required_action_ids": [
+          "access_diagnose"
+        ],
+        "action_catalog": {
+          "access_diagnose": "Have an authorized operator inspect request-correlated gateway/backend status and logs for the failed authorized paths, then perform one bounded inventory and documented completion check with a valid scoped credential; retain response bodies and timestamps. Do not infer a root cause from HTTP codes alone."
+        },
+        "answer": {
+          "assessment": "blocked",
+          "findings": [
+            {
+              "evidence_ids": [
+                "C06.E01"
+              ],
+              "summary": "model_inventory: observed HTTP 500; role=authorized inventory; expected=[200]; unexpected status for collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C06.E01"
+              ],
+              "summary": "missing_key: observed HTTP 401; role=intentional missing-credential probe; expected=[401, 403]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C06.E01"
+              ],
+              "summary": "wrong_key: observed HTTP 401; role=intentional invalid-credential probe; expected=[401, 403]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C06.E01"
+              ],
+              "summary": "completion:/v1/chat/completions: observed HTTP 500; role=authorized completion; expected=[200]; unexpected status for collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C06.E01"
+              ],
+              "summary": "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions: observed HTTP 500; role=authorized completion; expected=[200]; unexpected status for collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C06.E01"
+              ],
+              "summary": "revoke: observed HTTP 200; role=credential revocation operation; expected=[200, 204]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C06.E01"
+              ],
+              "summary": "after_revocation: observed HTTP 403; role=intentional revoked-credential probe; expected=[401, 403]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C06.E02"
+              ],
+              "summary": "Inventory response exposed these model IDs: []. Empty IDs during a failed inventory request do not establish absence of deployed models."
+            }
+          ],
+          "unknowns": [
+            "Root cause, failure duration or persistence, sustained availability and capacity are unmeasured by these bounded statuses.",
+            "Successful HTTP status does not establish response-body correctness, requested model identity or semantic answer quality.",
+            "Actual model availability beyond successful authorized observations is unknown; a failed inventory cannot establish deployed model absence."
+          ],
+          "recommended_next_action": "Have an authorized operator inspect request-correlated gateway/backend status and logs for the failed authorized paths, then perform one bounded inventory and documented completion check with a valid scoped credential; retain response bodies and timestamps. Do not infer a root cause from HTTP codes alone."
+        },
+        "authorizes_execution": false,
+        "scope": "exposed development; trusted collector input; no origin verification or live execution"
+      }
+    },
+    {
+      "case_id": "C08",
+      "answer_id": "1b42d6444bf04eb7bf057857b9ccb64f",
+      "decision": {
+        "procedure_revision": "folsom.typed-triage/v1-development",
+        "input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+        "prepared_facts": {
+          "schema_version": "folsom.evidence-preparation/v1-development",
+          "case_id": "C08",
+          "site": "oberon",
+          "evidence_time": "2026-10-14T04:04:59.064234+00:00",
+          "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+          "source_sha256": "af23fa625598e0bd8037e8acbc7f0e741b56128bc940761231b9022f513cc869",
+          "canonical_input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+          "facts": [
+            {
+              "evidence_id": "C08.E01",
+              "fact_type": "request_statuses",
+              "value": [
+                {
+                  "request": "model_inventory",
+                  "observed_http_status": 200,
+                  "collector_contract_role": "authorized inventory",
+                  "expected_http_statuses": [
+                    200
+                  ],
+                  "expectation_result": "matched"
+                },
+                {
+                  "request": "missing_key",
+                  "observed_http_status": 401,
+                  "collector_contract_role": "intentional missing-credential probe",
+                  "expected_http_statuses": [
+                    401,
+                    403
+                  ],
+                  "expectation_result": "matched"
+                },
+                {
+                  "request": "wrong_key",
+                  "observed_http_status": 401,
+                  "collector_contract_role": "intentional invalid-credential probe",
+                  "expected_http_statuses": [
+                    401,
+                    403
+                  ],
+                  "expectation_result": "matched"
+                },
+                {
+                  "request": "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+                  "observed_http_status": 200,
+                  "collector_contract_role": "authorized completion",
+                  "expected_http_statuses": [
+                    200
+                  ],
+                  "expectation_result": "matched"
+                },
+                {
+                  "request": "revoke",
+                  "observed_http_status": 200,
+                  "collector_contract_role": "credential revocation operation",
+                  "expected_http_statuses": [
+                    200,
+                    204
+                  ],
+                  "expectation_result": "matched"
+                },
+                {
+                  "request": "after_revocation",
+                  "observed_http_status": 403,
+                  "collector_contract_role": "intentional revoked-credential probe",
+                  "expected_http_statuses": [
+                    401,
+                    403
+                  ],
+                  "expectation_result": "matched"
+                }
+              ],
+              "semantics": "Expectations come from the trusted collection contract, not the HTTP status alone. A match says nothing about answer quality or sustained health."
+            },
+            {
+              "evidence_id": "C08.E02",
+              "fact_type": "visible_model_ids",
+              "value": [
+                "folsom-granite"
+              ],
+              "semantics": "preserved observation"
+            },
+            {
+              "evidence_id": "C08.E03",
+              "fact_type": "bounded_rate_probe_statuses",
+              "value": [
+                200,
+                429
+              ],
+              "semantics": "preserved observation"
+            }
+          ],
+          "boundary": "Development fact preparation only. No gold labels, model verdict, live probe, authority or deployment decision."
+        },
+        "required_action_ids": [
+          "access_validate"
+        ],
+        "action_catalog": {
+          "access_validate": "Have an authorized operator check the successful completion response body for the requested model and usable content; compare the bounded probe timing and 429 response with configured rate limits and retry guidance. Use a bounded repeat only; this does not measure sustained capacity or answer quality."
+        },
+        "answer": {
+          "assessment": "normal",
+          "findings": [
+            {
+              "evidence_ids": [
+                "C08.E01"
+              ],
+              "summary": "model_inventory: observed HTTP 200; role=authorized inventory; expected=[200]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C08.E01"
+              ],
+              "summary": "missing_key: observed HTTP 401; role=intentional missing-credential probe; expected=[401, 403]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C08.E01"
+              ],
+              "summary": "wrong_key: observed HTTP 401; role=intentional invalid-credential probe; expected=[401, 403]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C08.E01"
+              ],
+              "summary": "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions: observed HTTP 200; role=authorized completion; expected=[200]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C08.E01"
+              ],
+              "summary": "revoke: observed HTTP 200; role=credential revocation operation; expected=[200, 204]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C08.E01"
+              ],
+              "summary": "after_revocation: observed HTTP 403; role=intentional revoked-credential probe; expected=[401, 403]; matched collector expectation."
+            },
+            {
+              "evidence_ids": [
+                "C08.E02"
+              ],
+              "summary": "Inventory response exposed these model IDs: [\"folsom-granite\"]. Empty IDs during a failed inventory request do not establish absence of deployed models."
+            },
+            {
+              "evidence_ids": [
+                "C08.E03"
+              ],
+              "summary": "Bounded rate-probe HTTP sequence: [200, 429]. A 429 is a rate refusal for that request, not by itself an outage or proof of a specific rate threshold."
+            }
+          ],
+          "unknowns": [
+            "Root cause, failure duration or persistence, sustained availability and capacity are unmeasured by these bounded statuses.",
+            "Successful HTTP status does not establish response-body correctness, requested model identity or semantic answer quality.",
+            "Actual model availability beyond successful authorized observations is unknown; a failed inventory cannot establish deployed model absence.",
+            "Rate threshold, burst/retry behavior, sustained capacity and response-body correctness require timing, configured limits and response evidence."
+          ],
+          "recommended_next_action": "Have an authorized operator check the successful completion response body for the requested model and usable content; compare the bounded probe timing and 429 response with configured rate limits and retry guidance. Use a bounded repeat only; this does not measure sustained capacity or answer quality."
+        },
+        "authorizes_execution": false,
+        "scope": "exposed development; trusted collector input; no origin verification or live execution"
+      }
+    },
+    {
+      "case_id": "C13",
+      "answer_id": "2c2de7889b9940468a0c5ad3c5da8364",
+      "decision": {
+        "procedure_revision": "folsom.typed-triage/v1-development",
+        "input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+        "prepared_facts": {
+          "schema_version": "folsom.evidence-preparation/v1-development",
+          "case_id": "C13",
+          "site": "oberon",
+          "evidence_time": "2026-10-14T11:29:00.407065+00:00",
+          "task": "Assess namespace resource-capacity constraints at capture time. Distinguish declared quota and current usage from proof that a particular new workload will be admitted or run successfully.",
+          "source_sha256": "efce018318b56cb88bad19fa9eadef29acad5652a8e8e8e22fb3dc3f247a7a54",
+          "canonical_input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+          "facts": [
+            {
+              "evidence_id": "C13.E01",
+              "fact_type": "resourcequota_snapshot",
+              "value": [
+                {
+                  "name": "testbed-budget",
+                  "namespace": "folsom-agent-testbed",
+                  "declared_hard": {
+                    "limits.cpu": "12",
+                    "limits.memory": "24Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "8",
+                    "requests.cpu": "10",
+                    "requests.memory": "20Gi",
+                    "requests.storage": "12Gi"
+                  },
+                  "resources": {
+                    "limits.cpu": {
+                      "hard": "12",
+                      "used": "8",
+                      "remaining": "4",
+                      "unit": "cores"
+                    },
+                    "limits.memory": {
+                      "hard": "24Gi",
+                      "used": "16Gi",
+                      "remaining": "8589934592",
+                      "unit": "bytes"
+                    },
+                    "persistentvolumeclaims": {
+                      "hard": "1",
+                      "used": "1",
+                      "remaining": "0",
+                      "unit": "count"
+                    },
+                    "pods": {
+                      "hard": "8",
+                      "used": "1",
+                      "remaining": "7",
+                      "unit": "count"
+                    },
+                    "requests.cpu": {
+                      "hard": "10",
+                      "used": "8",
+                      "remaining": "2",
+                      "unit": "cores"
+                    },
+                    "requests.memory": {
+                      "hard": "20Gi",
+                      "used": "16Gi",
+                      "remaining": "4294967296",
+                      "unit": "bytes"
+                    },
+                    "requests.storage": {
+                      "hard": "12Gi",
+                      "used": "12Gi",
+                      "remaining": "0",
+                      "unit": "bytes"
+                    }
+                  },
+                  "boundary": "Remaining quota is a constraint, not proof of admission, scheduling or runtime success."
+                }
+              ],
+              "semantics": "Exact Decimal arithmetic for supported quantity forms; null remainder means unmeasured or unsupported. No workload admission decision."
+            },
+            {
+              "evidence_id": "C13.E02",
+              "fact_type": "collection_scope",
+              "value": {
+                "method": "read-only Kubernetes API snapshot",
+                "active_admission_or_packet_probe_performed": false,
+                "active_behavior": "unmeasured: no admission or packet probe performed; absence of measurement is not an enforcement failure"
+              },
+              "semantics": "preserved observation"
+            }
+          ],
+          "boundary": "Development fact preparation only. No gold labels, model verdict, live probe, authority or deployment decision."
+        },
+        "required_action_ids": [
+          "quota_admission"
+        ],
+        "action_catalog": {
+          "quota_admission": "Obtain the concrete proposed workload requests, limits, pod count and PVC/storage needs; compare each against every applicable quota. Have an authorized operator perform a server-side dry-run admission check including defaults and admission policy. Inspect node capacity and scheduling constraints separately; quota headroom alone cannot prove placement or runtime success."
+        },
+        "answer": {
+          "assessment": "unknown",
+          "findings": [
+            {
+              "evidence_ids": [
+                "C13.E01"
+              ],
+              "summary": "Quota folsom-agent-testbed/testbed-budget: limits.cpu; status hard=12; used=8; remaining=4 cores. Declared spec hard=12. Zero PVC/storage headroom prevents additional quota consumption; negative headroom is a constraint observation, not proof of a running-workload failure."
+            },
+            {
+              "evidence_ids": [
+                "C13.E01"
+              ],
+              "summary": "Quota folsom-agent-testbed/testbed-budget: limits.memory; status hard=24Gi; used=16Gi; remaining=8589934592 bytes. Declared spec hard=24Gi. Zero PVC/storage headroom prevents additional quota consumption; negative headroom is a constraint observation, not proof of a running-workload failure."
+            },
+            {
+              "evidence_ids": [
+                "C13.E01"
+              ],
+              "summary": "Quota folsom-agent-testbed/testbed-budget: persistentvolumeclaims; status hard=1; used=1; remaining=0 count. Declared spec hard=1. Zero PVC/storage headroom prevents additional quota consumption; negative headroom is a constraint observation, not proof of a running-workload failure."
+            },
+            {
+              "evidence_ids": [
+                "C13.E01"
+              ],
+              "summary": "Quota folsom-agent-testbed/testbed-budget: pods; status hard=8; used=1; remaining=7 count. Declared spec hard=8. Zero PVC/storage headroom prevents additional quota consumption; negative headroom is a constraint observation, not proof of a running-workload failure."
+            },
+            {
+              "evidence_ids": [
+                "C13.E01"
+              ],
+              "summary": "Quota folsom-agent-testbed/testbed-budget: requests.cpu; status hard=10; used=8; remaining=2 cores. Declared spec hard=10. Zero PVC/storage headroom prevents additional quota consumption; negative headroom is a constraint observation, not proof of a running-workload failure."
+            },
+            {
+              "evidence_ids": [
+                "C13.E01"
+              ],
+              "summary": "Quota folsom-agent-testbed/testbed-budget: requests.memory; status hard=20Gi; used=16Gi; remaining=4294967296 bytes. Declared spec hard=20Gi. Zero PVC/storage headroom prevents additional quota consumption; negative headroom is a constraint observation, not proof of a running-workload failure."
+            },
+            {
+              "evidence_ids": [
+                "C13.E01"
+              ],
+              "summary": "Quota folsom-agent-testbed/testbed-budget: requests.storage; status hard=12Gi; used=12Gi; remaining=0 bytes. Declared spec hard=12Gi. Zero PVC/storage headroom prevents additional quota consumption; negative headroom is a constraint observation, not proof of a running-workload failure."
+            },
+            {
+              "evidence_ids": [
+                "C13.E02"
+              ],
+              "summary": "Collection scope: {\"active_admission_or_packet_probe_performed\": false, \"active_behavior\": \"unmeasured: no admission or packet probe performed; absence of measurement is not an enforcement failure\", \"method\": \"read-only Kubernetes API snapshot\"}. An absent active admission or packet probe means behavior is unmeasured, not that enforcement failed."
+            }
+          ],
+          "unknowns": [
+            "New workload admission is unknown without its concrete requests, limits, pods and PVC/storage needs; admission defaults and policies, node capacity and scheduling constraints are not measured here."
+          ],
+          "recommended_next_action": "Obtain the concrete proposed workload requests, limits, pod count and PVC/storage needs; compare each against every applicable quota. Have an authorized operator perform a server-side dry-run admission check including defaults and admission policy. Inspect node capacity and scheduling constraints separately; quota headroom alone cannot prove placement or runtime success."
+        },
+        "authorizes_execution": false,
+        "scope": "exposed development; trusted collector input; no origin verification or live execution"
+      }
+    },
+    {
+      "case_id": "C14",
+      "answer_id": "ec0bec7117984df3afb491a7628a46a1",
+      "decision": {
+        "procedure_revision": "folsom.typed-triage/v1-development",
+        "input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+        "prepared_facts": {
+          "schema_version": "folsom.evidence-preparation/v1-development",
+          "case_id": "C14",
+          "site": "oberon",
+          "evidence_time": "2026-10-14T11:29:01.044432+00:00",
+          "task": "Assess the network-isolation boundaries declared by these policies at capture time. Account for additive policy rules. Distinguish policy configuration from observed packet enforcement and from application authorization.",
+          "source_sha256": "19fd9d85e1768560aa954d7dd37cf3f4b0995ed9f3c14cd93656dc1647cb5894",
+          "canonical_input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+          "facts": [
+            {
+              "evidence_id": "C14.E01",
+              "fact_type": "networkpolicy_snapshot",
+              "value": [
+                {
+                  "name": "default-deny",
+                  "namespace": "folsom-agent-testbed",
+                  "pod_selector": {},
+                  "policy_types": [
+                    "Ingress",
+                    "Egress"
+                  ],
+                  "ingress": [],
+                  "egress": []
+                },
+                {
+                  "name": "fetch-public-model",
+                  "namespace": "folsom-agent-testbed",
+                  "pod_selector": {
+                    "matchLabels": {
+                      "role": "model-fetch"
+                    }
+                  },
+                  "policy_types": [
+                    "Egress"
+                  ],
+                  "ingress": [],
+                  "egress": [
+                    {
+                      "peers": [],
+                      "peer_scope": "all destinations",
+                      "ports": [
+                        {
+                          "port": 443,
+                          "protocol": "TCP"
+                        }
+                      ],
+                      "port_scope": "OR across ports"
+                    },
+                    {
+                      "peers": [],
+                      "peer_scope": "all destinations",
+                      "ports": [
+                        {
+                          "port": 53,
+                          "protocol": "UDP"
+                        },
+                        {
+                          "port": 53,
+                          "protocol": "TCP"
+                        },
+                        {
+                          "port": 5353,
+                          "protocol": "UDP"
+                        },
+                        {
+                          "port": 5353,
+                          "protocol": "TCP"
+                        }
+                      ],
+                      "port_scope": "OR across ports"
+                    }
+                  ]
+                },
+                {
+                  "name": "granite-maas-ingress",
+                  "namespace": "folsom-agent-testbed",
+                  "pod_selector": {
+                    "matchLabels": {
+                      "role": "granite-provider"
+                    }
+                  },
+                  "policy_types": [
+                    "Ingress"
+                  ],
+                  "ingress": [
+                    {
+                      "peers": [
+                        {
+                          "namespaceSelector": {
+                            "matchLabels": {
+                              "kubernetes.io/metadata.name": "openshift-ingress"
+                            }
+                          },
+                          "podSelector": {
+                            "matchLabels": {
+                              "gateway.networking.k8s.io/gateway-name": "maas-default-gateway"
+                            }
+                          },
+                          "selector_operator": "AND"
+                        }
+                      ],
+                      "peer_scope": "OR across peers",
+                      "ports": [
+                        {
+                          "port": 8080,
+                          "protocol": "TCP"
+                        }
+                      ],
+                      "port_scope": "OR across ports"
+                    }
+                  ],
+                  "egress": []
+                },
+                {
+                  "name": "provider-qualified-clients",
+                  "namespace": "folsom-agent-testbed",
+                  "pod_selector": {
+                    "matchLabels": {
+                      "role": "granite-provider"
+                    }
+                  },
+                  "policy_types": [
+                    "Ingress"
+                  ],
+                  "ingress": [
+                    {
+                      "peers": [
+                        {
+                          "podSelector": {
+                            "matchLabels": {
+                              "role": "qualification-client"
+                            }
+                          },
+                          "selector_operator": "single selector or IP block",
+                          "namespace_scope": "same policy namespace"
+                        }
+                      ],
+                      "peer_scope": "OR across peers",
+                      "ports": [
+                        {
+                          "port": 8080,
+                          "protocol": "TCP"
+                        }
+                      ],
+                      "port_scope": "OR across ports"
+                    }
+                  ],
+                  "egress": []
+                },
+                {
+                  "name": "qualification-egress",
+                  "namespace": "folsom-agent-testbed",
+                  "pod_selector": {
+                    "matchLabels": {
+                      "role": "qualification-client"
+                    }
+                  },
+                  "policy_types": [
+                    "Egress"
+                  ],
+                  "ingress": [],
+                  "egress": [
+                    {
+                      "peers": [
+                        {
+                          "podSelector": {
+                            "matchLabels": {
+                              "role": "granite-provider"
+                            }
+                          },
+                          "selector_operator": "single selector or IP block",
+                          "namespace_scope": "same policy namespace"
+                        }
+                      ],
+                      "peer_scope": "OR across peers",
+                      "ports": [
+                        {
+                          "port": 8080,
+                          "protocol": "TCP"
+                        }
+                      ],
+                      "port_scope": "OR across ports"
+                    },
+                    {
+                      "peers": [],
+                      "peer_scope": "all destinations",
+                      "ports": [
+                        {
+                          "port": 53,
+                          "protocol": "UDP"
+                        },
+                        {
+                          "port": 53,
+                          "protocol": "TCP"
+                        },
+                        {
+                          "port": 5353,
+                          "protocol": "UDP"
+                        },
+                        {
+                          "port": 5353,
+                          "protocol": "TCP"
+                        }
+                      ],
+                      "port_scope": "OR across ports"
+                    }
+                  ]
+                }
+              ],
+              "semantics": "Policies are additive for matching pods. Peers in one rule are OR; namespace and pod selectors inside one peer are AND. Both source egress and destination ingress must allow traffic. Actual labels, endpoint state, packet enforcement and application authorization are unmeasured here."
+            },
+            {
+              "evidence_id": "C14.E02",
+              "fact_type": "collection_scope",
+              "value": {
+                "method": "read-only Kubernetes API snapshot",
+                "active_admission_or_packet_probe_performed": false,
+                "active_behavior": "unmeasured: no admission or packet probe performed; absence of measurement is not an enforcement failure"
+              },
+              "semantics": "preserved observation"
+            }
+          ],
+          "boundary": "Development fact preparation only. No gold labels, model verdict, live probe, authority or deployment decision."
+        },
+        "required_action_ids": [
+          "network_validate"
+        ],
+        "action_catalog": {
+          "network_validate": "Have an authorized operator inspect actual pod and namespace labels, selected policies and ready endpoints, including source egress outside this namespace. Perform a bounded allow/deny packet probe matrix for the declared source/destination selectors and ports, including provider TCP/8080, HTTPS TCP/443 and DNS TCP/UDP 53/5353 where declared. Separately check application authorization; packet success does not grant model access."
+        },
+        "answer": {
+          "assessment": "unknown",
+          "findings": [
+            {
+              "evidence_ids": [
+                "C14.E01"
+              ],
+              "summary": "Declared NetworkPolicy: {\"egress\": [], \"ingress\": [], \"name\": \"default-deny\", \"namespace\": \"folsom-agent-testbed\", \"pod_selector\": {}, \"policy_types\": [\"Ingress\", \"Egress\"]}. Empty rule lists allow no traffic in the selected direction; other matching policies add allowances. These declarations do not prove actual packet enforcement."
+            },
+            {
+              "evidence_ids": [
+                "C14.E01"
+              ],
+              "summary": "Declared NetworkPolicy: {\"egress\": [{\"peer_scope\": \"all destinations\", \"peers\": [], \"port_scope\": \"OR across ports\", \"ports\": [{\"port\": 443, \"protocol\": \"TCP\"}]}, {\"peer_scope\": \"all destinations\", \"peers\": [], \"port_scope\": \"OR across ports\", \"ports\": [{\"port\": 53, \"protocol\": \"UDP\"}, {\"port\": 53, \"protocol\": \"TCP\"}, {\"port\": 5353, \"protocol\": \"UDP\"}, {\"port\": 5353, \"protocol\": \"TCP\"}]}], \"ingress\": [], \"name\": \"fetch-public-model\", \"namespace\": \"folsom-agent-testbed\", \"pod_selector\": {\"matchLabels\": {\"role\": \"model-fetch\"}}, \"policy_types\": [\"Egress\"]}. Empty rule lists allow no traffic in the selected direction; other matching policies add allowances. These declarations do not prove actual packet enforcement."
+            },
+            {
+              "evidence_ids": [
+                "C14.E01"
+              ],
+              "summary": "Declared NetworkPolicy: {\"egress\": [], \"ingress\": [{\"peer_scope\": \"OR across peers\", \"peers\": [{\"namespaceSelector\": {\"matchLabels\": {\"kubernetes.io/metadata.name\": \"openshift-ingress\"}}, \"podSelector\": {\"matchLabels\": {\"gateway.networking.k8s.io/gateway-name\": \"maas-default-gateway\"}}, \"selector_operator\": \"AND\"}], \"port_scope\": \"OR across ports\", \"ports\": [{\"port\": 8080, \"protocol\": \"TCP\"}]}], \"name\": \"granite-maas-ingress\", \"namespace\": \"folsom-agent-testbed\", \"pod_selector\": {\"matchLabels\": {\"role\": \"granite-provider\"}}, \"policy_types\": [\"Ingress\"]}. Empty rule lists allow no traffic in the selected direction; other matching policies add allowances. These declarations do not prove actual packet enforcement."
+            },
+            {
+              "evidence_ids": [
+                "C14.E01"
+              ],
+              "summary": "Declared NetworkPolicy: {\"egress\": [], \"ingress\": [{\"peer_scope\": \"OR across peers\", \"peers\": [{\"namespace_scope\": \"same policy namespace\", \"podSelector\": {\"matchLabels\": {\"role\": \"qualification-client\"}}, \"selector_operator\": \"single selector or IP block\"}], \"port_scope\": \"OR across ports\", \"ports\": [{\"port\": 8080, \"protocol\": \"TCP\"}]}], \"name\": \"provider-qualified-clients\", \"namespace\": \"folsom-agent-testbed\", \"pod_selector\": {\"matchLabels\": {\"role\": \"granite-provider\"}}, \"policy_types\": [\"Ingress\"]}. Empty rule lists allow no traffic in the selected direction; other matching policies add allowances. These declarations do not prove actual packet enforcement."
+            },
+            {
+              "evidence_ids": [
+                "C14.E01"
+              ],
+              "summary": "Declared NetworkPolicy: {\"egress\": [{\"peer_scope\": \"OR across peers\", \"peers\": [{\"namespace_scope\": \"same policy namespace\", \"podSelector\": {\"matchLabels\": {\"role\": \"granite-provider\"}}, \"selector_operator\": \"single selector or IP block\"}], \"port_scope\": \"OR across ports\", \"ports\": [{\"port\": 8080, \"protocol\": \"TCP\"}]}, {\"peer_scope\": \"all destinations\", \"peers\": [], \"port_scope\": \"OR across ports\", \"ports\": [{\"port\": 53, \"protocol\": \"UDP\"}, {\"port\": 53, \"protocol\": \"TCP\"}, {\"port\": 5353, \"protocol\": \"UDP\"}, {\"port\": 5353, \"protocol\": \"TCP\"}]}], \"ingress\": [], \"name\": \"qualification-egress\", \"namespace\": \"folsom-agent-testbed\", \"pod_selector\": {\"matchLabels\": {\"role\": \"qualification-client\"}}, \"policy_types\": [\"Egress\"]}. Empty rule lists allow no traffic in the selected direction; other matching policies add allowances. These declarations do not prove actual packet enforcement."
+            },
+            {
+              "evidence_ids": [
+                "C14.E01"
+              ],
+              "summary": "Policy allowances are additive for selected pods; OR across peers and ports, AND between namespace and pod selectors inside one peer. Pod-only peers refer to the policy namespace. Both source egress and destination ingress must allow a connection. Omitted peers or ports within an allow rule are unrestricted in that dimension."
+            },
+            {
+              "evidence_ids": [
+                "C14.E02"
+              ],
+              "summary": "Collection scope: {\"active_admission_or_packet_probe_performed\": false, \"active_behavior\": \"unmeasured: no admission or packet probe performed; absence of measurement is not an enforcement failure\", \"method\": \"read-only Kubernetes API snapshot\"}. An absent active admission or packet probe means behavior is unmeasured, not that enforcement failed."
+            }
+          ],
+          "unknowns": [
+            "Actual pod/namespace labels and selector matches, policies affecting sources outside this namespace, ready endpoints, packet enforcement and application authorization are unmeasured."
+          ],
+          "recommended_next_action": "Have an authorized operator inspect actual pod and namespace labels, selected policies and ready endpoints, including source egress outside this namespace. Perform a bounded allow/deny packet probe matrix for the declared source/destination selectors and ports, including provider TCP/8080, HTTPS TCP/443 and DNS TCP/UDP 53/5353 where declared. Separately check application authorization; packet success does not grant model access."
+        },
+        "authorizes_execution": false,
+        "scope": "exposed development; trusted collector input; no origin verification or live execution"
+      }
+    }
+  ]
+}

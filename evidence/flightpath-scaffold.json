@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-10-14T01:27:12.727502+00:00",
+  "checks": {
+    "reader_token_mount_disabled": true,
+    "quota_declared": true,
+    "default_deny_declared": true
+  },
+  "namespace": "folsom-agent-testbed",
+  "scope": "live-flightpath-scaffold",
+  "boundary": "Resource declaration readback; no tenant isolation or application execution claim."
+}

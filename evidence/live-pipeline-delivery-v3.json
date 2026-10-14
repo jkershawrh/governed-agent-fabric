@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-10-14T18:56:21.494138+00:00",
+  "current_live_namespace": "folsom-agent-testbed",
+  "excluded_namespace": "rhoai-learning",
+  "serving_model": "granite-2b-cpu",
+  "execution": "GREEN: two calls, both keys revoked, temporary objects removed",
+  "quality": "RED: 0/2 independent case passes",
+  "tests": 162,
+  "job_type": "Isolated OpenShift Job; not yet a submitted Data Science Pipelines run",
+  "automatic_retries": 0,
+  "prior_runs": {
+    "v1": "Stopped for namespace exclusion; inference completions unknown, credential cleanup confirmed",
+    "v2": "One completed inference and one adapter failure; keys revoked; 30-second transport timeout found but failure cause not conclusively proven",
+    "v3": "New frozen procedure uses 120-second inference transport and 180-second worker deadline; two calls completed"
+  },
+  "cleanup": "Final reconciliation found six matching pilot keys, all revoked; no active matching keys. Temporary runner jobs/configmaps/policies removed. Projected identity lifetime is separate from inference-key revocation.",
+  "limitations": [
+    "Two exposed historical cases; no fresh holdout, load, durable workflow or generalization proof",
+    "Authenticated external receipts, provider-side cancellation and resumable orchestration are not implemented",
+    "Dedicated Data Science Pipelines service remains future work; excluded shared service is not used",
+    "No new model, fine-tuning or RL training",
+    "Historical evidence from earlier namespaces remains retained; no new live endpoint there is eligible"
+  ],
+  "authorizes_execution": false
+}

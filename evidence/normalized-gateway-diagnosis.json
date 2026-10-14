@@ -1,0 +1,96 @@
+{
+  "observed_at": "2026-10-14T16:39:40.335456+00:00",
+  "scope": "read-only management route diagnosis",
+  "components": {
+    "openshift-ingress/istio-proxy": {
+      "log_read_exit": 0,
+      "lines_observed": 7,
+      "error_term_counts": {
+        "panic": 0,
+        "error": 0,
+        "reset": 0,
+        "api-keys": 1,
+        "500": 0
+      },
+      "safe_structured_entries": []
+    },
+    "redhat-ods-applications/maas-api": {
+      "log_read_exit": 0,
+      "lines_observed": 120,
+      "error_term_counts": {
+        "panic": 0,
+        "error": 0,
+        "reset": 0,
+        "api-keys": 3,
+        "500": 0
+      },
+      "safe_structured_entries": []
+    }
+  },
+  "route_specs": [
+    {
+      "name": "maas-api-route",
+      "spec": {
+        "parentRefs": [
+          {
+            "group": "gateway.networking.k8s.io",
+            "kind": "Gateway",
+            "name": "maas-default-gateway",
+            "namespace": "openshift-ingress"
+          }
+        ],
+        "rules": [
+          {
+            "backendRefs": [
+              {
+                "group": "",
+                "kind": "Service",
+                "name": "maas-api",
+                "port": 8443,
+                "weight": 100
+              }
+            ],
+            "matches": [
+              {
+                "path": {
+                  "type": "PathPrefix",
+                  "value": "/v1/models"
+                }
+              }
+            ]
+          },
+          {
+            "backendRefs": [
+              {
+                "group": "",
+                "kind": "Service",
+                "name": "maas-api",
+                "port": 8443,
+                "weight": 100
+              }
+            ],
+            "filters": [
+              {
+                "type": "URLRewrite",
+                "urlRewrite": {
+                  "path": {
+                    "replacePrefixMatch": "/",
+                    "type": "ReplacePrefixMatch"
+                  }
+                }
+              }
+            ],
+            "matches": [
+              {
+                "path": {
+                  "type": "PathPrefix",
+                  "value": "/maas-api"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

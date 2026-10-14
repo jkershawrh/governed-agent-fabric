@@ -1,0 +1,54 @@
+{
+  "observed_at": "2026-10-14T14:36:15.840133+00:00",
+  "scope": "8B model metadata, not weight-hash qualification",
+  "metadata_read_succeeded": true,
+  "metadata": {
+    "model_type": "llama",
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "model_origin": "/network/alexandre/models/meta_llama__Meta-Llama-3.1-8B-Instruct",
+    "quantization_config": {
+      "config_groups": {
+        "group_0": {
+          "input_activations": {
+            "block_structure": null,
+            "dynamic": true,
+            "group_size": null,
+            "num_bits": 8,
+            "observer": "memoryless",
+            "observer_kwargs": {},
+            "strategy": "token",
+            "symmetric": true,
+            "type": "int"
+          },
+          "output_activations": null,
+          "targets": [
+            "Linear"
+          ],
+          "weights": {
+            "block_structure": null,
+            "dynamic": false,
+            "group_size": null,
+            "num_bits": 8,
+            "observer": "minmax",
+            "observer_kwargs": {},
+            "strategy": "channel",
+            "symmetric": true,
+            "type": "int"
+          }
+        }
+      },
+      "format": "int-quantized",
+      "global_compression_ratio": 1.239290831149584,
+      "ignore": [
+        "lm_head"
+      ],
+      "kv_cache_scheme": null,
+      "quant_method": "compressed-tensors",
+      "quantization_status": "compressed",
+      "sparsity_config": {}
+    },
+    "vllm_version": "0.18.0+rhaiv.7"
+  }
+}

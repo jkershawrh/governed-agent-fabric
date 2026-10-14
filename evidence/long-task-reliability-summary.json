@@ -1,0 +1,101 @@
+{
+  "observed_at": "2026-10-14T04:33:03.553342+00:00",
+  "scope": "bounded-long-task-reliability",
+  "planned_trials": 12,
+  "executed_trials": 4,
+  "unrun_trials": 8,
+  "verdict": "RED",
+  "quality_status": "not_scored",
+  "all_executed_trial_keys_revoked": true,
+  "sites": {
+    "oberon": {
+      "verdict": "RED",
+      "stopped_early": true,
+      "trials": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsed_seconds": 143.3,
+          "http_status": 200,
+          "finish_reason": "stop",
+          "schema_valid": false,
+          "usage": {
+            "prompt_tokens": 1452,
+            "total_tokens": 1669,
+            "completion_tokens": 217,
+            "prompt_tokens_details": null
+          },
+          "key_revocation_status": 200
+        },
+        {
+          "trial": 2,
+          "outcome": "timeout",
+          "elapsed_seconds": 170.748,
+          "http_status": null,
+          "finish_reason": null,
+          "schema_valid": null,
+          "usage": null,
+          "key_revocation_status": 200
+        }
+      ]
+    },
+    "flightpath": {
+      "verdict": "RED",
+      "stopped_early": true,
+      "trials": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsed_seconds": 127.854,
+          "http_status": 200,
+          "finish_reason": "stop",
+          "schema_valid": true,
+          "usage": {
+            "prompt_tokens": 1353,
+            "total_tokens": 1630,
+            "completion_tokens": 277,
+            "prompt_tokens_details": null
+          },
+          "key_revocation_status": 200
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsed_seconds": 133.359,
+          "http_status": 200,
+          "finish_reason": "stop",
+          "schema_valid": true,
+          "usage": {
+            "prompt_tokens": 1353,
+            "total_tokens": 1663,
+            "completion_tokens": 310,
+            "prompt_tokens_details": null
+          },
+          "key_revocation_status": 200
+        }
+      ]
+    }
+  },
+  "promotion_allowed": false,
+  "independent_labels": "pending user; held-out calls0",
+  "next_diagnostics": [
+    "Diagnose Oberon repeated-generation timeout under the pinned CPU profile",
+    "Repair structured-output field consistency without changing gold labels",
+    "Measure model versus gateway latency and select an explicitly qualified task/runtime envelope",
+    "Retain this failed protocol result; any changed runtime/procedure gets a new version and full repeated qualification"
+  ],
+  "launchpad_regression": {
+    "oberon": {
+      "checks_unchanged": true,
+      "protected_configuration_hashes_unchanged": true,
+      "baseline_failures_preserved": true,
+      "authenticated_login_qualified": false
+    },
+    "flightpath": {
+      "checks_unchanged": true,
+      "protected_configuration_hashes_unchanged": true,
+      "baseline_failures_preserved": false,
+      "authenticated_login_qualified": false
+    }
+  }
+}

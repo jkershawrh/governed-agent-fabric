@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-10-14T17:58:13.459557+00:00",
+  "scope": "local task cleanup",
+  "unused_fixed_port_forwarders_stopped": 0,
+  "study_forwarding_workers_reaped_by_client": true,
+  "local_test_client_token_file_removed": true,
+  "study_keys_revoked_with_readback": true,
+  "final_active_matching_keys": 0,
+  "retained_login_session": "workspace-only kubeconfig, file permissions 0600",
+  "boundary": "Short-lived service-account JWT expires by its issued lifetime; deleting its local file is not server-side revocation."
+}

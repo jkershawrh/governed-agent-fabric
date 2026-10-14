@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-10-14T17:54:34.559424+00:00",
+  "scope": "completed model-neutral development delivery",
+  "suite_tests": 120,
+  "comparison": "model-neutral-comparison.json",
+  "execution": "model-neutral-execution.json",
+  "matrix_gate_counts": {
+    "GREEN": 10,
+    "AMBER": 23,
+    "RED": 8
+  },
+  "model_runtime_configuration_changes": 0,
+  "model_neutral_runtime_patch_applied": false,
+  "client_mapping_fix": "Separate registered gateway path, request body model and expected response model; validated Granite mapping uses namespaced folsom-granite path with granite-2b-cpu body.",
+  "cleanup": {
+    "observed_at": "2026-10-14T17:48:50.691679+00:00",
+    "scope": "reconcile stopped model-neutral preflights",
+    "statuses": [],
+    "search_status": 200,
+    "matching_active_keys": 0,
+    "reconciled": true
+  },
+  "launchpad_protected_specs_match_baseline": true,
+  "launchpad_endpoint_behavior_retested": false,
+  "authorizes_execution": false,
+  "boundary": "Core test/evaluation/advisory adapters implemented. No automatic registry placement, fresh held-out quality, other provider/API qualification or production readiness claim."
+}

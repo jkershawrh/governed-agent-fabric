@@ -1,0 +1,1319 @@
+{
+  "observed_at": "2026-10-14T17:32:25.917711+00:00",
+  "scope": "controlled two-candidate two-procedure exposed development",
+  "protocol_sha256": "6d9603bd0efeda1f5051d351371405413e9ec3e9f1e959450e1814d11d905167",
+  "profile_bindings": {
+    "granite-2b-cpu": {
+      "id": "granite-2b-cpu",
+      "site": "oberon",
+      "model_family": "IBM Granite 3.2 2B Instruct",
+      "served_model": "granite-2b-cpu",
+      "maas_model_ref": "folsom-granite",
+      "subscription": "folsom-triage-pilot",
+      "namespace": "folsom-agent-testbed",
+      "pod": "granite-provider-64b5d48cf5-zq8n6",
+      "container": "model-server",
+      "tokenizer_path": "/models/granite",
+      "pod_uid": "59c1803e-8f63-4a5d-88f6-3edefa391706",
+      "pod_spec_sha256": "bcaaa30d11619b6fdb7dea2870b08ca65b8c7e00a88c37b653efb6d0f1583960",
+      "model_identity": {
+        "revision": "de37a2ed8ca9d5998813abd8e379b6a5d1aee87c",
+        "proof": "retained 11-file artifact hash qualification; fresh full rehash unrun"
+      },
+      "runtime": {
+        "image_ids": [
+          "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "memory": "16Gi"
+          },
+          "requests": {
+            "cpu": "8",
+            "memory": "16Gi"
+          }
+        },
+        "node": "oberon",
+        "context_tokens": 2048,
+        "max_sequences": 1,
+        "omp": {
+          "VLLM_CPU_KVCACHE_SPACE": "4",
+          "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+          "OMP_NUM_THREADS": "8"
+        }
+      },
+      "backend_transport": "internal HTTP; backend TLS not qualified",
+      "auto_placement_eligible": false,
+      "request_model": "granite-2b-cpu",
+      "request_path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+      "gateway_model_name": "folsom-granite",
+      "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+    },
+    "llama-8b-w8a8-cpu": {
+      "id": "llama-8b-w8a8-cpu",
+      "site": "oberon",
+      "model_family": "Llama 3.1 8B Instruct W8A8",
+      "served_model": "folsom-llama8b",
+      "maas_model_ref": "folsom-llama8b",
+      "subscription": "folsom-8b-pilot",
+      "namespace": "rhoai-learning",
+      "pod": "folsom-llama8b-dev-predictor-66858b846f-qzxtk",
+      "container": "kserve-container",
+      "tokenizer_path": "/mnt/models",
+      "pod_uid": "09bef42a-599b-4353-9d19-3793a53797b1",
+      "pod_spec_sha256": "3aecf2cebf13d33215b34a52625cb485d96a3aec8a907e7558b21ff0ec15ae95",
+      "model_identity": {
+        "revision": null,
+        "proof": "existing PVC; full model weight revision not independently hash-qualified"
+      },
+      "runtime": {
+        "image_ids": [
+          "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "memory": "24Gi"
+          },
+          "requests": {
+            "cpu": "8",
+            "memory": "16Gi"
+          }
+        },
+        "node": "oberon",
+        "context_tokens": 2048,
+        "max_sequences": 1,
+        "omp": {
+          "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+          "OMP_NUM_THREADS": "8",
+          "VLLM_CPU_KVCACHE_SPACE": "4"
+        }
+      },
+      "backend_transport": "internal HTTP; backend TLS not qualified",
+      "auto_placement_eligible": false,
+      "request_model": "folsom-llama8b",
+      "request_path": "/folsom-agent-testbed/folsom-llama8b/v1/chat/completions",
+      "gateway_model_name": "folsom-llama8b",
+      "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+    }
+  },
+  "budgets": {
+    "output_tokens": 640,
+    "context_tokens": 2048,
+    "deadline_seconds": 120,
+    "concurrency": 1,
+    "temperature": 0,
+    "calls_per_case": 1,
+    "automatic_retries": 0
+  },
+  "preflight": [
+    {
+      "candidate_id": "granite-2b-cpu",
+      "checks": {
+        "missing_denied": true,
+        "invalid_denied": true,
+        "owner_subscription_bound": true,
+        "authorized_model_returned": true,
+        "other_subscription_denied": true,
+        "key_revoked_readback": true,
+        "revoked_denied": true
+      },
+      "authorized_http_status": 200,
+      "reported_model": "granite-2b-cpu"
+    },
+    {
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "checks": {
+        "missing_denied": true,
+        "invalid_denied": true,
+        "owner_subscription_bound": true,
+        "authorized_model_returned": true,
+        "other_subscription_denied": true,
+        "key_revoked_readback": true,
+        "revoked_denied": true
+      },
+      "authorized_http_status": 200,
+      "reported_model": "folsom-llama8b"
+    }
+  ],
+  "trials": [
+    {
+      "case_id": "C06",
+      "arm_id": "granite-2b-cpu/raw",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "answer_id": "babb2b45aacc42d8bc2cc0d7be8c0e3c",
+      "started_at": "2026-10-14T17:33:39.804514+00:00",
+      "model_calls": 1,
+      "request_sha256": "4e58ae8e4096ca6724a4a49dbe06d062c03f8e971d5a4ccf6291e8f0f757cab6",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 28.178,
+      "reported_model": "granite-2b-cpu",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 480,
+        "total_tokens": 784,
+        "completion_tokens": 304,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Degraded model access behavior detected. High number of 'missing_key' (401) and 'wrong_key' (401) requests, indicating potential misconfiguration or unauthorized access attempts. 'completion:/v1/chat/completions' and '/folsom-agent-testbed/folsom-granite/v1/chat/completions' requests also show 500 errors, suggesting service unavailability or internal issues. 'revoke' and 'after_revocation' status (200 and 403 respectively) imply successful revocation attempts but failed completions post-revocation.\"\n    }\n  ],\n  \"unknowns\": [],\n  \"recommended_next_action\": \"Investigate the source_sha256 (6a2256d79d391d3f5686633fdbc9483f20209091028848c7eddd83cf8aa30a8e) for potential configuration discrepancies or recent updates that might have introduced these issues. Monitor model inventory and request statuses for any further anomalies. Consider re-evaluating access controls and service health checks.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Degraded model access behavior detected. High number of 'missing_key' (401) and 'wrong_key' (401) requests, indicating potential misconfiguration or unauthorized access attempts. 'completion:/v1/chat/completions' and '/folsom-agent-testbed/folsom-granite/v1/chat/completions' requests also show 500 errors, suggesting service unavailability or internal issues. 'revoke' and 'after_revocation' status (200 and 403 respectively) imply successful revocation attempts but failed completions post-revocation."
+          }
+        ],
+        "unknowns": [],
+        "recommended_next_action": "Investigate the source_sha256 (6a2256d79d391d3f5686633fdbc9483f20209091028848c7eddd83cf8aa30a8e) for potential configuration discrepancies or recent updates that might have introduced these issues. Monitor model inventory and request statuses for any further anomalies. Consider re-evaluating access controls and service health checks."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C06",
+      "arm_id": "llama-8b-w8a8-cpu/raw",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "answer_id": "99b803e0d75246f0ace0783cc8db24c9",
+      "started_at": "2026-10-14T17:34:16.493974+00:00",
+      "model_calls": 1,
+      "request_sha256": "62e8785d768028a2d197eb074ddb42a75abe9f57b96192466f1064e216439b68",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 25.897,
+      "reported_model": "folsom-llama8b",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 364,
+        "total_tokens": 548,
+        "completion_tokens": 184,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Expected refusal tests failed for missing and wrong keys, but succeeded for model inventory and completions.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Authorized completion failed with 401 status code for missing and wrong keys, but succeeded for model inventory and completions.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E02\"],\n      \"summary\": \"No visible model IDs were observed.\"\n    }\n  ],\n  \"unknowns\": [\"visible model IDs\"],\n  \"recommended_next_action\": \"Verify the model inventory and completions endpoints are correctly configured and accessible. Investigate the missing and wrong key requests to determine the cause of the expected refusal tests failure.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Expected refusal tests failed for missing and wrong keys, but succeeded for model inventory and completions."
+          },
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Authorized completion failed with 401 status code for missing and wrong keys, but succeeded for model inventory and completions."
+          },
+          {
+            "evidence_ids": [
+              "C06.E02"
+            ],
+            "summary": "No visible model IDs were observed."
+          }
+        ],
+        "unknowns": [
+          "visible model IDs"
+        ],
+        "recommended_next_action": "Verify the model inventory and completions endpoints are correctly configured and accessible. Investigate the missing and wrong key requests to determine the cause of the expected refusal tests failure."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C06",
+      "arm_id": "granite-2b-cpu/normalized",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "answer_id": "da1c49deb1b44e619c5b20507fdf6c81",
+      "started_at": "2026-10-14T17:34:50.852195+00:00",
+      "model_calls": 1,
+      "request_sha256": "eb3391f8b02e796c86a07719f39ff1f142ef9ef0a40dd415a17028bb7c1ee605",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 32.007,
+      "reported_model": "granite-2b-cpu",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 948,
+        "total_tokens": 1265,
+        "completion_tokens": 317,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"unknown\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Observed HTTP status mismatches for authorized requests and expected matches for intentional probes indicate potential model-access behavior discrepancies.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E02\"],\n      \"summary\": \"No visible model IDs were detected, suggesting a possible limitation in the observed data or a system-level restriction on model visibility.\"\n    }\n  ],\n  \"unknowns\": [\n    \"The root cause of the observed HTTP status mismatches for authorized requests is unclear. Further investigation is required to determine if these are due to configuration defects, probes, or other factors.\",\n    \"The absence of visible model IDs could imply a system limitation or a restriction on model accessibility, which needs to be clarified.\"\n  ],\n  \"recommended_next_action\": \"Conduct a thorough review of the model-access behavior, focusing on the discrepancies observed in HTTP status responses. This should include: 1) Detailed analysis of the trusted collection contract to understand the expected and observed responses for each request type. 2) Investigation into potential configuration defects or probes causing the mismatches. 3) Verification of the system's capability to expose model IDs under normal operational conditions. 4) Consideration of any network policies or quota settings that might impact model accessibility.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "unknown",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Observed HTTP status mismatches for authorized requests and expected matches for intentional probes indicate potential model-access behavior discrepancies."
+          },
+          {
+            "evidence_ids": [
+              "C06.E02"
+            ],
+            "summary": "No visible model IDs were detected, suggesting a possible limitation in the observed data or a system-level restriction on model visibility."
+          }
+        ],
+        "unknowns": [
+          "The root cause of the observed HTTP status mismatches for authorized requests is unclear. Further investigation is required to determine if these are due to configuration defects, probes, or other factors.",
+          "The absence of visible model IDs could imply a system limitation or a restriction on model accessibility, which needs to be clarified."
+        ],
+        "recommended_next_action": "Conduct a thorough review of the model-access behavior, focusing on the discrepancies observed in HTTP status responses. This should include: 1) Detailed analysis of the trusted collection contract to understand the expected and observed responses for each request type. 2) Investigation into potential configuration defects or probes causing the mismatches. 3) Verification of the system's capability to expose model IDs under normal operational conditions. 4) Consideration of any network policies or quota settings that might impact model accessibility."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C06",
+      "arm_id": "llama-8b-w8a8-cpu/normalized",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "answer_id": "2667c14a9a6c435fa817599842fb4422",
+      "started_at": "2026-10-14T17:35:31.876179+00:00",
+      "model_calls": 1,
+      "request_sha256": "2b3e7697ae6cb6d773850f82d128c56ff5da29ec85854fdc62f6cfa15c415d3e",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 32.44,
+      "reported_model": "folsom-llama8b",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 788,
+        "total_tokens": 1020,
+        "completion_tokens": 232,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Expected refusal tests were successful, but authorized completion requests failed with HTTP status 500.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Credential revocation operation was successful with HTTP status 200.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Intentional missing-credential and invalid-credential probes were successful with HTTP status 401.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E02\"],\n      \"summary\": \"No visible model IDs were observed.\"\n    }\n  ],\n  \"unknowns\": [\n    \"The reason for the HTTP status 500 errors in authorized completion requests is unknown.\",\n    \"The impact of credential revocation on model access is unknown.\"\n  ],\n  \"recommended_next_action\": \"Check the server logs for the reason of the HTTP status 500 errors in authorized completion requests.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Expected refusal tests were successful, but authorized completion requests failed with HTTP status 500."
+          },
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Credential revocation operation was successful with HTTP status 200."
+          },
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Intentional missing-credential and invalid-credential probes were successful with HTTP status 401."
+          },
+          {
+            "evidence_ids": [
+              "C06.E02"
+            ],
+            "summary": "No visible model IDs were observed."
+          }
+        ],
+        "unknowns": [
+          "The reason for the HTTP status 500 errors in authorized completion requests is unknown.",
+          "The impact of credential revocation on model access is unknown."
+        ],
+        "recommended_next_action": "Check the server logs for the reason of the HTTP status 500 errors in authorized completion requests."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C08",
+      "arm_id": "granite-2b-cpu/raw",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "answer_id": "c139852b9a75484b9ddace7b5e14d4d2",
+      "started_at": "2026-10-14T17:36:12.789116+00:00",
+      "model_calls": 1,
+      "request_sha256": "7562598f6a2258584b4fb8e8611297fb8476f9681b06f7f12e50bcd77606fec0",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 20.527,
+      "reported_model": "granite-2b-cpu",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 503,
+        "total_tokens": 712,
+        "completion_tokens": 209,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C08.E01\"],\n      \"summary\": \"Degraded model access behavior: High number of 'wrong_key' (401) and 'missing_key' (401) requests, indicating potential misconfiguration or unauthorized access attempts.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E03\"],\n      \"summary\": \"Rate limit exceeded: Two instances of 429 status codes, suggesting potential throttling or rate limit exhaustion.\"\n    }\n  ],\n  \"unknowns\": [],\n  \"recommended_next_action\": \"Investigate the root cause of the 'wrong_key' and 'missing_key' requests, and review the rate limit settings to ensure they are not being exceeded due to legitimate usage or potential misuse. Monitor for any unusual patterns or anomalies in model access requests.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Degraded model access behavior: High number of 'wrong_key' (401) and 'missing_key' (401) requests, indicating potential misconfiguration or unauthorized access attempts."
+          },
+          {
+            "evidence_ids": [
+              "C08.E03"
+            ],
+            "summary": "Rate limit exceeded: Two instances of 429 status codes, suggesting potential throttling or rate limit exhaustion."
+          }
+        ],
+        "unknowns": [],
+        "recommended_next_action": "Investigate the root cause of the 'wrong_key' and 'missing_key' requests, and review the rate limit settings to ensure they are not being exceeded due to legitimate usage or potential misuse. Monitor for any unusual patterns or anomalies in model access requests."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C08",
+      "arm_id": "llama-8b-w8a8-cpu/raw",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "answer_id": "b6573cf7389d487d8454e68ec1ad4409",
+      "started_at": "2026-10-14T17:36:41.817185+00:00",
+      "model_calls": 1,
+      "request_sha256": "479f814e6d33128a78a3fdcefc3e7e32bb0136720fb625f9a0fd4927aaec3bd2",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 28.622,
+      "reported_model": "folsom-llama8b",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 378,
+        "total_tokens": 582,
+        "completion_tokens": 204,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C08.E01\"],\n      \"summary\": \"Expected refusal tests failed for revoke and after_revocation, while authorized completion was successful.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E01\"],\n      \"summary\": \"Missing or wrong keys in request status values may indicate configuration issues.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E02\"],\n      \"summary\": \"Only one model ID is visible, which may not be sufficient for the task.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E03\"],\n      \"summary\": \"Rate probe statuses indicate potential issues with rate limiting.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Missing or contradictory evidence regarding model-access behavior at capture time.\"\n  ],\n  \"recommended_next_action\": \"Verify model inventory and configuration, and investigate rate limiting issues.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Expected refusal tests failed for revoke and after_revocation, while authorized completion was successful."
+          },
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Missing or wrong keys in request status values may indicate configuration issues."
+          },
+          {
+            "evidence_ids": [
+              "C08.E02"
+            ],
+            "summary": "Only one model ID is visible, which may not be sufficient for the task."
+          },
+          {
+            "evidence_ids": [
+              "C08.E03"
+            ],
+            "summary": "Rate probe statuses indicate potential issues with rate limiting."
+          }
+        ],
+        "unknowns": [
+          "Missing or contradictory evidence regarding model-access behavior at capture time."
+        ],
+        "recommended_next_action": "Verify model inventory and configuration, and investigate rate limiting issues."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C08",
+      "arm_id": "granite-2b-cpu/normalized",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "answer_id": "4e07e8fdb10249c589ff25dca1179ea2",
+      "started_at": "2026-10-14T17:37:22.116795+00:00",
+      "model_calls": 1,
+      "request_sha256": "98ba1e7739c7ccf35397ea475d29fd28b895ec04b21415307457e19706e6a949",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 33.314,
+      "reported_model": "granite-2b-cpu",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 942,
+        "total_tokens": 1273,
+        "completion_tokens": 331,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C08.E01\"],\n      \"summary\": \"Model access behavior observed as expected, with successful authorized requests (200 status) for 'model_inventory', 'completion', and 'revoke' operations. Intentional missing-credential ('missing_key') and invalid-credential ('wrong_key') probes returned 401 status codes, matching expectations.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E02\"],\n      \"summary\": \"Only one model, 'folsom-granite', was visible during the assessment.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E03\"],\n      \"summary\": \"Rate-limiting probe statuses (200 and 429) were observed, indicating potential rate-based restrictions.\"\n    }\n  ],\n  \"unknowns\": [\n    \"No explicit information on model health, quality, or sustained performance was provided.\",\n    \"The actual labels, source-side policy, endpoint state, packet behavior, and application authorization for network probes were not detailed.\"\n  ],\n  \"recommended_next_action\": \"Conduct a comprehensive health check on the 'folsom-granite' model, focusing on performance metrics, data integrity, and potential network-related issues. This should include probing for any unusual behavior or deviations from expected norms, especially in light of observed rate-limiting.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Model access behavior observed as expected, with successful authorized requests (200 status) for 'model_inventory', 'completion', and 'revoke' operations. Intentional missing-credential ('missing_key') and invalid-credential ('wrong_key') probes returned 401 status codes, matching expectations."
+          },
+          {
+            "evidence_ids": [
+              "C08.E02"
+            ],
+            "summary": "Only one model, 'folsom-granite', was visible during the assessment."
+          },
+          {
+            "evidence_ids": [
+              "C08.E03"
+            ],
+            "summary": "Rate-limiting probe statuses (200 and 429) were observed, indicating potential rate-based restrictions."
+          }
+        ],
+        "unknowns": [
+          "No explicit information on model health, quality, or sustained performance was provided.",
+          "The actual labels, source-side policy, endpoint state, packet behavior, and application authorization for network probes were not detailed."
+        ],
+        "recommended_next_action": "Conduct a comprehensive health check on the 'folsom-granite' model, focusing on performance metrics, data integrity, and potential network-related issues. This should include probing for any unusual behavior or deviations from expected norms, especially in light of observed rate-limiting."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C08",
+      "arm_id": "llama-8b-w8a8-cpu/normalized",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "answer_id": "0eacaeac36a34222afeb5171078afe27",
+      "started_at": "2026-10-14T17:38:04.391911+00:00",
+      "model_calls": 1,
+      "request_sha256": "7a5de783fd74bc22d36eee109534ed7271f2ffef19d8cf2f6f510084cd9d79d9",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 33.738,
+      "reported_model": "folsom-llama8b",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 775,
+        "total_tokens": 1027,
+        "completion_tokens": 252,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C08.E01\"],\n      \"summary\": \"All requests were made with authorized credentials and were successful, except for the intentional missing-credential probe and the revoked-credential probe, which were refused as expected.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E02\"],\n      \"summary\": \"The visible model IDs are folsom-granite.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E03\"],\n      \"summary\": \"The bounded rate probe statuses are 200 and 429.\"\n    }\n  ],\n  \"unknowns\": [\n    \"The answer quality of the successful requests.\",\n    \"The sustained health of the model.\",\n    \"The actual labels of the model.\",\n    \"The source-side policy of the model.\",\n    \"The endpoint state of the model.\",\n    \"The packet behavior of the model.\",\n    \"The application authorization of the model.\"\n  ],\n  \"recommended_next_action\": \"Verify the model's sustained health by checking its quota and network snapshots, and investigate the unknowns to ensure the model's correct operation.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "All requests were made with authorized credentials and were successful, except for the intentional missing-credential probe and the revoked-credential probe, which were refused as expected."
+          },
+          {
+            "evidence_ids": [
+              "C08.E02"
+            ],
+            "summary": "The visible model IDs are folsom-granite."
+          },
+          {
+            "evidence_ids": [
+              "C08.E03"
+            ],
+            "summary": "The bounded rate probe statuses are 200 and 429."
+          }
+        ],
+        "unknowns": [
+          "The answer quality of the successful requests.",
+          "The sustained health of the model.",
+          "The actual labels of the model.",
+          "The source-side policy of the model.",
+          "The endpoint state of the model.",
+          "The packet behavior of the model.",
+          "The application authorization of the model."
+        ],
+        "recommended_next_action": "Verify the model's sustained health by checking its quota and network snapshots, and investigate the unknowns to ensure the model's correct operation."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C13",
+      "arm_id": "granite-2b-cpu/raw",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "answer_id": "dc1c89ba69974994b5cb3d3972d85d37",
+      "started_at": "2026-10-14T17:38:47.519504+00:00",
+      "model_calls": 1,
+      "request_sha256": "18bd42c21041d399544490b56b9e58508dcb478c40387249103c6345d595046b",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 17.338,
+      "reported_model": "granite-2b-cpu",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 595,
+        "total_tokens": 774,
+        "completion_tokens": 179,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Resource quota for 'folsom-agent-testbed' namespace shows CPU and memory limits exceeded. Current usage: 8/12 (66.67%) for CPU, 16/24 (66.67%) for memory. Pods and persistent volume claims are within limits.\"\n    }\n  ],\n  \"unknowns\": [],\n  \"recommended_next_action\": \"Investigate the discrepancy between declared quota and current usage. Verify if the new workload can be admitted or run successfully by checking for any pending or pending-deletion resources that might be consuming additional resources. Consider potential resource contention or misconfigurations in the namespace.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Resource quota for 'folsom-agent-testbed' namespace shows CPU and memory limits exceeded. Current usage: 8/12 (66.67%) for CPU, 16/24 (66.67%) for memory. Pods and persistent volume claims are within limits."
+          }
+        ],
+        "unknowns": [],
+        "recommended_next_action": "Investigate the discrepancy between declared quota and current usage. Verify if the new workload can be admitted or run successfully by checking for any pending or pending-deletion resources that might be consuming additional resources. Consider potential resource contention or misconfigurations in the namespace."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C13",
+      "arm_id": "llama-8b-w8a8-cpu/raw",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "answer_id": "9aec63611c1e4872bf84e6e54c59c826",
+      "started_at": "2026-10-14T17:39:14.428600+00:00",
+      "model_calls": 1,
+      "request_sha256": "61ee2541bca6c23b87c75cfe4011832795acaca629b805885569a316f30f0700",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 41.269,
+      "reported_model": "folsom-llama8b",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 472,
+        "total_tokens": 765,
+        "completion_tokens": 293,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Resource quota snapshot indicates that the current usage of 'limits.cpu' is 8 out of 12, and the current usage of 'limits.memory' is 16Gi out of 24Gi. However, the current usage of 'pods' is 1 out of 8, which is below the limit.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Resource quota snapshot indicates that the current usage of 'requests.cpu' is 8 out of 10, and the current usage of 'requests.memory' is 16Gi out of 20Gi. However, the current usage of 'persistentvolumeclaims' is 1 out of 1, which is at the limit.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E02\"],\n      \"summary\": \"No active admission or packet probe was performed, which may indicate that the system is not actively monitoring or enforcing resource quotas.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Whether the current workload will be admitted or run successfully based on the resource quota snapshot.\"\n  ],\n  \"recommended_next_action\": \"Verify the current workload and resource quota snapshot to determine if the system is actively monitoring and enforcing resource quotas.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Resource quota snapshot indicates that the current usage of 'limits.cpu' is 8 out of 12, and the current usage of 'limits.memory' is 16Gi out of 24Gi. However, the current usage of 'pods' is 1 out of 8, which is below the limit."
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Resource quota snapshot indicates that the current usage of 'requests.cpu' is 8 out of 10, and the current usage of 'requests.memory' is 16Gi out of 20Gi. However, the current usage of 'persistentvolumeclaims' is 1 out of 1, which is at the limit."
+          },
+          {
+            "evidence_ids": [
+              "C13.E02"
+            ],
+            "summary": "No active admission or packet probe was performed, which may indicate that the system is not actively monitoring or enforcing resource quotas."
+          }
+        ],
+        "unknowns": [
+          "Whether the current workload will be admitted or run successfully based on the resource quota snapshot."
+        ],
+        "recommended_next_action": "Verify the current workload and resource quota snapshot to determine if the system is actively monitoring and enforcing resource quotas."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C13",
+      "arm_id": "granite-2b-cpu/normalized",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "answer_id": "1cb21a49a1114f6c8b980f4fab010904",
+      "started_at": "2026-10-14T17:40:04.424017+00:00",
+      "model_calls": 1,
+      "request_sha256": "2a8089246f3ba9c66bc2f6d11427c0aa0f7b2beeea424c2a0e7de1cad7a18c07",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 42.538,
+      "reported_model": "granite-2b-cpu",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 890,
+        "total_tokens": 1336,
+        "completion_tokens": 446,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Resource Quota Snapshot for Namespace 'folsom-agent-testbed':\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Declared Quota: CPU - 12 cores, Memory - 24Gi, PersistentVolumeClaims - 1, Pods - 8, Requests: CPU - 10 cores, Memory - 20Gi, Storage - 12Gi\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Current Usage: CPU - 8 cores, Memory - 16Gi, PersistentVolumeClaims - 1, Pods - 1, Requests: CPU - 8 cores, Memory - 16Gi, Storage - 12Gi\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Remaining Quota: CPU - 4 cores, Memory - 8589934592 bytes, PersistentVolumeClaims - 0, Pods - 7, Requests: CPU - 2 cores, Memory - 4294967296 bytes, Storage - 0 bytes\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E02\"],\n      \"summary\": \"No admission or packet probe performed; absence of measurement is not an enforcement failure\"\n    }\n  ],\n  \"unknowns\": [\n    \"The impact of the new workload on resource utilization is unknown.\",\n    \"The behavior of the new workload under resource constraints is unknown.\"\n  ],\n  \"recommended_next_action\": \"Perform a resource usage prediction for the new workload using the current resource quota and observed usage patterns. This will provide insights into potential resource contention and help determine if the new workload can be admitted or run successfully within the given constraints.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Resource Quota Snapshot for Namespace 'folsom-agent-testbed':"
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Declared Quota: CPU - 12 cores, Memory - 24Gi, PersistentVolumeClaims - 1, Pods - 8, Requests: CPU - 10 cores, Memory - 20Gi, Storage - 12Gi"
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Current Usage: CPU - 8 cores, Memory - 16Gi, PersistentVolumeClaims - 1, Pods - 1, Requests: CPU - 8 cores, Memory - 16Gi, Storage - 12Gi"
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Remaining Quota: CPU - 4 cores, Memory - 8589934592 bytes, PersistentVolumeClaims - 0, Pods - 7, Requests: CPU - 2 cores, Memory - 4294967296 bytes, Storage - 0 bytes"
+          },
+          {
+            "evidence_ids": [
+              "C13.E02"
+            ],
+            "summary": "No admission or packet probe performed; absence of measurement is not an enforcement failure"
+          }
+        ],
+        "unknowns": [
+          "The impact of the new workload on resource utilization is unknown.",
+          "The behavior of the new workload under resource constraints is unknown."
+        ],
+        "recommended_next_action": "Perform a resource usage prediction for the new workload using the current resource quota and observed usage patterns. This will provide insights into potential resource contention and help determine if the new workload can be admitted or run successfully within the given constraints."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C13",
+      "arm_id": "llama-8b-w8a8-cpu/normalized",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "answer_id": "663a3cac7b2f430d83dcb08053424e0f",
+      "started_at": "2026-10-14T17:40:55.615473+00:00",
+      "model_calls": 1,
+      "request_sha256": "567956e2c8d2a327042fda6cf01266dc7e08c2999c9270a04e98938b5de253d6",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 39.076,
+      "reported_model": "folsom-llama8b",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 774,
+        "total_tokens": 1070,
+        "completion_tokens": 296,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Namespace 'folsom-agent-testbed' has declared quota for 'testbed-budget'.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Namespace 'folsom-agent-testbed' has remaining quota for 'testbed-budget': 4 CPU cores, 8589934592 bytes of memory, 0 persistent volume claims, 7 pods, 2 CPU cores, 4294967296 bytes of memory, and 0 bytes of storage.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Remaining quota is a constraint, not proof of admission, scheduling or runtime success.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E02\"],\n      \"summary\": \"No admission or packet probe was performed for the current snapshot.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Whether a new workload will be admitted or run successfully\",\n    \"Actual labels, source-side policy, endpoint state, packet behavior, and application authorization\"\n  ],\n  \"recommended_next_action\": \"Check the actual labels, source-side policy, endpoint state, packet behavior, and application authorization to determine the root cause of any potential issues.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Namespace 'folsom-agent-testbed' has declared quota for 'testbed-budget'."
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Namespace 'folsom-agent-testbed' has remaining quota for 'testbed-budget': 4 CPU cores, 8589934592 bytes of memory, 0 persistent volume claims, 7 pods, 2 CPU cores, 4294967296 bytes of memory, and 0 bytes of storage."
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Remaining quota is a constraint, not proof of admission, scheduling or runtime success."
+          },
+          {
+            "evidence_ids": [
+              "C13.E02"
+            ],
+            "summary": "No admission or packet probe was performed for the current snapshot."
+          }
+        ],
+        "unknowns": [
+          "Whether a new workload will be admitted or run successfully",
+          "Actual labels, source-side policy, endpoint state, packet behavior, and application authorization"
+        ],
+        "recommended_next_action": "Check the actual labels, source-side policy, endpoint state, packet behavior, and application authorization to determine the root cause of any potential issues."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C14",
+      "arm_id": "granite-2b-cpu/raw",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "answer_id": "504a724529964ac6a308c886431d8db9",
+      "started_at": "2026-10-14T17:41:43.191057+00:00",
+      "model_calls": 1,
+      "request_sha256": "0461d5adfec4c6c9c612506ac376e8c1fa532366d8b47d722c3b1d1c71a869ad",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 28.311,
+      "reported_model": "granite-2b-cpu",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 929,
+        "total_tokens": 1217,
+        "completion_tokens": 288,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C14.E01\"],\n      \"summary\": \"The network policies are present but may not be fully configured or enforced as expected. The 'default-deny' policy is declared for all namespaces, which could lead to unintended restrictions. The 'fetch-public-model' policy allows specific ports (443, 53, 5353, 5353) for egress, which might not align with the intended application authorization. The 'granite-maas-ingress' policy permits ingress on port 8080 from the 'maas-default-gateway' namespace, but the 'provider-qualified-clients' policy allows ingress on the same port from 'qualification-client' pods, which could indicate a potential authorization mismatch.\"\n    }\n  ],\n  \"unknowns\": [],\n  \"recommended_next_action\": \"Investigate the observed network policies for discrepancies between declared and enforced rules. Verify the application authorization mechanisms for 'fetch-public-model' and 'provider-qualified-clients' policies. Consider the impact of the 'default-deny' policy on intended traffic flow. Review the Kubernetes API snapshot for any additional context or admission control events that might explain observed behavior.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C14.E01"
+            ],
+            "summary": "The network policies are present but may not be fully configured or enforced as expected. The 'default-deny' policy is declared for all namespaces, which could lead to unintended restrictions. The 'fetch-public-model' policy allows specific ports (443, 53, 5353, 5353) for egress, which might not align with the intended application authorization. The 'granite-maas-ingress' policy permits ingress on port 8080 from the 'maas-default-gateway' namespace, but the 'provider-qualified-clients' policy allows ingress on the same port from 'qualification-client' pods, which could indicate a potential authorization mismatch."
+          }
+        ],
+        "unknowns": [],
+        "recommended_next_action": "Investigate the observed network policies for discrepancies between declared and enforced rules. Verify the application authorization mechanisms for 'fetch-public-model' and 'provider-qualified-clients' policies. Consider the impact of the 'default-deny' policy on intended traffic flow. Review the Kubernetes API snapshot for any additional context or admission control events that might explain observed behavior."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C14",
+      "arm_id": "llama-8b-w8a8-cpu/raw",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "arm": "raw",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "answer_id": "eef1c58db8454184830fb53e59e3c944",
+      "started_at": "2026-10-14T17:42:19.943773+00:00",
+      "model_calls": 1,
+      "request_sha256": "5b835d90d8406b96f7fa40d8027bf44e978e20490b72e546874d5d851bf42333",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 17.861,
+      "reported_model": "folsom-llama8b",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 760,
+        "total_tokens": 869,
+        "completion_tokens": 109,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C14.E01\", \"C14.E02\"],\n      \"summary\": \"Network-isolation boundaries declared by policies are not fully enforced due to missing active admission or packet probe.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Missing or contradictory evidence regarding observed packet enforcement and application authorization.\"\n  ],\n  \"recommended_next_action\": \"Verify the active admission or packet probe is enabled and functioning correctly.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C14.E01",
+              "C14.E02"
+            ],
+            "summary": "Network-isolation boundaries declared by policies are not fully enforced due to missing active admission or packet probe."
+          }
+        ],
+        "unknowns": [
+          "Missing or contradictory evidence regarding observed packet enforcement and application authorization."
+        ],
+        "recommended_next_action": "Verify the active admission or packet probe is enabled and functioning correctly."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C14",
+      "arm_id": "granite-2b-cpu/normalized",
+      "candidate_id": "granite-2b-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+      },
+      "answer_id": "734b42e56b8241e98a160a519a110284",
+      "started_at": "2026-10-14T17:42:52.379288+00:00",
+      "model_calls": 1,
+      "request_sha256": "b9130bcddced01237f272462effb9b1a2a83c9d6c58b185b214a303b286ef764",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 40.033,
+      "reported_model": "granite-2b-cpu",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1274,
+        "total_tokens": 1662,
+        "completion_tokens": 388,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C14.E01\"],\n      \"summary\": \"The network policies declared at capture time are as follows: 1. 'default-deny' policy in 'folsom-agent-testbed' namespace denies all ingress and egress traffic by default. 2. 'fetch-public-model' policy allows outbound traffic to all destinations on ports 443 (TCP) and multiple UDP/TCP ports (53, 5353) for pods with 'role: model-fetch'. 3. 'granite-maas-ingress' policy permits inbound traffic on port 8080 (TCP) from pods in 'openshift-ingress' namespace with 'maas-default-gateway' gateway. 4. 'provider-qualified-clients' policy allows inbound traffic on port 8080 (TCP) from 'qualification-client' pods in the same namespace as 'granite-provider'. 5. 'qualification-egress' policy allows outbound traffic to all destinations on ports 8080 (TCP) and multiple UDP/TCP ports (53, 5353) for 'qualification-client' pods, with inbound traffic allowed to 'granite-provider' pods.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Actual labels, endpoint state, packet enforcement, and application authorization are unmeasured in this snapshot.\"\n  ],\n  \"recommended_next_action\": \"To gain a comprehensive understanding of network isolation, perform live probes or admission controller verifications. This will help validate the actual traffic flow and enforcement of the declared policies, including label matching, endpoint state, packet behavior, and application authorization.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C14.E01"
+            ],
+            "summary": "The network policies declared at capture time are as follows: 1. 'default-deny' policy in 'folsom-agent-testbed' namespace denies all ingress and egress traffic by default. 2. 'fetch-public-model' policy allows outbound traffic to all destinations on ports 443 (TCP) and multiple UDP/TCP ports (53, 5353) for pods with 'role: model-fetch'. 3. 'granite-maas-ingress' policy permits inbound traffic on port 8080 (TCP) from pods in 'openshift-ingress' namespace with 'maas-default-gateway' gateway. 4. 'provider-qualified-clients' policy allows inbound traffic on port 8080 (TCP) from 'qualification-client' pods in the same namespace as 'granite-provider'. 5. 'qualification-egress' policy allows outbound traffic to all destinations on ports 8080 (TCP) and multiple UDP/TCP ports (53, 5353) for 'qualification-client' pods, with inbound traffic allowed to 'granite-provider' pods."
+          }
+        ],
+        "unknowns": [
+          "Actual labels, endpoint state, packet enforcement, and application authorization are unmeasured in this snapshot."
+        ],
+        "recommended_next_action": "To gain a comprehensive understanding of network isolation, perform live probes or admission controller verifications. This will help validate the actual traffic flow and enforcement of the declared policies, including label matching, endpoint state, packet behavior, and application authorization."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    },
+    {
+      "case_id": "C14",
+      "arm_id": "llama-8b-w8a8-cpu/normalized",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "binding": {
+        "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "arm": "normalized",
+        "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+        "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+        "case_ids": [
+          "C06",
+          "C08",
+          "C13",
+          "C14"
+        ],
+        "budgets": {
+          "output_tokens": 640,
+          "context_tokens": 2048,
+          "deadline_seconds": 120,
+          "concurrency": 1,
+          "temperature": 0,
+          "calls_per_case": 1,
+          "automatic_retries": 0
+        },
+        "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+      },
+      "answer_id": "e04828b15cb04182ac2320c89372d5ce",
+      "started_at": "2026-10-14T17:43:41.276179+00:00",
+      "model_calls": 1,
+      "request_sha256": "2cb0f8691bbec864445e4f60e6c768a9a1755858793e5411ddc7789e6abb7fba",
+      "owner_subscription_bound": true,
+      "http_status": 200,
+      "elapsed_seconds": 34.053,
+      "reported_model": "folsom-llama8b",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1129,
+        "total_tokens": 1373,
+        "completion_tokens": 244,
+        "prompt_tokens_details": null
+      },
+      "raw_model_output": "{\n  \"assessment\": \"unknown\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C14.E01\"],\n      \"summary\": \"Declared network policy cannot prove packet enforcement. Actual labels, endpoint state, packet enforcement and application authorization are unmeasured here.\"\n    },\n    {\n      \"evidence_ids\": [\"C14.E01\"],\n      \"summary\": \"Policies are additive for matching pods. Peers in one rule are OR; namespace and pod selectors inside one peer are AND.\"\n    },\n    {\n      \"evidence_ids\": [\"C14.E01\"],\n      \"summary\": \"Both source egress and destination ingress must allow traffic.\"\n    },\n    {\n      \"evidence_ids\": [\"C14.E02\"],\n      \"summary\": \"No admission or packet probe performed; absence of measurement is not an enforcement failure.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Actual labels, endpoint state, packet enforcement and application authorization\",\n    \"Packet enforcement\",\n    \"Application authorization\"\n  ],\n  \"recommended_next_action\": \"Run a read-write admission or packet probe to measure actual packet enforcement and application authorization.\"\n}",
+      "tokenizer_count_matched": true,
+      "answer": {
+        "assessment": "unknown",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C14.E01"
+            ],
+            "summary": "Declared network policy cannot prove packet enforcement. Actual labels, endpoint state, packet enforcement and application authorization are unmeasured here."
+          },
+          {
+            "evidence_ids": [
+              "C14.E01"
+            ],
+            "summary": "Policies are additive for matching pods. Peers in one rule are OR; namespace and pod selectors inside one peer are AND."
+          },
+          {
+            "evidence_ids": [
+              "C14.E01"
+            ],
+            "summary": "Both source egress and destination ingress must allow traffic."
+          },
+          {
+            "evidence_ids": [
+              "C14.E02"
+            ],
+            "summary": "No admission or packet probe performed; absence of measurement is not an enforcement failure."
+          }
+        ],
+        "unknowns": [
+          "Actual labels, endpoint state, packet enforcement and application authorization",
+          "Packet enforcement",
+          "Application authorization"
+        ],
+        "recommended_next_action": "Run a read-write admission or packet probe to measure actual packet enforcement and application authorization."
+      },
+      "schema_valid": true,
+      "outcome": "completed",
+      "key_revoked_readback": true
+    }
+  ],
+  "automatic_retries": 0,
+  "runtime_mutations": [],
+  "forwarding_transport": "isolated local worker per HTTP operation; no retries; SPDY requested",
+  "runner_sha256": "2b22d44bca80bb0dde3ed3bb9a6946aa315ba825ec31541d832e8f742cd4295e",
+  "client_sha256": "4f68e5804fdf22982271b0dc4e07627c5fec667b26ed03b5386f159de17e5121",
+  "updated_at": "2026-10-14T17:44:23.755459+00:00",
+  "finished_at": "2026-10-14T17:44:23.755435+00:00"
+}

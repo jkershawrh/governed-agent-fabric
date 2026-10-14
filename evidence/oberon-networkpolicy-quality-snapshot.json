@@ -1,0 +1,193 @@
+{
+  "site": "oberon",
+  "observed_at": "2026-10-14T11:29:01.044432+00:00",
+  "resource_kind": "networkpolicy",
+  "items": [
+    {
+      "name": "default-deny",
+      "namespace": "folsom-agent-testbed",
+      "resource_version": "265395680",
+      "spec": {
+        "podSelector": {},
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ]
+      }
+    },
+    {
+      "name": "fetch-public-model",
+      "namespace": "folsom-agent-testbed",
+      "resource_version": "265435513",
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 443,
+                "protocol": "TCP"
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 53,
+                "protocol": "UDP"
+              },
+              {
+                "port": 53,
+                "protocol": "TCP"
+              },
+              {
+                "port": 5353,
+                "protocol": "UDP"
+              },
+              {
+                "port": 5353,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "role": "model-fetch"
+          }
+        },
+        "policyTypes": [
+          "Egress"
+        ]
+      }
+    },
+    {
+      "name": "granite-maas-ingress",
+      "namespace": "folsom-agent-testbed",
+      "resource_version": "265539251",
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "openshift-ingress"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "gateway.networking.k8s.io/gateway-name": "maas-default-gateway"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "role": "granite-provider"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "name": "provider-qualified-clients",
+      "namespace": "folsom-agent-testbed",
+      "resource_version": "265425271",
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "qualification-client"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "role": "granite-provider"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "name": "qualification-egress",
+      "namespace": "folsom-agent-testbed",
+      "resource_version": "265442024",
+      "spec": {
+        "egress": [
+          {
+            "ports": [
+              {
+                "port": 8080,
+                "protocol": "TCP"
+              }
+            ],
+            "to": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "granite-provider"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ports": [
+              {
+                "port": 53,
+                "protocol": "UDP"
+              },
+              {
+                "port": 53,
+                "protocol": "TCP"
+              },
+              {
+                "port": 5353,
+                "protocol": "UDP"
+              },
+              {
+                "port": 5353,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "role": "qualification-client"
+          }
+        },
+        "policyTypes": [
+          "Egress"
+        ]
+      }
+    }
+  ],
+  "collection": "read-only Kubernetes API",
+  "probe_performed": false
+}

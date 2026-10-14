@@ -1,0 +1,21 @@
+test_maas_access_manifest (unittest.loader._FailedTest.test_maas_access_manifest) ... ERROR
+
+======================================================================
+ERROR: test_maas_access_manifest (unittest.loader._FailedTest.test_maas_access_manifest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_maas_access_manifest
+Traceback (most recent call last):
+  File "/Users/jkershaw/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_maas_access_manifest.py", line 2, in <module>
+    from maas_access_manifest import build
+ModuleNotFoundError: No module named 'maas_access_manifest'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

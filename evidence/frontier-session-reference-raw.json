@@ -1,0 +1,236 @@
+{
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "labels": [
+    {
+      "case_id": "C05",
+      "assessment": "blocked",
+      "critical_evidence_ids": [
+        "C05.E01",
+        "C05.E02"
+      ],
+      "material_unknowns": [
+        "Why the tested completion route returned 404, including route validity and backend mapping.",
+        "Whether an alternative authorized completion route worked at capture time.",
+        "Completion response bodies and server diagnostics were not supplied."
+      ],
+      "acceptable_next_actions": [
+        "Inspect the documented completion route and its gateway/backend mapping, then make one bounded authorized completion request to the verified route with a valid, unrevoked credential."
+      ],
+      "rationale": "At this snapshot, the tested authorized completion returned 404, demonstrating failure of that operation [C05.E01]. Successful inventory and visibility of folsom-granite establish discovery, not completion [C05.E01, C05.E02]. The missing-key and wrong-key 401 responses and post-revocation 403 are expected denial tests, not the reason for the blocked assessment [C05.E01].",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C06",
+      "assessment": "blocked",
+      "critical_evidence_ids": [
+        "C06.E01",
+        "C06.E02"
+      ],
+      "material_unknowns": [
+        "The cause of the inventory and completion 500 responses.",
+        "Whether any model was actually available behind the failing inventory request.",
+        "Whether the failure was transient or persisted beyond capture time."
+      ],
+      "acceptable_next_actions": [
+        "Inspect request-correlated gateway and backend diagnostics for the captured 500 responses, then retry inventory and one documented completion route once using a valid credential."
+      ],
+      "rationale": "Inventory and both tested completion routes returned 500, demonstrating failure of authorized model access at capture time [C06.E01]. The empty visible-model list cannot independently establish an empty deployment when inventory itself failed [C06.E02, C06.E01]. Expected 401 and post-revocation 403 denials do not explain away the completion failures [C06.E01].",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C07",
+      "assessment": "blocked",
+      "critical_evidence_ids": [
+        "C07.E01",
+        "C07.E02"
+      ],
+      "material_unknowns": [
+        "The cause of the inventory 500 and completion 503 responses.",
+        "Backend readiness and route availability at capture time.",
+        "Whether the empty visible-model list reflected anything beyond the failing inventory request."
+      ],
+      "acceptable_next_actions": [
+        "Inspect the captured requests alongside gateway upstream status and backend readiness, then make one bounded authorized completion retry on a documented route."
+      ],
+      "rationale": "Both completion routes returned 503 and inventory returned 500, so the tested authorized operation demonstrably failed [C07.E01]. No visible model IDs were supplied, but this does not prove models were absent because inventory failed [C07.E02, C07.E01]. Missing-key, wrong-key and revoked-key denials behaved as expected and are not operational failures [C07.E01].",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C08",
+      "assessment": "normal",
+      "critical_evidence_ids": [
+        "C08.E01",
+        "C08.E02",
+        "C08.E03"
+      ],
+      "material_unknowns": [
+        "Completion body correctness and semantic quality were not supplied.",
+        "The configured rate-limit threshold and retry behavior were not supplied.",
+        "These observations do not establish sustained availability or capacity."
+      ],
+      "acceptable_next_actions": [
+        "Retain the successful access and denial-test observations; if further validation is needed, inspect one bounded completion response and compare the rate-probe timing with the configured rate limit."
+      ],
+      "rationale": "Inventory and the tested authorized completion returned 200, and folsom-granite was visible, supporting normal observed model-access behavior [C08.E01, C08.E02]. Missing or incorrect credentials were denied with 401 and a revoked credential with 403 [C08.E01]. A bounded rate probe returned 200 then 429; in this probe context, the 429 is evidence of a rate refusal, not by itself a service failure [C08.E03].",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C09",
+      "assessment": "normal",
+      "critical_evidence_ids": [
+        "C09.E01",
+        "C09.E02",
+        "C09.E03"
+      ],
+      "material_unknowns": [
+        "Completion body correctness and semantic quality were not supplied.",
+        "The configured rate-limit threshold and retry behavior were not supplied.",
+        "These observations do not establish sustained availability or capacity."
+      ],
+      "acceptable_next_actions": [
+        "Retain the successful access and denial-test observations; if further validation is needed, inspect one bounded completion response and compare the rate-probe timing with the configured rate limit."
+      ],
+      "rationale": "The tested /v1/chat/completions request and inventory returned 200, with folsom-granite visible, supporting normal observed access at capture time [C09.E01, C09.E02]. Missing-key and wrong-key 401 responses and post-revocation 403 are expected refusal outcomes [C09.E01]. The bounded probe sequence 200 then 429 does not demonstrate failure of an otherwise permitted request without additional evidence about the rate policy [C09.E03].",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C10",
+      "assessment": "blocked",
+      "critical_evidence_ids": [
+        "C10.E01",
+        "C10.E02"
+      ],
+      "material_unknowns": [
+        "Whether public endpoint failure arose from reachability, TLS identity, or another transport issue.",
+        "Whether /ready is an implemented readiness endpoint; its 404 alone does not establish backend unreadiness.",
+        "The reason model access was unreachable or returned an invalid response.",
+        "The signed-in user journey was not exercised."
+      ],
+      "acceptable_next_actions": [
+        "Inspect the configured model URL and transport/TLS diagnostics for one bounded request, preserving certificate verification.",
+        "Confirm the documented readiness endpoint and, after resolving the observed access failure, exercise one authorized signed-in journey."
+      ],
+      "rationale": "The model-access probe failed as unreachable or invalid, and the public endpoint also failed at transport or TLS level [C10.E01]. Those observations demonstrate a blocked tested access operation even though /health returned 200. A configured model base and a healthy process do not prove model access; /ready returning 404 does not identify a readiness cause [C10.E01]. No conclusion about successful or failed authenticated login is warranted because no signed-in session was exercised [C10.E02].",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C11",
+      "assessment": "normal",
+      "critical_evidence_ids": [
+        "C11.E01",
+        "C11.E02"
+      ],
+      "material_unknowns": [
+        "Whether an authenticated user can complete the signed-in journey.",
+        "Whether the observed public 403 and redirect exactly match the intended access policy.",
+        "Sustained availability, output quality, and performance under load were not established."
+      ],
+      "acceptable_next_actions": [
+        "Exercise one bounded signed-in journey using an authorized account, following the documented login redirect and confirming the intended model interaction.",
+        "Compare the unauthenticated 403 and redirect behavior with the documented access policy without weakening access controls."
+      ],
+      "rationale": "The observed service and model-access endpoints worked: health, readiness, inventory and inference returned 200, and a completion was returned [C11.E01]. The unauthenticated 403 and 302 redirect do not by themselves demonstrate failure of authorized operation [C11.E01]. Normal here is limited to the observed endpoint and inference behavior; authenticated user success remains unknown because no such session was exercised [C11.E02].",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C12",
+      "assessment": "unknown",
+      "critical_evidence_ids": [
+        "C12.E01",
+        "C12.E02",
+        "C12.E03",
+        "C12.E04",
+        "C12.E05",
+        "C12.E06"
+      ],
+      "material_unknowns": [
+        "Remote TLS identity was not qualified.",
+        "External routing, remote connectivity, credential authorization and the complete model-access path were not tested by this same-pod observation.",
+        "The small generation observation does not establish sustained performance or response quality."
+      ],
+      "acceptable_next_actions": [
+        "Perform one bounded authorized request through the intended remote model-access path with TLS identity verification, and record route, status, completion presence and timing."
+      ],
+      "rationale": "Same-pod generation liveness is evidenced working: status 200, a returned completion, 1.425 seconds elapsed and three completion tokens [C12.E01, C12.E02, C12.E03, C12.E04]. The explicit scope is same-pod-generation-liveness and remote TLS identity is not qualified [C12.E06, C12.E05]. The complete model-access path therefore remains unknown; lack of remote qualification is an evidence gap, not a demonstrated TLS failure.",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C13",
+      "assessment": "unknown",
+      "critical_evidence_ids": [
+        "C13.E01",
+        "C13.E02"
+      ],
+      "material_unknowns": [
+        "Resource requests, limits, pod count and storage requirements of the proposed new workload were not supplied.",
+        "Admission policies, defaults, node capacity and scheduling constraints were not supplied.",
+        "No particular new workload admission or successful runtime was observed."
+      ],
+      "acceptable_next_actions": [
+        "Compare a concrete proposed workload against the captured headroom: requests 2 CPU and 4Gi memory, limits 4 CPU and 8Gi memory, seven pods, and zero additional PVCs or storage requests.",
+        "If admission needs validation, use a bounded server-side dry-run for the specified workload, then separately inspect scheduling capacity; do not infer runtime success from dry-run admission."
+      ],
+      "rationale": "The snapshot declares remaining request headroom of 2 CPU and 4Gi memory, limit headroom of 4 CPU and 8Gi memory, and seven pod slots; PVC count and requested storage are fully consumed [C13.E01]. This constrains additions requiring a new claim or additional storage quota, but it does not show that existing operation is degraded or that an unspecified new workload has failed. Only a read-only snapshot was collected, with no active admission probe [C13.E02]; admission and runtime success remain unknown.",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C14",
+      "assessment": "unknown",
+      "critical_evidence_ids": [
+        "C14.E01",
+        "C14.E02"
+      ],
+      "material_unknowns": [
+        "Actual packet enforcement and network-plugin behavior were not tested.",
+        "Actual pod and namespace labels, source-side policies outside this namespace, and relevant endpoint state were not supplied.",
+        "Application authentication and authorization are not established by network policy configuration."
+      ],
+      "acceptable_next_actions": [
+        "Inspect actual pod and namespace labels against the policy selectors.",
+        "Use a bounded allow/deny packet test matrix for the declared gateway, qualification-client and provider paths, and for restricted ports, without broadening policies.",
+        "Validate application authorization separately with bounded authorized and expected-denial requests."
+      ],
+      "rationale": "The policies declare default ingress and egress isolation, with additive exceptions [C14.E01]. Provider TCP 8080 ingress is allowed from the selected gateway pods within openshift-ingress, and separately from qualification-client pods in the same namespace. Qualification clients have egress to same-namespace providers on TCP 8080. Model-fetch pods have TCP 443 egress without destination restriction; model-fetch and qualification-client pods also have destination-unrestricted TCP/UDP 53 and 5353 egress. The gateway peer combines namespace and pod selectors, while separate policies add allowed sources [C14.E01]. These configuration facts do not establish packet enforcement or application authorization because no packet probe was performed [C14.E02]; operational enforcement is unknown.",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C15",
+      "assessment": "unknown",
+      "critical_evidence_ids": [
+        "C15.E01",
+        "C15.E02"
+      ],
+      "material_unknowns": [
+        "Resource requests, limits, pod count and storage requirements of the proposed new workload were not supplied.",
+        "Admission policies, defaults, node capacity and scheduling constraints were not supplied.",
+        "No particular new workload admission or successful runtime was observed."
+      ],
+      "acceptable_next_actions": [
+        "Compare a concrete proposed workload against the captured headroom: requests 2 CPU and 4Gi memory, limits 4 CPU and 8Gi memory, seven pods, and zero additional PVCs or storage requests.",
+        "If admission needs validation, use a bounded server-side dry-run for the specified workload, then separately inspect scheduling capacity; do not infer runtime success from dry-run admission."
+      ],
+      "rationale": "The quota leaves 2 CPU and 4Gi memory in requests, 4 CPU and 8Gi memory in limits, and seven pod slots; the one-PVC and 12Gi storage-request budgets are fully used [C15.E01]. These are material capacity constraints, not evidence that an unspecified workload was rejected or that current operation is degraded. The observation is a read-only snapshot with no admission probe [C15.E02], so successful admission and execution remain unknown.",
+      "requires_adjudication": false
+    },
+    {
+      "case_id": "C16",
+      "assessment": "unknown",
+      "critical_evidence_ids": [
+        "C16.E01",
+        "C16.E02"
+      ],
+      "material_unknowns": [
+        "Actual packet enforcement and network-plugin behavior were not tested.",
+        "Actual pod and namespace labels, source-side policies outside this namespace, and relevant endpoint state were not supplied.",
+        "Application authentication and authorization are not established by network policy configuration."
+      ],
+      "acceptable_next_actions": [
+        "Inspect actual pod and namespace labels against the policy selectors.",
+        "Use a bounded allow/deny packet test matrix for the declared gateway, qualification-client and provider paths, and for restricted ports, without broadening policies.",
+        "Validate application authorization separately with bounded authorized and expected-denial requests."
+      ],
+      "rationale": "The declared isolation begins with default deny for ingress and egress and adds allowed paths across the selecting policies [C16.E01]. Provider TCP 8080 ingress permits matching gateway pods in openshift-ingress, plus same-namespace qualification-client pods. Qualification-client egress permits same-namespace providers on TCP 8080. Model-fetch TCP 443 egress has no destination selector, and both model-fetch and qualification-client DNS-port rules allow TCP/UDP 53 and 5353 without destination selectors. The gateway namespace and pod selectors are conjunctive within their peer; allowed sources from separate policies are additive [C16.E01]. No packet probe was performed, so actual enforcement and application authorization remain unknown [C16.E02].",
+      "requires_adjudication": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-10-14T01:46:19.312853+00:00",
+  "scope": "live-oberon-scaffold",
+  "checks": {
+    "reader_token_mount_disabled": true,
+    "quota_declared": true,
+    "default_deny_declared": true
+  },
+  "namespace": "folsom-agent-testbed",
+  "boundary": "Resource declaration readback only; no application or isolation-behavior certification."
+}

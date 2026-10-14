@@ -1,0 +1,40 @@
+{
+  "schema_version": "folsom.normalized-development-protocol/v1",
+  "scope": "new exposed development arm; no matched-budget superiority claim",
+  "created_at": "2026-10-14T16:29:05.306532+00:00",
+  "case_ids": [
+    "C06",
+    "C08",
+    "C13",
+    "C14"
+  ],
+  "model_alias": "folsom-llama8b",
+  "site": "oberon",
+  "subscription": "folsom-8b-pilot",
+  "procedure_sha256_by_file": {
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "operational_triage_request_v3.py": "8d1c1045395ac435a514170e872b0caa7058a8c210cd42c0674f2abe4a4154de",
+    "tests/test_evidence_preparation.py": "27d4f4c6c0dc7adda15c9d7091fe8673148e02c1ca1dccc2d4c43496edb2d5d4",
+    "contracts/normalized-development-packet.json": "a1f1995413a6c6670b89697f1c2405218f0bcbc9182f5bcbc26817d318307ba7"
+  },
+  "max_output_tokens": 640,
+  "max_model_len": 2048,
+  "concurrency": 1,
+  "max_calls_per_case": 1,
+  "automatic_retries": 0,
+  "deadline_seconds": 120,
+  "required_before_calls": [
+    "fresh authenticated Oberon session",
+    "observed unchanged isolated provider binding",
+    "live MaaS credential owner/subscription readback",
+    "exact served-model input token count + 640 <= 2048; no truncation",
+    "short-lived test key revocation in finally"
+  ],
+  "stop_conditions": [
+    "context overflow or tokenizer unavailable",
+    "identity/model mismatch",
+    "two failed operations",
+    "cleanup unknown"
+  ],
+  "grading": "Fresh model-blind frontier judge session against existing frozen references; exposed development results only. Human ambiguity adjudication; new held-out population required after fixes."
+}

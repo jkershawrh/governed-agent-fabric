@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-10-14T17:49:35.441066+00:00",
+  "scope": "local-model-neutral-contracts",
+  "source_revision": "703c19817f7fe3523c973d1525276c6a2ef211d55e19910f6253365aef91e0c6",
+  "checks": {
+    "comparison_and_scope_tests_passed": true,
+    "model_names_outside_workload": true,
+    "red_recorded": true
+  },
+  "tests": 13,
+  "logs": [
+    "model-neutral-tdd-red.txt",
+    "model-neutral-tdd-green.txt",
+    "model-alias-tdd-red.txt",
+    "model-alias-tdd-green.txt"
+  ],
+  "boundary": "Local comparison/request binding only; does not deploy a registry, qualify any model or grant authority."
+}

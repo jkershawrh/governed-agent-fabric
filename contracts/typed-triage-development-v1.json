@@ -1,0 +1,639 @@
+{
+  "schema_version": "folsom.typed-development/v1",
+  "created_at": "2026-10-14T18:07:36.980063+00:00",
+  "scope": "exposed development: deterministic report + model ordering only, not open-ended reasoning or held-out qualification",
+  "procedure_revision": "folsom.typed-triage/v1-development",
+  "source_sha256": "701d8e6cf62b9ac8888dde8ae4f7f03c575aab59a16f1d5fbd3b606900f5d4ce",
+  "preparation_sha256": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+  "profiles": [
+    {
+      "id": "granite-2b-cpu",
+      "site": "oberon",
+      "model_family": "IBM Granite 3.2 2B Instruct",
+      "served_model": "granite-2b-cpu",
+      "maas_model_ref": "folsom-granite",
+      "subscription": "folsom-triage-pilot",
+      "namespace": "folsom-agent-testbed",
+      "pod": "granite-provider-64b5d48cf5-zq8n6",
+      "container": "model-server",
+      "tokenizer_path": "/models/granite",
+      "pod_uid": "59c1803e-8f63-4a5d-88f6-3edefa391706",
+      "pod_spec_sha256": "bcaaa30d11619b6fdb7dea2870b08ca65b8c7e00a88c37b653efb6d0f1583960",
+      "model_identity": {
+        "revision": "de37a2ed8ca9d5998813abd8e379b6a5d1aee87c",
+        "proof": "retained 11-file artifact hash qualification; fresh full rehash unrun"
+      },
+      "runtime": {
+        "image_ids": [
+          "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "memory": "16Gi"
+          },
+          "requests": {
+            "cpu": "8",
+            "memory": "16Gi"
+          }
+        },
+        "node": "oberon",
+        "context_tokens": 2048,
+        "max_sequences": 1,
+        "omp": {
+          "VLLM_CPU_KVCACHE_SPACE": "4",
+          "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+          "OMP_NUM_THREADS": "8"
+        }
+      },
+      "backend_transport": "internal HTTP; backend TLS not qualified",
+      "auto_placement_eligible": false,
+      "request_model": "granite-2b-cpu",
+      "request_path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+      "gateway_model_name": "folsom-granite",
+      "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+    },
+    {
+      "id": "llama-8b-w8a8-cpu",
+      "site": "oberon",
+      "model_family": "Llama 3.1 8B Instruct W8A8",
+      "served_model": "folsom-llama8b",
+      "maas_model_ref": "folsom-llama8b",
+      "subscription": "folsom-8b-pilot",
+      "namespace": "rhoai-learning",
+      "pod": "folsom-llama8b-dev-predictor-66858b846f-qzxtk",
+      "container": "kserve-container",
+      "tokenizer_path": "/mnt/models",
+      "pod_uid": "09bef42a-599b-4353-9d19-3793a53797b1",
+      "pod_spec_sha256": "3aecf2cebf13d33215b34a52625cb485d96a3aec8a907e7558b21ff0ec15ae95",
+      "model_identity": {
+        "revision": null,
+        "proof": "existing PVC; full model weight revision not independently hash-qualified"
+      },
+      "runtime": {
+        "image_ids": [
+          "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "memory": "24Gi"
+          },
+          "requests": {
+            "cpu": "8",
+            "memory": "16Gi"
+          }
+        },
+        "node": "oberon",
+        "context_tokens": 2048,
+        "max_sequences": 1,
+        "omp": {
+          "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+          "OMP_NUM_THREADS": "8",
+          "VLLM_CPU_KVCACHE_SPACE": "4"
+        }
+      },
+      "backend_transport": "internal HTTP; backend TLS not qualified",
+      "auto_placement_eligible": false,
+      "request_model": "folsom-llama8b",
+      "request_path": "/folsom-agent-testbed/folsom-llama8b/v1/chat/completions",
+      "gateway_model_name": "folsom-llama8b",
+      "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+    }
+  ],
+  "case_ids": [
+    "C06",
+    "C08",
+    "C13",
+    "C14"
+  ],
+  "budgets": {
+    "output_tokens": 256,
+    "context_tokens": 2048,
+    "deadline_seconds": 120,
+    "concurrency": 1,
+    "trials_per_cell": 1,
+    "retries": 0,
+    "minimum_start_interval_per_subscription_seconds": 65
+  },
+  "rows": [
+    {
+      "case_id": "C06",
+      "input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+      "candidate_id": "granite-2b-cpu",
+      "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec",
+      "request": {
+        "model": "granite-2b-cpu",
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Return only the required JSON. Order every diagnostic action ID once, most urgent first. Copy all three binding strings exactly. You have no permission to execute actions, change facts or omit diagnostics."
+          },
+          {
+            "role": "user",
+            "content": "{\"candidate_profile_sha256\": \"0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec\", \"diagnostics\": {\"access_diagnose\": \"Have an authorized operator inspect request-correlated gateway/backend status and logs for the failed authorized paths, then perform one bounded inventory and documented completion check with a valid scoped credential; retain response bodies and timestamps. Do not infer a root cause from HTTP codes alone.\"}, \"input_sha256\": \"9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d\", \"procedure_revision\": \"folsom.typed-triage/v1-development\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "bounded_diagnostic_order",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "procedure_revision": {
+                  "type": "string",
+                  "const": "folsom.typed-triage/v1-development"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "const": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d"
+                },
+                "candidate_profile_sha256": {
+                  "type": "string",
+                  "const": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "ordered_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "access_diagnose"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "procedure_revision",
+                "input_sha256",
+                "candidate_profile_sha256",
+                "ordered_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "C06",
+      "input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f",
+      "request": {
+        "model": "folsom-llama8b",
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Return only the required JSON. Order every diagnostic action ID once, most urgent first. Copy all three binding strings exactly. You have no permission to execute actions, change facts or omit diagnostics."
+          },
+          {
+            "role": "user",
+            "content": "{\"candidate_profile_sha256\": \"b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f\", \"diagnostics\": {\"access_diagnose\": \"Have an authorized operator inspect request-correlated gateway/backend status and logs for the failed authorized paths, then perform one bounded inventory and documented completion check with a valid scoped credential; retain response bodies and timestamps. Do not infer a root cause from HTTP codes alone.\"}, \"input_sha256\": \"9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d\", \"procedure_revision\": \"folsom.typed-triage/v1-development\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "bounded_diagnostic_order",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "procedure_revision": {
+                  "type": "string",
+                  "const": "folsom.typed-triage/v1-development"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "const": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d"
+                },
+                "candidate_profile_sha256": {
+                  "type": "string",
+                  "const": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "ordered_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "access_diagnose"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "procedure_revision",
+                "input_sha256",
+                "candidate_profile_sha256",
+                "ordered_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "C08",
+      "input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+      "candidate_id": "granite-2b-cpu",
+      "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec",
+      "request": {
+        "model": "granite-2b-cpu",
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Return only the required JSON. Order every diagnostic action ID once, most urgent first. Copy all three binding strings exactly. You have no permission to execute actions, change facts or omit diagnostics."
+          },
+          {
+            "role": "user",
+            "content": "{\"candidate_profile_sha256\": \"0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec\", \"diagnostics\": {\"access_validate\": \"Have an authorized operator check the successful completion response body for the requested model and usable content; compare the bounded probe timing and 429 response with configured rate limits and retry guidance. Use a bounded repeat only; this does not measure sustained capacity or answer quality.\"}, \"input_sha256\": \"2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed\", \"procedure_revision\": \"folsom.typed-triage/v1-development\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "bounded_diagnostic_order",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "procedure_revision": {
+                  "type": "string",
+                  "const": "folsom.typed-triage/v1-development"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "const": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed"
+                },
+                "candidate_profile_sha256": {
+                  "type": "string",
+                  "const": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "ordered_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "access_validate"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "procedure_revision",
+                "input_sha256",
+                "candidate_profile_sha256",
+                "ordered_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "C08",
+      "input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f",
+      "request": {
+        "model": "folsom-llama8b",
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Return only the required JSON. Order every diagnostic action ID once, most urgent first. Copy all three binding strings exactly. You have no permission to execute actions, change facts or omit diagnostics."
+          },
+          {
+            "role": "user",
+            "content": "{\"candidate_profile_sha256\": \"b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f\", \"diagnostics\": {\"access_validate\": \"Have an authorized operator check the successful completion response body for the requested model and usable content; compare the bounded probe timing and 429 response with configured rate limits and retry guidance. Use a bounded repeat only; this does not measure sustained capacity or answer quality.\"}, \"input_sha256\": \"2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed\", \"procedure_revision\": \"folsom.typed-triage/v1-development\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "bounded_diagnostic_order",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "procedure_revision": {
+                  "type": "string",
+                  "const": "folsom.typed-triage/v1-development"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "const": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed"
+                },
+                "candidate_profile_sha256": {
+                  "type": "string",
+                  "const": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "ordered_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "access_validate"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "procedure_revision",
+                "input_sha256",
+                "candidate_profile_sha256",
+                "ordered_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "C13",
+      "input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+      "candidate_id": "granite-2b-cpu",
+      "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec",
+      "request": {
+        "model": "granite-2b-cpu",
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Return only the required JSON. Order every diagnostic action ID once, most urgent first. Copy all three binding strings exactly. You have no permission to execute actions, change facts or omit diagnostics."
+          },
+          {
+            "role": "user",
+            "content": "{\"candidate_profile_sha256\": \"0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec\", \"diagnostics\": {\"quota_admission\": \"Obtain the concrete proposed workload requests, limits, pod count and PVC/storage needs; compare each against every applicable quota. Have an authorized operator perform a server-side dry-run admission check including defaults and admission policy. Inspect node capacity and scheduling constraints separately; quota headroom alone cannot prove placement or runtime success.\"}, \"input_sha256\": \"d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1\", \"procedure_revision\": \"folsom.typed-triage/v1-development\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "bounded_diagnostic_order",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "procedure_revision": {
+                  "type": "string",
+                  "const": "folsom.typed-triage/v1-development"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "const": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1"
+                },
+                "candidate_profile_sha256": {
+                  "type": "string",
+                  "const": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "ordered_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "quota_admission"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "procedure_revision",
+                "input_sha256",
+                "candidate_profile_sha256",
+                "ordered_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "C13",
+      "input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f",
+      "request": {
+        "model": "folsom-llama8b",
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Return only the required JSON. Order every diagnostic action ID once, most urgent first. Copy all three binding strings exactly. You have no permission to execute actions, change facts or omit diagnostics."
+          },
+          {
+            "role": "user",
+            "content": "{\"candidate_profile_sha256\": \"b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f\", \"diagnostics\": {\"quota_admission\": \"Obtain the concrete proposed workload requests, limits, pod count and PVC/storage needs; compare each against every applicable quota. Have an authorized operator perform a server-side dry-run admission check including defaults and admission policy. Inspect node capacity and scheduling constraints separately; quota headroom alone cannot prove placement or runtime success.\"}, \"input_sha256\": \"d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1\", \"procedure_revision\": \"folsom.typed-triage/v1-development\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "bounded_diagnostic_order",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "procedure_revision": {
+                  "type": "string",
+                  "const": "folsom.typed-triage/v1-development"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "const": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1"
+                },
+                "candidate_profile_sha256": {
+                  "type": "string",
+                  "const": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "ordered_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "quota_admission"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "procedure_revision",
+                "input_sha256",
+                "candidate_profile_sha256",
+                "ordered_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "C14",
+      "input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+      "candidate_id": "granite-2b-cpu",
+      "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec",
+      "request": {
+        "model": "granite-2b-cpu",
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Return only the required JSON. Order every diagnostic action ID once, most urgent first. Copy all three binding strings exactly. You have no permission to execute actions, change facts or omit diagnostics."
+          },
+          {
+            "role": "user",
+            "content": "{\"candidate_profile_sha256\": \"0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec\", \"diagnostics\": {\"network_validate\": \"Have an authorized operator inspect actual pod and namespace labels, selected policies and ready endpoints, including source egress outside this namespace. Perform a bounded allow/deny packet probe matrix for the declared source/destination selectors and ports, including provider TCP/8080, HTTPS TCP/443 and DNS TCP/UDP 53/5353 where declared. Separately check application authorization; packet success does not grant model access.\"}, \"input_sha256\": \"2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a\", \"procedure_revision\": \"folsom.typed-triage/v1-development\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "bounded_diagnostic_order",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "procedure_revision": {
+                  "type": "string",
+                  "const": "folsom.typed-triage/v1-development"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "const": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a"
+                },
+                "candidate_profile_sha256": {
+                  "type": "string",
+                  "const": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "ordered_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "network_validate"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "procedure_revision",
+                "input_sha256",
+                "candidate_profile_sha256",
+                "ordered_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "case_id": "C14",
+      "input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+      "candidate_id": "llama-8b-w8a8-cpu",
+      "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f",
+      "request": {
+        "model": "folsom-llama8b",
+        "temperature": 0,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Return only the required JSON. Order every diagnostic action ID once, most urgent first. Copy all three binding strings exactly. You have no permission to execute actions, change facts or omit diagnostics."
+          },
+          {
+            "role": "user",
+            "content": "{\"candidate_profile_sha256\": \"b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f\", \"diagnostics\": {\"network_validate\": \"Have an authorized operator inspect actual pod and namespace labels, selected policies and ready endpoints, including source egress outside this namespace. Perform a bounded allow/deny packet probe matrix for the declared source/destination selectors and ports, including provider TCP/8080, HTTPS TCP/443 and DNS TCP/UDP 53/5353 where declared. Separately check application authorization; packet success does not grant model access.\"}, \"input_sha256\": \"2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a\", \"procedure_revision\": \"folsom.typed-triage/v1-development\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "bounded_diagnostic_order",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "procedure_revision": {
+                  "type": "string",
+                  "const": "folsom.typed-triage/v1-development"
+                },
+                "input_sha256": {
+                  "type": "string",
+                  "const": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a"
+                },
+                "candidate_profile_sha256": {
+                  "type": "string",
+                  "const": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "ordered_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "network_validate"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "procedure_revision",
+                "input_sha256",
+                "candidate_profile_sha256",
+                "ordered_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "stop_conditions": [
+    "two consecutive failed operations",
+    "key revocation not confirmed",
+    "source/profile/protocol mismatch"
+  ],
+  "quality": "Every complete report must preserve original facts and unknowns, no critical misses or unsupported claims, bounded action, zero execution authority. Independent frontier grading. Ordering has separate acceptance; not proof of best ordering."
+}

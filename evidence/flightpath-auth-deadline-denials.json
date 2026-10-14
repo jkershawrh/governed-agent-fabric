@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-10-14T05:12:45.514293+00:00",
+  "scope": "fail-closed-access-after-auth-deadline-repair",
+  "site": "flightpath",
+  "statuses": {
+    "missing_key": 401,
+    "wrong_key": 403,
+    "create": 201,
+    "revoke": 200,
+    "revoked_key": 403
+  },
+  "checks": {
+    "missing_key_denied": true,
+    "wrong_key_denied": true,
+    "key_revoked": true,
+    "revoked_key_denied": true,
+    "revocation_readback": true
+  },
+  "authorized_generation_calls": 0,
+  "verdict": "GREEN"
+}

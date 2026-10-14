@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-10-14T14:22:29.049557+00:00",
+  "scope": "model-judge-adjudication",
+  "case_ids": [
+    "C12"
+  ],
+  "state": "pending_user_or_separate_adjudicator",
+  "issue": "Whether normal refers only to the evidenced same-pod liveness task, or incorrectly classifies the complete untested remote access path. Do not silently treat the two scopes as interchangeable.",
+  "quality_effect": "Other concrete factual mistakes and omissions remain even if this assessment-scope dispute is resolved. All other cases also fail the frozen rubric.",
+  "source_grade_file": "frontier-session-grades-raw.json",
+  "source_candidate_file": "native-heldout-candidate-answers.json"
+}

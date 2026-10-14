@@ -1,0 +1,30 @@
+{
+  "schema_version": "folsom.long-task-protocol/v1",
+  "scope": "development reliability; no independent quality labels or held-out cases used",
+  "planned_trials": 12,
+  "trials_per_site": 6,
+  "sites": [
+    "oberon",
+    "flightpath"
+  ],
+  "concurrency_per_site": 1,
+  "minimum_prompt_tokens": 400,
+  "minimum_completion_tokens": 128,
+  "max_completion_tokens": 384,
+  "maximum_context_tokens": 2048,
+  "request_deadline_seconds": 180,
+  "latency_acceptance_seconds": 120,
+  "request_start_spacing_seconds": 61,
+  "automatic_retries": 0,
+  "stop_rule": "Stop a site after two consecutive failed trials; unrun trials remain explicit and measured failures remain RED",
+  "success_criteria": [
+    "HTTP200",
+    "finish_reason stop",
+    "declared structured output valid",
+    "input/output length envelope observed",
+    "elapsed <=120s",
+    "test key revoked"
+  ],
+  "quality_gate": "not scored; separate independent human labels required",
+  "tools": "none; model sees only sanitized resource facts"
+}

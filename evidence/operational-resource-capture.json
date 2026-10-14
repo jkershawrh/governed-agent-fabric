@@ -1,0 +1,821 @@
+{
+  "observed_at": "2026-10-14T04:23:09.690798+00:00",
+  "scope": "real-lab-resource-observation",
+  "sites": {
+    "oberon": {
+      "deployment": {
+        "generation": 4,
+        "observed_generation": 4,
+        "replicas_requested": 1,
+        "available_replicas": 1,
+        "updated_replicas": 1,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable"
+          },
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable"
+          }
+        ],
+        "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+        "args": [
+          "/models/granite",
+          "--served-model-name",
+          "granite-2b-cpu",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8080",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "2048",
+          "--max-num-seqs",
+          "1",
+          "--enforce-eager",
+          "--no-async-scheduling",
+          "--max-num-batched-tokens",
+          "512"
+        ],
+        "resource_requests": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "resource_limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "automount_service_account_token": false
+      },
+      "httproute": {
+        "generation": 1,
+        "status": {
+          "parents": [
+            {
+              "conditions": [
+                {
+                  "lastTransitionTime": "2026-10-14T03:04:12Z",
+                  "message": "Route was valid",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "Accepted"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T03:04:12Z",
+                  "message": "All references resolved",
+                  "observedGeneration": 1,
+                  "reason": "ResolvedRefs",
+                  "status": "True",
+                  "type": "ResolvedRefs"
+                }
+              ],
+              "controllerName": "openshift.io/gateway-controller/v1",
+              "parentRef": {
+                "group": "gateway.networking.k8s.io",
+                "kind": "Gateway",
+                "name": "maas-default-gateway",
+                "namespace": "openshift-ingress"
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "lastTransitionTime": "2026-10-14T03:04:13Z",
+                  "message": "Object affected by AuthPolicy [folsom-agent-testbed/maas-auth-folsom-granite openshift-ingress/gateway-default-auth]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/AuthPolicyAffected"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T03:04:13Z",
+                  "message": "Object affected by TokenRateLimitPolicy [folsom-agent-testbed/maas-trlp-folsom-granite openshift-ingress/gateway-default-deny]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                }
+              ],
+              "controllerName": "kuadrant.io/policy-controller",
+              "parentRef": {
+                "group": "gateway.networking.k8s.io",
+                "kind": "Gateway",
+                "name": "maas-default-gateway",
+                "namespace": "openshift-ingress"
+              }
+            }
+          ]
+        },
+        "spec": {
+          "parentRefs": [
+            {
+              "group": "gateway.networking.k8s.io",
+              "kind": "Gateway",
+              "name": "maas-default-gateway",
+              "namespace": "openshift-ingress"
+            }
+          ],
+          "rules": [
+            {
+              "backendRefs": [
+                {
+                  "group": "",
+                  "kind": "Service",
+                  "name": "folsom-granite",
+                  "port": 8080,
+                  "weight": 1
+                }
+              ],
+              "filters": [
+                {
+                  "requestHeaderModifier": {
+                    "set": [
+                      {
+                        "name": "Host",
+                        "value": "granite-provider.folsom-agent-testbed.svc.cluster.local"
+                      }
+                    ]
+                  },
+                  "type": "RequestHeaderModifier"
+                }
+              ],
+              "matches": [
+                {
+                  "path": {
+                    "type": "PathPrefix",
+                    "value": "/folsom-agent-testbed/folsom-granite"
+                  }
+                }
+              ],
+              "timeouts": {
+                "request": "300s"
+              }
+            },
+            {
+              "backendRefs": [
+                {
+                  "group": "",
+                  "kind": "Service",
+                  "name": "folsom-granite",
+                  "port": 8080,
+                  "weight": 1
+                }
+              ],
+              "filters": [
+                {
+                  "requestHeaderModifier": {
+                    "set": [
+                      {
+                        "name": "Host",
+                        "value": "granite-provider.folsom-agent-testbed.svc.cluster.local"
+                      }
+                    ]
+                  },
+                  "type": "RequestHeaderModifier"
+                }
+              ],
+              "matches": [
+                {
+                  "headers": [
+                    {
+                      "name": "X-Gateway-Model-Name",
+                      "type": "Exact",
+                      "value": "granite-2b-cpu"
+                    }
+                  ],
+                  "path": {
+                    "type": "PathPrefix",
+                    "value": "/"
+                  }
+                }
+              ],
+              "timeouts": {
+                "request": "300s"
+              }
+            }
+          ]
+        }
+      },
+      "gateway": {
+        "generation": 1,
+        "status": {
+          "addresses": [
+            {
+              "type": "Hostname",
+              "value": "maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local"
+            }
+          ],
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-10-14T02:47:00Z",
+              "message": "Resource accepted",
+              "observedGeneration": 1,
+              "reason": "Accepted",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-10-14T02:47:04Z",
+              "message": "Resource programmed, assigned to service(s) maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local:443",
+              "observedGeneration": 1,
+              "reason": "Programmed",
+              "status": "True",
+              "type": "Programmed"
+            },
+            {
+              "lastTransitionTime": "2026-10-14T02:47:00Z",
+              "message": "The LoadBalancer service is pending",
+              "observedGeneration": 1,
+              "reason": "LoadBalancerPending",
+              "status": "False",
+              "type": "LoadBalancerReady"
+            },
+            {
+              "lastTransitionTime": "2026-10-14T02:47:00Z",
+              "message": "One or more listeners have DNS provisioning issues",
+              "observedGeneration": 1,
+              "reason": "SomeListenersNotReady",
+              "status": "False",
+              "type": "DNSReady"
+            },
+            {
+              "lastTransitionTime": "2026-10-14T02:55:22Z",
+              "message": "Object affected by AuthPolicy [openshift-ingress/gateway-default-auth]",
+              "observedGeneration": 1,
+              "reason": "Accepted",
+              "status": "True",
+              "type": "kuadrant.io/AuthPolicyAffected"
+            },
+            {
+              "lastTransitionTime": "2026-10-14T02:55:22Z",
+              "message": "Object affected by TokenRateLimitPolicy [openshift-ingress/gateway-default-deny]",
+              "observedGeneration": 1,
+              "reason": "Accepted",
+              "status": "True",
+              "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+            }
+          ],
+          "listeners": [
+            {
+              "attachedRoutes": 2,
+              "conditions": [
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:00Z",
+                  "message": "No errors found",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "Accepted"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:00Z",
+                  "message": "No errors found",
+                  "observedGeneration": 1,
+                  "reason": "NoConflicts",
+                  "status": "False",
+                  "type": "Conflicted"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:00Z",
+                  "message": "No errors found",
+                  "observedGeneration": 1,
+                  "reason": "Programmed",
+                  "status": "True",
+                  "type": "Programmed"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:00Z",
+                  "message": "No errors found",
+                  "observedGeneration": 1,
+                  "reason": "ResolvedRefs",
+                  "status": "True",
+                  "type": "ResolvedRefs"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:47:00Z",
+                  "message": "No DNS zones are defined in the cluster dns config.",
+                  "observedGeneration": 1,
+                  "reason": "NoDNSZones",
+                  "status": "False",
+                  "type": "DNSReady"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:55:22Z",
+                  "message": "Object affected by AuthPolicy [openshift-ingress/gateway-default-auth]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/AuthPolicyAffected"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:55:22Z",
+                  "message": "Object affected by TokenRateLimitPolicy [openshift-ingress/gateway-default-deny]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                }
+              ],
+              "name": "https",
+              "supportedKinds": [
+                {
+                  "group": "gateway.networking.k8s.io",
+                  "kind": "HTTPRoute"
+                },
+                {
+                  "group": "gateway.networking.k8s.io",
+                  "kind": "GRPCRoute"
+                }
+              ]
+            }
+          ]
+        },
+        "spec": {
+          "gatewayClassName": "data-science-gateway-class",
+          "infrastructure": {
+            "parametersRef": {
+              "group": "",
+              "kind": "ConfigMap",
+              "name": "folsom-maas-gateway-options"
+            }
+          },
+          "listeners": [
+            {
+              "allowedRoutes": {
+                "namespaces": {
+                  "from": "Selector",
+                  "selector": {
+                    "matchLabels": {
+                      "maas.opendatahub.io/gateway-access": "true"
+                    }
+                  }
+                }
+              },
+              "hostname": "folsom-maas.apps.oberon.fm2aihpcsed.com",
+              "name": "https",
+              "port": 443,
+              "protocol": "HTTPS",
+              "tls": {
+                "certificateRefs": [
+                  {
+                    "group": "",
+                    "kind": "Secret",
+                    "name": "router-certs-default"
+                  }
+                ],
+                "mode": "Terminate"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "flightpath": {
+      "deployment": {
+        "generation": 6,
+        "observed_generation": 6,
+        "replicas_requested": 1,
+        "available_replicas": 1,
+        "updated_replicas": 1,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable"
+          },
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable"
+          }
+        ],
+        "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+        "args": [
+          "/models/granite",
+          "--served-model-name",
+          "granite-2b-cpu",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8080",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "2048",
+          "--max-num-seqs",
+          "1",
+          "--enforce-eager",
+          "--no-async-scheduling",
+          "--max-num-batched-tokens",
+          "512",
+          "--ssl-keyfile",
+          "/provider-tls/tls.key",
+          "--ssl-certfile",
+          "/provider-tls/tls.crt"
+        ],
+        "resource_requests": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "resource_limits": {
+          "cpu": "8",
+          "memory": "16Gi"
+        },
+        "automount_service_account_token": false
+      },
+      "httproute": {
+        "generation": 1,
+        "status": {
+          "parents": [
+            {
+              "conditions": [
+                {
+                  "lastTransitionTime": "2026-10-14T03:04:07Z",
+                  "message": "Route was valid",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "Accepted"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T03:04:07Z",
+                  "message": "All references resolved",
+                  "observedGeneration": 1,
+                  "reason": "ResolvedRefs",
+                  "status": "True",
+                  "type": "ResolvedRefs"
+                }
+              ],
+              "controllerName": "openshift.io/gateway-controller/v1",
+              "parentRef": {
+                "group": "gateway.networking.k8s.io",
+                "kind": "Gateway",
+                "name": "maas-default-gateway",
+                "namespace": "openshift-ingress"
+              }
+            },
+            {
+              "conditions": [
+                {
+                  "lastTransitionTime": "2026-10-14T03:04:08Z",
+                  "message": "Object affected by AuthPolicy [openshift-ingress/maas-gateway-auth]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/AuthPolicyAffected"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T03:04:08Z",
+                  "message": "Object affected by TokenRateLimitPolicy [folsom-agent-testbed/maas-trlp-folsom-granite openshift-ingress/gateway-default-deny]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                }
+              ],
+              "controllerName": "kuadrant.io/policy-controller",
+              "parentRef": {
+                "group": "gateway.networking.k8s.io",
+                "kind": "Gateway",
+                "name": "maas-default-gateway",
+                "namespace": "openshift-ingress"
+              }
+            }
+          ]
+        },
+        "spec": {
+          "parentRefs": [
+            {
+              "group": "gateway.networking.k8s.io",
+              "kind": "Gateway",
+              "name": "maas-default-gateway",
+              "namespace": "openshift-ingress"
+            }
+          ],
+          "rules": [
+            {
+              "backendRefs": [
+                {
+                  "group": "",
+                  "kind": "Service",
+                  "name": "folsom-granite",
+                  "port": 443,
+                  "weight": 1
+                }
+              ],
+              "filters": [
+                {
+                  "requestHeaderModifier": {
+                    "set": [
+                      {
+                        "name": "Host",
+                        "value": "granite-provider.folsom-agent-testbed.svc.cluster.local"
+                      }
+                    ]
+                  },
+                  "type": "RequestHeaderModifier"
+                }
+              ],
+              "matches": [
+                {
+                  "headers": [
+                    {
+                      "name": "x-ipp-selected-provider",
+                      "type": "Exact",
+                      "value": "folsom-granite"
+                    }
+                  ],
+                  "path": {
+                    "type": "PathPrefix",
+                    "value": "/folsom-agent-testbed/folsom-granite"
+                  }
+                }
+              ],
+              "timeouts": {
+                "request": "300s"
+              }
+            },
+            {
+              "backendRefs": [
+                {
+                  "group": "",
+                  "kind": "Service",
+                  "name": "folsom-granite",
+                  "port": 443,
+                  "weight": 1
+                }
+              ],
+              "filters": [
+                {
+                  "requestHeaderModifier": {
+                    "set": [
+                      {
+                        "name": "Host",
+                        "value": "granite-provider.folsom-agent-testbed.svc.cluster.local"
+                      }
+                    ]
+                  },
+                  "type": "RequestHeaderModifier"
+                }
+              ],
+              "matches": [
+                {
+                  "headers": [
+                    {
+                      "name": "X-Gateway-Model-Name",
+                      "type": "Exact",
+                      "value": "folsom-granite"
+                    },
+                    {
+                      "name": "x-ipp-selected-provider",
+                      "type": "Exact",
+                      "value": "folsom-granite"
+                    }
+                  ],
+                  "path": {
+                    "type": "PathPrefix",
+                    "value": "/"
+                  }
+                }
+              ],
+              "timeouts": {
+                "request": "300s"
+              }
+            },
+            {
+              "backendRefs": [
+                {
+                  "group": "",
+                  "kind": "Service",
+                  "name": "folsom-granite",
+                  "port": 443,
+                  "weight": 1
+                }
+              ],
+              "filters": [
+                {
+                  "requestHeaderModifier": {
+                    "set": [
+                      {
+                        "name": "Host",
+                        "value": "granite-provider.folsom-agent-testbed.svc.cluster.local"
+                      }
+                    ]
+                  },
+                  "type": "RequestHeaderModifier"
+                }
+              ],
+              "matches": [
+                {
+                  "path": {
+                    "type": "PathPrefix",
+                    "value": "/folsom-agent-testbed/folsom-granite"
+                  }
+                }
+              ],
+              "timeouts": {
+                "request": "300s"
+              }
+            },
+            {
+              "backendRefs": [
+                {
+                  "group": "",
+                  "kind": "Service",
+                  "name": "folsom-granite",
+                  "port": 443,
+                  "weight": 1
+                }
+              ],
+              "filters": [
+                {
+                  "requestHeaderModifier": {
+                    "set": [
+                      {
+                        "name": "Host",
+                        "value": "granite-provider.folsom-agent-testbed.svc.cluster.local"
+                      }
+                    ]
+                  },
+                  "type": "RequestHeaderModifier"
+                }
+              ],
+              "matches": [
+                {
+                  "headers": [
+                    {
+                      "name": "X-Gateway-Model-Name",
+                      "type": "Exact",
+                      "value": "folsom-granite"
+                    }
+                  ],
+                  "path": {
+                    "type": "PathPrefix",
+                    "value": "/"
+                  }
+                }
+              ],
+              "timeouts": {
+                "request": "300s"
+              }
+            }
+          ]
+        }
+      },
+      "gateway": {
+        "generation": 1,
+        "status": {
+          "addresses": [
+            {
+              "type": "Hostname",
+              "value": "maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local"
+            }
+          ],
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-10-14T02:41:55Z",
+              "message": "Resource accepted",
+              "observedGeneration": 1,
+              "reason": "Accepted",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-10-14T02:41:57Z",
+              "message": "Resource programmed, assigned to service(s) maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local:443",
+              "observedGeneration": 1,
+              "reason": "Programmed",
+              "status": "True",
+              "type": "Programmed"
+            },
+            {
+              "lastTransitionTime": "2026-10-14T02:43:45Z",
+              "message": "Object affected by AuthPolicy [openshift-ingress/maas-gateway-auth]",
+              "observedGeneration": 1,
+              "reason": "Accepted",
+              "status": "True",
+              "type": "kuadrant.io/AuthPolicyAffected"
+            },
+            {
+              "lastTransitionTime": "2026-10-14T02:44:18Z",
+              "message": "Object affected by TokenRateLimitPolicy [openshift-ingress/gateway-default-deny]",
+              "observedGeneration": 1,
+              "reason": "Accepted",
+              "status": "True",
+              "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+            }
+          ],
+          "listeners": [
+            {
+              "attachedRoutes": 2,
+              "conditions": [
+                {
+                  "lastTransitionTime": "2026-10-14T02:41:55Z",
+                  "message": "No errors found",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "Accepted"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:41:55Z",
+                  "message": "No errors found",
+                  "observedGeneration": 1,
+                  "reason": "NoConflicts",
+                  "status": "False",
+                  "type": "Conflicted"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:41:55Z",
+                  "message": "No errors found",
+                  "observedGeneration": 1,
+                  "reason": "Programmed",
+                  "status": "True",
+                  "type": "Programmed"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:41:55Z",
+                  "message": "No errors found",
+                  "observedGeneration": 1,
+                  "reason": "ResolvedRefs",
+                  "status": "True",
+                  "type": "ResolvedRefs"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:43:45Z",
+                  "message": "Object affected by AuthPolicy [openshift-ingress/maas-gateway-auth]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/AuthPolicyAffected"
+                },
+                {
+                  "lastTransitionTime": "2026-10-14T02:44:18Z",
+                  "message": "Object affected by TokenRateLimitPolicy [openshift-ingress/gateway-default-deny]",
+                  "observedGeneration": 1,
+                  "reason": "Accepted",
+                  "status": "True",
+                  "type": "kuadrant.io/TokenRateLimitPolicyAffected"
+                }
+              ],
+              "name": "https",
+              "supportedKinds": [
+                {
+                  "group": "gateway.networking.k8s.io",
+                  "kind": "HTTPRoute"
+                },
+                {
+                  "group": "gateway.networking.k8s.io",
+                  "kind": "GRPCRoute"
+                }
+              ]
+            }
+          ]
+        },
+        "spec": {
+          "gatewayClassName": "data-science-gateway-class",
+          "infrastructure": {
+            "parametersRef": {
+              "group": "",
+              "kind": "ConfigMap",
+              "name": "folsom-maas-gateway-options"
+            }
+          },
+          "listeners": [
+            {
+              "allowedRoutes": {
+                "namespaces": {
+                  "from": "Selector",
+                  "selector": {
+                    "matchLabels": {
+                      "maas.opendatahub.io/gateway-access": "true"
+                    }
+                  }
+                }
+              },
+              "hostname": "folsom-maas.apps.flightpath.fm2aihpcsed.com",
+              "name": "https",
+              "port": 443,
+              "protocol": "HTTPS",
+              "tls": {
+                "certificateRefs": [
+                  {
+                    "group": "",
+                    "kind": "Secret",
+                    "name": "router-certs-default"
+                  }
+                ],
+                "mode": "Terminate"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

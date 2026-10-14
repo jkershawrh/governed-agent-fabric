@@ -1,0 +1,20 @@
+test_fetch_overrides_product_offline_default_without_api_credentials (test_model_manifest.ModelManifestContract.test_fetch_overrides_product_offline_default_without_api_credentials) ... ERROR
+test_model_artifacts_are_read_only_to_serving (test_model_manifest.ModelManifestContract.test_model_artifacts_are_read_only_to_serving) ... ok
+test_only_owned_namespace_can_be_targeted (test_model_manifest.ModelManifestContract.test_only_owned_namespace_can_be_targeted) ... ok
+test_pinned_image_and_revision_are_identical_on_both_sites (test_model_manifest.ModelManifestContract.test_pinned_image_and_revision_are_identical_on_both_sites) ... ok
+test_scaffold_quota_is_bounded (test_model_manifest.ModelManifestContract.test_scaffold_quota_is_bounded) ... ok
+test_serving_is_offline_and_token_is_a_secret_reference (test_model_manifest.ModelManifestContract.test_serving_is_offline_and_token_is_a_secret_reference) ... ok
+
+======================================================================
+ERROR: test_fetch_overrides_product_offline_default_without_api_credentials (test_model_manifest.ModelManifestContract.test_fetch_overrides_product_offline_default_without_api_credentials)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_model_manifest.py", line 9, in test_fetch_overrides_product_offline_default_without_api_credentials
+    self.assertEqual("0", env["HF_HUB_OFFLINE"]["value"])
+                          ~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'HF_HUB_OFFLINE'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+FAILED (errors=1)

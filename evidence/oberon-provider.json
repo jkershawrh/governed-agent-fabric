@@ -1,0 +1,102 @@
+{
+  "observed_at": "2026-10-14T02:18:09.846704+00:00",
+  "scope": "private-provider-baseline",
+  "checks": {
+    "completion_returned": true,
+    "correct_key_allowed": true,
+    "missing_key_denied": true,
+    "model_name_observed": true,
+    "revision_matched": true,
+    "wrong_key_denied": true,
+    "provider_ready": true,
+    "runtime_digest_matched": true,
+    "artifact_manifest_bound": true
+  },
+  "pods": [
+    {
+      "name": "granite-provider-75dcc595c8-nddx7",
+      "node": "oberon",
+      "images": [
+        {
+          "name": "model-server",
+          "image_id": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "artifact_sha256": "82ccd487dac01967741496be19d6f4884fd66a30809f28827d5e1189c4775b56",
+  "maas_qualified": false,
+  "model_manifest": {
+    "artifact_sha256": "82ccd487dac01967741496be19d6f4884fd66a30809f28827d5e1189c4775b56",
+    "files": [
+      {
+        "bytes": 87,
+        "name": "added_tokens.json",
+        "sha256": "081bdeaf76fc5463cc2e20fbadf17ad9eb569bb5343b120cc64b98840754f96c"
+      },
+      {
+        "bytes": 896,
+        "name": "config.json",
+        "sha256": "ce9e21d937e1d40c31383d0cb832f43eb97a62f30b3da801fcc8575b011f1551"
+      },
+      {
+        "bytes": 137,
+        "name": "generation_config.json",
+        "sha256": "7221a61ef9b4e8787343a1bb5f2bfe3d28a078cd61f403b68fbb267f93e74391"
+      },
+      {
+        "bytes": 441810,
+        "name": "merges.txt",
+        "sha256": "303127a244b0078878156c17229f36d11b7a3a3f8e47b7cfdbb304ff46be5030"
+      },
+      {
+        "bytes": 4999983456,
+        "name": "model-00001-of-00002.safetensors",
+        "sha256": "5720a4536051b0cd90ccbd9b3d8a97283f9fb07a4c4066969f88b0d9d70e5872"
+      },
+      {
+        "bytes": 67121712,
+        "name": "model-00002-of-00002.safetensors",
+        "sha256": "73833730ea9eebdff5f79d6defd78a3cc05aeaa1d18fdd81d0db2f5a80ab5756"
+      },
+      {
+        "bytes": 29835,
+        "name": "model.safetensors.index.json",
+        "sha256": "75f910f2ef1db766353d67cfc4d8d246dea9c817ec360d62ae05def22d90f938"
+      },
+      {
+        "bytes": 701,
+        "name": "special_tokens_map.json",
+        "sha256": "596d752bf46f5cace1f6826b52ed7d913347a4eea0ecce8ab2f869471ca40369"
+      },
+      {
+        "bytes": 3475806,
+        "name": "tokenizer.json",
+        "sha256": "ed944c0b3d71e2d651a5ba0f8e7b350faff30031c8e3353de70b12b9c1bf5654"
+      },
+      {
+        "bytes": 8875,
+        "name": "tokenizer_config.json",
+        "sha256": "fdc617feda7907bddc63907c2e922b1cbd677925b2068403cecc29c349a4725c"
+      },
+      {
+        "bytes": 776995,
+        "name": "vocab.json",
+        "sha256": "80ab859339a2525fdfbda14bc39df02dffb824aefdaf86426217bbb146d17e01"
+      }
+    ],
+    "repo": "ibm-granite/granite-3.2-2b-instruct",
+    "revision": "de37a2ed8ca9d5998813abd8e379b6a5d1aee87c"
+  },
+  "response_model": "granite-2b-cpu",
+  "schema_version": "folsom.provider-baseline/v1",
+  "synthetic_response": "READY.",
+  "usage": {
+    "completion_tokens": 3,
+    "prompt_tokens": 71,
+    "prompt_tokens_details": null,
+    "total_tokens": 74
+  },
+  "state": "observed"
+}

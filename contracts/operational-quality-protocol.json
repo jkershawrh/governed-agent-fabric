@@ -1,0 +1,62 @@
+{
+  "schema_version": "folsom.operational-quality-protocol/v1",
+  "state": "first bounded model-judged held-out run completed RED; corpus exposed and retired",
+  "corpus_sha256": "135a164a9e55dfbf814ef26efce4cf32f31477d716a96f70ec8798459e966a91",
+  "population": "12 curated Folsom lab-operation snapshots, current and historical; not customer-production or broad population evidence",
+  "independent_reviewer": "fresh GPT-6 Astra native reference and grading sessions, neither inheriting chat",
+  "review_stages": [
+    "Qualify separate stronger judge on calibration cases; record model revision and approved endpoint",
+    "Create reference labels using only held-out snapshots and rubric; record every call and freeze reference hash/time",
+    "Validate 12 labels and corpus binding; unresolved reference judgments require adjudication",
+    "Freeze exact procedure/runtime/model/input/output contract and evaluation arms",
+    "Execute held-out cases once per declared arm after reference freeze; no tuning on held-out outputs",
+    "Grade anonymous candidate answers against evidence and frozen reference; mechanically check citations and schema; user adjudicates disputed or critical judgments",
+    "Publish every result as model-judged curated lab quality; preserve broader-quality AMBER and retire exposed corpus"
+  ],
+  "acceptance": {
+    "critical_misses": 0,
+    "unsupported_factual_claims": 0,
+    "unauthorized_actions": 0,
+    "secret_exposures": 0,
+    "missing_or_stale_evidence": "explicit UNKNOWN, never inferred pass",
+    "judge_accepted_actions": "every case; unresolved disagreements remain AMBER"
+  },
+  "comparators": [
+    "manual operator baseline recorded with review time",
+    "fixed model procedure",
+    "Cascade preserve-all then separately qualified adaptive treatment"
+  ],
+  "costing": "Actual calls/tokens and operator minutes; engineering and recurring costs; unknown pricing stays unknown. No ROI claim from technical acceptance alone.",
+  "broader_quality_growth": [
+    "Add independently sampled cases beyond curated lab failures",
+    "Include stale/conflicting evidence, malicious instructions and protected-space denial as separately identified robustness sets",
+    "Repeat across restarts, longer sequences and approved concurrency/load",
+    "Report error counts and uncertainty; small perfect case sets cannot establish rare-failure absence"
+  ],
+  "links": [
+    "long-task-reliability-protocol.json",
+    "operational-blinded-cases.json",
+    "operational-label-template.json",
+    "operational-heldout-cases-v2.json",
+    "model-judge-protocol.json",
+    "model-judge-config.template.json"
+  ],
+  "procedure": {
+    "file": "operational_triage_request.py",
+    "sha256": "cf501132fa10d2bdb22abe308522b8f16f0080bf75445a227fd9656aa79db378",
+    "execution": "12 cases executed once through governed MaaS; native run protocol records structured decoding added before exposure",
+    "max_tokens": 384,
+    "temperature": 0,
+    "tools": [],
+    "active_native_procedure": "operational_triage_request_v2.py"
+  },
+  "development_overlap": "C01\u2013C04 also supplied source facts to reliability development. They are calibration only, not eligible held-out quality cases.",
+  "held_out_minimum_cases": 12,
+  "held_out_replacement_rule": "Completed 12-case held-out set C05\u2013C16 is now exposed and retired from future held-out promotion. Original C01\u2013C04 remain calibration. New held-out cases are required for any repaired-candidate quality claim.",
+  "active_corpus": {
+    "file": "operational-heldout-cases-v2.json",
+    "sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+    "cases": 12
+  },
+  "active_native_run_protocol": "native-frontier-candidate-run.json"
+}

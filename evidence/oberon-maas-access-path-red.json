@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-10-14T03:47:25.178249+00:00",
+  "site": "oberon",
+  "scope": "private-maas-access",
+  "tls_frontend_verified": true,
+  "statuses": {
+    "model_inventory": 200,
+    "missing_key": 401,
+    "wrong_key": 401,
+    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 404,
+    "revoke": 200,
+    "after_revocation": 403
+  },
+  "checks": {
+    "missing_key_denied": true,
+    "wrong_key_denied": true,
+    "key_revoked": true,
+    "revoked_key_denied": true,
+    "key_owner_bound": true,
+    "key_subscription_bound": true
+  },
+  "visible_model_ids": [
+    "folsom-granite"
+  ],
+  "key_metadata_status": 200,
+  "key_metadata": {
+    "id": "e4373d61-45aa-4ec7-9f39-44c4aa023345",
+    "username": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+    "subscription": "folsom-qualification",
+    "status": "revoked"
+  },
+  "issued_key_id": "e4373d61-45aa-4ec7-9f39-44c4aa023345",
+  "subscription": "folsom-qualification",
+  "signed_in_user_login_qualified": false
+}

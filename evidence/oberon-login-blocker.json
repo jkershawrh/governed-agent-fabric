@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-10-14T01:35:34.296349+00:00",
+  "scope": "live-oberon-login",
+  "state": "resolved",
+  "password_sent": false,
+  "reason": "Auto-review rejected credential transmission with TLS verification disabled and no trusted CA. Unauthenticated certificate check found a self-signed chain.",
+  "required_input": "Trusted CA file path or explicit approval of the existing lab profile risk.",
+  "resolved_at": "2026-10-14T01:46:19.312853+00:00",
+  "resolution": "User authorized retry after risk explanation; login succeeded. Subsequent API requests verified against the cluster CA retrieved during that session."
+}

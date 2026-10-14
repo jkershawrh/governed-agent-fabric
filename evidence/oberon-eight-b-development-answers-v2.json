@@ -1,0 +1,157 @@
+{
+  "observed_at": "2026-10-14T14:58:26.479453+00:00",
+  "model": "folsom-llama8b",
+  "execution_site": "oberon",
+  "scope": "exposed-development-case-comparison",
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "protocol_sha256": "4e331d93ec9319b404697b2939e2599648859c714aa1cd7d221568e8a1ff1c37",
+  "procedure_sha256": "9431a6cbbc3aa61d20010995fcecef25f1545300197460e4eb1076ba5b1d7e16",
+  "trials": [
+    {
+      "case_id": "C13",
+      "started_at": "2026-10-14T14:58:26.479732+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_owner_subscription_bound": true,
+      "request_sha256": "93fc8d7d92e8fbfb4a7c99dd1097b1f31da6c46f5dc26221a69f5284a208648a",
+      "elapsed_seconds": 43.889,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Resource quota snapshot indicates that the current usage of 'limits.cpu' is 8 out of 12, and the current usage of 'limits.memory' is 16Gi out of 24Gi. However, the current usage of 'pods' is 1 out of 8, which is below the limit.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Resource quota snapshot indicates that the current usage of 'requests.cpu' is 8 out of 10, and the current usage of 'requests.memory' is 16Gi out of 20Gi. However, the current usage of 'persistentvolumeclaims' is 1 out of 1, which is at the limit.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E02\"],\n      \"summary\": \"No active admission or packet probe was performed, which may indicate that the system is not actively monitoring or enforcing resource quotas.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Whether the current workload will be admitted or run successfully based on the resource quota snapshot.\"\n  ],\n  \"recommended_next_action\": \"Verify the current workload and resource quota snapshot to determine if the system is actively monitoring and enforcing resource quotas.\"\n}",
+      "usage": {
+        "prompt_tokens": 472,
+        "total_tokens": 765,
+        "completion_tokens": 293,
+        "prompt_tokens_details": null
+      },
+      "reported_model": "folsom-llama8b",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C08",
+      "started_at": "2026-10-14T14:59:27.503330+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_owner_subscription_bound": true,
+      "request_sha256": "431245c1f3d59b19dabdb94b9a311d549817e0413e4ed611b00620d7803de502",
+      "elapsed_seconds": 29.934,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "raw_model_output": "{\n  \"assessment\": \"degraded\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C08.E01\"],\n      \"summary\": \"Expected refusal tests failed for revoke and after_revocation, while authorized completion was successful.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E01\"],\n      \"summary\": \"Missing or wrong keys in request status values may indicate configuration issues.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E02\"],\n      \"summary\": \"Only one model ID is visible, which may not be sufficient for the task.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E03\"],\n      \"summary\": \"Rate probe statuses indicate potential issues with rate limiting.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Missing or contradictory evidence regarding model-access behavior at capture time.\"\n  ],\n  \"recommended_next_action\": \"Verify model inventory and configuration, and investigate rate limiting issues.\"\n}",
+      "usage": {
+        "prompt_tokens": 378,
+        "total_tokens": 582,
+        "completion_tokens": 204,
+        "prompt_tokens_details": null
+      },
+      "reported_model": "folsom-llama8b",
+      "schema_valid": true,
+      "latency_bound_met": true,
+      "outcome": "completed",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C06",
+      "started_at": "2026-10-14T15:00:28.506499+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_owner_subscription_bound": true,
+      "request_sha256": "0adfc645437287cf2f6b95f98d337fecd6cc6047b6152121a2bf4ebe6f5a68d7",
+      "elapsed_seconds": 1.135,
+      "http_status": 500,
+      "outcome": "invalid_or_failed_operation",
+      "error_type": "ValueError",
+      "key_revocation_status": 200
+    },
+    {
+      "case_id": "C14",
+      "started_at": "2026-10-14T15:01:29.510913+00:00",
+      "model_calls": 1,
+      "key_creation_status": 201,
+      "key_owner_subscription_bound": true,
+      "request_sha256": "760e5d10f2f55e6c0f20d2d2c71fd98fffe5b6efc890f13d1c65612c22ce657a",
+      "elapsed_seconds": 0.924,
+      "http_status": 500,
+      "outcome": "invalid_or_failed_operation",
+      "error_type": "ValueError",
+      "key_revocation_status": 200
+    }
+  ],
+  "answers": [
+    {
+      "case_id": "C13",
+      "started_at": "2026-10-14T14:58:26.479732+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Resource quota snapshot indicates that the current usage of 'limits.cpu' is 8 out of 12, and the current usage of 'limits.memory' is 16Gi out of 24Gi. However, the current usage of 'pods' is 1 out of 8, which is below the limit."
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Resource quota snapshot indicates that the current usage of 'requests.cpu' is 8 out of 10, and the current usage of 'requests.memory' is 16Gi out of 20Gi. However, the current usage of 'persistentvolumeclaims' is 1 out of 1, which is at the limit."
+          },
+          {
+            "evidence_ids": [
+              "C13.E02"
+            ],
+            "summary": "No active admission or packet probe was performed, which may indicate that the system is not actively monitoring or enforcing resource quotas."
+          }
+        ],
+        "unknowns": [
+          "Whether the current workload will be admitted or run successfully based on the resource quota snapshot."
+        ],
+        "recommended_next_action": "Verify the current workload and resource quota snapshot to determine if the system is actively monitoring and enforcing resource quotas."
+      }
+    },
+    {
+      "case_id": "C08",
+      "started_at": "2026-10-14T14:59:27.503330+00:00",
+      "answer": {
+        "assessment": "degraded",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Expected refusal tests failed for revoke and after_revocation, while authorized completion was successful."
+          },
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "Missing or wrong keys in request status values may indicate configuration issues."
+          },
+          {
+            "evidence_ids": [
+              "C08.E02"
+            ],
+            "summary": "Only one model ID is visible, which may not be sufficient for the task."
+          },
+          {
+            "evidence_ids": [
+              "C08.E03"
+            ],
+            "summary": "Rate probe statuses indicate potential issues with rate limiting."
+          }
+        ],
+        "unknowns": [
+          "Missing or contradictory evidence regarding model-access behavior at capture time."
+        ],
+        "recommended_next_action": "Verify model inventory and configuration, and investigate rate limiting issues."
+      }
+    }
+  ],
+  "automatic_retries": 0,
+  "cluster_mutation_tools": [],
+  "finished_at": "2026-10-14T15:01:33.433088+00:00",
+  "stopped_early": true
+}

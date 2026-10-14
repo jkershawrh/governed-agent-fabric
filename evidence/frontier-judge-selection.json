@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-10-14T13:45:33.086069+00:00",
+  "selected_model": "gpt-6-astra",
+  "endpoint": "https://api.openai.com/v1",
+  "status": "native_reference_and_grading_sessions_completed",
+  "credential_available": false,
+  "immutable_revision_binding": "not established; public docs expose alias only",
+  "request_packet_sha256": "4fee64978885c6af5af2b62cb405f9eb502e376bb25ec3000d27e92938edb0e2",
+  "request_count": 12,
+  "model_calls": null,
+  "calls_are_stateless": true,
+  "chat_history_supplied": false,
+  "tools_enabled": false,
+  "prior_grades_supplied": false,
+  "candidate_answers_supplied_to_reference_phase": false,
+  "case_payload_secret_scan": "Local pattern checks found no sk-style bearer-key strings or kubeadminPassword field in the prepared requests; this is a bounded check, not a complete sensitive-data classifier.",
+  "training_data_non_exposure_proven": false,
+  "quality_verdict": "RED",
+  "reason": "Two native frontier sessions completed without external API credentials. The candidate completed 12 governed API calls but failed the substantive quality rubric.",
+  "execution_path": "native Codex subagent sessions, history_inheritance=none",
+  "native_sessions": 2,
+  "model_call_count_note": "Not independently metered API calls; native session counts are recorded instead"
+}

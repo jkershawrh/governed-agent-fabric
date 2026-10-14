@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-10-14T17:47:42.233552+00:00",
+  "scope": "sixteen-controlled-two-profile-two-procedure-calls",
+  "source_revision": "6d9603bd0efeda1f5051d351371405413e9ec3e9f1e959450e1814d11d905167",
+  "checks": {
+    "all_16_completed": true,
+    "schema_citations_and_model_identity": true,
+    "tokenizer_counts_matched": true,
+    "all_within_120s": true,
+    "all_keys_revoked_readback": true,
+    "no_automatic_retries": true,
+    "fixed_budget_contrasts": true
+  },
+  "boundary": "Post-preflight independent calls only; not durable multi-step reliability, load, production qualification or quality."
+}

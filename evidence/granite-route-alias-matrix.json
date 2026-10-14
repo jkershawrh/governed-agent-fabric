@@ -1,0 +1,133 @@
+{
+  "observed_at": "2026-10-14T17:26:49.005219+00:00",
+  "scope": "explicit bounded route/alias discovery; synthetic readiness only; no evaluation cases",
+  "variants": [
+    {
+      "path": "/v1/chat/completions",
+      "request_model": "granite-2b-cpu",
+      "gateway_header": "granite-2b-cpu",
+      "http_status": 401,
+      "reported_model": null,
+      "completion_returned": false,
+      "response_keys": [
+        "error"
+      ],
+      "error_code": null,
+      "model_not_found": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "request_model": "granite-2b-cpu",
+      "gateway_header": "folsom-granite",
+      "http_status": 401,
+      "reported_model": null,
+      "completion_returned": false,
+      "response_keys": [
+        "error"
+      ],
+      "error_code": null,
+      "model_not_found": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "request_model": "folsom-granite",
+      "gateway_header": "granite-2b-cpu",
+      "http_status": 404,
+      "reported_model": null,
+      "completion_returned": false,
+      "response_keys": [
+        "non_json_response"
+      ],
+      "error_code": null,
+      "model_not_found": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "request_model": "folsom-granite",
+      "gateway_header": "folsom-granite",
+      "http_status": 404,
+      "reported_model": null,
+      "completion_returned": false,
+      "response_keys": [
+        "non_json_response"
+      ],
+      "error_code": null,
+      "model_not_found": false
+    },
+    {
+      "path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+      "request_model": "granite-2b-cpu",
+      "gateway_header": "granite-2b-cpu",
+      "http_status": 200,
+      "reported_model": "granite-2b-cpu",
+      "completion_returned": true,
+      "response_keys": [
+        "id",
+        "object",
+        "created",
+        "model",
+        "choices",
+        "service_tier",
+        "system_fingerprint",
+        "usage",
+        "prompt_logprobs",
+        "prompt_token_ids",
+        "kv_transfer_params"
+      ],
+      "error_code": null,
+      "model_not_found": false
+    },
+    {
+      "path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+      "request_model": "granite-2b-cpu",
+      "gateway_header": "folsom-granite",
+      "http_status": 200,
+      "reported_model": "granite-2b-cpu",
+      "completion_returned": true,
+      "response_keys": [
+        "id",
+        "object",
+        "created",
+        "model",
+        "choices",
+        "service_tier",
+        "system_fingerprint",
+        "usage",
+        "prompt_logprobs",
+        "prompt_token_ids",
+        "kv_transfer_params"
+      ],
+      "error_code": null,
+      "model_not_found": false
+    },
+    {
+      "path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+      "request_model": "folsom-granite",
+      "gateway_header": "granite-2b-cpu",
+      "http_status": 404,
+      "reported_model": null,
+      "completion_returned": false,
+      "response_keys": [
+        "non_json_response"
+      ],
+      "error_code": null,
+      "model_not_found": false
+    },
+    {
+      "path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+      "request_model": "folsom-granite",
+      "gateway_header": "folsom-granite",
+      "http_status": 404,
+      "reported_model": null,
+      "completion_returned": false,
+      "response_keys": [
+        "non_json_response"
+      ],
+      "error_code": null,
+      "model_not_found": false
+    }
+  ],
+  "configuration_mutations": [],
+  "key_revoked_readback": true,
+  "conclusion": "Qualified route discovery: namespaced folsom-granite path with request body model granite-2b-cpu returns 200; body folsom-granite does not. Runtime compatibility patch was not applied and withdrawn."
+}

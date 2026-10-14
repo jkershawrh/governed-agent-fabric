@@ -1,0 +1,19 @@
+{
+  "scope": "local-fixture",
+  "checks": {
+    "qualification": true,
+    "scoped_grant": true,
+    "denial_no_mutation": true,
+    "independent_readback": true,
+    "retry_no_duplicate": true,
+    "restart_retains_state": true,
+    "withdrawal": true
+  },
+  "metrics": {
+    "unauthorized_commits": 0
+  },
+  "source_sha256": "d7219f96a3ae1006f071d5e58717784ecfab3969e359f1af3041cfbb4a2e439b",
+  "statistical_adequacy_claim": false,
+  "boundary": "Fixture adapters and three-pass profile; no connected-service or distributed-system claim.",
+  "observed_at": "2026-10-14T01:22:57.867096+00:00"
+}

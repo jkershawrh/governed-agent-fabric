@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-10-14T16:37:31.851701+00:00",
+  "scope": "fresh isolated runtime observation",
+  "checks": {
+    "isolated_running": true,
+    "on_oberon": true,
+    "resource_bounds_matched": true,
+    "context_matched": true,
+    "max_sequences_matched": true,
+    "read_only_weights_mount": true,
+    "shared_service_spec_unchanged": true,
+    "isolated_deployment_spec_matched": true
+  },
+  "pod": "folsom-llama8b-dev-predictor-66858b846f-qzxtk",
+  "observed_image_ids": [
+    "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+  ],
+  "model_weights_full_hash": "unknown; not independently qualified",
+  "configuration_mutations": []
+}

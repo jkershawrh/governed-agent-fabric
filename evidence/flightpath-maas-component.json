@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-10-14T05:23:35.749220+00:00",
+  "scope": "live-flightpath-maas-component",
+  "source_revision": "5de568404ee6b37133e18fe0681fe1539e9312e25b938bf17c8efa483cc62653",
+  "checks": {
+    "management_enabled": true,
+    "product_ready": true,
+    "api_available": true,
+    "kuadrant_ready": true,
+    "gateway_programmed": true,
+    "database_available": true,
+    "database_connections_encrypted": true,
+    "launchpad_specs_unchanged": true,
+    "launchpad_behavior_unchanged": true,
+    "policy_targets_isolated": true
+  },
+  "status_artifact_sha256": "ed7be4c18da71cc17ce5271ede095aad3ce64dd46623c88163b466d19312d49b",
+  "scope_limit": "Component readiness and Launchpad regression; not catalog/quality/production reliability"
+}

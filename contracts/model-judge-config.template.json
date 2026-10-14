@@ -1,0 +1,11 @@
+{
+  "endpoint": null,
+  "model": null,
+  "model_revision": null,
+  "candidate_model": "granite-2b-cpu",
+  "token_env": "FOLSOM_JUDGE_BEARER_TOKEN",
+  "approved_data_destination": null,
+  "ca_file": null,
+  "selection_status": "awaiting approved stronger-model endpoint; ready Oberon llama31-8b-w8a8 is an inventory candidate, not a qualified judge",
+  "credentials": "supply through environment only; never save a bearer token in this file"
+}

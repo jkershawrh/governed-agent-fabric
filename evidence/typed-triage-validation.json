@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-10-14T18:15:10.165432+00:00",
+  "scope": "typed-triage v3 local development delivery",
+  "suite_tests": 137,
+  "new_tests": 17,
+  "development_reports_independently_passed": 4,
+  "model_calls_this_increment": 0,
+  "cluster_configuration_mutations": 0,
+  "current_cluster_state_remeasured": false,
+  "matrix_counts": {
+    "GREEN": 13,
+    "AMBER": 24,
+    "RED": 9
+  },
+  "overall": "RED",
+  "authorizes_execution": false,
+  "limitations": [
+    "Four exposed cases with rules developed after examining failure evidence; no fresh holdout or generalization claim.",
+    "Deterministic interpretation uses procedure rules inferred from named probes; collector expectations are not independently supplied in the snapshots.",
+    "Sanitized collector input is trusted at this local boundary; hashes do not authenticate origin or establish truth.",
+    "The model adapter only ranks complete catalog diagnostics; it cannot qualify open-ended model reasoning or decide execution permission.",
+    "Frontier reviewers were requested as gpt-6-astra in fresh sessions with no history. Access restrictions are instructions, not filesystem isolation; immutable judge weights and independent judge correctness unavailable.",
+    "No new cluster inference, deployment, protected-resource verification, broader quality measurement or durable agent execution occurred in this increment."
+  ]
+}

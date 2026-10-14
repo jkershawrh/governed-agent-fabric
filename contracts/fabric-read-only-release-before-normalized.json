@@ -1,0 +1,21 @@
+{
+  "id": "oberon-8b-read-only-pilot",
+  "required_gates": [
+    {
+      "id": "oberon-eight-b-access",
+      "scope": "oberon-8b-governed-development-access"
+    },
+    {
+      "id": "eight-b-development-quality",
+      "scope": "exposed-operational-development-cases"
+    },
+    {
+      "id": "eight-b-fresh-held-out-quality",
+      "scope": "fresh-unexposed-profile-bound-quality"
+    },
+    {
+      "id": "eight-b-qualified-profile",
+      "scope": "immutable-oberon-8b-profile"
+    }
+  ]
+}

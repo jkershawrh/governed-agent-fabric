@@ -1,0 +1,32 @@
+{
+  "schema_version": "folsom.native-frontier-candidate-run/v1",
+  "frozen_at": "2026-10-14T14:08:59.830063+00:00",
+  "corpus_file": "operational-heldout-cases-v2.json",
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "reference_sha256": "23149237adc0d8b4671629c7e83088f2e4993e42be29a94d947d80f5aaf5ce25",
+  "candidate_model": "granite-2b-cpu",
+  "gateway_aliases": {
+    "oberon": "granite-2b-cpu",
+    "flightpath": "folsom-granite"
+  },
+  "arms": [
+    "fixed structured triage; case executed on its recorded site"
+  ],
+  "candidate_procedure": "operational_triage_request_v2.py",
+  "procedure_sha256": "9431a6cbbc3aa61d20010995fcecef25f1545300197460e4eb1076ba5b1d7e16",
+  "changes_before_exposure": "json_schema decoding only; original task, temperature=0, max_tokens=384 and runtime retained",
+  "maximum_calls": 12,
+  "automatic_retries": 0,
+  "concurrency_per_site": 1,
+  "spacing_seconds_per_site": 61,
+  "http_timeout_seconds": 170,
+  "acceptance_latency_seconds": 120,
+  "stop_after_consecutive_failed_calls": 2,
+  "subscription": "folsom-triage-pilot",
+  "key_ttl": "10m",
+  "revoke_each_trial_key": true,
+  "cluster_mutation_tools": [],
+  "catalog_policy": "diagnostic only as qualified v5; mandatory owner/subscription authorization readback, no bypass",
+  "grader": "fresh history-free GPT-6 Astra session sees only anonymous outputs, snapshots, references and rubric",
+  "quality_scope": "curated, model-judged lab quality; machine grading does not establish independent human validation or broad production quality"
+}

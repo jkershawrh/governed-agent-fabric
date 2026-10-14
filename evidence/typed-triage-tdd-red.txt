@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_typed_triage (unittest.loader._FailedTest.test_typed_triage)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_typed_triage
+Traceback (most recent call last):
+  File "/Users/jkershaw/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_typed_triage.py", line 3, in <module>
+    from typed_triage import decide, compose, advice_request, VERSION
+ModuleNotFoundError: No module named 'typed_triage'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

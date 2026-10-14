@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-10-14T02:07:37.539265+00:00",
+  "scope": "live-two-cluster-model-bootstrap",
+  "status": "failed_attempt",
+  "cause": "OpenShift DNS service port 53 resolves to target port 5353; original egress policy allowed only 53.",
+  "observed_target_port": 5353,
+  "serving_started": false,
+  "correction": "Allow TCP/UDP 5353 in download and qualification DNS rules; serving egress remains denied."
+}

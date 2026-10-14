@@ -1,0 +1,98 @@
+{
+  "schema_version": "folsom.preflight/v1",
+  "observed_at": "2026-10-14T01:24:07.549010+00:00",
+  "checks": {
+    "authenticated": true,
+    "version_observed": true,
+    "ready_nodes_observed": true
+  },
+  "observations": {
+    "version": {
+      "state": "observed",
+      "version": "4.21.10"
+    },
+    "nodes": {
+      "state": "observed",
+      "nodes": [
+        {
+          "name": "aihpcr69s4.fm2aihpcsed.com",
+          "ready": true,
+          "allocatable": {
+            "cpu": "127500m",
+            "memory": "526787976Ki"
+          }
+        },
+        {
+          "name": "aihpcr69s5.fm2aihpcsed.com",
+          "ready": true,
+          "allocatable": {
+            "cpu": "127500m",
+            "memory": "526787952Ki"
+          }
+        },
+        {
+          "name": "aihpcr69s6.fm2aihpcsed.com",
+          "ready": true,
+          "allocatable": {
+            "cpu": "127500m",
+            "memory": "526787976Ki"
+          }
+        },
+        {
+          "name": "fp1.fm2aihpcsed.com",
+          "ready": true,
+          "allocatable": {
+            "cpu": "252880m",
+            "memory": "511705456Ki"
+          }
+        },
+        {
+          "name": "fp2.fm2aihpcsed.com",
+          "ready": true,
+          "allocatable": {
+            "cpu": "252880m",
+            "memory": "478680700Ki"
+          }
+        },
+        {
+          "name": "fp3.fm2aihpcsed.com",
+          "ready": true,
+          "allocatable": {
+            "cpu": "252880m",
+            "memory": "511710720Ki"
+          }
+        }
+      ]
+    },
+    "operators": {
+      "state": "observed",
+      "operators": [
+        {
+          "name": "cert-manager-operator.v1.20.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "openshift-gitops-operator.v1.21.4",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "openshift-pipelines-operator-rh.v1.24.0",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "rhods-operator.3.5.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "serverless-operator.v1.37.1",
+          "phase": "Succeeded"
+        },
+        {
+          "name": "servicemeshoperator3.v3.2.0",
+          "phase": "Succeeded"
+        }
+      ]
+    }
+  },
+  "read_only": true
+}

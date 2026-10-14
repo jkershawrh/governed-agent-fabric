@@ -1,0 +1,30 @@
+{
+  "oberon": {
+    "node": "oberon",
+    "physical_cpu_ids": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+    ],
+    "profile_patch_sha256": "461abfc5466777eabc9513bfd5c3f7e4d20a5a88d7e6ec0374682f902e5e0d38"
+  },
+  "flightpath": {
+    "node": "fp2.fm2aihpcsed.com",
+    "physical_cpu_ids": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+    ],
+    "profile_patch_sha256": "958e084b1fea8bb5fddf2842ece92b6ca84ff84b1cdf26cfdb3812e444f08a78"
+  }
+}

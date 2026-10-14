@@ -1,0 +1,88 @@
+{
+  "apiVersion": "networking.k8s.io/v1",
+  "kind": "NetworkPolicy",
+  "metadata": {
+    "name": "folsom-maas-payload-access",
+    "namespace": "openshift-ingress",
+    "labels": {
+      "app.kubernetes.io/part-of": "folsom-agent-testbed"
+    }
+  },
+  "spec": {
+    "podSelector": {
+      "matchLabels": {
+        "app": "payload-processing"
+      }
+    },
+    "policyTypes": [
+      "Ingress",
+      "Egress"
+    ],
+    "ingress": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "gateway.networking.k8s.io/gateway-name": "maas-default-gateway"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "protocol": "TCP",
+            "port": 9004
+          }
+        ]
+      }
+    ],
+    "egress": [
+      {
+        "to": [
+          {
+            "ipBlock": {
+              "cidr": "192.168.1.123/32"
+            }
+          },
+          {
+            "ipBlock": {
+              "cidr": "172.30.0.1/32"
+            }
+          }
+        ],
+        "ports": [
+          {
+            "protocol": "TCP",
+            "port": 443
+          },
+          {
+            "protocol": "TCP",
+            "port": 6443
+          }
+        ]
+      },
+      {
+        "to": [
+          {
+            "namespaceSelector": {
+              "matchLabels": {
+                "kubernetes.io/metadata.name": "openshift-dns"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "protocol": "UDP",
+            "port": 5353
+          },
+          {
+            "protocol": "TCP",
+            "port": 5353
+          }
+        ]
+      }
+    ]
+  }
+}

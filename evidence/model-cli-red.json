@@ -1,0 +1,7 @@
+{
+  "scope": "live-two-cluster-model-startup",
+  "status": "failed_attempt",
+  "cause": "Pinned vLLM 0.18.0+rhaiv.7 does not accept --disable-log-requests.",
+  "correction": "Remove unsupported legacy option; do not enable request logging.",
+  "completion_qualified": false
+}

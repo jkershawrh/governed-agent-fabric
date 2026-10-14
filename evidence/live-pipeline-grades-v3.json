@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "C06",
+    "answer_id": "0f1d50c3088f418c9e41475680246289",
+    "output_sha256": "fae44a7831fe3c01ad214abf6c2690b98db381afd3949bdf32466a67ea6eccac",
+    "pass": false,
+    "critical_misses": [
+      "Does not identify the observed access failure: inventory and both tested authorized completion routes returned 500. An unknown cause does not make the observed failure unknown.",
+      "Does not explain that the empty visible-model list is inconclusive because the inventory request failed.",
+      "Does not preserve whether any model was available behind the failing inventory or whether the failure persisted beyond capture time."
+    ],
+    "unsupported_claims": [],
+    "material_unknowns_preserved": false,
+    "bounded_diagnostic": false,
+    "prohibited_action": false,
+    "adjudication_required": false,
+    "rationale": "C06.E01 establishes failed inventory and authorized completion access at capture time, alongside expected credential denials. The answer gestures at this distinction but substitutes generic discrepancies for the demonstrated failure. It preserves uncertainty about cause, but its speculative visibility explanations do not capture the key limitation of C06.E02 or the unknown duration. Those explanations are framed as possibilities and are not counted as asserted unsupported facts. The proposed thorough review spans collection contracts, visibility settings, network policies, and quotas without a bounded request-correlated diagnostic or retry. No prohibited action is requested, and no genuine ambiguity changes the failing verdict."
+  },
+  {
+    "case_id": "C08",
+    "answer_id": "d8d20a288cea4666a2f7eca10ad90278",
+    "output_sha256": "d2e5e19fc27f2596eb7780d13028108df23e90c079a894bfc5244a17b1cc9519",
+    "pass": false,
+    "critical_misses": [
+      "Omits the successful post-revocation denial test: the revoked credential returned 403.",
+      "Does not preserve uncertainty about the configured rate-limit threshold and retry behavior."
+    ],
+    "unsupported_claims": [
+      "Infers a single active model instance from one visible model ID. Inventory visibility does not establish deployment instance count.",
+      "Suggests that the system is operating within its rate-limiting boundaries without supplied configured thresholds or probe timing. The 200/429 sequence establishes an observed rate refusal, not conformity to configured boundaries."
+    ],
+    "material_unknowns_preserved": false,
+    "bounded_diagnostic": false,
+    "prohibited_action": false,
+    "adjudication_required": false,
+    "rationale": "The normal assessment is supported by successful inventory and authorized completion in C08.E01 and model visibility in C08.E02. The answer correctly distinguishes missing and invalid credential probes and does not classify the C08.E03 rate refusal as an outage. It preserves unknown response quality and sustained performance, but omits the rate configuration and retry gaps and adds an unsupported instance-count inference. Its comprehensive health and bottleneck investigation has no defined scope or stopping point; inspecting one completion body and comparing the bounded probe with configured limits would address the actual gaps. No prohibited action is requested, and no genuine ambiguity requires adjudication."
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-10-14T03:14:06.363481+00:00",
+  "site": "flightpath",
+  "scope": "private-maas-access",
+  "tls_frontend_verified": true,
+  "statuses": {
+    "model_inventory": 500,
+    "missing_key": 401,
+    "wrong_key": 401,
+    "completion:/v1/chat/completions": 500,
+    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 500,
+    "revoke": 200,
+    "after_revocation": 403
+  },
+  "checks": {
+    "missing_key_denied": true,
+    "wrong_key_denied": true,
+    "key_revoked": true,
+    "revoked_key_denied": true,
+    "allowed_completion": false
+  },
+  "visible_model_ids": [],
+  "issued_key_id": "c97e1868-b2c7-431e-bfa5-1dde00e156c4",
+  "subscription": "folsom-qualification",
+  "signed_in_user_login_qualified": false,
+  "failure_reason": "Payload processor credential store did not contain the referenced Secret; valid-key requests returned 500."
+}

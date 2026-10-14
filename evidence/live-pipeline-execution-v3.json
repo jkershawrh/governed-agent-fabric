@@ -1,0 +1,30 @@
+{
+  "observed_at": "2026-10-14T18:56:21.494138+00:00",
+  "scope": "granite-only-isolated-openshift-job-v3",
+  "source_revision": "6c3e640e9e81580939af8606f37186f69c0854abf7be363f9864c09af24d016b",
+  "checks": {
+    "two_calls_completed": true,
+    "job_succeeded": true,
+    "keys_revoked_with_readback": true,
+    "provider_profile_matched": true,
+    "no_excluded_candidate": true,
+    "frozen_sources_matched": true,
+    "temporary_objects_removed": true,
+    "no_active_pilot_keys": true
+  },
+  "metrics": {
+    "model_calls": 2,
+    "automatic_retries": 0
+  },
+  "latency_seconds": [
+    30.057014,
+    33.828111
+  ],
+  "job_uid": "3d38af5f-b215-45cc-a0d6-d46e90f0f280",
+  "pod_uid": "c44b7b1a-77fb-45eb-84f9-b9007c8bf032",
+  "image_ids": [
+    "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+  ],
+  "qualified_as": "Bounded mechanical execution, not semantic quality or Data Science Pipelines submission",
+  "authorizes_execution": false
+}

@@ -1,0 +1,53 @@
+{
+  "observed_at": "2026-10-14T03:40:39.132107+00:00",
+  "site": "flightpath",
+  "scope": "private-maas-access",
+  "tls_frontend_verified": true,
+  "statuses": {
+    "model_inventory": 200,
+    "missing_key": 401,
+    "wrong_key": 401,
+    "completion:/v1/chat/completions": 200,
+    "revoke": 200,
+    "after_revocation": 403
+  },
+  "checks": {
+    "allowed_completion": true,
+    "missing_key_denied": true,
+    "wrong_key_denied": true,
+    "quota_enforced": true,
+    "key_revoked": true,
+    "revoked_key_denied": true,
+    "key_owner_bound": true,
+    "key_subscription_bound": true,
+    "model_inventory_visible": true,
+    "key_tenant_bound": true
+  },
+  "visible_model_ids": [
+    "folsom-granite"
+  ],
+  "response_model": "granite-2b-cpu",
+  "usage": {
+    "prompt_tokens": 71,
+    "total_tokens": 74,
+    "completion_tokens": 3,
+    "prompt_tokens_details": null
+  },
+  "quota_probe_statuses": [
+    200,
+    429
+  ],
+  "key_metadata_status": 200,
+  "key_metadata": {
+    "id": "ea1b344f-0553-410b-b0b2-2b11a6bc79dc",
+    "username": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+    "subscription": "folsom-qualification",
+    "tenant": "models-as-a-service",
+    "status": "revoked"
+  },
+  "issued_key_id": "ea1b344f-0553-410b-b0b2-2b11a6bc79dc",
+  "subscription": "folsom-qualification",
+  "signed_in_user_login_qualified": false,
+  "source_revision": "dcb1aeed97428be86e127e56a700c0a5e277137239cfd4afc7f80d4ae30f37de",
+  "scope_limit": "Single default tenant/service account and bounded rate-limit/revocation probe; no concurrency ceiling, fleet failover, usage billing attribution or signed-in login claim."
+}

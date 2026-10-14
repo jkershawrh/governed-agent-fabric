@@ -1,0 +1,14 @@
+test_tls_keeps_owned_runtime_and_requires_secret_certificate (test_provider_tls.ProviderTLS.test_tls_keeps_owned_runtime_and_requires_secret_certificate) ... FAIL
+
+======================================================================
+FAIL: test_tls_keeps_owned_runtime_and_requires_secret_certificate (test_provider_tls.ProviderTLS.test_tls_keeps_owned_runtime_and_requires_secret_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_provider_tls.py", line 15, in test_tls_keeps_owned_runtime_and_requires_secret_certificate
+    self.assertTrue(any(v['port']==443 and v['targetPort']==8080 for v in svc['spec']['ports']))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

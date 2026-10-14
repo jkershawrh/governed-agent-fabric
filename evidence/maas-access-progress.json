@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-10-14T04:15:39.915375+00:00",
+  "scope": "private-maas-access",
+  "flightpath": {
+    "model_discovery": true,
+    "missing_invalid_denied": true,
+    "revoked_key_denied": true,
+    "key_owner_subscription_tenant_bound": true,
+    "generation": "200 completion through private MaaS gateway",
+    "quota": "128 tokens/min declared; bounded probe returned 429 after accepted requests; exact/concurrent overshoot not qualified",
+    "backend_trust": "verified CA and exact peer-name rule active in Envoy; single-public-CA Secret get permission only",
+    "model_runtime_pins": "unchanged",
+    "profile": "same model/image; native TLS; eager synchronous single-sequence scheduling",
+    "launchpad_protected_specs_unchanged": true,
+    "launchpad_checks_unchanged": true
+  },
+  "oberon": {
+    "namespace_admission": "approved and applied",
+    "generation": 200,
+    "invalid_key_denial": 401,
+    "revoked_key_denial": 403,
+    "quota_refusal": 429,
+    "tenant_metadata_binding": "not available in legacy key metadata",
+    "backend_tls_qualified": false,
+    "launchpad_specs_and_behavior_unchanged": true
+  },
+  "full_product_access_gate": "AMBER: two-site usage attribution/isolation, Grid movement and held-out quality unqualified",
+  "test_transport": "localhost port forwards; no public inference route",
+  "signed_in_user_login_qualified": false,
+  "local_harness_tests": 44,
+  "workload_pilot": {
+    "scope": "compact synthetic smoke, one case per site",
+    "oberon": "GREEN",
+    "flightpath": "GREEN",
+    "model_calls_per_case": 1,
+    "independent_quality_review": "not_run",
+    "historical_failure": "longer task timeouts and earlier assertion RED retained"
+  }
+}

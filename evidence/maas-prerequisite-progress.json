@@ -1,0 +1,90 @@
+{
+  "observed_at": "2026-10-14T02:31:51.373961+00:00",
+  "scope": "approved-maas-prerequisites",
+  "maas_enabled": true,
+  "oberon": {
+    "operator_memory_before": {
+      "request": "200Mi",
+      "limit": "300Mi"
+    },
+    "operator_memory_after": {
+      "request": "512Mi",
+      "limit": "1Gi"
+    },
+    "operator_phase_after": "Succeeded",
+    "kuadrant_ready": true,
+    "limitador_present": true,
+    "schema_error": "spec.metricLabelsDefault not declared in installed Limitador schema",
+    "launchpad_protected_resource_specs_unchanged": true,
+    "before_checks": {
+      "/health": 200,
+      "/ready": 404,
+      "model_base_configured": true,
+      "model_access": "unreachable_or_invalid_response"
+    },
+    "after_checks": {
+      "public_0_status": "unreachable_or_tls_failure",
+      "/health": 200,
+      "/ready": 404,
+      "model_base_configured": true,
+      "model_access": "unreachable_or_invalid_response"
+    },
+    "login_qualified": false,
+    "schema_repair_applied": true,
+    "controller_memory_override": {
+      "request": "512Mi",
+      "limit": "2Gi"
+    }
+  },
+  "flightpath": {
+    "subscription_created": "openshift-operators/folsom-rhcl-operator",
+    "install_plan": "install-sfzvl",
+    "install_plan_approved": true,
+    "resolved_csvs": [
+      "rhcl-operator.v1.4.3",
+      "authorino-operator.v1.4.3",
+      "limitador-operator.v1.4.2",
+      "dns-operator.v1.4.2",
+      "servicemeshoperator3.v3.4.3",
+      "openshift-pipelines-operator-rh.v1.24.1"
+    ],
+    "existing_operator_updates": {
+      "service_mesh": {
+        "from": "3.2.0",
+        "to": "3.4.3"
+      },
+      "pipelines": {
+        "from": "1.24.0",
+        "to": "1.24.1"
+      }
+    },
+    "launchpad_baseline": "health/readiness/inventory/completion pass; public route 403 and login redirect 302 observed, no authenticated user login",
+    "install_plan_phase": "Complete",
+    "all_csvs_succeeded": true,
+    "launchpad_after_upgrades": {
+      "public_0_status": 403,
+      "public_1_status": 302,
+      "public_1_redirect_host": "labs.smg-helix.ai",
+      "/health": 200,
+      "/ready": 200,
+      "model_base_configured": true,
+      "model_inventory_status": 200,
+      "models": [
+        "granite-2b-cpu",
+        "granite-3.2-8b-tools"
+      ],
+      "inference_status": 200,
+      "completion_returned": true
+    },
+    "launchpad_protected_resource_specs_unchanged": true,
+    "login_qualified": false
+  },
+  "shared_maas_gate": "Both components enabled and Ready; product-access qualification remains AMBER",
+  "recovery_triggers": [
+    "Launchpad readiness, model inventory or completion regresses from Flightpath baseline",
+    "Protected Launchpad resource spec hash changes unexpectedly",
+    "Gateway or auth policy targets a protected Launchpad endpoint"
+  ],
+  "recovery_boundary": "No shared MaaS or gateway/policy/database changes applied. Manual Flightpath install plan not approved; operator upgrades need expanded-scope decision. Do not remove existing shared CRDs or operators as rollback.",
+  "latest_status_artifact": "maas-live-status.json"
+}

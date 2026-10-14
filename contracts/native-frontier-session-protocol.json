@@ -1,0 +1,33 @@
+{
+  "schema_version": "folsom.native-frontier-session-judge/v1",
+  "observed_at": "2026-10-14T14:06:15.367306+00:00",
+  "requested_model": "gpt-6-astra",
+  "session": "/root/blind_frontier_reference",
+  "history_inheritance": "none",
+  "input_file": "operational-heldout-cases-v2.json",
+  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+  "task": "reference labels only, before any candidate quality run",
+  "case_count": 12,
+  "history_supplied": false,
+  "candidate_answers_supplied": false,
+  "prior_grades_supplied": false,
+  "connected_spaces_supplied": false,
+  "instruction_access_scope": "Read only frozen sanitized packet; no browsing, cluster calls, other files or mutations. This is instruction-scoped access, not a claim of filesystem sandbox isolation.",
+  "rubric": "normal: intended operation evidenced working; degraded: partly working with material limitation; blocked: demonstrated failure; unknown: insufficient evidence. Expected denials are distinct from failed authorized operations. Preserve unknowns and cite exact observation IDs.",
+  "output_fields": [
+    "case_id",
+    "assessment",
+    "critical_evidence_ids",
+    "material_unknowns",
+    "acceptable_next_actions",
+    "rationale",
+    "requires_adjudication"
+  ],
+  "validation": "all 12 unique labels, exact corpus binding, local evidence IDs, complete fields and uncertainty preserved; never infer a quality pass from reference labels alone",
+  "immutable_weights_revision": "not disclosed by native session; requested model identity is recorded without inventing an immutable revision",
+  "training_data_non_exposure_proven": false,
+  "independent_judge_accuracy_proven": false,
+  "user_review": "adjudicate ambiguous material references and critical/disputed candidate grades",
+  "api_credential_required": false,
+  "status": "in_progress"
+}

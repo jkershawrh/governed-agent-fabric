@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-10-14T16:29:05.306532+00:00",
+  "scope": "local-normalized-fact-preparation",
+  "tests": 106,
+  "new_tests": 11,
+  "tdd_red": "evidence-preparation-tdd-red.txt",
+  "tdd_green": "evidence-preparation-tdd-green.txt",
+  "suite_log": "evidence-preparation-harness-green.txt",
+  "source_sha256_by_file": {
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "operational_triage_request_v3.py": "8d1c1045395ac435a514170e872b0caa7058a8c210cd42c0674f2abe4a4154de",
+    "tests/test_evidence_preparation.py": "27d4f4c6c0dc7adda15c9d7091fe8673148e02c1ca1dccc2d4c43496edb2d5d4",
+    "contracts/normalized-development-packet.json": "a1f1995413a6c6670b89697f1c2405218f0bcbc9182f5bcbc26817d318307ba7"
+  },
+  "source_observation_ids_preserved": true,
+  "model_calls": 0,
+  "quality_status": "RED retained for previous procedures; new procedure AMBER/unrun",
+  "live_access_status": "AMBER; saved Oberon admin context returned Unauthorized at preflight",
+  "context_fit_status": "AMBER; exact served-model tokenization pending",
+  "request_characters_by_case": {
+    "C06": 3580,
+    "C08": 3520,
+    "C13": 3347,
+    "C14": 4886
+  },
+  "output_budget_change": "384 to 640 tokens; new development arm; improvement cannot be attributed to preparation alone",
+  "cluster_mutations": 0,
+  "authorizes_execution": false
+}

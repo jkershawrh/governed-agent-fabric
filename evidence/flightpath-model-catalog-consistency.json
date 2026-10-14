@@ -1,0 +1,51 @@
+{
+  "scope": "private-maas-catalog-consistency",
+  "source_artifact": "flightpath-long-task-reliability-v4.json",
+  "observations": [
+    {
+      "trial": 1,
+      "catalog_status": 200,
+      "owner_subscription_verified": true,
+      "task_attempted": true,
+      "catalog_not_listing_approved_model": false
+    },
+    {
+      "trial": 2,
+      "catalog_status": 200,
+      "owner_subscription_verified": true,
+      "task_attempted": true,
+      "catalog_not_listing_approved_model": false
+    },
+    {
+      "trial": 3,
+      "catalog_status": 200,
+      "owner_subscription_verified": true,
+      "task_attempted": true,
+      "catalog_not_listing_approved_model": false
+    },
+    {
+      "trial": 4,
+      "catalog_status": 200,
+      "owner_subscription_verified": true,
+      "task_attempted": false,
+      "catalog_not_listing_approved_model": true
+    },
+    {
+      "trial": 5,
+      "catalog_status": 200,
+      "owner_subscription_verified": true,
+      "task_attempted": true,
+      "catalog_not_listing_approved_model": false
+    },
+    {
+      "trial": 6,
+      "catalog_status": 200,
+      "owner_subscription_verified": true,
+      "task_attempted": true,
+      "catalog_not_listing_approved_model": false
+    }
+  ],
+  "verdict": "RED",
+  "reason": "A successful catalog HTTP response omitted the contract-approved model despite valid key owner/subscription metadata. Keep this fault separate from configured-model inference authorization/reliability.",
+  "observed_at": "2026-10-14T05:14:59.347061+00:00"
+}

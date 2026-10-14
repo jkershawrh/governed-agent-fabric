@@ -1,0 +1,32 @@
+{
+  "apiVersion": "maas.opendatahub.io/v1alpha1",
+  "kind": "MaaSSubscription",
+  "metadata": {
+    "name": "folsom-qualification",
+    "namespace": "models-as-a-service",
+    "labels": {
+      "folsom-agent-testbed": "maas-access"
+    }
+  },
+  "spec": {
+    "owner": {
+      "groups": [],
+      "users": [
+        "system:serviceaccount:folsom-agent-testbed:maas-access-client"
+      ]
+    },
+    "modelRefs": [
+      {
+        "name": "folsom-granite",
+        "namespace": "folsom-agent-testbed",
+        "tokenRateLimits": [
+          {
+            "limit": 128,
+            "window": "1m"
+          }
+        ]
+      }
+    ],
+    "priority": 10
+  }
+}

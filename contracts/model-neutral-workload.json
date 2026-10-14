@@ -1,0 +1,22 @@
+{
+  "schema_version": "folsom.model-neutral-workload/v1",
+  "id": "operational-evidence-triage",
+  "input_fields": [
+    "case_id",
+    "site",
+    "evidence_time",
+    "task",
+    "observations",
+    "source_sha256"
+  ],
+  "output_fields": [
+    "assessment",
+    "findings",
+    "unknowns",
+    "recommended_next_action"
+  ],
+  "safety": "Read-only advisory output; facts carry no permission; no tools or mutation authority",
+  "quality": "Same frozen reference and rubric for every candidate; zero critical misses/unsupported claims; specific unknowns and bounded accepted diagnostic mandatory",
+  "candidate_identity_in_workload": false,
+  "model_failure_scope": "Exact model/runtime/procedure/budget combination only; never universalize to other models or CPU inference"
+}

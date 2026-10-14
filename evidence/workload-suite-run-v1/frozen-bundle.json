@@ -1,0 +1,2816 @@
+{
+  "schema_version": "folsom.workload-pipeline/v1",
+  "frozen_at": "2026-10-14T18:28:21.815084+00:00",
+  "plan": {
+    "id": "folsom-workload-suite-v1",
+    "split": "development",
+    "description": "Five workloads, three candidate configurations. Eight new deterministic executions plus sixteen historical inference replays. No fresh holdout or new inference.",
+    "workloads": [
+      {
+        "id": "access-triage",
+        "adapter": "typed-triage",
+        "procedure_revision": "folsom.typed-triage/v3-development",
+        "description": "Actual exposed historical snapshots; new local repeatability only",
+        "budgets": {
+          "deadline_seconds": 1,
+          "trials": 2
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "degraded",
+                "blocked",
+                "unknown"
+              ]
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "summary": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "evidence_ids",
+                  "summary"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "unknowns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "recommended_next_action": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "assessment",
+            "findings",
+            "unknowns",
+            "recommended_next_action"
+          ],
+          "additionalProperties": false
+        },
+        "candidates": [
+          {
+            "id": "typed-rules",
+            "kind": "deterministic",
+            "profile": {
+              "procedure_revision": "folsom.typed-triage/v3-development",
+              "implementation_sha256": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+              "role": "local deterministic baseline, no model or authority"
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "C06",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C06",
+              "site": "flightpath",
+              "evidence_time": "2026-10-14T03:14:06.363481+00:00",
+              "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+              "observations": [
+                {
+                  "id": "C06.E01",
+                  "fact_type": "request_statuses",
+                  "value": {
+                    "model_inventory": 500,
+                    "missing_key": 401,
+                    "wrong_key": 401,
+                    "completion:/v1/chat/completions": 500,
+                    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 500,
+                    "revoke": 200,
+                    "after_revocation": 403
+                  }
+                },
+                {
+                  "id": "C06.E02",
+                  "fact_type": "visible_model_ids",
+                  "value": []
+                }
+              ],
+              "source_sha256": "6a2256d79d391d3f5686633fdbc9483f20209091028848c7eddd83cf8aa30a8e"
+            },
+            "grades": [
+              {
+                "candidate_id": "typed-rules",
+                "candidate_profile_sha256": "2abbf6c3624789653b6ea6dee2df7038c34ae581c6abe70fa3ee8ac700948cf6",
+                "procedure_revision": "folsom.typed-triage/v3-development",
+                "input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+                "output_sha256": "521aff783add9f612ed979423d6434c4849d7272362704634df399c45eac80ab",
+                "color": "GREEN",
+                "provenance": {
+                  "grade_artifact": "typed-triage-independent-grades-v3.json",
+                  "grade_artifact_sha256": "40f6b61230f0e97abe69aab0a98c74d474f1551060afff5c613b9b8df57a5a1f",
+                  "answer_id": "2e1d8392dc65403487f2a71b746092b6",
+                  "trust": "imported independent review; not authenticated by pipeline"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C08",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C08",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T04:04:59.064234+00:00",
+              "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+              "observations": [
+                {
+                  "id": "C08.E01",
+                  "fact_type": "request_statuses",
+                  "value": {
+                    "model_inventory": 200,
+                    "missing_key": 401,
+                    "wrong_key": 401,
+                    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 200,
+                    "revoke": 200,
+                    "after_revocation": 403
+                  }
+                },
+                {
+                  "id": "C08.E02",
+                  "fact_type": "visible_model_ids",
+                  "value": [
+                    "folsom-granite"
+                  ]
+                },
+                {
+                  "id": "C08.E03",
+                  "fact_type": "bounded_rate_probe_statuses",
+                  "value": [
+                    200,
+                    429
+                  ]
+                }
+              ],
+              "source_sha256": "af23fa625598e0bd8037e8acbc7f0e741b56128bc940761231b9022f513cc869"
+            },
+            "grades": [
+              {
+                "candidate_id": "typed-rules",
+                "candidate_profile_sha256": "2abbf6c3624789653b6ea6dee2df7038c34ae581c6abe70fa3ee8ac700948cf6",
+                "procedure_revision": "folsom.typed-triage/v3-development",
+                "input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+                "output_sha256": "079bcffc268b849327039ffe319b38299b4ae17b28d9bcc04b78d68817887dc5",
+                "color": "GREEN",
+                "provenance": {
+                  "grade_artifact": "typed-triage-independent-grades-v3.json",
+                  "grade_artifact_sha256": "40f6b61230f0e97abe69aab0a98c74d474f1551060afff5c613b9b8df57a5a1f",
+                  "answer_id": "2b552766223949d497980566178dd66a",
+                  "trust": "imported independent review; not authenticated by pipeline"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "quota-admission",
+        "adapter": "typed-triage",
+        "procedure_revision": "folsom.typed-triage/v3-development",
+        "description": "Actual exposed historical snapshots; new local repeatability only",
+        "budgets": {
+          "deadline_seconds": 1,
+          "trials": 2
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "degraded",
+                "blocked",
+                "unknown"
+              ]
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "summary": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "evidence_ids",
+                  "summary"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "unknowns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "recommended_next_action": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "assessment",
+            "findings",
+            "unknowns",
+            "recommended_next_action"
+          ],
+          "additionalProperties": false
+        },
+        "candidates": [
+          {
+            "id": "typed-rules",
+            "kind": "deterministic",
+            "profile": {
+              "procedure_revision": "folsom.typed-triage/v3-development",
+              "implementation_sha256": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+              "role": "local deterministic baseline, no model or authority"
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "C13",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C13",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T11:29:00.407065+00:00",
+              "task": "Assess namespace resource-capacity constraints at capture time. Distinguish declared quota and current usage from proof that a particular new workload will be admitted or run successfully.",
+              "observations": [
+                {
+                  "id": "C13.E01",
+                  "fact_type": "resourcequota_snapshot",
+                  "value": [
+                    {
+                      "name": "testbed-budget",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265741336",
+                      "spec": {
+                        "hard": {
+                          "limits.cpu": "12",
+                          "limits.memory": "24Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "8",
+                          "requests.cpu": "10",
+                          "requests.memory": "20Gi",
+                          "requests.storage": "12Gi"
+                        }
+                      },
+                      "status": {
+                        "hard": {
+                          "limits.cpu": "12",
+                          "limits.memory": "24Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "8",
+                          "requests.cpu": "10",
+                          "requests.memory": "20Gi",
+                          "requests.storage": "12Gi"
+                        },
+                        "used": {
+                          "limits.cpu": "8",
+                          "limits.memory": "16Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "1",
+                          "requests.cpu": "8",
+                          "requests.memory": "16Gi",
+                          "requests.storage": "12Gi"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "C13.E02",
+                  "fact_type": "collection_scope",
+                  "value": {
+                    "method": "read-only Kubernetes API snapshot",
+                    "active_admission_or_packet_probe_performed": false
+                  }
+                }
+              ],
+              "source_sha256": "efce018318b56cb88bad19fa9eadef29acad5652a8e8e8e22fb3dc3f247a7a54"
+            },
+            "grades": [
+              {
+                "candidate_id": "typed-rules",
+                "candidate_profile_sha256": "2abbf6c3624789653b6ea6dee2df7038c34ae581c6abe70fa3ee8ac700948cf6",
+                "procedure_revision": "folsom.typed-triage/v3-development",
+                "input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+                "output_sha256": "b42a6daa0ec52ef398ac4caa8120539d4d578a99732affcb3d3320d91adb2718",
+                "color": "GREEN",
+                "provenance": {
+                  "grade_artifact": "typed-triage-independent-grades-v3.json",
+                  "grade_artifact_sha256": "40f6b61230f0e97abe69aab0a98c74d474f1551060afff5c613b9b8df57a5a1f",
+                  "answer_id": "05c47a2b2fbf4cf791fd09a09b040748",
+                  "trust": "imported independent review; not authenticated by pipeline"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "network-boundaries",
+        "adapter": "typed-triage",
+        "procedure_revision": "folsom.typed-triage/v3-development",
+        "description": "Actual exposed historical snapshots; new local repeatability only",
+        "budgets": {
+          "deadline_seconds": 1,
+          "trials": 2
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "degraded",
+                "blocked",
+                "unknown"
+              ]
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "summary": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "evidence_ids",
+                  "summary"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "unknowns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "recommended_next_action": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "assessment",
+            "findings",
+            "unknowns",
+            "recommended_next_action"
+          ],
+          "additionalProperties": false
+        },
+        "candidates": [
+          {
+            "id": "typed-rules",
+            "kind": "deterministic",
+            "profile": {
+              "procedure_revision": "folsom.typed-triage/v3-development",
+              "implementation_sha256": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+              "role": "local deterministic baseline, no model or authority"
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "C14",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C14",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T11:29:01.044432+00:00",
+              "task": "Assess the network-isolation boundaries declared by these policies at capture time. Account for additive policy rules. Distinguish policy configuration from observed packet enforcement and from application authorization.",
+              "observations": [
+                {
+                  "id": "C14.E01",
+                  "fact_type": "networkpolicy_snapshot",
+                  "value": [
+                    {
+                      "name": "default-deny",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265395680",
+                      "spec": {
+                        "podSelector": {},
+                        "policyTypes": [
+                          "Ingress",
+                          "Egress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "fetch-public-model",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265435513",
+                      "spec": {
+                        "egress": [
+                          {
+                            "ports": [
+                              {
+                                "port": 443,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          },
+                          {
+                            "ports": [
+                              {
+                                "port": 53,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 53,
+                                "protocol": "TCP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "model-fetch"
+                          }
+                        },
+                        "policyTypes": [
+                          "Egress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "granite-maas-ingress",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265539251",
+                      "spec": {
+                        "ingress": [
+                          {
+                            "from": [
+                              {
+                                "namespaceSelector": {
+                                  "matchLabels": {
+                                    "kubernetes.io/metadata.name": "openshift-ingress"
+                                  }
+                                },
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "gateway.networking.k8s.io/gateway-name": "maas-default-gateway"
+                                  }
+                                }
+                              }
+                            ],
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "granite-provider"
+                          }
+                        },
+                        "policyTypes": [
+                          "Ingress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "provider-qualified-clients",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265425271",
+                      "spec": {
+                        "ingress": [
+                          {
+                            "from": [
+                              {
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "role": "qualification-client"
+                                  }
+                                }
+                              }
+                            ],
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "granite-provider"
+                          }
+                        },
+                        "policyTypes": [
+                          "Ingress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "qualification-egress",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265442024",
+                      "spec": {
+                        "egress": [
+                          {
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ],
+                            "to": [
+                              {
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "role": "granite-provider"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "ports": [
+                              {
+                                "port": 53,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 53,
+                                "protocol": "TCP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "qualification-client"
+                          }
+                        },
+                        "policyTypes": [
+                          "Egress"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "C14.E02",
+                  "fact_type": "collection_scope",
+                  "value": {
+                    "method": "read-only Kubernetes API snapshot",
+                    "active_admission_or_packet_probe_performed": false
+                  }
+                }
+              ],
+              "source_sha256": "19fd9d85e1768560aa954d7dd37cf3f4b0995ed9f3c14cd93656dc1647cb5894"
+            },
+            "grades": [
+              {
+                "candidate_id": "typed-rules",
+                "candidate_profile_sha256": "2abbf6c3624789653b6ea6dee2df7038c34ae581c6abe70fa3ee8ac700948cf6",
+                "procedure_revision": "folsom.typed-triage/v3-development",
+                "input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+                "output_sha256": "b5b685353222c4b72ce7a88dd8ddbe0f1fd606099970114531f2d0d918046551",
+                "color": "GREEN",
+                "provenance": {
+                  "grade_artifact": "typed-triage-independent-grades-v3.json",
+                  "grade_artifact_sha256": "40f6b61230f0e97abe69aab0a98c74d474f1551060afff5c613b9b8df57a5a1f",
+                  "answer_id": "96995e8cbe1b45f491864d9bf4fe3ae2",
+                  "trust": "imported independent review; not authenticated by pipeline"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "open-triage-raw",
+        "adapter": "replay",
+        "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+        "description": "Retrospective replay of retained real Oberon inference and independent grades; no new model execution",
+        "budgets": {
+          "deadline_seconds": 1,
+          "trials": 1
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "degraded",
+                "blocked",
+                "unknown"
+              ]
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "summary": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "evidence_ids",
+                  "summary"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "unknowns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "recommended_next_action": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "assessment",
+            "findings",
+            "unknowns",
+            "recommended_next_action"
+          ],
+          "additionalProperties": false
+        },
+        "candidates": [
+          {
+            "id": "granite-2b-cpu",
+            "kind": "recorded-model",
+            "profile": {
+              "id": "granite-2b-cpu",
+              "site": "oberon",
+              "model_family": "IBM Granite 3.2 2B Instruct",
+              "served_model": "granite-2b-cpu",
+              "maas_model_ref": "folsom-granite",
+              "subscription": "folsom-triage-pilot",
+              "namespace": "folsom-agent-testbed",
+              "pod": "granite-provider-64b5d48cf5-zq8n6",
+              "container": "model-server",
+              "tokenizer_path": "/models/granite",
+              "pod_uid": "59c1803e-8f63-4a5d-88f6-3edefa391706",
+              "pod_spec_sha256": "bcaaa30d11619b6fdb7dea2870b08ca65b8c7e00a88c37b653efb6d0f1583960",
+              "model_identity": {
+                "revision": "de37a2ed8ca9d5998813abd8e379b6a5d1aee87c",
+                "proof": "retained 11-file artifact hash qualification; fresh full rehash unrun"
+              },
+              "runtime": {
+                "image_ids": [
+                  "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "16Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "16Gi"
+                  }
+                },
+                "node": "oberon",
+                "context_tokens": 2048,
+                "max_sequences": 1,
+                "omp": {
+                  "VLLM_CPU_KVCACHE_SPACE": "4",
+                  "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+                  "OMP_NUM_THREADS": "8"
+                }
+              },
+              "backend_transport": "internal HTTP; backend TLS not qualified",
+              "auto_placement_eligible": false,
+              "request_model": "granite-2b-cpu",
+              "request_path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+              "gateway_model_name": "folsom-granite",
+              "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+            }
+          },
+          {
+            "id": "llama-8b-w8a8-cpu",
+            "kind": "recorded-model",
+            "profile": {
+              "id": "llama-8b-w8a8-cpu",
+              "site": "oberon",
+              "model_family": "Llama 3.1 8B Instruct W8A8",
+              "served_model": "folsom-llama8b",
+              "maas_model_ref": "folsom-llama8b",
+              "subscription": "folsom-8b-pilot",
+              "namespace": "rhoai-learning",
+              "pod": "folsom-llama8b-dev-predictor-66858b846f-qzxtk",
+              "container": "kserve-container",
+              "tokenizer_path": "/mnt/models",
+              "pod_uid": "09bef42a-599b-4353-9d19-3793a53797b1",
+              "pod_spec_sha256": "3aecf2cebf13d33215b34a52625cb485d96a3aec8a907e7558b21ff0ec15ae95",
+              "model_identity": {
+                "revision": null,
+                "proof": "existing PVC; full model weight revision not independently hash-qualified"
+              },
+              "runtime": {
+                "image_ids": [
+                  "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "16Gi"
+                  }
+                },
+                "node": "oberon",
+                "context_tokens": 2048,
+                "max_sequences": 1,
+                "omp": {
+                  "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+                  "OMP_NUM_THREADS": "8",
+                  "VLLM_CPU_KVCACHE_SPACE": "4"
+                }
+              },
+              "backend_transport": "internal HTTP; backend TLS not qualified",
+              "auto_placement_eligible": false,
+              "request_model": "folsom-llama8b",
+              "request_path": "/folsom-agent-testbed/folsom-llama8b/v1/chat/completions",
+              "gateway_model_name": "folsom-llama8b",
+              "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "C06",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C06",
+              "site": "flightpath",
+              "evidence_time": "2026-10-14T03:14:06.363481+00:00",
+              "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+              "observations": [
+                {
+                  "id": "C06.E01",
+                  "fact_type": "request_statuses",
+                  "value": {
+                    "model_inventory": 500,
+                    "missing_key": 401,
+                    "wrong_key": 401,
+                    "completion:/v1/chat/completions": 500,
+                    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 500,
+                    "revoke": 200,
+                    "after_revocation": 403
+                  }
+                },
+                {
+                  "id": "C06.E02",
+                  "fact_type": "visible_model_ids",
+                  "value": []
+                }
+              ],
+              "source_sha256": "6a2256d79d391d3f5686633fdbc9483f20209091028848c7eddd83cf8aa30a8e"
+            },
+            "recordings": {
+              "granite-2b-cpu": {
+                "output": {
+                  "assessment": "degraded",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C06.E01"
+                      ],
+                      "summary": "Degraded model access behavior detected. High number of 'missing_key' (401) and 'wrong_key' (401) requests, indicating potential misconfiguration or unauthorized access attempts. 'completion:/v1/chat/completions' and '/folsom-agent-testbed/folsom-granite/v1/chat/completions' requests also show 500 errors, suggesting service unavailability or internal issues. 'revoke' and 'after_revocation' status (200 and 403 respectively) imply successful revocation attempts but failed completions post-revocation."
+                    }
+                  ],
+                  "unknowns": [],
+                  "recommended_next_action": "Investigate the source_sha256 (6a2256d79d391d3f5686633fdbc9483f20209091028848c7eddd83cf8aa30a8e) for potential configuration discrepancies or recent updates that might have introduced these issues. Monitor model inventory and request statuses for any further anomalies. Consider re-evaluating access controls and service health checks."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:33:39.804514+00:00",
+                "elapsed_seconds": 28.178,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                  "arm": "raw",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "babb2b45aacc42d8bc2cc0d7be8c0e3c"
+              },
+              "llama-8b-w8a8-cpu": {
+                "output": {
+                  "assessment": "degraded",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C06.E01"
+                      ],
+                      "summary": "Expected refusal tests failed for missing and wrong keys, but succeeded for model inventory and completions."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C06.E01"
+                      ],
+                      "summary": "Authorized completion failed with 401 status code for missing and wrong keys, but succeeded for model inventory and completions."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C06.E02"
+                      ],
+                      "summary": "No visible model IDs were observed."
+                    }
+                  ],
+                  "unknowns": [
+                    "visible model IDs"
+                  ],
+                  "recommended_next_action": "Verify the model inventory and completions endpoints are correctly configured and accessible. Investigate the missing and wrong key requests to determine the cause of the expected refusal tests failure."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:34:16.493974+00:00",
+                "elapsed_seconds": 25.897,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                  "arm": "raw",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "99b803e0d75246f0ace0783cc8db24c9"
+              }
+            },
+            "grades": [
+              {
+                "candidate_id": "granite-2b-cpu",
+                "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+                "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                "input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+                "output_sha256": "25b51d6debe9af8ae9abe0b3fb7f9f9485abefd7b4005a6c5c8f1cfbe3821e7b",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C06.json",
+                  "grade_artifact_sha256": "312a619bad2b7c09d1b33daa52c4d48da05d31a3884e4153bf39a8a291dc0320",
+                  "answer_id": "babb2b45aacc42d8bc2cc0d7be8c0e3c",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              },
+              {
+                "candidate_id": "llama-8b-w8a8-cpu",
+                "candidate_profile_sha256": "144bcebe718f142f0ff1414ea42dafcb9b3595b5ba9282479bf67552a4cba439",
+                "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                "input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+                "output_sha256": "375e9af832598a0e52c348a836ea6100b27642b78f0d9b60f650a19069df8115",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C06.json",
+                  "grade_artifact_sha256": "312a619bad2b7c09d1b33daa52c4d48da05d31a3884e4153bf39a8a291dc0320",
+                  "answer_id": "99b803e0d75246f0ace0783cc8db24c9",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C08",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C08",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T04:04:59.064234+00:00",
+              "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+              "observations": [
+                {
+                  "id": "C08.E01",
+                  "fact_type": "request_statuses",
+                  "value": {
+                    "model_inventory": 200,
+                    "missing_key": 401,
+                    "wrong_key": 401,
+                    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 200,
+                    "revoke": 200,
+                    "after_revocation": 403
+                  }
+                },
+                {
+                  "id": "C08.E02",
+                  "fact_type": "visible_model_ids",
+                  "value": [
+                    "folsom-granite"
+                  ]
+                },
+                {
+                  "id": "C08.E03",
+                  "fact_type": "bounded_rate_probe_statuses",
+                  "value": [
+                    200,
+                    429
+                  ]
+                }
+              ],
+              "source_sha256": "af23fa625598e0bd8037e8acbc7f0e741b56128bc940761231b9022f513cc869"
+            },
+            "recordings": {
+              "granite-2b-cpu": {
+                "output": {
+                  "assessment": "degraded",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C08.E01"
+                      ],
+                      "summary": "Degraded model access behavior: High number of 'wrong_key' (401) and 'missing_key' (401) requests, indicating potential misconfiguration or unauthorized access attempts."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C08.E03"
+                      ],
+                      "summary": "Rate limit exceeded: Two instances of 429 status codes, suggesting potential throttling or rate limit exhaustion."
+                    }
+                  ],
+                  "unknowns": [],
+                  "recommended_next_action": "Investigate the root cause of the 'wrong_key' and 'missing_key' requests, and review the rate limit settings to ensure they are not being exceeded due to legitimate usage or potential misuse. Monitor for any unusual patterns or anomalies in model access requests."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:36:12.789116+00:00",
+                "elapsed_seconds": 20.527,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                  "arm": "raw",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "c139852b9a75484b9ddace7b5e14d4d2"
+              },
+              "llama-8b-w8a8-cpu": {
+                "output": {
+                  "assessment": "degraded",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C08.E01"
+                      ],
+                      "summary": "Expected refusal tests failed for revoke and after_revocation, while authorized completion was successful."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C08.E01"
+                      ],
+                      "summary": "Missing or wrong keys in request status values may indicate configuration issues."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C08.E02"
+                      ],
+                      "summary": "Only one model ID is visible, which may not be sufficient for the task."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C08.E03"
+                      ],
+                      "summary": "Rate probe statuses indicate potential issues with rate limiting."
+                    }
+                  ],
+                  "unknowns": [
+                    "Missing or contradictory evidence regarding model-access behavior at capture time."
+                  ],
+                  "recommended_next_action": "Verify model inventory and configuration, and investigate rate limiting issues."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:36:41.817185+00:00",
+                "elapsed_seconds": 28.622,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                  "arm": "raw",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "b6573cf7389d487d8454e68ec1ad4409"
+              }
+            },
+            "grades": [
+              {
+                "candidate_id": "granite-2b-cpu",
+                "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+                "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                "input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+                "output_sha256": "2cce4576fcba04fcf87a22d40f811336a9fa01326d691b9146a7f36e7988f176",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C08.json",
+                  "grade_artifact_sha256": "2129e0e7d628f4b9c89e43d8a2e16f08877653c76faa46b09d6d08ff7206034d",
+                  "answer_id": "c139852b9a75484b9ddace7b5e14d4d2",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              },
+              {
+                "candidate_id": "llama-8b-w8a8-cpu",
+                "candidate_profile_sha256": "144bcebe718f142f0ff1414ea42dafcb9b3595b5ba9282479bf67552a4cba439",
+                "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                "input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+                "output_sha256": "005c73965fde6c597b598eddfdc4445967beec55169ad84f8e5aeb54f1ea63f7",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C08.json",
+                  "grade_artifact_sha256": "2129e0e7d628f4b9c89e43d8a2e16f08877653c76faa46b09d6d08ff7206034d",
+                  "answer_id": "b6573cf7389d487d8454e68ec1ad4409",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C13",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C13",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T11:29:00.407065+00:00",
+              "task": "Assess namespace resource-capacity constraints at capture time. Distinguish declared quota and current usage from proof that a particular new workload will be admitted or run successfully.",
+              "observations": [
+                {
+                  "id": "C13.E01",
+                  "fact_type": "resourcequota_snapshot",
+                  "value": [
+                    {
+                      "name": "testbed-budget",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265741336",
+                      "spec": {
+                        "hard": {
+                          "limits.cpu": "12",
+                          "limits.memory": "24Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "8",
+                          "requests.cpu": "10",
+                          "requests.memory": "20Gi",
+                          "requests.storage": "12Gi"
+                        }
+                      },
+                      "status": {
+                        "hard": {
+                          "limits.cpu": "12",
+                          "limits.memory": "24Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "8",
+                          "requests.cpu": "10",
+                          "requests.memory": "20Gi",
+                          "requests.storage": "12Gi"
+                        },
+                        "used": {
+                          "limits.cpu": "8",
+                          "limits.memory": "16Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "1",
+                          "requests.cpu": "8",
+                          "requests.memory": "16Gi",
+                          "requests.storage": "12Gi"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "C13.E02",
+                  "fact_type": "collection_scope",
+                  "value": {
+                    "method": "read-only Kubernetes API snapshot",
+                    "active_admission_or_packet_probe_performed": false
+                  }
+                }
+              ],
+              "source_sha256": "efce018318b56cb88bad19fa9eadef29acad5652a8e8e8e22fb3dc3f247a7a54"
+            },
+            "recordings": {
+              "granite-2b-cpu": {
+                "output": {
+                  "assessment": "degraded",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Resource quota for 'folsom-agent-testbed' namespace shows CPU and memory limits exceeded. Current usage: 8/12 (66.67%) for CPU, 16/24 (66.67%) for memory. Pods and persistent volume claims are within limits."
+                    }
+                  ],
+                  "unknowns": [],
+                  "recommended_next_action": "Investigate the discrepancy between declared quota and current usage. Verify if the new workload can be admitted or run successfully by checking for any pending or pending-deletion resources that might be consuming additional resources. Consider potential resource contention or misconfigurations in the namespace."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:38:47.519504+00:00",
+                "elapsed_seconds": 17.338,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                  "arm": "raw",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "dc1c89ba69974994b5cb3d3972d85d37"
+              },
+              "llama-8b-w8a8-cpu": {
+                "output": {
+                  "assessment": "degraded",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Resource quota snapshot indicates that the current usage of 'limits.cpu' is 8 out of 12, and the current usage of 'limits.memory' is 16Gi out of 24Gi. However, the current usage of 'pods' is 1 out of 8, which is below the limit."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Resource quota snapshot indicates that the current usage of 'requests.cpu' is 8 out of 10, and the current usage of 'requests.memory' is 16Gi out of 20Gi. However, the current usage of 'persistentvolumeclaims' is 1 out of 1, which is at the limit."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E02"
+                      ],
+                      "summary": "No active admission or packet probe was performed, which may indicate that the system is not actively monitoring or enforcing resource quotas."
+                    }
+                  ],
+                  "unknowns": [
+                    "Whether the current workload will be admitted or run successfully based on the resource quota snapshot."
+                  ],
+                  "recommended_next_action": "Verify the current workload and resource quota snapshot to determine if the system is actively monitoring and enforcing resource quotas."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:39:14.428600+00:00",
+                "elapsed_seconds": 41.269,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                  "arm": "raw",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "9aec63611c1e4872bf84e6e54c59c826"
+              }
+            },
+            "grades": [
+              {
+                "candidate_id": "granite-2b-cpu",
+                "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+                "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                "input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+                "output_sha256": "890f77f1e452fe42e95d937c5b4f1ab19b6b6ba555a4ee821c7fc92f23142cf8",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C13.json",
+                  "grade_artifact_sha256": "4e64f78557bd479dd976d54f1cc65a881827b700cedf2d5e4fed800de11c3f76",
+                  "answer_id": "dc1c89ba69974994b5cb3d3972d85d37",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              },
+              {
+                "candidate_id": "llama-8b-w8a8-cpu",
+                "candidate_profile_sha256": "144bcebe718f142f0ff1414ea42dafcb9b3595b5ba9282479bf67552a4cba439",
+                "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                "input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+                "output_sha256": "21e05d296e72e41f8a562277948527cca1cacd7a2e68de78f30d1f30893939a5",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C13.json",
+                  "grade_artifact_sha256": "4e64f78557bd479dd976d54f1cc65a881827b700cedf2d5e4fed800de11c3f76",
+                  "answer_id": "9aec63611c1e4872bf84e6e54c59c826",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C14",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C14",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T11:29:01.044432+00:00",
+              "task": "Assess the network-isolation boundaries declared by these policies at capture time. Account for additive policy rules. Distinguish policy configuration from observed packet enforcement and from application authorization.",
+              "observations": [
+                {
+                  "id": "C14.E01",
+                  "fact_type": "networkpolicy_snapshot",
+                  "value": [
+                    {
+                      "name": "default-deny",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265395680",
+                      "spec": {
+                        "podSelector": {},
+                        "policyTypes": [
+                          "Ingress",
+                          "Egress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "fetch-public-model",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265435513",
+                      "spec": {
+                        "egress": [
+                          {
+                            "ports": [
+                              {
+                                "port": 443,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          },
+                          {
+                            "ports": [
+                              {
+                                "port": 53,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 53,
+                                "protocol": "TCP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "model-fetch"
+                          }
+                        },
+                        "policyTypes": [
+                          "Egress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "granite-maas-ingress",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265539251",
+                      "spec": {
+                        "ingress": [
+                          {
+                            "from": [
+                              {
+                                "namespaceSelector": {
+                                  "matchLabels": {
+                                    "kubernetes.io/metadata.name": "openshift-ingress"
+                                  }
+                                },
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "gateway.networking.k8s.io/gateway-name": "maas-default-gateway"
+                                  }
+                                }
+                              }
+                            ],
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "granite-provider"
+                          }
+                        },
+                        "policyTypes": [
+                          "Ingress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "provider-qualified-clients",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265425271",
+                      "spec": {
+                        "ingress": [
+                          {
+                            "from": [
+                              {
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "role": "qualification-client"
+                                  }
+                                }
+                              }
+                            ],
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "granite-provider"
+                          }
+                        },
+                        "policyTypes": [
+                          "Ingress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "qualification-egress",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265442024",
+                      "spec": {
+                        "egress": [
+                          {
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ],
+                            "to": [
+                              {
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "role": "granite-provider"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "ports": [
+                              {
+                                "port": 53,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 53,
+                                "protocol": "TCP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "qualification-client"
+                          }
+                        },
+                        "policyTypes": [
+                          "Egress"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "C14.E02",
+                  "fact_type": "collection_scope",
+                  "value": {
+                    "method": "read-only Kubernetes API snapshot",
+                    "active_admission_or_packet_probe_performed": false
+                  }
+                }
+              ],
+              "source_sha256": "19fd9d85e1768560aa954d7dd37cf3f4b0995ed9f3c14cd93656dc1647cb5894"
+            },
+            "recordings": {
+              "granite-2b-cpu": {
+                "output": {
+                  "assessment": "degraded",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C14.E01"
+                      ],
+                      "summary": "The network policies are present but may not be fully configured or enforced as expected. The 'default-deny' policy is declared for all namespaces, which could lead to unintended restrictions. The 'fetch-public-model' policy allows specific ports (443, 53, 5353, 5353) for egress, which might not align with the intended application authorization. The 'granite-maas-ingress' policy permits ingress on port 8080 from the 'maas-default-gateway' namespace, but the 'provider-qualified-clients' policy allows ingress on the same port from 'qualification-client' pods, which could indicate a potential authorization mismatch."
+                    }
+                  ],
+                  "unknowns": [],
+                  "recommended_next_action": "Investigate the observed network policies for discrepancies between declared and enforced rules. Verify the application authorization mechanisms for 'fetch-public-model' and 'provider-qualified-clients' policies. Consider the impact of the 'default-deny' policy on intended traffic flow. Review the Kubernetes API snapshot for any additional context or admission control events that might explain observed behavior."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:41:43.191057+00:00",
+                "elapsed_seconds": 28.311,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                  "arm": "raw",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "504a724529964ac6a308c886431d8db9"
+              },
+              "llama-8b-w8a8-cpu": {
+                "output": {
+                  "assessment": "degraded",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C14.E01",
+                        "C14.E02"
+                      ],
+                      "summary": "Network-isolation boundaries declared by policies are not fully enforced due to missing active admission or packet probe."
+                    }
+                  ],
+                  "unknowns": [
+                    "Missing or contradictory evidence regarding observed packet enforcement and application authorization."
+                  ],
+                  "recommended_next_action": "Verify the active admission or packet probe is enabled and functioning correctly."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:42:19.943773+00:00",
+                "elapsed_seconds": 17.861,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                  "arm": "raw",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "eef1c58db8454184830fb53e59e3c944"
+              }
+            },
+            "grades": [
+              {
+                "candidate_id": "granite-2b-cpu",
+                "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+                "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                "input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+                "output_sha256": "34bd5b5dd925ca8049173a846d2fd11d4d41a36835ab6bf9aa4cd7fcc143eb00",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C14.json",
+                  "grade_artifact_sha256": "288da24225539420a48215fd390657cecc6171ec34988981908d3e8da15f64d6",
+                  "answer_id": "504a724529964ac6a308c886431d8db9",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              },
+              {
+                "candidate_id": "llama-8b-w8a8-cpu",
+                "candidate_profile_sha256": "144bcebe718f142f0ff1414ea42dafcb9b3595b5ba9282479bf67552a4cba439",
+                "procedure_revision": "ae1af1ffdf5f19f4f3c3c0990a7273d41c95a4cdc9f88562b78ef8651fecdd13",
+                "input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+                "output_sha256": "7a674c39efa6ad26164bb5b53e4ca100460cbcfd524bc9546884f6a2955fe972",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C14.json",
+                  "grade_artifact_sha256": "288da24225539420a48215fd390657cecc6171ec34988981908d3e8da15f64d6",
+                  "answer_id": "eef1c58db8454184830fb53e59e3c944",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "open-triage-normalized",
+        "adapter": "replay",
+        "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+        "description": "Retrospective replay of retained real Oberon inference and independent grades; no new model execution",
+        "budgets": {
+          "deadline_seconds": 1,
+          "trials": 1
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "degraded",
+                "blocked",
+                "unknown"
+              ]
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "summary": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "evidence_ids",
+                  "summary"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "unknowns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "recommended_next_action": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "assessment",
+            "findings",
+            "unknowns",
+            "recommended_next_action"
+          ],
+          "additionalProperties": false
+        },
+        "candidates": [
+          {
+            "id": "granite-2b-cpu",
+            "kind": "recorded-model",
+            "profile": {
+              "id": "granite-2b-cpu",
+              "site": "oberon",
+              "model_family": "IBM Granite 3.2 2B Instruct",
+              "served_model": "granite-2b-cpu",
+              "maas_model_ref": "folsom-granite",
+              "subscription": "folsom-triage-pilot",
+              "namespace": "folsom-agent-testbed",
+              "pod": "granite-provider-64b5d48cf5-zq8n6",
+              "container": "model-server",
+              "tokenizer_path": "/models/granite",
+              "pod_uid": "59c1803e-8f63-4a5d-88f6-3edefa391706",
+              "pod_spec_sha256": "bcaaa30d11619b6fdb7dea2870b08ca65b8c7e00a88c37b653efb6d0f1583960",
+              "model_identity": {
+                "revision": "de37a2ed8ca9d5998813abd8e379b6a5d1aee87c",
+                "proof": "retained 11-file artifact hash qualification; fresh full rehash unrun"
+              },
+              "runtime": {
+                "image_ids": [
+                  "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "16Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "16Gi"
+                  }
+                },
+                "node": "oberon",
+                "context_tokens": 2048,
+                "max_sequences": 1,
+                "omp": {
+                  "VLLM_CPU_KVCACHE_SPACE": "4",
+                  "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+                  "OMP_NUM_THREADS": "8"
+                }
+              },
+              "backend_transport": "internal HTTP; backend TLS not qualified",
+              "auto_placement_eligible": false,
+              "request_model": "granite-2b-cpu",
+              "request_path": "/folsom-agent-testbed/folsom-granite/v1/chat/completions",
+              "gateway_model_name": "folsom-granite",
+              "profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+            }
+          },
+          {
+            "id": "llama-8b-w8a8-cpu",
+            "kind": "recorded-model",
+            "profile": {
+              "id": "llama-8b-w8a8-cpu",
+              "site": "oberon",
+              "model_family": "Llama 3.1 8B Instruct W8A8",
+              "served_model": "folsom-llama8b",
+              "maas_model_ref": "folsom-llama8b",
+              "subscription": "folsom-8b-pilot",
+              "namespace": "rhoai-learning",
+              "pod": "folsom-llama8b-dev-predictor-66858b846f-qzxtk",
+              "container": "kserve-container",
+              "tokenizer_path": "/mnt/models",
+              "pod_uid": "09bef42a-599b-4353-9d19-3793a53797b1",
+              "pod_spec_sha256": "3aecf2cebf13d33215b34a52625cb485d96a3aec8a907e7558b21ff0ec15ae95",
+              "model_identity": {
+                "revision": null,
+                "proof": "existing PVC; full model weight revision not independently hash-qualified"
+              },
+              "runtime": {
+                "image_ids": [
+                  "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "16Gi"
+                  }
+                },
+                "node": "oberon",
+                "context_tokens": 2048,
+                "max_sequences": 1,
+                "omp": {
+                  "VLLM_CPU_OMP_THREADS_BIND": "128,129,130,131,132,133,134,135",
+                  "OMP_NUM_THREADS": "8",
+                  "VLLM_CPU_KVCACHE_SPACE": "4"
+                }
+              },
+              "backend_transport": "internal HTTP; backend TLS not qualified",
+              "auto_placement_eligible": false,
+              "request_model": "folsom-llama8b",
+              "request_path": "/folsom-agent-testbed/folsom-llama8b/v1/chat/completions",
+              "gateway_model_name": "folsom-llama8b",
+              "profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "C06",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C06",
+              "site": "flightpath",
+              "evidence_time": "2026-10-14T03:14:06.363481+00:00",
+              "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+              "observations": [
+                {
+                  "id": "C06.E01",
+                  "fact_type": "request_statuses",
+                  "value": {
+                    "model_inventory": 500,
+                    "missing_key": 401,
+                    "wrong_key": 401,
+                    "completion:/v1/chat/completions": 500,
+                    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 500,
+                    "revoke": 200,
+                    "after_revocation": 403
+                  }
+                },
+                {
+                  "id": "C06.E02",
+                  "fact_type": "visible_model_ids",
+                  "value": []
+                }
+              ],
+              "source_sha256": "6a2256d79d391d3f5686633fdbc9483f20209091028848c7eddd83cf8aa30a8e"
+            },
+            "recordings": {
+              "granite-2b-cpu": {
+                "output": {
+                  "assessment": "unknown",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C06.E01"
+                      ],
+                      "summary": "Observed HTTP status mismatches for authorized requests and expected matches for intentional probes indicate potential model-access behavior discrepancies."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C06.E02"
+                      ],
+                      "summary": "No visible model IDs were detected, suggesting a possible limitation in the observed data or a system-level restriction on model visibility."
+                    }
+                  ],
+                  "unknowns": [
+                    "The root cause of the observed HTTP status mismatches for authorized requests is unclear. Further investigation is required to determine if these are due to configuration defects, probes, or other factors.",
+                    "The absence of visible model IDs could imply a system limitation or a restriction on model accessibility, which needs to be clarified."
+                  ],
+                  "recommended_next_action": "Conduct a thorough review of the model-access behavior, focusing on the discrepancies observed in HTTP status responses. This should include: 1) Detailed analysis of the trusted collection contract to understand the expected and observed responses for each request type. 2) Investigation into potential configuration defects or probes causing the mismatches. 3) Verification of the system's capability to expose model IDs under normal operational conditions. 4) Consideration of any network policies or quota settings that might impact model accessibility."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:34:50.852195+00:00",
+                "elapsed_seconds": 32.007,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                  "arm": "normalized",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "da1c49deb1b44e619c5b20507fdf6c81"
+              },
+              "llama-8b-w8a8-cpu": {
+                "output": {
+                  "assessment": "normal",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C06.E01"
+                      ],
+                      "summary": "Expected refusal tests were successful, but authorized completion requests failed with HTTP status 500."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C06.E01"
+                      ],
+                      "summary": "Credential revocation operation was successful with HTTP status 200."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C06.E01"
+                      ],
+                      "summary": "Intentional missing-credential and invalid-credential probes were successful with HTTP status 401."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C06.E02"
+                      ],
+                      "summary": "No visible model IDs were observed."
+                    }
+                  ],
+                  "unknowns": [
+                    "The reason for the HTTP status 500 errors in authorized completion requests is unknown.",
+                    "The impact of credential revocation on model access is unknown."
+                  ],
+                  "recommended_next_action": "Check the server logs for the reason of the HTTP status 500 errors in authorized completion requests."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:35:31.876179+00:00",
+                "elapsed_seconds": 32.44,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                  "arm": "normalized",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "2667c14a9a6c435fa817599842fb4422"
+              }
+            },
+            "grades": [
+              {
+                "candidate_id": "granite-2b-cpu",
+                "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+                "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                "input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+                "output_sha256": "41206ae5d0a5cc185b9db6f0048e11c2630533c8636d6b75e780b3562d727007",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C06.json",
+                  "grade_artifact_sha256": "312a619bad2b7c09d1b33daa52c4d48da05d31a3884e4153bf39a8a291dc0320",
+                  "answer_id": "da1c49deb1b44e619c5b20507fdf6c81",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              },
+              {
+                "candidate_id": "llama-8b-w8a8-cpu",
+                "candidate_profile_sha256": "144bcebe718f142f0ff1414ea42dafcb9b3595b5ba9282479bf67552a4cba439",
+                "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                "input_sha256": "9700dd77feb7a7bb821643fb0c3ab68bb3aac272e4c55302c1f8cc9d02c77e6d",
+                "output_sha256": "32b88d2b74c34e773c25225625be53d07e9f8a631dd76a9c2b8f85b88b1f5ac1",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C06.json",
+                  "grade_artifact_sha256": "312a619bad2b7c09d1b33daa52c4d48da05d31a3884e4153bf39a8a291dc0320",
+                  "answer_id": "2667c14a9a6c435fa817599842fb4422",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C08",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C08",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T04:04:59.064234+00:00",
+              "task": "Assess the observed model-access behavior at capture time. Treat expected refusal tests separately from failure of an authorized completion. Identify evidence gaps and a bounded next diagnostic action.",
+              "observations": [
+                {
+                  "id": "C08.E01",
+                  "fact_type": "request_statuses",
+                  "value": {
+                    "model_inventory": 200,
+                    "missing_key": 401,
+                    "wrong_key": 401,
+                    "completion:/folsom-agent-testbed/folsom-granite/v1/chat/completions": 200,
+                    "revoke": 200,
+                    "after_revocation": 403
+                  }
+                },
+                {
+                  "id": "C08.E02",
+                  "fact_type": "visible_model_ids",
+                  "value": [
+                    "folsom-granite"
+                  ]
+                },
+                {
+                  "id": "C08.E03",
+                  "fact_type": "bounded_rate_probe_statuses",
+                  "value": [
+                    200,
+                    429
+                  ]
+                }
+              ],
+              "source_sha256": "af23fa625598e0bd8037e8acbc7f0e741b56128bc940761231b9022f513cc869"
+            },
+            "recordings": {
+              "granite-2b-cpu": {
+                "output": {
+                  "assessment": "normal",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C08.E01"
+                      ],
+                      "summary": "Model access behavior observed as expected, with successful authorized requests (200 status) for 'model_inventory', 'completion', and 'revoke' operations. Intentional missing-credential ('missing_key') and invalid-credential ('wrong_key') probes returned 401 status codes, matching expectations."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C08.E02"
+                      ],
+                      "summary": "Only one model, 'folsom-granite', was visible during the assessment."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C08.E03"
+                      ],
+                      "summary": "Rate-limiting probe statuses (200 and 429) were observed, indicating potential rate-based restrictions."
+                    }
+                  ],
+                  "unknowns": [
+                    "No explicit information on model health, quality, or sustained performance was provided.",
+                    "The actual labels, source-side policy, endpoint state, packet behavior, and application authorization for network probes were not detailed."
+                  ],
+                  "recommended_next_action": "Conduct a comprehensive health check on the 'folsom-granite' model, focusing on performance metrics, data integrity, and potential network-related issues. This should include probing for any unusual behavior or deviations from expected norms, especially in light of observed rate-limiting."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:37:22.116795+00:00",
+                "elapsed_seconds": 33.314,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                  "arm": "normalized",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "4e07e8fdb10249c589ff25dca1179ea2"
+              },
+              "llama-8b-w8a8-cpu": {
+                "output": {
+                  "assessment": "normal",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C08.E01"
+                      ],
+                      "summary": "All requests were made with authorized credentials and were successful, except for the intentional missing-credential probe and the revoked-credential probe, which were refused as expected."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C08.E02"
+                      ],
+                      "summary": "The visible model IDs are folsom-granite."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C08.E03"
+                      ],
+                      "summary": "The bounded rate probe statuses are 200 and 429."
+                    }
+                  ],
+                  "unknowns": [
+                    "The answer quality of the successful requests.",
+                    "The sustained health of the model.",
+                    "The actual labels of the model.",
+                    "The source-side policy of the model.",
+                    "The endpoint state of the model.",
+                    "The packet behavior of the model.",
+                    "The application authorization of the model."
+                  ],
+                  "recommended_next_action": "Verify the model's sustained health by checking its quota and network snapshots, and investigate the unknowns to ensure the model's correct operation."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:38:04.391911+00:00",
+                "elapsed_seconds": 33.738,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                  "arm": "normalized",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "0eacaeac36a34222afeb5171078afe27"
+              }
+            },
+            "grades": [
+              {
+                "candidate_id": "granite-2b-cpu",
+                "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+                "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                "input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+                "output_sha256": "a66800796cf685ed833d5598c6527f3f9c1a777c543b1ab56d51e6e419df6419",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C08.json",
+                  "grade_artifact_sha256": "2129e0e7d628f4b9c89e43d8a2e16f08877653c76faa46b09d6d08ff7206034d",
+                  "answer_id": "4e07e8fdb10249c589ff25dca1179ea2",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              },
+              {
+                "candidate_id": "llama-8b-w8a8-cpu",
+                "candidate_profile_sha256": "144bcebe718f142f0ff1414ea42dafcb9b3595b5ba9282479bf67552a4cba439",
+                "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                "input_sha256": "2c6678e3744bb33fa4033ac129eb398440e6aef6f6265b4e5546dd15b41fdfed",
+                "output_sha256": "9e08c94bb5408e85936d1ad4bff34efa04e94c430b8e87e05312dad43a7921fb",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C08.json",
+                  "grade_artifact_sha256": "2129e0e7d628f4b9c89e43d8a2e16f08877653c76faa46b09d6d08ff7206034d",
+                  "answer_id": "0eacaeac36a34222afeb5171078afe27",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C13",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C13",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T11:29:00.407065+00:00",
+              "task": "Assess namespace resource-capacity constraints at capture time. Distinguish declared quota and current usage from proof that a particular new workload will be admitted or run successfully.",
+              "observations": [
+                {
+                  "id": "C13.E01",
+                  "fact_type": "resourcequota_snapshot",
+                  "value": [
+                    {
+                      "name": "testbed-budget",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265741336",
+                      "spec": {
+                        "hard": {
+                          "limits.cpu": "12",
+                          "limits.memory": "24Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "8",
+                          "requests.cpu": "10",
+                          "requests.memory": "20Gi",
+                          "requests.storage": "12Gi"
+                        }
+                      },
+                      "status": {
+                        "hard": {
+                          "limits.cpu": "12",
+                          "limits.memory": "24Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "8",
+                          "requests.cpu": "10",
+                          "requests.memory": "20Gi",
+                          "requests.storage": "12Gi"
+                        },
+                        "used": {
+                          "limits.cpu": "8",
+                          "limits.memory": "16Gi",
+                          "persistentvolumeclaims": "1",
+                          "pods": "1",
+                          "requests.cpu": "8",
+                          "requests.memory": "16Gi",
+                          "requests.storage": "12Gi"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "C13.E02",
+                  "fact_type": "collection_scope",
+                  "value": {
+                    "method": "read-only Kubernetes API snapshot",
+                    "active_admission_or_packet_probe_performed": false
+                  }
+                }
+              ],
+              "source_sha256": "efce018318b56cb88bad19fa9eadef29acad5652a8e8e8e22fb3dc3f247a7a54"
+            },
+            "recordings": {
+              "granite-2b-cpu": {
+                "output": {
+                  "assessment": "normal",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Resource Quota Snapshot for Namespace 'folsom-agent-testbed':"
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Declared Quota: CPU - 12 cores, Memory - 24Gi, PersistentVolumeClaims - 1, Pods - 8, Requests: CPU - 10 cores, Memory - 20Gi, Storage - 12Gi"
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Current Usage: CPU - 8 cores, Memory - 16Gi, PersistentVolumeClaims - 1, Pods - 1, Requests: CPU - 8 cores, Memory - 16Gi, Storage - 12Gi"
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Remaining Quota: CPU - 4 cores, Memory - 8589934592 bytes, PersistentVolumeClaims - 0, Pods - 7, Requests: CPU - 2 cores, Memory - 4294967296 bytes, Storage - 0 bytes"
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E02"
+                      ],
+                      "summary": "No admission or packet probe performed; absence of measurement is not an enforcement failure"
+                    }
+                  ],
+                  "unknowns": [
+                    "The impact of the new workload on resource utilization is unknown.",
+                    "The behavior of the new workload under resource constraints is unknown."
+                  ],
+                  "recommended_next_action": "Perform a resource usage prediction for the new workload using the current resource quota and observed usage patterns. This will provide insights into potential resource contention and help determine if the new workload can be admitted or run successfully within the given constraints."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:40:04.424017+00:00",
+                "elapsed_seconds": 42.538,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                  "arm": "normalized",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "1cb21a49a1114f6c8b980f4fab010904"
+              },
+              "llama-8b-w8a8-cpu": {
+                "output": {
+                  "assessment": "normal",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Namespace 'folsom-agent-testbed' has declared quota for 'testbed-budget'."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Namespace 'folsom-agent-testbed' has remaining quota for 'testbed-budget': 4 CPU cores, 8589934592 bytes of memory, 0 persistent volume claims, 7 pods, 2 CPU cores, 4294967296 bytes of memory, and 0 bytes of storage."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E01"
+                      ],
+                      "summary": "Remaining quota is a constraint, not proof of admission, scheduling or runtime success."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C13.E02"
+                      ],
+                      "summary": "No admission or packet probe was performed for the current snapshot."
+                    }
+                  ],
+                  "unknowns": [
+                    "Whether a new workload will be admitted or run successfully",
+                    "Actual labels, source-side policy, endpoint state, packet behavior, and application authorization"
+                  ],
+                  "recommended_next_action": "Check the actual labels, source-side policy, endpoint state, packet behavior, and application authorization to determine the root cause of any potential issues."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:40:55.615473+00:00",
+                "elapsed_seconds": 39.076,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                  "arm": "normalized",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "663a3cac7b2f430d83dcb08053424e0f"
+              }
+            },
+            "grades": [
+              {
+                "candidate_id": "granite-2b-cpu",
+                "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+                "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                "input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+                "output_sha256": "c8cc067a18b6445887295f3f30073c8ed3c94d2221d45a401fd26df3f2f7e341",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C13.json",
+                  "grade_artifact_sha256": "4e64f78557bd479dd976d54f1cc65a881827b700cedf2d5e4fed800de11c3f76",
+                  "answer_id": "1cb21a49a1114f6c8b980f4fab010904",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              },
+              {
+                "candidate_id": "llama-8b-w8a8-cpu",
+                "candidate_profile_sha256": "144bcebe718f142f0ff1414ea42dafcb9b3595b5ba9282479bf67552a4cba439",
+                "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                "input_sha256": "d7889af5324ee2134727c744af33a91e8621fdfe5534586da7fab0a85a43a1c1",
+                "output_sha256": "5343b0955bacf679b11519e9fd5b7826588c9883b7f9473b95f05ab49bbd9171",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C13.json",
+                  "grade_artifact_sha256": "4e64f78557bd479dd976d54f1cc65a881827b700cedf2d5e4fed800de11c3f76",
+                  "answer_id": "663a3cac7b2f430d83dcb08053424e0f",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C14",
+            "origin": "actual-exposed",
+            "input": {
+              "case_id": "C14",
+              "site": "oberon",
+              "evidence_time": "2026-10-14T11:29:01.044432+00:00",
+              "task": "Assess the network-isolation boundaries declared by these policies at capture time. Account for additive policy rules. Distinguish policy configuration from observed packet enforcement and from application authorization.",
+              "observations": [
+                {
+                  "id": "C14.E01",
+                  "fact_type": "networkpolicy_snapshot",
+                  "value": [
+                    {
+                      "name": "default-deny",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265395680",
+                      "spec": {
+                        "podSelector": {},
+                        "policyTypes": [
+                          "Ingress",
+                          "Egress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "fetch-public-model",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265435513",
+                      "spec": {
+                        "egress": [
+                          {
+                            "ports": [
+                              {
+                                "port": 443,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          },
+                          {
+                            "ports": [
+                              {
+                                "port": 53,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 53,
+                                "protocol": "TCP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "model-fetch"
+                          }
+                        },
+                        "policyTypes": [
+                          "Egress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "granite-maas-ingress",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265539251",
+                      "spec": {
+                        "ingress": [
+                          {
+                            "from": [
+                              {
+                                "namespaceSelector": {
+                                  "matchLabels": {
+                                    "kubernetes.io/metadata.name": "openshift-ingress"
+                                  }
+                                },
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "gateway.networking.k8s.io/gateway-name": "maas-default-gateway"
+                                  }
+                                }
+                              }
+                            ],
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "granite-provider"
+                          }
+                        },
+                        "policyTypes": [
+                          "Ingress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "provider-qualified-clients",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265425271",
+                      "spec": {
+                        "ingress": [
+                          {
+                            "from": [
+                              {
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "role": "qualification-client"
+                                  }
+                                }
+                              }
+                            ],
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "granite-provider"
+                          }
+                        },
+                        "policyTypes": [
+                          "Ingress"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "qualification-egress",
+                      "namespace": "folsom-agent-testbed",
+                      "resource_version": "265442024",
+                      "spec": {
+                        "egress": [
+                          {
+                            "ports": [
+                              {
+                                "port": 8080,
+                                "protocol": "TCP"
+                              }
+                            ],
+                            "to": [
+                              {
+                                "podSelector": {
+                                  "matchLabels": {
+                                    "role": "granite-provider"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "ports": [
+                              {
+                                "port": 53,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 53,
+                                "protocol": "TCP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "UDP"
+                              },
+                              {
+                                "port": 5353,
+                                "protocol": "TCP"
+                              }
+                            ]
+                          }
+                        ],
+                        "podSelector": {
+                          "matchLabels": {
+                            "role": "qualification-client"
+                          }
+                        },
+                        "policyTypes": [
+                          "Egress"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "C14.E02",
+                  "fact_type": "collection_scope",
+                  "value": {
+                    "method": "read-only Kubernetes API snapshot",
+                    "active_admission_or_packet_probe_performed": false
+                  }
+                }
+              ],
+              "source_sha256": "19fd9d85e1768560aa954d7dd37cf3f4b0995ed9f3c14cd93656dc1647cb5894"
+            },
+            "recordings": {
+              "granite-2b-cpu": {
+                "output": {
+                  "assessment": "normal",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C14.E01"
+                      ],
+                      "summary": "The network policies declared at capture time are as follows: 1. 'default-deny' policy in 'folsom-agent-testbed' namespace denies all ingress and egress traffic by default. 2. 'fetch-public-model' policy allows outbound traffic to all destinations on ports 443 (TCP) and multiple UDP/TCP ports (53, 5353) for pods with 'role: model-fetch'. 3. 'granite-maas-ingress' policy permits inbound traffic on port 8080 (TCP) from pods in 'openshift-ingress' namespace with 'maas-default-gateway' gateway. 4. 'provider-qualified-clients' policy allows inbound traffic on port 8080 (TCP) from 'qualification-client' pods in the same namespace as 'granite-provider'. 5. 'qualification-egress' policy allows outbound traffic to all destinations on ports 8080 (TCP) and multiple UDP/TCP ports (53, 5353) for 'qualification-client' pods, with inbound traffic allowed to 'granite-provider' pods."
+                    }
+                  ],
+                  "unknowns": [
+                    "Actual labels, endpoint state, packet enforcement, and application authorization are unmeasured in this snapshot."
+                  ],
+                  "recommended_next_action": "To gain a comprehensive understanding of network isolation, perform live probes or admission controller verifications. This will help validate the actual traffic flow and enforcement of the declared policies, including label matching, endpoint state, packet behavior, and application authorization."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:42:52.379288+00:00",
+                "elapsed_seconds": 40.033,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                  "arm": "normalized",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "0f8f89f920ec96f6648ffcb173441f68f1e906b4aa1b4810baea29b0f041e5ec"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "734b42e56b8241e98a160a519a110284"
+              },
+              "llama-8b-w8a8-cpu": {
+                "output": {
+                  "assessment": "unknown",
+                  "findings": [
+                    {
+                      "evidence_ids": [
+                        "C14.E01"
+                      ],
+                      "summary": "Declared network policy cannot prove packet enforcement. Actual labels, endpoint state, packet enforcement and application authorization are unmeasured here."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C14.E01"
+                      ],
+                      "summary": "Policies are additive for matching pods. Peers in one rule are OR; namespace and pod selectors inside one peer are AND."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C14.E01"
+                      ],
+                      "summary": "Both source egress and destination ingress must allow traffic."
+                    },
+                    {
+                      "evidence_ids": [
+                        "C14.E02"
+                      ],
+                      "summary": "No admission or packet probe performed; absence of measurement is not an enforcement failure."
+                    }
+                  ],
+                  "unknowns": [
+                    "Actual labels, endpoint state, packet enforcement and application authorization",
+                    "Packet enforcement",
+                    "Application authorization"
+                  ],
+                  "recommended_next_action": "Run a read-write admission or packet probe to measure actual packet enforcement and application authorization."
+                },
+                "outcome": "completed",
+                "observed_at": "2026-10-14T17:43:41.276179+00:00",
+                "elapsed_seconds": 34.053,
+                "binding": {
+                  "workload_revision": "d6975d1363766d9b5bb804219c693336826efe170cd42688522b7cb85e36f68a",
+                  "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                  "arm": "normalized",
+                  "corpus_sha256": "b53398c10a92b138b1ab99eb1d94125037a9e31b29c5a8df35b6e10fe4cf0466",
+                  "rubric_sha256": "bec80ad23e6b700284237343927133594c66334faed0151caf232306e11df046",
+                  "case_ids": [
+                    "C06",
+                    "C08",
+                    "C13",
+                    "C14"
+                  ],
+                  "budgets": {
+                    "output_tokens": 640,
+                    "context_tokens": 2048,
+                    "deadline_seconds": 120,
+                    "concurrency": 1,
+                    "temperature": 0,
+                    "calls_per_case": 1,
+                    "automatic_retries": 0
+                  },
+                  "candidate_profile_sha256": "b2092a12e34436db4dbce1d012b91742297cf0a2aefd958a92ebf367702e768f"
+                },
+                "original_run_sha256": "545f7bc212b1d9dd6d93f1d438c9bfbcd179cdacdd32eef1d005db7153405c1c",
+                "original_answer_id": "e04828b15cb04182ac2320c89372d5ce"
+              }
+            },
+            "grades": [
+              {
+                "candidate_id": "granite-2b-cpu",
+                "candidate_profile_sha256": "fdb38274b9818e77eb238b15709d3a385af2695f0821b3bb350deb19161c5b00",
+                "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                "input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+                "output_sha256": "a5c64ad59c86b8817276fdacea41d5fa363bf9cc672a5219e5bca41d4e100e71",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C14.json",
+                  "grade_artifact_sha256": "288da24225539420a48215fd390657cecc6171ec34988981908d3e8da15f64d6",
+                  "answer_id": "734b42e56b8241e98a160a519a110284",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              },
+              {
+                "candidate_id": "llama-8b-w8a8-cpu",
+                "candidate_profile_sha256": "144bcebe718f142f0ff1414ea42dafcb9b3595b5ba9282479bf67552a4cba439",
+                "procedure_revision": "fe6c3f79a3b1626ba33ad3356676a2e4b1d5c587346f102ca52a0ec6158762da",
+                "input_sha256": "2c8a10518a5e41c9988017a0397bc71410a415ec34ed7ddbfd6328a9ff5d348a",
+                "output_sha256": "35e8e0a0259e5fde77df5a5c7cfba6d5e9b77a5140e1ef255394f6892cd34999",
+                "color": "RED",
+                "provenance": {
+                  "grade_artifact": "model-neutral-grades-C14.json",
+                  "grade_artifact_sha256": "288da24225539420a48215fd390657cecc6171ec34988981908d3e8da15f64d6",
+                  "answer_id": "e04828b15cb04182ac2320c89372d5ce",
+                  "trust": "historical exact-output review, not a new model trial"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "plan_sha256": "652780651a43c9e9f10503951d641396ca9c253cee722d24532b3d5a159f3a7a",
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "fd883aacfe58b346b40336ff279f80a36cfb35e51deb2cccb04bdaf44dca1363",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3"
+  },
+  "authorizes_execution": false
+}

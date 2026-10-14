@@ -1,0 +1,15 @@
+test_tls_keeps_owned_runtime_and_requires_secret_certificate (test_provider_tls.ProviderTLS.test_tls_keeps_owned_runtime_and_requires_secret_certificate) ... FAIL
+
+======================================================================
+FAIL: test_tls_keeps_owned_runtime_and_requires_secret_certificate (test_provider_tls.ProviderTLS.test_tls_keeps_owned_runtime_and_requires_secret_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/folsom-agent-testbed/tests/test_provider_tls.py", line 8, in test_tls_keeps_owned_runtime_and_requires_secret_certificate
+    self.assertIn('--no-async-scheduling',c['args']);self.assertIn('--enforce-eager',c['args']);self.assertEqual('1',c['args'][c['args'].index('--max-num-seqs')+1]);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--no-async-scheduling' not found in ['/models/granite', '--served-model-name', 'granite-2b-cpu', '--host', '0.0.0.0', '--port', '8080', '--dtype', 'bfloat16', '--max-model-len', '2048', '--max-num-seqs', '4', '--ssl-keyfile', '/provider-tls/tls.key', '--ssl-certfile', '/provider-tls/tls.crt']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

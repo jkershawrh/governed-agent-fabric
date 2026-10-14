@@ -1,0 +1,46 @@
+# Governed Agent Fabric
+
+A Red Hat-grounded workload qualification pipeline for choosing task-appropriate model/runtime configurations and preserving the evidence required for governed agent execution.
+
+## Current status
+
+- Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
+- Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
+- Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
+- **162 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
+- `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
+- Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
+
+## Quick start
+
+Use Python 3.12 and run commands from the repository root:
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests
+mkdir -p runs
+.venv/bin/python workload_pipeline.py freeze --manifest contracts/workload-suite.json --output runs/example-frozen.json
+.venv/bin/python workload_pipeline.py run --bundle runs/example-frozen.json --output-dir runs/example
+```
+
+Choose new paths each run. The seed suite intentionally exits **2 (RED)** because historical model failures remain failures. Exit 3 means AMBER and exit 0 means all reported gates are GREEN; no result grants execution permission. The current operational eligibility flags remain false until missing gates have measured evidence.
+
+`typed-triage` executes a deterministic task baseline. `replay` checks retained inference outputs without a new model call. `maas-live` requires explicit enablement and injected scoped identity, CA and gateway address; credentials are never committed. Do not apply cluster manifests without reviewing their exact resource and namespace scope. `deploy/live-workload-job-v3.json` records the exercised Granite-only pilot; the embedded bundle is bound to that historical source revision. Freeze and package current source before a new deployment.
+
+## Read next
+
+- [Workload pipeline and onboarding](WORKLOAD-PIPELINE.md)
+- [Qualification standards](contracts/qualification-standards.json)
+- [Latest live execution and limitations](evidence/live-pipeline-delivery-v3.json)
+- [Independent live quality grades](evidence/live-pipeline-grades-v3.json)
+- [Scoped evidence matrix](evidence/matrix.json)
+- [Historical testbed notes](docs/historical-testbed-readme.md)
+
+The existing run guide retains workspace-local command examples as historical context. The commands above work from this repository. Saved matrix timestamps describe prior runs; stale observations cannot establish current service health. Hashes bind artifacts, not producer identity or truth. Imported labels remain trusted inputs rather than authenticated assertions.
+
+## Architecture direction
+
+OpenShift and OpenShift AI/MaaS with RHCL/Kuadrant provide the platform boundary; Red Hat AI Inference/vLLM provides serving. Portfolio integrations for authority, Cascade context handling, Praxis/Grid eligibility and VEF value evidence remain separate custom components with their own qualification gates. No fleet-controller implementation is included.
+
+Qualify workload × procedure × model weights/adapter × quantization × runtime × hardware × budgets/concurrency × dataset/rubric × site/authority scope. Establish deterministic/operator baselines and independently labeled fresh operational cases before broad model or reliability claims. More models and training are experiments, not automatic fixes or permission grants.

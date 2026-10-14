@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-10-14T01:27:12.727502+00:00",
+  "scope": "local-canonical-component",
+  "tests": 8,
+  "exit_code": 0,
+  "checks": {
+    "suite_pass": true,
+    "source_pinned": true,
+    "preserve_all_triage": true,
+    "exact_repeat_scope": true
+  },
+  "source_revision": "3efd16e053ef2a8a95b1b1ba6c1d1acdd873a3cb",
+  "capture": "Observed pytest terminal completion; no holdout effectiveness claim."
+}

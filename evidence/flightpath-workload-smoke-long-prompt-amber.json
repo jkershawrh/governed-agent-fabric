@@ -1,0 +1,28 @@
+{
+  "observed_at": "2026-10-14T04:07:59.616095+00:00",
+  "site": "flightpath",
+  "scope": "mechanical-workload-smoke",
+  "synthetic_input": true,
+  "snapshot": {
+    "observed_at": "2026-10-14T04:07:59.616095+00:00",
+    "site": "flightpath",
+    "scope": "synthetic-workload-smoke",
+    "checks": {
+      "provider_ready": false,
+      "model_artifacts_match": true,
+      "usage_attribution_qualified": null
+    }
+  },
+  "snapshot_sha256": "06c1eb325a604789bb74eae3e0cd117ead1ae4c52c97af179a1af1e2d6472174",
+  "procedure_sha256": "a56e25eca387bc0a02101b3449c0a74d1518dba16511ee5b80caac6760140273",
+  "model_calls": 1,
+  "cluster_mutation_tools": [],
+  "independent_quality_review": "not_run",
+  "key_creation_status": 201,
+  "mechanical_verdict": {
+    "color": "AMBER",
+    "scope": "mechanical-workload-smoke",
+    "reason": "timeout: The read operation timed out"
+  },
+  "key_revocation_status": 200
+}

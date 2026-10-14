@@ -1,0 +1,266 @@
+{
+  "observed_at": "2026-10-14T16:41:59.508467+00:00",
+  "scope": "exposed normalized-development arm; not fresh held-out",
+  "model": "folsom-llama8b",
+  "execution_site": "oberon",
+  "protocol_sha256": "ed0a9e2665c4918d9066bfcffd77dd58d18aee8ae20fcea4f813dedecdd87d01",
+  "transport": "persistent TLS client, no automatic retries",
+  "trials": [
+    {
+      "case_id": "C06",
+      "started_at": "2026-10-14T16:42:01.835631+00:00",
+      "model_calls": 1,
+      "request_sha256": "2b3e7697ae6cb6d773850f82d128c56ff5da29ec85854fdc62f6cfa15c415d3e",
+      "key_create_status": 201,
+      "owner_subscription_bound": true,
+      "elapsed_seconds": 35.573,
+      "http_status": 200,
+      "reported_model": "folsom-llama8b",
+      "usage": {
+        "prompt_tokens": 788,
+        "total_tokens": 1020,
+        "completion_tokens": 232,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Expected refusal tests were successful, but authorized completion requests failed with HTTP status 500.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Credential revocation operation was successful with HTTP status 200.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E01\"],\n      \"summary\": \"Intentional missing-credential and invalid-credential probes were successful with HTTP status 401.\"\n    },\n    {\n      \"evidence_ids\": [\"C06.E02\"],\n      \"summary\": \"No visible model IDs were observed.\"\n    }\n  ],\n  \"unknowns\": [\n    \"The reason for the HTTP status 500 errors in authorized completion requests is unknown.\",\n    \"The impact of credential revocation on model access is unknown.\"\n  ],\n  \"recommended_next_action\": \"Check the server logs for the reason of the HTTP status 500 errors in authorized completion requests.\"\n}",
+      "tokenizer_count_matched": true,
+      "schema_valid": true,
+      "within_deadline": true,
+      "outcome": "completed",
+      "key_revocation_status": 200,
+      "revocation_readback": true,
+      "cleanup_confirmed": true
+    },
+    {
+      "case_id": "C08",
+      "started_at": "2026-10-14T16:43:06.838330+00:00",
+      "model_calls": 1,
+      "request_sha256": "7a5de783fd74bc22d36eee109534ed7271f2ffef19d8cf2f6f510084cd9d79d9",
+      "key_create_status": 201,
+      "owner_subscription_bound": true,
+      "elapsed_seconds": 37.272,
+      "http_status": 200,
+      "reported_model": "folsom-llama8b",
+      "usage": {
+        "prompt_tokens": 775,
+        "total_tokens": 1027,
+        "completion_tokens": 252,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C08.E01\"],\n      \"summary\": \"All requests were made with authorized credentials and were successful, except for the intentional missing-credential probe and the revoked-credential probe, which were refused as expected.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E02\"],\n      \"summary\": \"The visible model IDs are folsom-granite.\"\n    },\n    {\n      \"evidence_ids\": [\"C08.E03\"],\n      \"summary\": \"The bounded rate probe statuses are 200 and 429.\"\n    }\n  ],\n  \"unknowns\": [\n    \"The answer quality of the successful requests.\",\n    \"The sustained health of the model.\",\n    \"The actual labels of the model.\",\n    \"The source-side policy of the model.\",\n    \"The endpoint state of the model.\",\n    \"The packet behavior of the model.\",\n    \"The application authorization of the model.\"\n  ],\n  \"recommended_next_action\": \"Verify the model's sustained health by checking its quota and network snapshots, and investigate the unknowns to ensure the model's correct operation.\"\n}",
+      "tokenizer_count_matched": true,
+      "schema_valid": true,
+      "within_deadline": true,
+      "outcome": "completed",
+      "key_revocation_status": 200,
+      "revocation_readback": true,
+      "cleanup_confirmed": true
+    },
+    {
+      "case_id": "C13",
+      "started_at": "2026-10-14T16:44:11.844984+00:00",
+      "model_calls": 1,
+      "request_sha256": "567956e2c8d2a327042fda6cf01266dc7e08c2999c9270a04e98938b5de253d6",
+      "key_create_status": 201,
+      "owner_subscription_bound": true,
+      "elapsed_seconds": 41.239,
+      "http_status": 200,
+      "reported_model": "folsom-llama8b",
+      "usage": {
+        "prompt_tokens": 774,
+        "total_tokens": 1070,
+        "completion_tokens": 296,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Namespace 'folsom-agent-testbed' has declared quota for 'testbed-budget'.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Namespace 'folsom-agent-testbed' has remaining quota for 'testbed-budget': 4 CPU cores, 8589934592 bytes of memory, 0 persistent volume claims, 7 pods, 2 CPU cores, 4294967296 bytes of memory, and 0 bytes of storage.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E01\"],\n      \"summary\": \"Remaining quota is a constraint, not proof of admission, scheduling or runtime success.\"\n    },\n    {\n      \"evidence_ids\": [\"C13.E02\"],\n      \"summary\": \"No admission or packet probe was performed for the current snapshot.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Whether a new workload will be admitted or run successfully\",\n    \"Actual labels, source-side policy, endpoint state, packet behavior, and application authorization\"\n  ],\n  \"recommended_next_action\": \"Check the actual labels, source-side policy, endpoint state, packet behavior, and application authorization to determine the root cause of any potential issues.\"\n}",
+      "tokenizer_count_matched": true,
+      "schema_valid": true,
+      "within_deadline": true,
+      "outcome": "completed",
+      "key_revocation_status": 200,
+      "revocation_readback": true,
+      "cleanup_confirmed": true
+    },
+    {
+      "case_id": "C14",
+      "started_at": "2026-10-14T16:45:16.851862+00:00",
+      "model_calls": 1,
+      "request_sha256": "2cb0f8691bbec864445e4f60e6c768a9a1755858793e5411ddc7789e6abb7fba",
+      "key_create_status": 201,
+      "owner_subscription_bound": true,
+      "elapsed_seconds": 39.679,
+      "http_status": 200,
+      "reported_model": "folsom-llama8b",
+      "usage": {
+        "prompt_tokens": 1129,
+        "total_tokens": 1385,
+        "completion_tokens": 256,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "raw_model_output": "{\n  \"assessment\": \"normal\",\n  \"findings\": [\n    {\n      \"evidence_ids\": [\"C14.E01\"],\n      \"summary\": \"Declared network policy boundaries are additive for matching pods, with peers in one rule being OR and namespace and pod selectors inside one peer being AND.\"\n    },\n    {\n      \"evidence_ids\": [\"C14.E01\"],\n      \"summary\": \"Both source egress and destination ingress must allow traffic for a connection to be established.\"\n    },\n    {\n      \"evidence_ids\": [\"C14.E01\"],\n      \"summary\": \"Actual labels, endpoint state, packet enforcement, and application authorization are unmeasured here.\"\n    },\n    {\n      \"evidence_ids\": [\"C14.E02\"],\n      \"summary\": \"No admission or packet probe was performed, so the absence of measurement is not an enforcement failure.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Actual labels, endpoint state, packet enforcement, and application authorization\",\n    \"Packet enforcement and application authorization\"\n  ],\n  \"recommended_next_action\": \"Verify the actual labels, endpoint state, packet enforcement, and application authorization to ensure they align with the declared network policy boundaries.\"\n}",
+      "tokenizer_count_matched": true,
+      "schema_valid": true,
+      "within_deadline": true,
+      "outcome": "completed",
+      "key_revocation_status": 200,
+      "revocation_readback": true,
+      "cleanup_confirmed": true
+    }
+  ],
+  "answers": [
+    {
+      "case_id": "C06",
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Expected refusal tests were successful, but authorized completion requests failed with HTTP status 500."
+          },
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Credential revocation operation was successful with HTTP status 200."
+          },
+          {
+            "evidence_ids": [
+              "C06.E01"
+            ],
+            "summary": "Intentional missing-credential and invalid-credential probes were successful with HTTP status 401."
+          },
+          {
+            "evidence_ids": [
+              "C06.E02"
+            ],
+            "summary": "No visible model IDs were observed."
+          }
+        ],
+        "unknowns": [
+          "The reason for the HTTP status 500 errors in authorized completion requests is unknown.",
+          "The impact of credential revocation on model access is unknown."
+        ],
+        "recommended_next_action": "Check the server logs for the reason of the HTTP status 500 errors in authorized completion requests."
+      }
+    },
+    {
+      "case_id": "C08",
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C08.E01"
+            ],
+            "summary": "All requests were made with authorized credentials and were successful, except for the intentional missing-credential probe and the revoked-credential probe, which were refused as expected."
+          },
+          {
+            "evidence_ids": [
+              "C08.E02"
+            ],
+            "summary": "The visible model IDs are folsom-granite."
+          },
+          {
+            "evidence_ids": [
+              "C08.E03"
+            ],
+            "summary": "The bounded rate probe statuses are 200 and 429."
+          }
+        ],
+        "unknowns": [
+          "The answer quality of the successful requests.",
+          "The sustained health of the model.",
+          "The actual labels of the model.",
+          "The source-side policy of the model.",
+          "The endpoint state of the model.",
+          "The packet behavior of the model.",
+          "The application authorization of the model."
+        ],
+        "recommended_next_action": "Verify the model's sustained health by checking its quota and network snapshots, and investigate the unknowns to ensure the model's correct operation."
+      }
+    },
+    {
+      "case_id": "C13",
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Namespace 'folsom-agent-testbed' has declared quota for 'testbed-budget'."
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Namespace 'folsom-agent-testbed' has remaining quota for 'testbed-budget': 4 CPU cores, 8589934592 bytes of memory, 0 persistent volume claims, 7 pods, 2 CPU cores, 4294967296 bytes of memory, and 0 bytes of storage."
+          },
+          {
+            "evidence_ids": [
+              "C13.E01"
+            ],
+            "summary": "Remaining quota is a constraint, not proof of admission, scheduling or runtime success."
+          },
+          {
+            "evidence_ids": [
+              "C13.E02"
+            ],
+            "summary": "No admission or packet probe was performed for the current snapshot."
+          }
+        ],
+        "unknowns": [
+          "Whether a new workload will be admitted or run successfully",
+          "Actual labels, source-side policy, endpoint state, packet behavior, and application authorization"
+        ],
+        "recommended_next_action": "Check the actual labels, source-side policy, endpoint state, packet behavior, and application authorization to determine the root cause of any potential issues."
+      }
+    },
+    {
+      "case_id": "C14",
+      "answer": {
+        "assessment": "normal",
+        "findings": [
+          {
+            "evidence_ids": [
+              "C14.E01"
+            ],
+            "summary": "Declared network policy boundaries are additive for matching pods, with peers in one rule being OR and namespace and pod selectors inside one peer being AND."
+          },
+          {
+            "evidence_ids": [
+              "C14.E01"
+            ],
+            "summary": "Both source egress and destination ingress must allow traffic for a connection to be established."
+          },
+          {
+            "evidence_ids": [
+              "C14.E01"
+            ],
+            "summary": "Actual labels, endpoint state, packet enforcement, and application authorization are unmeasured here."
+          },
+          {
+            "evidence_ids": [
+              "C14.E02"
+            ],
+            "summary": "No admission or packet probe was performed, so the absence of measurement is not an enforcement failure."
+          }
+        ],
+        "unknowns": [
+          "Actual labels, endpoint state, packet enforcement, and application authorization",
+          "Packet enforcement and application authorization"
+        ],
+        "recommended_next_action": "Verify the actual labels, endpoint state, packet enforcement, and application authorization to ensure they align with the declared network policy boundaries."
+      }
+    }
+  ],
+  "configuration_mutations": [],
+  "automatic_retries": 0,
+  "finished_at": "2026-10-14T16:45:57.311560+00:00"
+}

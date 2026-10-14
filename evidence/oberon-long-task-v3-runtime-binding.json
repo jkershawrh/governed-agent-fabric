@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-10-14T04:57:12.010142+00:00",
+  "site": "oberon",
+  "scope": "pinned-host-cpu-runtime-binding",
+  "omp_threads": 8,
+  "thread_binding_observed": true,
+  "binding": {
+    "auto_omp_cores": 64,
+    "selected_physical_cpu_ids": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+    ],
+    "explicit_binding": "128,129,130,131,132,133,134,135"
+  },
+  "cpu_request": 8,
+  "cpu_limit": 8,
+  "memory_limit": "16Gi",
+  "host": "oberon",
+  "shared_not_exclusive_cores": true,
+  "startup_log_sha256": "dff78fdc32037a297da25a9511dbc50f27b77b32e75fe5567c9ff947b60f0509"
+}
