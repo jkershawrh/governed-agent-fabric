@@ -36,6 +36,7 @@ The first live synthetic comparison completed six Granite calls: **1/6 correct**
 
 ## Read next
 
+- [Product definition and separate workload-consumer boundary](docs/product-definition.md)
 - [Workload pipeline and onboarding](WORKLOAD-PIPELINE.md)
 - [Qualification standards](contracts/qualification-standards.json)
 - [Latest live execution and limitations](evidence/live-pipeline-delivery-v3.json)

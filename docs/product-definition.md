@@ -1,0 +1,42 @@
+# Governed Agent Fabric
+
+Status: proposed product responsibility grounded in an existing qualification runner; not a production inference controller.
+
+## User and problem
+
+Platform and AI enablement teams need defensible evidence about which procedure, model, runtime and hardware combinations can serve particular tasks. A working endpoint or successful demonstration is insufficient to establish quality, capacity, privacy or reliability across other workloads.
+
+The product question is: **what has this capability demonstrated, under exactly which conditions, and what remains unknown?**
+
+## Responsibility
+
+Fabric freezes evaluation inputs and configurations, compares candidates with deterministic/operator baselines, binds results and grades to exact artifacts, preserves failed and inconclusive trials, and reports scoped qualification gates. Existing implementation and limitations remain documented in the README and qualification standards.
+
+The next proposed output is a versioned capability record that preserves workload/rubric identity, configuration binding, source evidence, quality status, measured load conditions, observation time and expiry or revocation. Missing measurements remain unknown. Historical results never become current availability, a synthetic example never becomes a measured qualification, and a favorable grade never grants permission to execute.
+
+## Boundary with Workload-Side Inference
+
+[Workload-Side Inference](https://github.com/jkershawrh/sdavl-inference-pool) consumes qualification evidence to select a capability for a current task and check the resulting answer. It owns that consumer experiment. Fabric owns the evaluation meaning and provenance of any future exported record. The repositories remain separate; neither imports the other's runner or shares mutable runtime state.
+
+Do not build an exporter before the consumer's minimum requirements are established and the producer can supply matching evidence. Current Fabric reports deliberately retain AMBER/RED gates and false operational eligibility. A new export must preserve those distinctions rather than turn a local development pass into an operational endorsement.
+
+The OCTO demo is one possible source of evaluation results, not a required dependency. Fabric must remain independently runnable and accept other appropriately bound benchmark/workload evidence. Demo transport, framework names and hardware-specific deployment assumptions belong in optional adapters. The consumer should depend on a versioned record contract, never on the demo's internal report layout or mutable service state.
+
+## Near-term validation
+
+1. Agree the record vocabulary using the separate synthetic document-workload experiment. Review whether each required field is actually supported by existing reports.
+2. Select one measured benchmark result whose task, rubric, model/runtime/hardware and load conditions match the intended consumer. Preserve the original report and producer identity. If no such result exists, record the gap and run an appropriately scoped evaluation.
+3. Export that one result with explicit limitations, without changing existing gates. Test stale/revoked records, configuration changes, missing load evidence, failed quality, and incompatible task/rubric revisions.
+4. Demonstrate that a consumer rejects unsuitable records and preserves unknowns. Keep a byte-level contract fixture and compatibility test in both repositories once the interface is agreed.
+
+These are planned gates. This documentation change does not implement an exporter, qualify a new model, connect the repositories or change execution authority.
+
+## Scale and value
+
+Qualification must identify input/output sizes, tested concurrency, queue behavior, task quality under load, resource use, cold starts, interruptions and recovery. Do not extrapolate one measured point into a capacity guarantee. The current bounded concurrency evidence is not broad scale qualification.
+
+Measure value against a credible baseline: accepted tasks within their deadline, operator effort, resource use and evaluation cost. Do not claim savings or commercial differentiation before measurement. Two repository boundaries do not yet establish two separately sellable products.
+
+## Build on the OCTO effort
+
+The user-supplied OCTO hybrid CPU/GPU demo plan and validation stories already address model performance, task quality, routing, caching, sandbox behavior, resilience and economics. Credit that work and consume agreed measurements with provenance. Fabric's proposed extension is reusable qualification evidence across consumers, not a renamed copy of the demo validation backlog. No OCTO implementation, story text or measured results are copied by this change.
