@@ -7,7 +7,7 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 - Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
 - Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
 - Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
-- **178 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
+- **187 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
 - `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
 - Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
 
@@ -50,3 +50,5 @@ The existing run guide retains workspace-local command examples as historical co
 OpenShift and OpenShift AI/MaaS with RHCL/Kuadrant provide the platform boundary; Red Hat AI Inference/vLLM provides serving. Portfolio integrations for authority, Cascade context handling, Praxis/Grid eligibility and VEF value evidence remain separate custom components with their own qualification gates. No fleet-controller implementation is included.
 
 Qualify workload × procedure × model weights/adapter × quantization × runtime × hardware × budgets/concurrency × dataset/rubric × site/authority scope. Establish deterministic/operator baselines and independently labeled fresh operational cases before broad model or reliability claims. More models and training are experiments, not automatic fixes or permission grants.
+
+The isolated Red Hat Granite 8B W8A8 CPU development profile completed the same six seed-29 synthetic cases: **2/6 exact passes**, versus the retained 2B result of 1/6 and baseline 6/6. Governance checks passed and all trial keys were revoked. This remains a small synthetic development comparison; see [profile, failures and limitations](docs/isolated-granite8b.md).

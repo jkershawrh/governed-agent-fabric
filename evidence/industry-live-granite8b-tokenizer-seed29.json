@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-10-14T20:13:39.114302+00:00",
+  "rows": [
+    {
+      "case_id": "SYN-29-finance-00000",
+      "input_tokens": 322,
+      "output_budget": 512,
+      "context_fit": true,
+      "token_ids_sha256": "a0c9709661fc649db8032e5eb9c70c11fa333ee1eb04cc6a56fd836b10619e85"
+    },
+    {
+      "case_id": "SYN-29-finance-00003",
+      "input_tokens": 427,
+      "output_budget": 512,
+      "context_fit": true,
+      "token_ids_sha256": "c890e10c48fb69254cf86da3fed025ca1eb1908cc332b4207a29cd47d76ed027"
+    },
+    {
+      "case_id": "SYN-29-manufacturing-00000",
+      "input_tokens": 308,
+      "output_budget": 512,
+      "context_fit": true,
+      "token_ids_sha256": "6ab16baaa8c1281e69f4e3eba4e39045f9ca1196d203d3f4baf9db2c27918a73"
+    },
+    {
+      "case_id": "SYN-29-manufacturing-00003",
+      "input_tokens": 407,
+      "output_budget": 512,
+      "context_fit": true,
+      "token_ids_sha256": "55934952f44c2b97a76655e40d116b55c73133755b414614f9e95010fa341902"
+    },
+    {
+      "case_id": "SYN-29-logistics-00000",
+      "input_tokens": 288,
+      "output_budget": 512,
+      "context_fit": true,
+      "token_ids_sha256": "e3eeeb91ffb9aae7a91e7fc4dd9a3fa7aa0017f0763a71252198f533b5454cf2"
+    },
+    {
+      "case_id": "SYN-29-logistics-00003",
+      "input_tokens": 373,
+      "output_budget": 512,
+      "context_fit": true,
+      "token_ids_sha256": "b6a3e6fd70372ac3c8c6b2316fe8aa74dc11963c09c839db676e84a05a46e28d"
+    }
+  ],
+  "scope": "Mounted isolated Granite 8B tokenizer, six frozen industry prompts; server usage match remains to verify",
+  "context_tokens": 2048,
+  "model_output_tokens": 512
+}

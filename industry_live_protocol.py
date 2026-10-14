@@ -1,7 +1,7 @@
 """Frozen synthetic pilot protocol; references stay in the evaluator, not prompts."""
 from copy import deepcopy
 from industry_emulator import generate,SCHEMA
-from maas_live import validate_profile
+from maas_live import validate_profile,NAMESPACES
 
 VERSION='folsom.industry-live/v1-development'
 
@@ -14,8 +14,8 @@ def build_request(case,profile):
 
 def build_plan(profile,seed=29):
     validate_profile(profile)
-    if profile.get('namespace')!='folsom-agent-testbed':raise ValueError('only isolated approved namespace allowed')
-    plan=generate(seed,4);plan['id']=f'industry-live-seed-{seed}-granite-v1';plan['description']='Six explicitly bounded Granite calls on constructed fictional fixtures. No real industry qualification, training or excluded namespace access.'
+    if profile.get('namespace')!=NAMESPACES.get(profile['id']):raise ValueError('only isolated approved namespace allowed')
+    plan=generate(seed,4);plan['id']=f'industry-live-seed-{seed}-granite-v1' if profile['id']=='granite-2b-cpu' else f'industry-live-seed-{seed}-granite8b-v1';plan['description']='Six explicitly bounded Granite calls on constructed fictional fixtures. No real industry qualification, training or excluded namespace access.'
     for w in plan['workloads']:
         w['adapter']='maas-live';w['procedure_revision']=VERSION;w['budgets']={'deadline_seconds':180,'trials':1};w['candidates']=[{'id':profile['id'],'kind':'live-model','profile':deepcopy(profile)}]
         w['cases']=[c for c in w['cases'] if c['scenario'] in ('clean','conflict')]

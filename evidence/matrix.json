@@ -1,6 +1,6 @@
 {
   "schema_version": "folsom.matrix/v1",
-  "generated_at": "2026-10-14T19:41:16.834691+00:00",
+  "generated_at": "2026-10-14T20:25:38.618697+00:00",
   "overall": "RED",
   "rows": [
     {
@@ -312,6 +312,24 @@
     {
       "gate_id": "industry-live-quality",
       "scope": "six-synthetic-industry-records-granite-v1-quality",
+      "color": "RED",
+      "reason": "required behavior failed: all_six_correct"
+    },
+    {
+      "gate_id": "isolated-granite8b-access",
+      "scope": "isolated-8b-governed-development-access",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "isolated-granite8b-execution",
+      "scope": "six-synthetic-industry-granite8b-calls",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "isolated-granite8b-quality",
+      "scope": "six-synthetic-industry-granite8b-quality",
       "color": "RED",
       "reason": "required behavior failed: all_six_correct"
     }

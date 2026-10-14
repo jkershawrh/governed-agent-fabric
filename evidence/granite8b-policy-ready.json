@@ -1,0 +1,143 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "maas.opendatahub.io/v1alpha1",
+            "kind": "MaaSAuthPolicy",
+            "metadata": {
+                "creationTimestamp": "2026-10-14T20:11:11Z",
+                "finalizers": [
+                    "maas.opendatahub.io/authpolicy-cleanup"
+                ],
+                "generation": 2,
+                "labels": {
+                    "governed-agent-fabric": "isolated-eightb"
+                },
+                "name": "gaf-granite8b-access",
+                "namespace": "models-as-a-service",
+                "resourceVersion": "267401470",
+                "uid": "69d930aa-f74f-4e06-86c7-3ec9ec495945"
+            },
+            "spec": {
+                "meteringMetadata": {
+                    "costCenter": "isolated-eightb",
+                    "organizationId": "folsom-testbed"
+                },
+                "modelRefs": [
+                    {
+                        "name": "folsom-granite8b",
+                        "namespace": "folsom-agent-testbed"
+                    }
+                ],
+                "subjects": {
+                    "users": [
+                        "system:serviceaccount:folsom-agent-testbed:maas-access-client"
+                    ]
+                }
+            },
+            "status": {
+                "authPolicies": [
+                    {
+                        "model": "folsom-granite8b",
+                        "modelNamespace": "folsom-agent-testbed",
+                        "name": "maas-auth-folsom-granite8b",
+                        "namespace": "folsom-agent-testbed",
+                        "ready": true,
+                        "reason": "AcceptedEnforced"
+                    }
+                ],
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-10-14T20:11:12Z",
+                        "message": "successfully reconciled",
+                        "observedGeneration": 2,
+                        "reason": "Reconciled",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "phase": "Active"
+            }
+        },
+        {
+            "apiVersion": "maas.opendatahub.io/v1alpha1",
+            "kind": "MaaSSubscription",
+            "metadata": {
+                "creationTimestamp": "2026-10-14T20:11:11Z",
+                "finalizers": [
+                    "maas.opendatahub.io/subscription-cleanup"
+                ],
+                "generation": 2,
+                "labels": {
+                    "governed-agent-fabric": "isolated-eightb"
+                },
+                "name": "folsom-granite8b-pilot",
+                "namespace": "models-as-a-service",
+                "resourceVersion": "267401466",
+                "uid": "7ac236cf-c41c-4286-a2e1-3218ef606b39"
+            },
+            "spec": {
+                "modelRefs": [
+                    {
+                        "name": "folsom-granite8b",
+                        "namespace": "folsom-agent-testbed",
+                        "tokenRateLimits": [
+                            {
+                                "limit": 2048,
+                                "window": "1m"
+                            }
+                        ]
+                    }
+                ],
+                "owner": {
+                    "users": [
+                        "system:serviceaccount:folsom-agent-testbed:maas-access-client"
+                    ]
+                },
+                "priority": 10
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-10-14T20:11:11Z",
+                        "message": "spec.priority 10 is shared with: models-as-a-service/folsom-8b-pilot, models-as-a-service/folsom-qualification, models-as-a-service/folsom-triage-pilot",
+                        "observedGeneration": 2,
+                        "reason": "SharedPriority",
+                        "status": "True",
+                        "type": "SpecPriorityDuplicate"
+                    },
+                    {
+                        "lastTransitionTime": "2026-10-14T20:11:12Z",
+                        "message": "successfully reconciled",
+                        "observedGeneration": 2,
+                        "reason": "Reconciled",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "modelRefStatuses": [
+                    {
+                        "name": "folsom-granite8b",
+                        "namespace": "folsom-agent-testbed",
+                        "ready": true,
+                        "reason": "Valid"
+                    }
+                ],
+                "phase": "Active",
+                "tokenRateLimitStatuses": [
+                    {
+                        "model": "folsom-granite8b",
+                        "name": "maas-trlp-folsom-granite8b",
+                        "namespace": "folsom-agent-testbed",
+                        "ready": true,
+                        "reason": "Accepted"
+                    }
+                ]
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

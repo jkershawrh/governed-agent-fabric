@@ -780,6 +780,46 @@
         "all_six_correct"
       ],
       "forbidden": {}
+    },
+    {
+      "id": "isolated-granite8b-access",
+      "scope": "isolated-8b-governed-development-access",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "missing_denied",
+        "invalid_denied",
+        "authorized_model_identity",
+        "owner_subscription_bound",
+        "key_revoked_readback",
+        "revoked_denied",
+        "wrong_subscription_denied",
+        "other_key_revoked_readback"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "isolated-granite8b-execution",
+      "scope": "six-synthetic-industry-granite8b-calls",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "six_calls_completed",
+        "tokenizer_counts_matched",
+        "all_keys_revoked",
+        "frozen_source_and_plan_bound",
+        "no_excluded_candidate",
+        "final_key_reconciliation",
+        "temporary_resources_removed"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "isolated-granite8b-quality",
+      "scope": "six-synthetic-industry-granite8b-quality",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "all_six_correct"
+      ],
+      "forbidden": {}
     }
   ],
   "model_judge_scope_note": "Additional model-judged gate under user-approved alternative. Existing human-validated and broader-population gates retain their requirements; no human-validation claim is inferred from model grading."

@@ -1,0 +1,42 @@
+{
+    "apiVersion": "maas.opendatahub.io/v1alpha1",
+    "kind": "MaaSModelRef",
+    "metadata": {
+        "creationTimestamp": "2026-10-14T20:11:11Z",
+        "finalizers": [
+            "maas.opendatahub.io/model-cleanup"
+        ],
+        "generation": 1,
+        "labels": {
+            "governed-agent-fabric": "isolated-eightb"
+        },
+        "name": "folsom-granite8b",
+        "namespace": "folsom-agent-testbed",
+        "resourceVersion": "267401382",
+        "uid": "0b1afbd1-0670-4464-8782-368841f3bf81"
+    },
+    "spec": {
+        "modelRef": {
+            "kind": "ExternalModel",
+            "name": "folsom-granite8b"
+        }
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-10-14T20:11:11Z",
+                "message": "Successfully reconciled",
+                "observedGeneration": 1,
+                "reason": "Reconciled",
+                "status": "True",
+                "type": "Ready"
+            }
+        ],
+        "endpoint": "https://folsom-maas.apps.oberon.fm2aihpcsed.com/folsom-agent-testbed/folsom-granite8b",
+        "httpRouteGatewayName": "maas-default-gateway",
+        "httpRouteGatewayNamespace": "openshift-ingress",
+        "httpRouteName": "folsom-granite8b",
+        "httpRouteNamespace": "folsom-agent-testbed",
+        "phase": "Ready"
+    }
+}

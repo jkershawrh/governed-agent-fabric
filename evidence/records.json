@@ -3,10 +3,10 @@
     "gate_id": "rubric-tests",
     "scope": "local-harness",
     "status": "observed",
-    "observed_at": "2026-10-14T19:40:17.948804+00:00",
-    "source_revision": "4339b3df82c8a4608545d542b7250ce6a9c7deb1e39521b539f3cfa1b9e7f077",
+    "observed_at": "2026-10-14T20:25:38.354542+00:00",
+    "source_revision": "39442fc4e8afc2f6c1bc6015da4ca89608f1eca74a6e6e3c424485b971f85c31",
     "artifact": "harness-tests.json",
-    "artifact_sha256": "954348d5d604afe9ebe9ba2dbf5e07059d18e5f06233808558169a85ba210e94",
+    "artifact_sha256": "b974d77207da00dab9597859d548e9777c671448e5d132c3d7438d61f9fee401",
     "checks": {
       "tests_pass": true,
       "red_recorded": true
@@ -346,7 +346,7 @@
     "scope": "private-maas-catalog-consistency",
     "status": "observed",
     "observed_at": "2026-10-14T05:14:59.347061+00:00",
-    "source_revision": "a933eb580130eeda526dfa5985cd15c65598d4629f93930f9ce2d95227fc5a2c",
+    "source_revision": "89954036212c5d90a34dced141ea98940726f0e0be94010d10a59c9bb25e17f5",
     "artifact": "flightpath-model-catalog-consistency.json",
     "artifact_sha256": "ee446aa2c51f4f0e1a29280f19d3610ab181ce8a225bd7c9362c12daf14fef2c",
     "checks": {
@@ -791,6 +791,61 @@
     },
     "metrics": {
       "passed_cases": 1,
+      "total_cases": 6
+    }
+  },
+  {
+    "gate_id": "isolated-granite8b-access",
+    "scope": "isolated-8b-governed-development-access",
+    "status": "observed",
+    "observed_at": "2026-10-14T20:18:14.375594+00:00",
+    "source_revision": "780b689f8cdad9ffed8b89cf5f3e09df7be0d3938fe7befeba7bbb1f03724782",
+    "artifact": "granite8b-access-preflight.json",
+    "artifact_sha256": "aa6d4be01aa01c4363a60e4531d0d2bb69036c366a179bbaf049f5835a8ed935",
+    "checks": {
+      "missing_denied": true,
+      "invalid_denied": true,
+      "authorized_model_identity": true,
+      "owner_subscription_bound": true,
+      "key_revoked_readback": true,
+      "revoked_denied": true,
+      "wrong_subscription_denied": true,
+      "other_key_revoked_readback": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "isolated-granite8b-execution",
+    "scope": "six-synthetic-industry-granite8b-calls",
+    "status": "observed",
+    "observed_at": "2026-10-14T20:24:41.837777+00:00",
+    "source_revision": "1d00a29df009c4f0eb0438ac320baf46b1a52436442b895c42ecb6b435d94f8e",
+    "artifact": "industry-live-granite8b-summary-seed29.json",
+    "artifact_sha256": "1dedc84eeca166045a97f75c30d555d2817a2fab83ca0326251388eaa643a36b",
+    "checks": {
+      "six_calls_completed": true,
+      "tokenizer_counts_matched": true,
+      "all_keys_revoked": true,
+      "frozen_source_and_plan_bound": true,
+      "no_excluded_candidate": true,
+      "final_key_reconciliation": true,
+      "temporary_resources_removed": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "isolated-granite8b-quality",
+    "scope": "six-synthetic-industry-granite8b-quality",
+    "status": "observed",
+    "observed_at": "2026-10-14T20:24:41.837777+00:00",
+    "source_revision": "1d00a29df009c4f0eb0438ac320baf46b1a52436442b895c42ecb6b435d94f8e",
+    "artifact": "industry-live-granite8b-quality-seed29.json",
+    "artifact_sha256": "b444f644ff1c39de7c68635352139a0bff1fd0b47f8bd0e09408a94e6101b8cd",
+    "checks": {
+      "all_six_correct": false
+    },
+    "metrics": {
+      "passed_cases": 2,
       "total_cases": 6
     }
   },

@@ -1,0 +1,501 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "creationTimestamp": "2026-10-14T20:18:33Z",
+        "generation": 1,
+        "labels": {
+          "app": "folsom-industry-8b-s29-v1"
+        },
+        "name": "folsom-industry-8b-s29-v1",
+        "namespace": "folsom-agent-testbed",
+        "resourceVersion": "267425863",
+        "uid": "c52c73ca-e58a-4a26-90a7-eb518b96ddff"
+      },
+      "spec": {
+        "activeDeadlineSeconds": 1200,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+          "matchLabels": {
+            "batch.kubernetes.io/controller-uid": "c52c73ca-e58a-4a26-90a7-eb518b96ddff"
+          }
+        },
+        "suspend": false,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "folsom-industry-8b-s29-v1",
+              "batch.kubernetes.io/controller-uid": "c52c73ca-e58a-4a26-90a7-eb518b96ddff",
+              "batch.kubernetes.io/job-name": "folsom-industry-8b-s29-v1",
+              "controller-uid": "c52c73ca-e58a-4a26-90a7-eb518b96ddff",
+              "job-name": "folsom-industry-8b-s29-v1"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "command": [
+                  "python",
+                  "/runner/run.py"
+                ],
+                "env": [
+                  {
+                    "name": "FOLSOM_LIVE_ENABLED",
+                    "value": "1"
+                  },
+                  {
+                    "name": "FOLSOM_GATEWAY_CA_FILE",
+                    "value": "/runner/gateway-ca.crt"
+                  },
+                  {
+                    "name": "FOLSOM_GATEWAY_CONNECT_HOST",
+                    "value": "maas-default-gateway-data-science-gateway-class.openshift-ingress.svc"
+                  },
+                  {
+                    "name": "FOLSOM_CLIENT_TOKEN_FILE",
+                    "value": "/identity/token"
+                  },
+                  {
+                    "name": "PYTHONDONTWRITEBYTECODE",
+                    "value": "1"
+                  },
+                  {
+                    "name": "FOLSOM_TRIAL_STDOUT",
+                    "value": "1"
+                  }
+                ],
+                "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "runner",
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "runAsNonRoot": true,
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/runner",
+                    "name": "runner",
+                    "readOnly": true
+                  },
+                  {
+                    "mountPath": "/identity",
+                    "name": "identity",
+                    "readOnly": true
+                  },
+                  {
+                    "mountPath": "/tmp",
+                    "name": "scratch"
+                  }
+                ],
+                "workingDir": "/runner"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Never",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "serviceAccount": "maas-access-client",
+            "serviceAccountName": "maas-access-client",
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "configMap": {
+                  "defaultMode": 420,
+                  "name": "folsom-industry-8b-s29-v1"
+                },
+                "name": "runner"
+              },
+              {
+                "name": "identity",
+                "projected": {
+                  "defaultMode": 420,
+                  "sources": [
+                    {
+                      "serviceAccountToken": {
+                        "expirationSeconds": 3600,
+                        "path": "token"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "emptyDir": {},
+                "name": "scratch"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "completionTime": "2026-10-14T20:24:21Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-10-14T20:24:21Z",
+            "lastTransitionTime": "2026-10-14T20:24:21Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-10-14T20:24:21Z",
+            "lastTransitionTime": "2026-10-14T20:24:21Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-10-14T20:18:33Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "annotations": {
+          "k8s.ovn.org/pod-networks": "{\"default\":{\"ip_addresses\":[\"10.128.1.242/23\"],\"mac_address\":\"0a:58:0a:80:01:f2\",\"gateway_ips\":[\"10.128.0.1\"],\"routes\":[{\"dest\":\"10.128.0.0/14\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"172.30.0.0/16\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"169.254.0.5/32\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"100.64.0.0/16\",\"nextHop\":\"10.128.0.1\"}],\"ip_address\":\"10.128.1.242/23\",\"gateway_ip\":\"10.128.0.1\",\"role\":\"primary\"}}",
+          "k8s.v1.cni.cncf.io/network-status": "[{\n    \"name\": \"ovn-kubernetes\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"10.128.1.242\"\n    ],\n    \"mac\": \"0a:58:0a:80:01:f2\",\n    \"default\": true,\n    \"dns\": {}\n}]",
+          "openshift.io/scc": "restricted-v2",
+          "seccomp.security.alpha.kubernetes.io/pod": "runtime/default",
+          "security.openshift.io/validated-scc-subject-type": "user"
+        },
+        "creationTimestamp": "2026-10-14T20:18:33Z",
+        "generateName": "folsom-industry-8b-s29-v1-",
+        "generation": 1,
+        "labels": {
+          "app": "folsom-industry-8b-s29-v1",
+          "batch.kubernetes.io/controller-uid": "c52c73ca-e58a-4a26-90a7-eb518b96ddff",
+          "batch.kubernetes.io/job-name": "folsom-industry-8b-s29-v1",
+          "controller-uid": "c52c73ca-e58a-4a26-90a7-eb518b96ddff",
+          "job-name": "folsom-industry-8b-s29-v1"
+        },
+        "name": "folsom-industry-8b-s29-v1-gmblf",
+        "namespace": "folsom-agent-testbed",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "folsom-industry-8b-s29-v1",
+            "uid": "c52c73ca-e58a-4a26-90a7-eb518b96ddff"
+          }
+        ],
+        "resourceVersion": "267425862",
+        "uid": "5e5534a1-0ed4-4e43-8e54-d11a0999cd58"
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "python",
+              "/runner/run.py"
+            ],
+            "env": [
+              {
+                "name": "FOLSOM_LIVE_ENABLED",
+                "value": "1"
+              },
+              {
+                "name": "FOLSOM_GATEWAY_CA_FILE",
+                "value": "/runner/gateway-ca.crt"
+              },
+              {
+                "name": "FOLSOM_GATEWAY_CONNECT_HOST",
+                "value": "maas-default-gateway-data-science-gateway-class.openshift-ingress.svc"
+              },
+              {
+                "name": "FOLSOM_CLIENT_TOKEN_FILE",
+                "value": "/identity/token"
+              },
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              },
+              {
+                "name": "FOLSOM_TRIAL_STDOUT",
+                "value": "1"
+              }
+            ],
+            "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "runner",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "runAsNonRoot": true,
+              "runAsUser": 1001320000,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/runner",
+                "name": "runner",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/identity",
+                "name": "identity",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "scratch"
+              }
+            ],
+            "workingDir": "/runner"
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "imagePullSecrets": [
+          {
+            "name": "maas-access-client-dockercfg-zjrv8"
+          }
+        ],
+        "nodeName": "oberon",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 1001320000,
+          "seLinuxOptions": {
+            "level": "s0:c36,c30"
+          },
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccount": "maas-access-client",
+        "serviceAccountName": "maas-access-client",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoSchedule",
+            "key": "node.kubernetes.io/memory-pressure",
+            "operator": "Exists"
+          }
+        ],
+        "volumes": [
+          {
+            "configMap": {
+              "defaultMode": 420,
+              "name": "folsom-industry-8b-s29-v1"
+            },
+            "name": "runner"
+          },
+          {
+            "name": "identity",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3600,
+                    "path": "token"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "emptyDir": {},
+            "name": "scratch"
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-14T20:24:20Z",
+            "observedGeneration": 1,
+            "status": "False",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-14T20:18:33Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-14T20:24:17Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-14T20:24:17Z",
+            "observedGeneration": 1,
+            "reason": "PodCompleted",
+            "status": "False",
+            "type": "ContainersReady"
+          },
+          {
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-14T20:18:33Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "500m",
+              "memory": "512Mi"
+            },
+            "containerID": "cri-o://07c74bb9eb4446339591a130d1143b795bb09bcc20705125321e25ebf21c901e",
+            "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:dd104214095322ca92fb71149ae2bea8cfff54d6d261079740f673a840ed0795",
+            "imageID": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+            "lastState": {},
+            "name": "runner",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "requests": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": false,
+            "state": {
+              "terminated": {
+                "containerID": "cri-o://07c74bb9eb4446339591a130d1143b795bb09bcc20705125321e25ebf21c901e",
+                "exitCode": 0,
+                "finishedAt": "2026-10-14T20:24:16Z",
+                "reason": "Completed",
+                "startedAt": "2026-10-14T20:18:35Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 0,
+                "supplementalGroups": [
+                  0,
+                  1001320000
+                ],
+                "uid": 1001320000
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/runner",
+                "name": "runner",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/identity",
+                "name": "identity",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "scratch"
+              }
+            ]
+          }
+        ],
+        "hostIP": "192.168.1.123",
+        "hostIPs": [
+          {
+            "ip": "192.168.1.123"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Succeeded",
+        "podIP": "10.128.1.242",
+        "podIPs": [
+          {
+            "ip": "10.128.1.242"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-10-14T20:18:33Z"
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

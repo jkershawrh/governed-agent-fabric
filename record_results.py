@@ -110,6 +110,9 @@ if __name__ == "__main__":
     for gate_id, scope, filename in (('industry-live-execution', 'granite-only-synthetic-six-case-pilot', 'industry-live-summary-seed29.json'), ('industry-live-quality', 'six-synthetic-industry-records-granite-v1-quality', 'industry-live-quality-seed29.json')):
         if (Path("evidence") / filename).is_file():
             records.append(bind(gate_id, scope, filename))
+    for gate_id, scope, filename in (('isolated-granite8b-access', 'isolated-8b-governed-development-access', 'granite8b-access-preflight.json'), ('isolated-granite8b-execution', 'six-synthetic-industry-granite8b-calls', 'industry-live-granite8b-summary-seed29.json'), ('isolated-granite8b-quality', 'six-synthetic-industry-granite8b-quality', 'industry-live-granite8b-quality-seed29.json')):
+        if (Path("evidence") / filename).is_file():
+            records.append(bind(gate_id, scope, filename))
     present = {r["gate_id"] for r in records}
     records.extend({"gate_id": g["id"], "scope": g["scope"], "status": "not_run"} for g in rubric["gates"] if g["id"] not in present)
     Path("evidence/records.json").write_text(json.dumps(records, indent=2) + "\n")

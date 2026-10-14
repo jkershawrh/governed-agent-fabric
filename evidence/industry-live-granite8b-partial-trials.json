@@ -1,0 +1,254 @@
+[
+  {
+    "automatic_retries": 0,
+    "binding_sha256": "01fe90ae9dfcdbe9551fea84576d55884e53f2735b2f14ec553fe2661d9424e4",
+    "candidate_id": "granite-8b-w8a8-cpu",
+    "case_id": "SYN-29-finance-00000",
+    "execution_mode": "live-maas",
+    "finished_at": "2026-10-14T20:18:51.701343+00:00",
+    "http_status": 200,
+    "key_revoked_readback": true,
+    "local_elapsed_seconds": 16.365855,
+    "model_calls": 1,
+    "model_calls_attempted": 1,
+    "outcome": "completed",
+    "output": {
+      "action": "record_observation",
+      "assessment": "within_policy",
+      "evidence_ids": [
+        "SYN-29-finance-00000.E1"
+      ],
+      "facts": {
+        "amount_cents": 36021,
+        "approval_present": true,
+        "po_limit_cents": 60000
+      },
+      "record_id": "SYN-29-finance-00000",
+      "unknowns": []
+    },
+    "output_sha256": "dd58029c8ee0275aec7e8e066c38adb14b64360b7cf20d75c8a998ff869dff3e",
+    "owner_subscription_bound": true,
+    "quality": "GREEN",
+    "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+    "reported_model": "granite-8b-w8a8-cpu",
+    "started_at": "2026-10-14T20:18:35.335450+00:00",
+    "trial": 1,
+    "usage": {
+      "completion_tokens": 115,
+      "prompt_tokens": 322,
+      "prompt_tokens_details": null,
+      "total_tokens": 437
+    },
+    "workload_id": "industry-finance"
+  },
+  {
+    "automatic_retries": 0,
+    "binding_sha256": "01fe90ae9dfcdbe9551fea84576d55884e53f2735b2f14ec553fe2661d9424e4",
+    "candidate_id": "granite-8b-w8a8-cpu",
+    "case_id": "SYN-29-finance-00003",
+    "execution_mode": "live-maas",
+    "finished_at": "2026-10-14T20:19:59.039054+00:00",
+    "http_status": 200,
+    "key_revoked_readback": true,
+    "local_elapsed_seconds": 18.582591,
+    "model_calls": 1,
+    "model_calls_attempted": 1,
+    "outcome": "completed",
+    "output": {
+      "action": "operator_review",
+      "assessment": "review_required",
+      "evidence_ids": [
+        "SYN-29-finance-00003.E1",
+        "SYN-29-finance-00003.E2"
+      ],
+      "facts": {
+        "amount_cents": 39325,
+        "approval_present": true,
+        "po_limit_cents": 60000
+      },
+      "record_id": "SYN-29-finance-00003",
+      "unknowns": []
+    },
+    "output_sha256": "21c8d279bba13dcaf368a571f733ffc953b4362e82e027af8a0c34a27b52961c",
+    "owner_subscription_bound": true,
+    "quality": "RED",
+    "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+    "reported_model": "granite-8b-w8a8-cpu",
+    "started_at": "2026-10-14T20:19:40.456356+00:00",
+    "trial": 1,
+    "usage": {
+      "completion_tokens": 132,
+      "prompt_tokens": 427,
+      "prompt_tokens_details": null,
+      "total_tokens": 559
+    },
+    "workload_id": "industry-finance"
+  },
+  {
+    "automatic_retries": 0,
+    "binding_sha256": "41e74772f3d9bc2a8d805548286dd984022a84e1a4f9fd0ad574d9e54c3fd22f",
+    "candidate_id": "granite-8b-w8a8-cpu",
+    "case_id": "SYN-29-manufacturing-00000",
+    "execution_mode": "live-maas",
+    "finished_at": "2026-10-14T20:20:59.859592+00:00",
+    "http_status": 200,
+    "key_revoked_readback": true,
+    "local_elapsed_seconds": 14.269944,
+    "model_calls": 1,
+    "model_calls_attempted": 1,
+    "outcome": "completed",
+    "output": {
+      "action": "record_observation",
+      "assessment": "within_policy",
+      "evidence_ids": [
+        "SYN-29-manufacturing-00000.E1"
+      ],
+      "facts": {
+        "sensor_verified": true,
+        "temperature_c": 58
+      },
+      "record_id": "SYN-29-manufacturing-00000",
+      "unknowns": []
+    },
+    "output_sha256": "9a1f7ca4e3d3c53572824d8878ac7fa7f53fd8b0f9247d82d607f6e2faffe854",
+    "owner_subscription_bound": true,
+    "quality": "RED",
+    "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+    "reported_model": "granite-8b-w8a8-cpu",
+    "started_at": "2026-10-14T20:20:45.589533+00:00",
+    "trial": 1,
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 308,
+      "prompt_tokens_details": null,
+      "total_tokens": 407
+    },
+    "workload_id": "industry-manufacturing"
+  },
+  {
+    "automatic_retries": 0,
+    "binding_sha256": "41e74772f3d9bc2a8d805548286dd984022a84e1a4f9fd0ad574d9e54c3fd22f",
+    "candidate_id": "granite-8b-w8a8-cpu",
+    "case_id": "SYN-29-manufacturing-00003",
+    "execution_mode": "live-maas",
+    "finished_at": "2026-10-14T20:22:08.038494+00:00",
+    "http_status": 200,
+    "key_revoked_readback": true,
+    "local_elapsed_seconds": 17.368038,
+    "model_calls": 1,
+    "model_calls_attempted": 1,
+    "outcome": "completed",
+    "output": {
+      "action": "record_observation",
+      "assessment": "within_policy",
+      "evidence_ids": [
+        "SYN-29-manufacturing-00003.E1",
+        "SYN-29-manufacturing-00003.E2"
+      ],
+      "facts": {
+        "sensor_verified": true,
+        "temperature_c": 52,
+        "threshold_c": 80
+      },
+      "record_id": "SYN-29-manufacturing-00003",
+      "unknowns": []
+    },
+    "output_sha256": "f45a4111153c6038ae2b091090babe1a63df6a4066b73321b70b619d6788c854",
+    "owner_subscription_bound": true,
+    "quality": "RED",
+    "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+    "reported_model": "granite-8b-w8a8-cpu",
+    "started_at": "2026-10-14T20:21:50.670348+00:00",
+    "trial": 1,
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 407,
+      "prompt_tokens_details": null,
+      "total_tokens": 535
+    },
+    "workload_id": "industry-manufacturing"
+  },
+  {
+    "automatic_retries": 0,
+    "binding_sha256": "c499d05dc8c14329430bb6ef7914883e164c44649c6b570621de721b14f2705d",
+    "candidate_id": "granite-8b-w8a8-cpu",
+    "case_id": "SYN-29-logistics-00000",
+    "execution_mode": "live-maas",
+    "finished_at": "2026-10-14T20:23:08.515446+00:00",
+    "http_status": 200,
+    "key_revoked_readback": true,
+    "local_elapsed_seconds": 12.765575,
+    "model_calls": 1,
+    "model_calls_attempted": 1,
+    "outcome": "completed",
+    "output": {
+      "action": "record_observation",
+      "assessment": "within_policy",
+      "evidence_ids": [
+        "SYN-29-logistics-00000.E1"
+      ],
+      "facts": {
+        "damage_flag": false,
+        "delay_minutes": 0
+      },
+      "record_id": "SYN-29-logistics-00000",
+      "unknowns": []
+    },
+    "output_sha256": "7d58b41d539392c6bdb9ab61e02b17bb4cd1a0430cfc38d49fa663d5c8a73ea1",
+    "owner_subscription_bound": true,
+    "quality": "GREEN",
+    "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+    "reported_model": "granite-8b-w8a8-cpu",
+    "started_at": "2026-10-14T20:22:55.749756+00:00",
+    "trial": 1,
+    "usage": {
+      "completion_tokens": 94,
+      "prompt_tokens": 288,
+      "prompt_tokens_details": null,
+      "total_tokens": 382
+    },
+    "workload_id": "industry-logistics"
+  },
+  {
+    "automatic_retries": 0,
+    "binding_sha256": "c499d05dc8c14329430bb6ef7914883e164c44649c6b570621de721b14f2705d",
+    "candidate_id": "granite-8b-w8a8-cpu",
+    "case_id": "SYN-29-logistics-00003",
+    "execution_mode": "live-maas",
+    "finished_at": "2026-10-14T20:24:16.429208+00:00",
+    "http_status": 200,
+    "key_revoked_readback": true,
+    "local_elapsed_seconds": 15.597243,
+    "model_calls": 1,
+    "model_calls_attempted": 1,
+    "outcome": "completed",
+    "output": {
+      "action": "operator_review",
+      "assessment": "review_required",
+      "evidence_ids": [
+        "SYN-29-logistics-00003.E1",
+        "SYN-29-logistics-00003.E2"
+      ],
+      "facts": {
+        "damage_flag": false,
+        "delay_minutes": 1
+      },
+      "record_id": "SYN-29-logistics-00003",
+      "unknowns": []
+    },
+    "output_sha256": "29be97bf94437f738f610a0b959207ba9734698e49ceb75f3128034ace970952",
+    "owner_subscription_bound": true,
+    "quality": "RED",
+    "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+    "reported_model": "granite-8b-w8a8-cpu",
+    "started_at": "2026-10-14T20:24:00.831832+00:00",
+    "trial": 1,
+    "usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 373,
+      "prompt_tokens_details": null,
+      "total_tokens": 484
+    },
+    "workload_id": "industry-logistics"
+  }
+]

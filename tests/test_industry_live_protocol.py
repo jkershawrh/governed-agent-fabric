@@ -24,3 +24,15 @@ class IndustryLiveProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):build_plan(p,29)
     def test_seed_reproducible_and_synthetic_only(self):
         self.assertEqual(build_plan(PROFILE,29),build_plan(PROFILE,29));self.assertTrue(all(c['origin']=='synthetic' for w in build_plan(PROFILE,29)['workloads'] for c in w['cases']))
+
+    def test_isolated_eightb_preserves_cases_prompts_and_budgets(self):
+        p=dict(PROFILE,id='granite-8b-w8a8-cpu',namespace='folsom-model-eval',subscription='folsom-granite8b-pilot',request_model='granite-8b-w8a8-cpu',served_model='granite-8b-w8a8-cpu',gateway_model_name='folsom-granite8b',request_path='/folsom-agent-testbed/folsom-granite8b/v1/chat/completions')
+        a=build_plan(PROFILE,29);b=build_plan(p,29)
+        for x,y in zip(a['workloads'],b['workloads']):
+            self.assertEqual(x['budgets'],y['budgets'])
+            for c,d in zip(x['cases'],y['cases']):
+                self.assertEqual(c['input'],d['input']);self.assertEqual(c['reference'],d['reference'])
+                self.assertEqual(c['request']['messages'],d['request']['messages'])
+                self.assertEqual(c['request']['max_tokens'],d['request']['max_tokens'])
+        p['namespace']='folsom-agent-testbed'
+        with self.assertRaises(ValueError):build_plan(p,29)

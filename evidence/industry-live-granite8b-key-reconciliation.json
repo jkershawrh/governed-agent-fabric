@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-10-14T20:25:30.267383+00:00",
+  "scope": "six isolated 8B synthetic industry trial credentials after first trial start; setup preflight excluded",
+  "created_after": "2026-10-14T20:18:35+00:00",
+  "matching_keys": [
+    {
+      "id": "0a88c6d9-65ac-470e-afc8-1966262a37f9",
+      "name": "pipeline-31f1eac5691f491586d57872d95fb4c6",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:24:00Z"
+    },
+    {
+      "id": "e7c38abf-0693-4f4f-b28c-d2e39ce636b8",
+      "name": "pipeline-bfe28452b8254b6f83a67e356e307b24",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:22:55Z"
+    },
+    {
+      "id": "76c1d77f-84ed-4d68-88b1-b51d5a992ab8",
+      "name": "pipeline-072875619518486f95a81193baef8369",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:21:50Z"
+    },
+    {
+      "id": "8f3491ec-8e2f-43a3-a6f8-26afcf3307d4",
+      "name": "pipeline-73047aea4c3b4e068424c7d26586cdf2",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:20:45Z"
+    },
+    {
+      "id": "d609eb02-10d8-4287-91ff-8809379829e8",
+      "name": "pipeline-e45fe252c1dd4a3aaf064e34104e3d9e",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:19:40Z"
+    },
+    {
+      "id": "dd3568de-1250-4b4d-94b1-26bed5baad37",
+      "name": "pipeline-bb22651e8a34487586c3d7f8c80fe24e",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:18:35Z"
+    }
+  ],
+  "matching_keys_count": 6,
+  "cleanup_confirmed": true,
+  "previously_active_keys": 0
+}

@@ -1,0 +1,59 @@
+{
+  "repository": "RedHatAI/granite-3.1-8b-instruct-quantized.w8a8",
+  "revision": "06ec9a3aa99ae8825f3aa5b2f10d2da722adbc43",
+  "weight_hashes_verified": true,
+  "files": {
+    "README.md": {
+      "size": 21648,
+      "sha256": "1dd27d697bb7a631fc2361fed3f2f9a451ce5b2501d8d281512fcfb5a59c435e"
+    },
+    "added_tokens.json": {
+      "size": 87,
+      "sha256": "081bdeaf76fc5463cc2e20fbadf17ad9eb569bb5343b120cc64b98840754f96c"
+    },
+    "config.json": {
+      "size": 1914,
+      "sha256": "d31d8622d8c22aefcdadf28536544270f739b3d74106a2bf23533d8a9775ff2b"
+    },
+    "generation_config.json": {
+      "size": 132,
+      "sha256": "df006c64ad35b18712527cb5130a7a13a4d8a7c5c23653feea59be88e2e2a4ca"
+    },
+    "merges.txt": {
+      "size": 441810,
+      "sha256": "303127a244b0078878156c17229f36d11b7a3a3f8e47b7cfdbb304ff46be5030"
+    },
+    "model-00001-of-00002.safetensors": {
+      "size": 4987211416,
+      "sha256": "f5d9a5d1fd7f74e1e051f812a50107fe389f0074a39a00c84874357d1b7ce106"
+    },
+    "model-00002-of-00002.safetensors": {
+      "size": 3791254528,
+      "sha256": "a1db6624e95fb3f2379b6b26bf18d5b4f2238c23a5b17a6520969cf07afe147f"
+    },
+    "model.safetensors.index.json": {
+      "size": 54303,
+      "sha256": "0c1c7f58721bbb4b227dbdad1ca848a51268d91c2ad74d7bede325e7634c06c2"
+    },
+    "recipe.yaml": {
+      "size": 723,
+      "sha256": "6341168a35576f390e960801708e9cb69347a0c9c1ba3487721ad18da376c66c"
+    },
+    "special_tokens_map.json": {
+      "size": 701,
+      "sha256": "596d752bf46f5cace1f6826b52ed7d913347a4eea0ecce8ab2f869471ca40369"
+    },
+    "tokenizer.json": {
+      "size": 3475905,
+      "sha256": "6a3eeb993158c140d2e319ef210c36c4aadbd8b627292abe5a205ea3539060c3"
+    },
+    "tokenizer_config.json": {
+      "size": 8072,
+      "sha256": "ab17e0d532ecf47e9d8451939dd81f25dd98c5fba4b6742584549bbf9c1f06b9"
+    },
+    "vocab.json": {
+      "size": 776995,
+      "sha256": "80ab859339a2525fdfbda14bc39df02dffb824aefdaf86426217bbb146d17e01"
+    }
+  }
+}

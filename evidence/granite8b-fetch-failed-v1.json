@@ -1,0 +1,451 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "creationTimestamp": "2026-10-14T20:05:00Z",
+                "generation": 1,
+                "labels": {
+                    "governed-agent-fabric": "isolated-eightb"
+                },
+                "name": "granite8b-fetch",
+                "namespace": "folsom-model-eval",
+                "resourceVersion": "267390513",
+                "uid": "5a6d18ae-99a6-4079-85ce-dcaad8af6f1c"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 3600,
+                "backoffLimit": 0,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "5a6d18ae-99a6-4079-85ce-dcaad8af6f1c"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "batch.kubernetes.io/controller-uid": "5a6d18ae-99a6-4079-85ce-dcaad8af6f1c",
+                            "batch.kubernetes.io/job-name": "granite8b-fetch",
+                            "controller-uid": "5a6d18ae-99a6-4079-85ce-dcaad8af6f1c",
+                            "job-name": "granite8b-fetch",
+                            "role": "model-fetch"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "command": [
+                                    "python",
+                                    "/scripts/fetch.py"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "HF_HOME",
+                                        "value": "/tmp/hf"
+                                    },
+                                    {
+                                        "name": "HF_HUB_DISABLE_XET",
+                                        "value": "1"
+                                    },
+                                    {
+                                        "name": "HF_HUB_DISABLE_PROGRESS_BARS",
+                                        "value": "1"
+                                    }
+                                ],
+                                "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "fetch",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "1",
+                                        "memory": "2Gi"
+                                    },
+                                    "requests": {
+                                        "cpu": "500m",
+                                        "memory": "1Gi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "runAsNonRoot": true,
+                                    "seccompProfile": {
+                                        "type": "RuntimeDefault"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/models",
+                                        "name": "models"
+                                    },
+                                    {
+                                        "mountPath": "/scripts",
+                                        "name": "scripts",
+                                        "readOnly": true
+                                    },
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "name": "models",
+                                "persistentVolumeClaim": {
+                                    "claimName": "granite8b-model"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "name": "granite8b-fetch"
+                                },
+                                "name": "scripts"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-10-14T20:05:06Z",
+                        "lastTransitionTime": "2026-10-14T20:05:06Z",
+                        "message": "Job has reached the specified backoff limit",
+                        "reason": "BackoffLimitExceeded",
+                        "status": "True",
+                        "type": "FailureTarget"
+                    },
+                    {
+                        "lastProbeTime": "2026-10-14T20:05:06Z",
+                        "lastTransitionTime": "2026-10-14T20:05:06Z",
+                        "message": "Job has reached the specified backoff limit",
+                        "reason": "BackoffLimitExceeded",
+                        "status": "True",
+                        "type": "Failed"
+                    }
+                ],
+                "failed": 1,
+                "ready": 0,
+                "startTime": "2026-10-14T20:05:00Z",
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "k8s.ovn.org/pod-networks": "{\"default\":{\"ip_addresses\":[\"10.128.1.225/23\"],\"mac_address\":\"0a:58:0a:80:01:e1\",\"gateway_ips\":[\"10.128.0.1\"],\"routes\":[{\"dest\":\"10.128.0.0/14\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"172.30.0.0/16\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"169.254.0.5/32\",\"nextHop\":\"10.128.0.1\"},{\"dest\":\"100.64.0.0/16\",\"nextHop\":\"10.128.0.1\"}],\"ip_address\":\"10.128.1.225/23\",\"gateway_ip\":\"10.128.0.1\",\"role\":\"primary\"}}",
+                    "k8s.v1.cni.cncf.io/network-status": "[{\n    \"name\": \"ovn-kubernetes\",\n    \"interface\": \"eth0\",\n    \"ips\": [\n        \"10.128.1.225\"\n    ],\n    \"mac\": \"0a:58:0a:80:01:e1\",\n    \"default\": true,\n    \"dns\": {}\n}]",
+                    "openshift.io/scc": "restricted-v2",
+                    "seccomp.security.alpha.kubernetes.io/pod": "runtime/default",
+                    "security.openshift.io/validated-scc-subject-type": "user"
+                },
+                "creationTimestamp": "2026-10-14T20:05:00Z",
+                "generateName": "granite8b-fetch-",
+                "generation": 1,
+                "labels": {
+                    "batch.kubernetes.io/controller-uid": "5a6d18ae-99a6-4079-85ce-dcaad8af6f1c",
+                    "batch.kubernetes.io/job-name": "granite8b-fetch",
+                    "controller-uid": "5a6d18ae-99a6-4079-85ce-dcaad8af6f1c",
+                    "job-name": "granite8b-fetch",
+                    "role": "model-fetch"
+                },
+                "name": "granite8b-fetch-mf5wv",
+                "namespace": "folsom-model-eval",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "batch/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Job",
+                        "name": "granite8b-fetch",
+                        "uid": "5a6d18ae-99a6-4079-85ce-dcaad8af6f1c"
+                    }
+                ],
+                "resourceVersion": "267390512",
+                "uid": "9e934e32-c316-4ea1-9dfb-7868bafe15e6"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "command": [
+                            "python",
+                            "/scripts/fetch.py"
+                        ],
+                        "env": [
+                            {
+                                "name": "HF_HOME",
+                                "value": "/tmp/hf"
+                            },
+                            {
+                                "name": "HF_HUB_DISABLE_XET",
+                                "value": "1"
+                            },
+                            {
+                                "name": "HF_HUB_DISABLE_PROGRESS_BARS",
+                                "value": "1"
+                            }
+                        ],
+                        "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "fetch",
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "2Gi"
+                            },
+                            "requests": {
+                                "cpu": "500m",
+                                "memory": "1Gi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "runAsNonRoot": true,
+                            "runAsUser": 1001510000,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/models",
+                                "name": "models"
+                            },
+                            {
+                                "mountPath": "/scripts",
+                                "name": "scripts",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "imagePullSecrets": [
+                    {
+                        "name": "default-dockercfg-dlvrk"
+                    }
+                ],
+                "nodeName": "oberon",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 1001510000,
+                    "seLinuxOptions": {
+                        "level": "s0:c39,c14"
+                    },
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/memory-pressure",
+                        "operator": "Exists"
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "models",
+                        "persistentVolumeClaim": {
+                            "claimName": "granite8b-model"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "granite8b-fetch"
+                        },
+                        "name": "scripts"
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "tmp"
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-14T20:05:05Z",
+                        "observedGeneration": 1,
+                        "status": "False",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-14T20:05:00Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-14T20:05:00Z",
+                        "observedGeneration": 1,
+                        "reason": "PodFailed",
+                        "status": "False",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-14T20:05:00Z",
+                        "observedGeneration": 1,
+                        "reason": "PodFailed",
+                        "status": "False",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-14T20:05:00Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "500m",
+                            "memory": "1Gi"
+                        },
+                        "containerID": "cri-o://989fcb0370033909c7ca37cafe112a95c7ae1a8a75a8723344dad3e55ccd4cd2",
+                        "image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:dd104214095322ca92fb71149ae2bea8cfff54d6d261079740f673a840ed0795",
+                        "imageID": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c",
+                        "lastState": {},
+                        "name": "fetch",
+                        "ready": false,
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "2Gi"
+                            },
+                            "requests": {
+                                "cpu": "500m",
+                                "memory": "1Gi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": false,
+                        "state": {
+                            "terminated": {
+                                "containerID": "cri-o://989fcb0370033909c7ca37cafe112a95c7ae1a8a75a8723344dad3e55ccd4cd2",
+                                "exitCode": 1,
+                                "finishedAt": "2026-10-14T20:05:03Z",
+                                "reason": "Error",
+                                "startedAt": "2026-10-14T20:05:02Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0,
+                                    1001510000
+                                ],
+                                "uid": 1001510000
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/models",
+                                "name": "models"
+                            },
+                            {
+                                "mountPath": "/scripts",
+                                "name": "scripts",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.1.123",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.1.123"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Failed",
+                "podIP": "10.128.1.225",
+                "podIPs": [
+                    {
+                        "ip": "10.128.1.225"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-10-14T20:05:00Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

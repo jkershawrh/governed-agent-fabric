@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_isolated_eightb (unittest.loader._FailedTest.test_isolated_eightb)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_isolated_eightb
+Traceback (most recent call last):
+  File "/Users/jkershaw/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_isolated_eightb.py", line 2, in <module>
+    from isolated_eightb import build_manifest,NAMESPACE,MODEL_REPO,MODEL_REVISION
+ModuleNotFoundError: No module named 'isolated_eightb'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

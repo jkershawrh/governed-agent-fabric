@@ -1,0 +1,19 @@
+E....
+======================================================================
+ERROR: test_isolated_eightb_preserves_cases_prompts_and_budgets (test_industry_live_protocol.IndustryLiveProtocolTests.test_isolated_eightb_preserves_cases_prompts_and_budgets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_industry_live_protocol.py", line 30, in test_isolated_eightb_preserves_cases_prompts_and_budgets
+    a=build_plan(PROFILE,29);b=build_plan(p,29)
+                               ^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/industry_live_protocol.py", line 16, in build_plan
+    validate_profile(profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/maas_live.py", line 18, in validate_profile
+    if not sub or any(p.get(k)!=v for k,v in {'subscription':sub,'request_model':model,'served_model':model,'gateway_model_name':ref,'request_path':'/folsom-agent-testbed/'+ref+'/v1/chat/completions'}.items()):raise ValueError('unapproved pilot mapping')
+                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unapproved pilot mapping
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+FAILED (errors=1)

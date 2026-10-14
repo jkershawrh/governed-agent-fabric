@@ -11,9 +11,13 @@ import ssl
 import uuid
 
 OWNER='system:serviceaccount:folsom-agent-testbed:maas-access-client'
-ALLOWED={'granite-2b-cpu':('folsom-triage-pilot','granite-2b-cpu','folsom-granite')}
+ALLOWED={'granite-2b-cpu':('folsom-triage-pilot','granite-2b-cpu','folsom-granite'),
+         'granite-8b-w8a8-cpu':('folsom-granite8b-pilot','granite-8b-w8a8-cpu','folsom-granite8b')}
+NAMESPACES={'granite-2b-cpu':'folsom-agent-testbed','granite-8b-w8a8-cpu':'folsom-model-eval'}
 
 def validate_profile(p):
+    expected=NAMESPACES.get(p.get('id'))
+    if p.get('namespace',expected if p.get('id')=='granite-2b-cpu' else None)!=expected:raise ValueError('unapproved provider namespace')
     sub,model,ref=ALLOWED.get(p.get('id'),(None,None,None))
     if not sub or any(p.get(k)!=v for k,v in {'subscription':sub,'request_model':model,'served_model':model,'gateway_model_name':ref,'request_path':'/folsom-agent-testbed/'+ref+'/v1/chat/completions'}.items()):raise ValueError('unapproved pilot mapping')
 

@@ -41,3 +41,11 @@ Scenario: Restrict a private MaaS model to the qualified test identity
   When the test-created key is revoked
   Then inference using that key is denied
   And key metadata retains the declared identity, subscription and default tenant
+
+  Scenario: An isolated stronger model uses the same synthetic qualification workload
+    Given the six frozen seed-29 synthetic cases and their constructed references
+    And the Granite 8B provider runs in folsom-model-eval
+    When governed access, subscription isolation and key revocation pass preflight
+    Then each case receives one bounded model call with the unchanged prompt and budget
+    And exact correctness is graded independently of serving readiness
+    And a failed case remains RED without an automatic retry

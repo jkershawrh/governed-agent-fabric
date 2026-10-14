@@ -1,0 +1,49 @@
+{
+  "id": "granite-8b-w8a8-cpu",
+  "site": "oberon",
+  "model_family": "Granite 3.1 8B Instruct W8A8",
+  "namespace": "folsom-model-eval",
+  "subscription": "folsom-granite8b-pilot",
+  "request_model": "granite-8b-w8a8-cpu",
+  "served_model": "granite-8b-w8a8-cpu",
+  "gateway_model_name": "folsom-granite8b",
+  "request_path": "/folsom-agent-testbed/folsom-granite8b/v1/chat/completions",
+  "pod": "granite8b-provider-b9b6869f7-mdhlj",
+  "pod_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+  "pod_spec_sha256": "61a4d195dc6537d80905df464e5e34cfd04790cca411a9f896f1263afa27223e",
+  "container": "model-server",
+  "tokenizer_path": "/models/granite8b",
+  "model_identity": {
+    "repository": "RedHatAI/granite-3.1-8b-instruct-quantized.w8a8",
+    "revision": "06ec9a3aa99ae8825f3aa5b2f10d2da722adbc43",
+    "receipt_sha256": "39a7d4b80a9aa0b2fe0d0928103ead1ee6979179987d983693fdd3f3ed6abf5f",
+    "weight_hashes_verified": true
+  },
+  "runtime": {
+    "image_ids": [
+      "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "32Gi"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "24Gi"
+      }
+    },
+    "node": "oberon",
+    "context_tokens": 2048,
+    "max_sequences": 1,
+    "omp": {
+      "VLLM_CPU_KVCACHE_SPACE": "4",
+      "VLLM_CPU_OMP_THREADS_BIND": "136,137,138,139,140,141,142,143",
+      "OMP_NUM_THREADS": "8"
+    }
+  },
+  "backend_transport": "internal HTTP; backend TLS not qualified",
+  "auto_placement_eligible": false,
+  "qualification": "experimental development profile, exact CPU configuration not product validated",
+  "profile_sha256": "780b689f8cdad9ffed8b89cf5f3e09df7be0d3938fe7befeba7bbb1f03724782"
+}

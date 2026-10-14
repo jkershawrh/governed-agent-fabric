@@ -1,0 +1,31 @@
+{
+  "observed_at": "2026-10-14T20:18:14.375594+00:00",
+  "scope": "isolated Granite 8B development access preflight",
+  "checks": {
+    "missing_denied": true,
+    "invalid_denied": true,
+    "authorized_model_identity": true,
+    "owner_subscription_bound": true,
+    "key_revoked_readback": true,
+    "revoked_denied": true,
+    "wrong_subscription_denied": true,
+    "other_key_revoked_readback": true
+  },
+  "http_statuses": {
+    "missing": 401,
+    "invalid": 401,
+    "authorized": 200,
+    "revoked": 403,
+    "wrong_subscription": 403
+  },
+  "profile_sha256": "780b689f8cdad9ffed8b89cf5f3e09df7be0d3938fe7befeba7bbb1f03724782",
+  "response_model": "granite-8b-w8a8-cpu",
+  "usage": {
+    "prompt_tokens": 62,
+    "total_tokens": 64,
+    "completion_tokens": 2,
+    "prompt_tokens_details": null
+  },
+  "quality_not_evaluated": true,
+  "source_revision": "780b689f8cdad9ffed8b89cf5f3e09df7be0d3938fe7befeba7bbb1f03724782"
+}

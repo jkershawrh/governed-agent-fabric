@@ -1,0 +1,14 @@
+.F.....
+======================================================================
+FAIL: test_fetch_overrides_inherited_offline_mode (tests.test_isolated_eightb.IsolatedEightBTests.test_fetch_overrides_inherited_offline_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_isolated_eightb.py", line 21, in test_fetch_overrides_inherited_offline_mode
+    j=next(i for i in build_manifest()['items'] if i['kind']=='Job');e={x['name']:x.get('value') for x in j['spec']['template']['spec']['containers'][0]['env']};self.assertEqual('0',e.get('HF_HUB_OFFLINE'));self.assertEqual('0',e.get('TRANSFORMERS_OFFLINE'))
+                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0' != None
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=1)
