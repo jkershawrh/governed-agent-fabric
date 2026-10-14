@@ -37,6 +37,14 @@ Qualification must identify input/output sizes, tested concurrency, queue behavi
 
 Measure value against a credible baseline: accepted tasks within their deadline, operator effort, resource use and evaluation cost. Do not claim savings or commercial differentiation before measurement. Two repository boundaries do not yet establish two separately sellable products.
 
+## Later RHPDS qualification through StarGate
+
+RHPDS is the intended operational validation target after all required current gates are GREEN. The [consumer's staged roadmap](https://github.com/jkershawrh/sdavl-inference-pool/blob/main/docs/gap-closure.md#later-rhpds-validation-through-stargate) starts with read-only evidence discovery and proceeds to shadow proposals checked against independently reviewed outcomes. It does not authorize new production-data collection or actions now.
+
+Fabric will own the separate RHPDS qualification protocol and evidence: declared data and task scope, independent reference provenance, exact configuration, credible baseline, frozen thresholds, all case outcomes and measured operating conditions. Previously exposed operational captures are development data. Current prototype passes cannot qualify unseen RHPDS workloads, and an observed error does not establish a root cause or verified fix. Production actions require a separate release and authorization decision after the intended environment's own gates are satisfied.
+
+StarGate access and RHPDS input mappings belong in optional adapters. Qualification remains portable across evidence sources and workload families; the repositories stay separate and communicate through the proposed versioned record boundary. This roadmap adds no runtime dependency or operational eligibility.
+
 ## Build on the OCTO effort
 
 The user-supplied OCTO hybrid CPU/GPU demo plan and validation stories already address model performance, task quality, routing, caching, sandbox behavior, resilience and economics. Credit that work and consume agreed measurements with provenance. Fabric's proposed extension is reusable qualification evidence across consumers, not a renamed copy of the demo validation backlog. No OCTO implementation, story text or measured results are copied by this change.
