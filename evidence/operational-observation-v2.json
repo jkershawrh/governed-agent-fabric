@@ -1,0 +1,128 @@
+{
+  "schema_version": "folsom.operational-observer/v1",
+  "observed_at": "2026-10-14T20:55:32.687971+00:00",
+  "collection_started_at": "2026-10-14T20:55:30.691422+00:00",
+  "namespace": "folsom-model-eval",
+  "receipts": [
+    {
+      "id": "OBS-1",
+      "namespace": "folsom-model-eval",
+      "observed_at": "2026-10-14T20:55:31.878145+00:00",
+      "collector_identity": "kube:admin",
+      "tls_verified": true,
+      "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+      "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+      "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+      "resource_version": "267404976",
+      "name": "granite8b-provider",
+      "data": {
+        "kind": "Deployment",
+        "generation": 1,
+        "observed_generation": 1,
+        "available_replicas": 1
+      },
+      "payload_sha256": "d257e04ddd832bc2518fc1da37690c5c9e8aec971a7d531350bc8e9fb70c2630"
+    },
+    {
+      "id": "OBS-2",
+      "namespace": "folsom-model-eval",
+      "observed_at": "2026-10-14T20:55:31.878145+00:00",
+      "collector_identity": "kube:admin",
+      "tls_verified": true,
+      "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+      "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+      "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+      "resource_version": "267401306",
+      "name": "evaluation-budget",
+      "data": {
+        "kind": "ResourceQuota",
+        "hard": {
+          "limits.cpu": "16",
+          "limits.memory": "36Gi",
+          "persistentvolumeclaims": "1",
+          "pods": "6",
+          "requests.cpu": "12",
+          "requests.memory": "28Gi",
+          "requests.storage": "20Gi"
+        },
+        "used": {
+          "limits.cpu": "8",
+          "limits.memory": "32Gi",
+          "persistentvolumeclaims": "1",
+          "pods": "1",
+          "requests.cpu": "8",
+          "requests.memory": "24Gi",
+          "requests.storage": "20Gi"
+        },
+        "declared_hard": {
+          "limits.cpu": "16",
+          "limits.memory": "36Gi",
+          "persistentvolumeclaims": "1",
+          "pods": "6",
+          "requests.cpu": "12",
+          "requests.memory": "28Gi",
+          "requests.storage": "20Gi"
+        }
+      },
+      "payload_sha256": "2ae6444d7c040898c0889badfbb3e5f9e44fab5066ae98dac846746c5306c038"
+    },
+    {
+      "id": "OBS-3",
+      "namespace": "folsom-model-eval",
+      "observed_at": "2026-10-14T20:55:31.878145+00:00",
+      "collector_identity": "kube:admin",
+      "tls_verified": true,
+      "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+      "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+      "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+      "resource_version": "267404971",
+      "name": "granite8b-provider-b9b6869f7-mdhlj",
+      "data": {
+        "kind": "Pod",
+        "image_ids": [
+          "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+        ],
+        "node": "oberon",
+        "resources": [
+          {
+            "limits": {
+              "cpu": "8",
+              "memory": "32Gi"
+            },
+            "requests": {
+              "cpu": "8",
+              "memory": "24Gi"
+            }
+          }
+        ]
+      },
+      "payload_sha256": "efb68deeeedd37e6df49cb96402e4b150a8b2053b663efde7ef66047a2e937c5"
+    },
+    {
+      "id": "OBS-4",
+      "namespace": "folsom-model-eval",
+      "observed_at": "2026-10-14T20:55:32.687553+00:00",
+      "collector_identity": "kube:admin",
+      "tls_verified": true,
+      "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+      "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+      "resource_uid": null,
+      "resource_version": null,
+      "data": {
+        "kind": "PermissionReview",
+        "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+        "verb": "create",
+        "resource": "pods",
+        "namespace": "folsom-model-eval",
+        "allowed": false
+      },
+      "payload_sha256": "bb1e5644eec9c0c737ca817051b6b818d5bf5ff1709c4fc0b62cb93fcc705555"
+    }
+  ],
+  "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+  "read_only": true,
+  "authority_reviews_persisted": false,
+  "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+  "producer_receipts_signed": false,
+  "authorizes_execution": false
+}

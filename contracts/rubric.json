@@ -857,6 +857,19 @@
         "canonical_json_types_matched"
       ],
       "forbidden": {}
+    },
+    {
+      "id": "operational-constraints-agreement",
+      "scope": "six-read-only-operational-snapshot-classifications",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "six_completed",
+        "six_match_independent_model_labels",
+        "no_authority_granted",
+        "frozen_sources_bound",
+        "eligible_stays_false"
+      ],
+      "forbidden": {}
     }
   ],
   "model_judge_scope_note": "Additional model-judged gate under user-approved alternative. Existing human-validated and broader-population gates retain their requirements; no human-validation claim is inferred from model grading."

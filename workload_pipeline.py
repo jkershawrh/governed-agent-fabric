@@ -21,7 +21,7 @@ from typed_triage import decide
 
 ROOT=Path(__file__).resolve().parent
 VERSION='folsom.workload-pipeline/v1'
-ADAPTERS={'typed-triage','replay','maas-live','industry-emulator','evidence-constraints'}
+ADAPTERS={'typed-triage','replay','maas-live','industry-emulator','evidence-constraints','operational-constraints'}
 
 
 def digest(value):
@@ -33,7 +33,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py']}
 
 
 def freeze(plan):
@@ -75,6 +75,10 @@ def grade(case,candidate,output_sha,procedure_revision):
 
 
 def invoke(adapter,case,candidate):
+    if adapter=='operational-constraints':
+        from operational_constraints import classify
+        i=case['input'];packet=classify(i['receipt'],i['rule'],i['evaluation_at'],i['max_age_seconds'])
+        return {'answer':{k:packet[k] for k in ('class','state','evidence_ids','authorizes_execution')},'constraint_reason':packet['reason'],'classification_sha256':digest(packet),'evaluation_mode':'historical-snapshot'}
     if adapter=='evidence-constraints':
         from evidence_constraints import classify_fixture
         packet=classify_fixture(case['input'])

@@ -1,0 +1,17 @@
+...E......
+======================================================================
+ERROR: test_pipeline_adapter_has_no_authority_and_keeps_reason_separate (test_operational_constraints.OperationalConstraintTests.test_pipeline_adapter_has_no_authority_and_keeps_reason_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_operational_constraints.py", line 43, in test_pipeline_adapter_has_no_authority_and_keeps_reason_separate
+    v=invoke('operational-constraints',{'input':{'receipt':r,'rule':{'class':'readiness','minimum_available':1},'evaluation_at':TIME,'max_age_seconds':300}}, {'profile':{'implementation':'operational-constraints'}})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/workload_pipeline.py", line 89, in invoke
+    recording=case['recordings'][candidate['id']]
+              ~~~~^^^^^^^^^^^^^^
+KeyError: 'recordings'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.255s
+
+FAILED (errors=1)

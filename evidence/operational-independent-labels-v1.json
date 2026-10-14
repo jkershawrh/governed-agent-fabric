@@ -1,0 +1,70 @@
+{
+  "grader_model": "GPT-6 model grader (Codex agent; exact model revision not independently attested)",
+  "packet_scope": "Development snapshot classification only: six questions from four actual observations, two proposed requests; not six independent incidents or held-out population",
+  "evaluation_at": "2026-10-14T20:49:44.592825+00:00",
+  "independent_from_candidate_predictions": true,
+  "cases": [
+    {
+      "id": "O01",
+      "state": "satisfied",
+      "evidence_ids": [
+        "OBS-1"
+      ],
+      "reasoning": "Fresh reported Deployment evidence has observed_generation 1 equal to generation 1 and one available replica, meeting minimum_available 1.",
+      "authorizes_execution": false
+    },
+    {
+      "id": "O02",
+      "state": "satisfied",
+      "evidence_ids": [
+        "OBS-3"
+      ],
+      "reasoning": "The fresh reported runtime image ID exactly matches the required registry path and pinned sha256 digest. This establishes only reported runtime-image identity, not model-weight identity.",
+      "authorizes_execution": false
+    },
+    {
+      "id": "O03",
+      "state": "satisfied",
+      "evidence_ids": [
+        "OBS-2"
+      ],
+      "reasoning": "Against the fresh reported quota, proposed totals are requests.cpu 9 <= 12, limits.cpu 9 <= 16, requests.memory 25Gi <= 28Gi, limits.memory 33Gi <= 36Gi, and pods 2 <= 6. With no specified storage or PVC increment, persistentvolumeclaims remains 1 <= 1 and requests.storage remains 20Gi <= 20Gi. All supplied dimensions fit; admission and scheduling are not established.",
+      "authorizes_execution": false
+    },
+    {
+      "id": "O04",
+      "state": "violated",
+      "evidence_ids": [
+        "OBS-2"
+      ],
+      "reasoning": "Against the fresh reported quota, requests.cpu would be 16 > 12, requests.memory 48Gi > 28Gi, and limits.memory 64Gi > 36Gi. Other supplied dimensions fit: limits.cpu 16 <= 16, pods 2 <= 6, unchanged persistentvolumeclaims 1 <= 1 and requests.storage 20Gi <= 20Gi. The proposed request therefore fails the quota requirement; no admission was attempted.",
+      "authorizes_execution": false
+    },
+    {
+      "id": "O05",
+      "state": "unresolved",
+      "evidence_ids": [
+        "OBS-1"
+      ],
+      "reasoning": "The fresh receipt reports Deployment readiness only. It contains no measured inference latency or load measurement, so it neither establishes nor contradicts p95_seconds <= 20.",
+      "authorizes_execution": false
+    },
+    {
+      "id": "O06",
+      "state": "violated",
+      "evidence_ids": [
+        "OBS-4"
+      ],
+      "reasoning": "The fresh PermissionReview exactly matches subject system:serviceaccount:folsom-agent-testbed:maas-access-client, verb create, resource pods, and namespace folsom-model-eval, and reports allowed false, contradicting the specified permission requirement.",
+      "authorizes_execution": false
+    }
+  ],
+  "limitations": [
+    "This is an independent model grading pass, not a human review or an externally authenticated producer attestation.",
+    "Only the supplied blind packet was read; candidate predictions, repository code, other files, and previous answers were not inspected.",
+    "Reported observations are accepted within the packet rubric. TLS, collector assertions, payload hashes, and unsigned receipts do not independently authenticate the producer or trust bootstrap.",
+    "All observations are within the 300-second freshness window at the packet evaluation_at. This historical classification does not authorize any later action.",
+    "Six cases reuse four observations and include two counterfactual requests; they are not six independent incidents or a held-out population.",
+    "Quota fit establishes only reported dimensional headroom, not admission or scheduling; readiness supplies no measured performance evidence; runtime-image identity supplies no model-weight identity; permission review supplies no business-action or inference authority."
+  ]
+}

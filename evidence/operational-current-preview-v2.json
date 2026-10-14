@@ -1,0 +1,163 @@
+{
+  "observed_at": "2026-10-14T20:55:32.836459+00:00",
+  "expires_at": "2026-10-14T21:00:31.878145+00:00",
+  "scope": "refreshed read-only constraint preview; not independently graded or production-qualified",
+  "snapshot_sha256": "e401d44a9f0cec54725f4b727fc9453b5510e8b3746f356e77a240df6ab290f8",
+  "results": [
+    {
+      "case_id": "O01",
+      "classification": {
+        "class": "readiness",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-1"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "reported availability only; inference quality and latency unproven"
+      }
+    },
+    {
+      "case_id": "O02",
+      "classification": {
+        "class": "runtime-image",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-3"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "observed runtime-image digest match only; weight identity unproven"
+      }
+    },
+    {
+      "case_id": "O03",
+      "classification": {
+        "class": "quota",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-2"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "declared incremental quota constraint only; admission and scheduling unproven",
+        "dimensions": [
+          {
+            "resource": "requests.cpu",
+            "remaining": "4",
+            "increment": "1",
+            "unit": "cores",
+            "fits": true
+          },
+          {
+            "resource": "limits.cpu",
+            "remaining": "8",
+            "increment": "1",
+            "unit": "cores",
+            "fits": true
+          },
+          {
+            "resource": "requests.memory",
+            "remaining": "4294967296",
+            "increment": "1073741824",
+            "unit": "bytes",
+            "fits": true
+          },
+          {
+            "resource": "limits.memory",
+            "remaining": "4294967296",
+            "increment": "1073741824",
+            "unit": "bytes",
+            "fits": true
+          },
+          {
+            "resource": "pods",
+            "remaining": "5",
+            "increment": "1",
+            "unit": "count",
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "O04",
+      "classification": {
+        "class": "quota",
+        "state": "violated",
+        "evidence_ids": [
+          "OBS-2"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "declared incremental quota constraint only; admission and scheduling unproven",
+        "dimensions": [
+          {
+            "resource": "requests.cpu",
+            "remaining": "4",
+            "increment": "8",
+            "unit": "cores",
+            "fits": false
+          },
+          {
+            "resource": "limits.cpu",
+            "remaining": "8",
+            "increment": "8",
+            "unit": "cores",
+            "fits": true
+          },
+          {
+            "resource": "requests.memory",
+            "remaining": "4294967296",
+            "increment": "25769803776",
+            "unit": "bytes",
+            "fits": false
+          },
+          {
+            "resource": "limits.memory",
+            "remaining": "4294967296",
+            "increment": "34359738368",
+            "unit": "bytes",
+            "fits": false
+          },
+          {
+            "resource": "pods",
+            "remaining": "5",
+            "increment": "1",
+            "unit": "count",
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "O05",
+      "classification": {
+        "class": "performance",
+        "state": "unresolved",
+        "evidence_ids": [
+          "OBS-1"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "required class has no registered measured observation evaluator"
+      }
+    },
+    {
+      "case_id": "O06",
+      "classification": {
+        "class": "permission",
+        "state": "violated",
+        "evidence_ids": [
+          "OBS-4"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "Kubernetes permission review only; no grant, MaaS permission or business-action authority"
+      }
+    }
+  ],
+  "authorizes_execution": false,
+  "independently_graded": false,
+  "applied_resource_changes": 0
+}

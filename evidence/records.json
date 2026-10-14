@@ -3,10 +3,10 @@
     "gate_id": "rubric-tests",
     "scope": "local-harness",
     "status": "observed",
-    "observed_at": "2026-10-14T20:39:05.294573+00:00",
-    "source_revision": "57e1de12ddc567c970628bd49d50a0c71f79d8a9fc01483421ea88ceabc6063f",
+    "observed_at": "2026-10-14T20:55:56.920714+00:00",
+    "source_revision": "06882ea5e485686746bb9308472be81649199c70f6a14be83526bb1e38f294ae",
     "artifact": "harness-tests.json",
-    "artifact_sha256": "f7f7131c0fff08fad23dc377af16edd2524636393f034181914db48b99010f90",
+    "artifact_sha256": "56c008e1feb4b39d4a1dd5294fff071953afbd73665fe7ec3931719d582919ac",
     "checks": {
       "tests_pass": true,
       "red_recorded": true
@@ -346,7 +346,7 @@
     "scope": "private-maas-catalog-consistency",
     "status": "observed",
     "observed_at": "2026-10-14T05:14:59.347061+00:00",
-    "source_revision": "b97088d02a039cdabe0044abd63c160eb0113a73c8d22a3d2d770c2a87d58aad",
+    "source_revision": "01b8fef3a9f5fedd61cedb1801abcff22dc5d19cd5adaa065b8aee42850f4f9a",
     "artifact": "flightpath-model-catalog-consistency.json",
     "artifact_sha256": "ee446aa2c51f4f0e1a29280f19d3610ab181ce8a225bd7c9362c12daf14fef2c",
     "checks": {
@@ -903,6 +903,28 @@
     "metrics": {
       "passed_cases": 6,
       "total_cases": 6
+    }
+  },
+  {
+    "gate_id": "operational-constraints-agreement",
+    "scope": "six-read-only-operational-snapshot-classifications",
+    "status": "observed",
+    "observed_at": "2026-10-14T20:52:20.385549+00:00",
+    "source_revision": "1fd1880ddc40ae126205dd9ad4ddac1090530e568265681bd4abd0b678a12572",
+    "artifact": "operational-constraints-summary-v1.json",
+    "artifact_sha256": "86c2ee369fc3455506ec39155cb37f920ca47e896d95da6a2b7d0b4a0b30e209",
+    "checks": {
+      "six_completed": true,
+      "six_match_independent_model_labels": true,
+      "no_authority_granted": true,
+      "frozen_sources_bound": true,
+      "eligible_stays_false": true
+    },
+    "metrics": {
+      "cases": 6,
+      "observations": 4,
+      "counterfactual_requests": 2,
+      "passed": 6
     }
   },
   {

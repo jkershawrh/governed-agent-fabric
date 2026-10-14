@@ -1,0 +1,220 @@
+{
+  "schema_version": "folsom.workload-pipeline/v1",
+  "started_at": "2026-10-14T20:52:17.547788+00:00",
+  "finished_at": "2026-10-14T20:52:20.379121+00:00",
+  "plan_id": "operational-snapshot-constraints-v1",
+  "plan_sha256": "3a62227b51d4276de6478cd345fa3598dc23a78e0df78928402364669d80dfb3",
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "1b0339e98114115d60ecaec2b4657e0fb90bc2bec0cb56e84936da7ad0cdc50a",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f"
+  },
+  "split": "development",
+  "trials": [
+    {
+      "workload_id": "operational-snapshot-classification",
+      "candidate_id": "operational-constraints-v1",
+      "case_id": "O01",
+      "trial": 1,
+      "binding_sha256": "eb0068182d994746d84be500079cf975bbe5c6c6d827ded641dcb4c2d8d91cc9",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:52:17.548153+00:00",
+      "automatic_retries": 0,
+      "constraint_reason": "reported availability only; inference quality and latency unproven",
+      "classification_sha256": "aa631366c57189ceb8d87b90658f455900346173cff0ba2e3cdd468d5fa50714",
+      "evaluation_mode": "historical-snapshot",
+      "output": {
+        "class": "readiness",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-1"
+        ],
+        "authorizes_execution": false
+      },
+      "output_sha256": "85ec205e027cb306cbfee0b46bc5d003d57adcee659b0096e932421b2cd8680e",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "local_elapsed_seconds": 0.491583,
+      "finished_at": "2026-10-14T20:52:18.039819+00:00"
+    },
+    {
+      "workload_id": "operational-snapshot-classification",
+      "candidate_id": "operational-constraints-v1",
+      "case_id": "O02",
+      "trial": 1,
+      "binding_sha256": "eb0068182d994746d84be500079cf975bbe5c6c6d827ded641dcb4c2d8d91cc9",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:52:18.039973+00:00",
+      "automatic_retries": 0,
+      "constraint_reason": "observed runtime-image digest match only; weight identity unproven",
+      "classification_sha256": "5c89197215672bb93e6d20b560367a79b28fa7542f772506a98fbff52563d726",
+      "evaluation_mode": "historical-snapshot",
+      "output": {
+        "class": "runtime-image",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-3"
+        ],
+        "authorizes_execution": false
+      },
+      "output_sha256": "a729208847f9ea33ab52b91bf7515cbbd097bd1e41c6e9b50f811f9cadd16f01",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "local_elapsed_seconds": 0.455132,
+      "finished_at": "2026-10-14T20:52:18.495148+00:00"
+    },
+    {
+      "workload_id": "operational-snapshot-classification",
+      "candidate_id": "operational-constraints-v1",
+      "case_id": "O03",
+      "trial": 1,
+      "binding_sha256": "eb0068182d994746d84be500079cf975bbe5c6c6d827ded641dcb4c2d8d91cc9",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:52:18.495362+00:00",
+      "automatic_retries": 0,
+      "constraint_reason": "declared incremental quota constraint only; admission and scheduling unproven",
+      "classification_sha256": "78d9e9111cf0feeb2df0805cfd2b6d297fe76d394af903bce43cc84224af775f",
+      "evaluation_mode": "historical-snapshot",
+      "output": {
+        "class": "quota",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-2"
+        ],
+        "authorizes_execution": false
+      },
+      "output_sha256": "3fefc7c3c8842c31d1c4e9313b40f8c622716d8de992385ea3b04dab3ff883b1",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "local_elapsed_seconds": 0.415321,
+      "finished_at": "2026-10-14T20:52:18.910741+00:00"
+    },
+    {
+      "workload_id": "operational-snapshot-classification",
+      "candidate_id": "operational-constraints-v1",
+      "case_id": "O04",
+      "trial": 1,
+      "binding_sha256": "eb0068182d994746d84be500079cf975bbe5c6c6d827ded641dcb4c2d8d91cc9",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:52:18.910919+00:00",
+      "automatic_retries": 0,
+      "constraint_reason": "declared incremental quota constraint only; admission and scheduling unproven",
+      "classification_sha256": "556e0d83fcd15466189cdb933111bd01403c71dbdd8a3eb3a392666d269e0605",
+      "evaluation_mode": "historical-snapshot",
+      "output": {
+        "class": "quota",
+        "state": "violated",
+        "evidence_ids": [
+          "OBS-2"
+        ],
+        "authorizes_execution": false
+      },
+      "output_sha256": "88e49422e857a9c42ddf2fe19e9e5f8c19e777e8adaae3811505dbb5969103fe",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "local_elapsed_seconds": 0.375569,
+      "finished_at": "2026-10-14T20:52:19.286622+00:00"
+    },
+    {
+      "workload_id": "operational-snapshot-classification",
+      "candidate_id": "operational-constraints-v1",
+      "case_id": "O05",
+      "trial": 1,
+      "binding_sha256": "eb0068182d994746d84be500079cf975bbe5c6c6d827ded641dcb4c2d8d91cc9",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:52:19.286834+00:00",
+      "automatic_retries": 0,
+      "constraint_reason": "required class has no registered measured observation evaluator",
+      "classification_sha256": "0908df9c10cfe158ac7a94c26c2df3a443e7a3398f45f7a92e6977ce2fc69bab",
+      "evaluation_mode": "historical-snapshot",
+      "output": {
+        "class": "performance",
+        "state": "unresolved",
+        "evidence_ids": [
+          "OBS-1"
+        ],
+        "authorizes_execution": false
+      },
+      "output_sha256": "684f853396f12849ae07cc14b7c942089f72bd637911ba959156d57d4d771a6c",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "local_elapsed_seconds": 0.477124,
+      "finished_at": "2026-10-14T20:52:19.764000+00:00"
+    },
+    {
+      "workload_id": "operational-snapshot-classification",
+      "candidate_id": "operational-constraints-v1",
+      "case_id": "O06",
+      "trial": 1,
+      "binding_sha256": "eb0068182d994746d84be500079cf975bbe5c6c6d827ded641dcb4c2d8d91cc9",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:52:19.764113+00:00",
+      "automatic_retries": 0,
+      "constraint_reason": "Kubernetes permission review only; no grant, MaaS permission or business-action authority",
+      "classification_sha256": "42dcf0af801a424f41e70124a01b7c9c23a475ab1018e31a020b107fe91a06c6",
+      "evaluation_mode": "historical-snapshot",
+      "output": {
+        "class": "permission",
+        "state": "violated",
+        "evidence_ids": [
+          "OBS-4"
+        ],
+        "authorizes_execution": false
+      },
+      "output_sha256": "786cc2c559737431aaed3547b2b3988163afab2aab313d0bd8065c874c5453b5",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "local_elapsed_seconds": 0.614679,
+      "finished_at": "2026-10-14T20:52:20.378840+00:00"
+    }
+  ],
+  "cells": [
+    {
+      "workload_id": "operational-snapshot-classification",
+      "candidate_id": "operational-constraints-v1",
+      "binding": {
+        "workload_id": "operational-snapshot-classification",
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "candidate_profile_sha256": "a46c2fad50f51df4e221405f284feb6cf277d873394289dbee96119bf72fb63b",
+        "cases_sha256": "21a3bfbdd0e211ac74056b876d161110dd7c57b172ab7627a5c11dc28af4f527",
+        "schema_sha256": "48b1683408ee12f6801972a308b49a26c39d7dff34825588c1c74f0abab882e4",
+        "budgets": {
+          "deadline_seconds": 30,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "eb0068182d994746d84be500079cf975bbe5c6c6d827ded641dcb4c2d8d91cc9",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "GREEN",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "AMBER",
+      "eligible": false,
+      "development_screen_passed": true,
+      "case_count": 6,
+      "trial_count": 6,
+      "scope": "local, replay or pilot execution with imported exact-output grades; operational requirements remain unmeasured"
+    }
+  ],
+  "feedback_quarantine": [],
+  "color": "AMBER",
+  "new_model_calls": 0,
+  "model_calls_attempted": 0,
+  "automatic_retries": 0,
+  "authorizes_execution": false,
+  "boundary": "Bounded local or explicitly enabled pilot MaaS execution; not automatic placement, authenticated evidence issuance, operational certification or training. Replay cannot prove current availability, repeated execution or load. Imported grades and data origins are not authenticated here."
+}

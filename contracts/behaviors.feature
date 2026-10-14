@@ -62,3 +62,15 @@ Scenario: Restrict a private MaaS model to the qualified test identity
     When evidence is classified under a registered toy policy
     Then the flag is supported with its original boolean type
     And it is not classified as missing
+
+  Scenario: A quota constraint does not claim runtime capacity
+    Given fresh reported namespace usage and a proposed resource increment
+    When incremental usage exceeds a declared hard dimension
+    Then the quota constraint is violated without attempting admission
+    And sufficient quota alone does not establish scheduling or performance
+
+  Scenario: Historical classification cannot grant current permission
+    Given an old operational snapshot with passing classification agreement
+    When a new decision requires a current exact-scope permission
+    Then stale or scope-mismatched evidence remains unresolved
+    And no execution authority is granted

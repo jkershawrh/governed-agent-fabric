@@ -116,6 +116,9 @@ if __name__ == "__main__":
     for gate_id, scope, filename in (('evidence-constraint-classifier', 'synthetic-registered-evidence-constraint-contracts', 'constraint-classification-contracts.json'), ('constraint-grounded-live-execution', 'six-synthetic-constraint-grounded-8b-calls', 'constraint-grounded-live-summary-seed29.json'), ('constraint-grounded-live-fidelity', 'six-synthetic-constraint-grounded-8b-rendering-fidelity', 'constraint-grounded-live-fidelity-seed29.json')):
         if (Path("evidence") / filename).is_file():
             records.append(bind(gate_id, scope, filename))
+    for gate_id, scope, filename in (('operational-constraints-agreement', 'six-read-only-operational-snapshot-classifications', 'operational-constraints-summary-v1.json'),):
+        if (Path("evidence") / filename).is_file():
+            records.append(bind(gate_id, scope, filename))
     present = {r["gate_id"] for r in records}
     records.extend({"gate_id": g["id"], "scope": g["scope"], "status": "not_run"} for g in rubric["gates"] if g["id"] not in present)
     Path("evidence/records.json").write_text(json.dumps(records, indent=2) + "\n")

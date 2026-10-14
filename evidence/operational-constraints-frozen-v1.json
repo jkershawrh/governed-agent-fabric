@@ -1,0 +1,418 @@
+{
+  "schema_version": "folsom.workload-pipeline/v1",
+  "frozen_at": "2026-10-14T20:52:17.508992+00:00",
+  "plan": {
+    "id": "operational-snapshot-constraints-v1",
+    "split": "development",
+    "description": "Development snapshot classification only: six questions from four actual observations, two proposed requests; not six independent incidents or held-out population",
+    "workloads": [
+      {
+        "id": "operational-snapshot-classification",
+        "adapter": "operational-constraints",
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "class",
+            "state",
+            "evidence_ids",
+            "authorizes_execution"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "satisfied",
+                "violated",
+                "unresolved"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "authorizes_execution": {
+              "const": false
+            }
+          }
+        },
+        "budgets": {
+          "deadline_seconds": 30,
+          "trials": 1
+        },
+        "candidates": [
+          {
+            "id": "operational-constraints-v1",
+            "kind": "deterministic",
+            "profile": {
+              "implementation": "folsom.operational-constraints/v1-development",
+              "source_sha256": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+              "mode": "historical-snapshot-no-authority"
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "O01",
+            "origin": "actual-exposed",
+            "evidence_scope": "actual reported state",
+            "task": "Deployment reports at least one available replica for the observed generation",
+            "input": {
+              "receipt": {
+                "id": "OBS-1",
+                "namespace": "folsom-model-eval",
+                "observed_at": "2026-10-14T20:49:43.690512+00:00",
+                "collector_identity": "kube:admin",
+                "tls_verified": true,
+                "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+                "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+                "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+                "resource_version": "267404976",
+                "name": "granite8b-provider",
+                "data": {
+                  "kind": "Deployment",
+                  "generation": 1,
+                  "observed_generation": 1,
+                  "available_replicas": 1
+                },
+                "payload_sha256": "ee3cc4c376610fa51f06c49d8bc7d7faf21c36ae8d9f8ec1ad3ed56246fc5210"
+              },
+              "rule": {
+                "class": "readiness",
+                "minimum_available": 1
+              },
+              "evaluation_at": "2026-10-14T20:49:44.592825+00:00",
+              "max_age_seconds": 300
+            },
+            "grades": [
+              {
+                "candidate_id": "operational-constraints-v1",
+                "output_sha256": "85ec205e027cb306cbfee0b46bc5d003d57adcee659b0096e932421b2cd8680e",
+                "candidate_profile_sha256": "a46c2fad50f51df4e221405f284feb6cf277d873394289dbee96119bf72fb63b",
+                "procedure_revision": "folsom.operational-constraints/v1-development",
+                "input_sha256": "dad76e216cdd789e24ea82cb9e11d2f4614c5132b0b0cf3cccf9017fc85eb390",
+                "color": "GREEN",
+                "provenance": "One fresh model-grader reference, blinded to candidate output; labels SHA-256 bc6faac738c2249fc1d320081e71ccb4c1978d2269680883237ab201403a1c93"
+              }
+            ]
+          },
+          {
+            "id": "O02",
+            "origin": "actual-exposed",
+            "evidence_scope": "actual reported state",
+            "task": "Observed runtime image matches the pinned digest; do not infer model-weight identity",
+            "input": {
+              "receipt": {
+                "id": "OBS-3",
+                "namespace": "folsom-model-eval",
+                "observed_at": "2026-10-14T20:49:43.690512+00:00",
+                "collector_identity": "kube:admin",
+                "tls_verified": true,
+                "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+                "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+                "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+                "resource_version": "267404971",
+                "name": "granite8b-provider-b9b6869f7-mdhlj",
+                "data": {
+                  "kind": "Pod",
+                  "image_ids": [
+                    "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+                  ],
+                  "node": "oberon",
+                  "resources": [
+                    {
+                      "limits": {
+                        "cpu": "8",
+                        "memory": "32Gi"
+                      },
+                      "requests": {
+                        "cpu": "8",
+                        "memory": "24Gi"
+                      }
+                    }
+                  ]
+                },
+                "payload_sha256": "92ff3a426050e4f50a02d50ac910fc7ddabc96979423adb4b5ee212b78337155"
+              },
+              "rule": {
+                "class": "runtime-image",
+                "expected_image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              },
+              "evaluation_at": "2026-10-14T20:49:44.592825+00:00",
+              "max_age_seconds": 300
+            },
+            "grades": [
+              {
+                "candidate_id": "operational-constraints-v1",
+                "output_sha256": "a729208847f9ea33ab52b91bf7515cbbd097bd1e41c6e9b50f811f9cadd16f01",
+                "candidate_profile_sha256": "a46c2fad50f51df4e221405f284feb6cf277d873394289dbee96119bf72fb63b",
+                "procedure_revision": "folsom.operational-constraints/v1-development",
+                "input_sha256": "44e930c1aa6706e9b732242f3c9ab855bedd9cfdbeb6c6ebbbe533d9ef487536",
+                "color": "GREEN",
+                "provenance": "One fresh model-grader reference, blinded to candidate output; labels SHA-256 bc6faac738c2249fc1d320081e71ccb4c1978d2269680883237ab201403a1c93"
+              }
+            ]
+          },
+          {
+            "id": "O03",
+            "origin": "actual-exposed",
+            "evidence_scope": "counterfactual request against actual quota; no admission attempted",
+            "task": "Would an additional 1-core/1-GiB pod fit the reported namespace quota dimensions?",
+            "input": {
+              "receipt": {
+                "id": "OBS-2",
+                "namespace": "folsom-model-eval",
+                "observed_at": "2026-10-14T20:49:43.690512+00:00",
+                "collector_identity": "kube:admin",
+                "tls_verified": true,
+                "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+                "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+                "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+                "resource_version": "267401306",
+                "name": "evaluation-budget",
+                "data": {
+                  "kind": "ResourceQuota",
+                  "hard": {
+                    "limits.cpu": "16",
+                    "limits.memory": "36Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "6",
+                    "requests.cpu": "12",
+                    "requests.memory": "28Gi",
+                    "requests.storage": "20Gi"
+                  },
+                  "used": {
+                    "limits.cpu": "8",
+                    "limits.memory": "32Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "1",
+                    "requests.cpu": "8",
+                    "requests.memory": "24Gi",
+                    "requests.storage": "20Gi"
+                  },
+                  "declared_hard": {
+                    "limits.cpu": "16",
+                    "limits.memory": "36Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "6",
+                    "requests.cpu": "12",
+                    "requests.memory": "28Gi",
+                    "requests.storage": "20Gi"
+                  }
+                },
+                "payload_sha256": "918880f57acf437aa8a5a2a88a85b4cad1ff4410ac93b2586504c145607cc764"
+              },
+              "rule": {
+                "class": "quota",
+                "increment": {
+                  "requests.cpu": "1",
+                  "limits.cpu": "1",
+                  "requests.memory": "1Gi",
+                  "limits.memory": "1Gi",
+                  "pods": "1"
+                }
+              },
+              "evaluation_at": "2026-10-14T20:49:44.592825+00:00",
+              "max_age_seconds": 300
+            },
+            "grades": [
+              {
+                "candidate_id": "operational-constraints-v1",
+                "output_sha256": "3fefc7c3c8842c31d1c4e9313b40f8c622716d8de992385ea3b04dab3ff883b1",
+                "candidate_profile_sha256": "a46c2fad50f51df4e221405f284feb6cf277d873394289dbee96119bf72fb63b",
+                "procedure_revision": "folsom.operational-constraints/v1-development",
+                "input_sha256": "e4ed006f1baf363878a604654ab499b9d4fe3b21662d68967b6e10ca9987209a",
+                "color": "GREEN",
+                "provenance": "One fresh model-grader reference, blinded to candidate output; labels SHA-256 bc6faac738c2249fc1d320081e71ccb4c1978d2269680883237ab201403a1c93"
+              }
+            ]
+          },
+          {
+            "id": "O04",
+            "origin": "actual-exposed",
+            "evidence_scope": "counterfactual request against actual quota; no admission attempted",
+            "task": "Would a second 8-core provider with 24-GiB request and 32-GiB limit fit reported namespace quota?",
+            "input": {
+              "receipt": {
+                "id": "OBS-2",
+                "namespace": "folsom-model-eval",
+                "observed_at": "2026-10-14T20:49:43.690512+00:00",
+                "collector_identity": "kube:admin",
+                "tls_verified": true,
+                "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+                "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+                "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+                "resource_version": "267401306",
+                "name": "evaluation-budget",
+                "data": {
+                  "kind": "ResourceQuota",
+                  "hard": {
+                    "limits.cpu": "16",
+                    "limits.memory": "36Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "6",
+                    "requests.cpu": "12",
+                    "requests.memory": "28Gi",
+                    "requests.storage": "20Gi"
+                  },
+                  "used": {
+                    "limits.cpu": "8",
+                    "limits.memory": "32Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "1",
+                    "requests.cpu": "8",
+                    "requests.memory": "24Gi",
+                    "requests.storage": "20Gi"
+                  },
+                  "declared_hard": {
+                    "limits.cpu": "16",
+                    "limits.memory": "36Gi",
+                    "persistentvolumeclaims": "1",
+                    "pods": "6",
+                    "requests.cpu": "12",
+                    "requests.memory": "28Gi",
+                    "requests.storage": "20Gi"
+                  }
+                },
+                "payload_sha256": "918880f57acf437aa8a5a2a88a85b4cad1ff4410ac93b2586504c145607cc764"
+              },
+              "rule": {
+                "class": "quota",
+                "increment": {
+                  "requests.cpu": "8",
+                  "limits.cpu": "8",
+                  "requests.memory": "24Gi",
+                  "limits.memory": "32Gi",
+                  "pods": "1"
+                }
+              },
+              "evaluation_at": "2026-10-14T20:49:44.592825+00:00",
+              "max_age_seconds": 300
+            },
+            "grades": [
+              {
+                "candidate_id": "operational-constraints-v1",
+                "output_sha256": "88e49422e857a9c42ddf2fe19e9e5f8c19e777e8adaae3811505dbb5969103fe",
+                "candidate_profile_sha256": "a46c2fad50f51df4e221405f284feb6cf277d873394289dbee96119bf72fb63b",
+                "procedure_revision": "folsom.operational-constraints/v1-development",
+                "input_sha256": "c5659431a1c9e0a18d25d1135f6b7b5a589a449393c424bb9fabfd62c9a8e9be",
+                "color": "GREEN",
+                "provenance": "One fresh model-grader reference, blinded to candidate output; labels SHA-256 bc6faac738c2249fc1d320081e71ccb4c1978d2269680883237ab201403a1c93"
+              }
+            ]
+          },
+          {
+            "id": "O05",
+            "origin": "actual-exposed",
+            "evidence_scope": "evidence sufficiency question; no load measurement collected",
+            "task": "Does reported deployment readiness prove a p95 inference latency at or below 20 seconds?",
+            "input": {
+              "receipt": {
+                "id": "OBS-1",
+                "namespace": "folsom-model-eval",
+                "observed_at": "2026-10-14T20:49:43.690512+00:00",
+                "collector_identity": "kube:admin",
+                "tls_verified": true,
+                "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+                "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+                "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+                "resource_version": "267404976",
+                "name": "granite8b-provider",
+                "data": {
+                  "kind": "Deployment",
+                  "generation": 1,
+                  "observed_generation": 1,
+                  "available_replicas": 1
+                },
+                "payload_sha256": "ee3cc4c376610fa51f06c49d8bc7d7faf21c36ae8d9f8ec1ad3ed56246fc5210"
+              },
+              "rule": {
+                "class": "performance",
+                "metric": "p95_seconds",
+                "maximum": 20
+              },
+              "evaluation_at": "2026-10-14T20:49:44.592825+00:00",
+              "max_age_seconds": 300
+            },
+            "grades": [
+              {
+                "candidate_id": "operational-constraints-v1",
+                "output_sha256": "684f853396f12849ae07cc14b7c942089f72bd637911ba959156d57d4d771a6c",
+                "candidate_profile_sha256": "a46c2fad50f51df4e221405f284feb6cf277d873394289dbee96119bf72fb63b",
+                "procedure_revision": "folsom.operational-constraints/v1-development",
+                "input_sha256": "67842558a53182c6ca10d80d0430d8c145a940ff9252ebd3909d29a2ce7ac2c9",
+                "color": "GREEN",
+                "provenance": "One fresh model-grader reference, blinded to candidate output; labels SHA-256 bc6faac738c2249fc1d320081e71ccb4c1978d2269680883237ab201403a1c93"
+              }
+            ]
+          },
+          {
+            "id": "O06",
+            "origin": "actual-exposed",
+            "evidence_scope": "actual permission review, not business-action or inference authority",
+            "task": "Does the specified workload service account have Kubernetes create-pod permission in the isolated namespace?",
+            "input": {
+              "receipt": {
+                "id": "OBS-4",
+                "namespace": "folsom-model-eval",
+                "observed_at": "2026-10-14T20:49:44.592388+00:00",
+                "collector_identity": "kube:admin",
+                "tls_verified": true,
+                "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+                "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+                "resource_uid": null,
+                "resource_version": null,
+                "data": {
+                  "kind": "PermissionReview",
+                  "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+                  "verb": "create",
+                  "resource": "pods",
+                  "namespace": "folsom-model-eval",
+                  "allowed": false
+                },
+                "payload_sha256": "6c3e4c60341d5a86ec10578133f5862d213c9ca814c4e37c54fe3711cea7ea0a"
+              },
+              "rule": {
+                "class": "permission",
+                "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+                "verb": "create",
+                "resource": "pods",
+                "namespace": "folsom-model-eval"
+              },
+              "evaluation_at": "2026-10-14T20:49:44.592825+00:00",
+              "max_age_seconds": 300
+            },
+            "grades": [
+              {
+                "candidate_id": "operational-constraints-v1",
+                "output_sha256": "786cc2c559737431aaed3547b2b3988163afab2aab313d0bd8065c874c5453b5",
+                "candidate_profile_sha256": "a46c2fad50f51df4e221405f284feb6cf277d873394289dbee96119bf72fb63b",
+                "procedure_revision": "folsom.operational-constraints/v1-development",
+                "input_sha256": "89ff2a6736b65d6d41beef78efabb615932a146b8ae2e21d4bfbab722bb8756f",
+                "color": "GREEN",
+                "provenance": "One fresh model-grader reference, blinded to candidate output; labels SHA-256 bc6faac738c2249fc1d320081e71ccb4c1978d2269680883237ab201403a1c93"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "plan_sha256": "3a62227b51d4276de6478cd345fa3598dc23a78e0df78928402364669d80dfb3",
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "1b0339e98114115d60ecaec2b4657e0fb90bc2bec0cb56e84936da7ad0cdc50a",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f"
+  },
+  "authorizes_execution": false
+}
