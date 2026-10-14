@@ -7,7 +7,7 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 - Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
 - Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
 - Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
-- **205 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
+- **213 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
 - `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
 - Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
 
@@ -56,3 +56,5 @@ The isolated Red Hat Granite 8B W8A8 CPU development profile completed the same 
 Evidence-based constraint classification is now a separate pipeline procedure: twelve local synthetic classification cases passed; the same 8B profile rendered **6/6** derived contracts correctly. This is combined-procedure fidelity, not independent model reasoning or a replacement for the original 2/6 quality result. See [classification, provenance limits and results](docs/evidence-constraint-classification.md).
 
 The operational constraint adapter matched a fresh blinded model grader on **6/6 questions from four actual Oberon observations**, including two counterfactual resource requests. It correctly reports quota and permission violations and abstains on unmeasured latency. This is snapshot classification, not held-out task quality or placement authority; [scope and collector trust](docs/operational-constraints.md) remain explicit.
+
+The bounded assessment probe recorded **8/8 exact contracts**, three repeated two-stage trajectories and two queued clients on the unchanged one-sequence engine. Verified checkpoint resume and pre-dispatch cancellation remain narrow client properties; [performance, recovery limits and scope](docs/bounded-qualification.md) are recorded separately from broader reliability.

@@ -1,0 +1,169 @@
+{
+  "observed_at": "2026-10-14T21:13:56.861744+00:00",
+  "cases": [
+    {
+      "case_id": "O01",
+      "matches": true,
+      "classification": {
+        "class": "readiness",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-1"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "reported availability only; inference quality and latency unproven"
+      }
+    },
+    {
+      "case_id": "O02",
+      "matches": true,
+      "classification": {
+        "class": "runtime-image",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-3"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "observed runtime-image digest match only; weight identity unproven"
+      }
+    },
+    {
+      "case_id": "O03",
+      "matches": true,
+      "classification": {
+        "class": "quota",
+        "state": "satisfied",
+        "evidence_ids": [
+          "OBS-2"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "declared incremental quota constraint only; admission and scheduling unproven",
+        "dimensions": [
+          {
+            "resource": "requests.cpu",
+            "remaining": "4",
+            "increment": "1",
+            "unit": "cores",
+            "fits": true
+          },
+          {
+            "resource": "limits.cpu",
+            "remaining": "8",
+            "increment": "1",
+            "unit": "cores",
+            "fits": true
+          },
+          {
+            "resource": "requests.memory",
+            "remaining": "4294967296",
+            "increment": "1073741824",
+            "unit": "bytes",
+            "fits": true
+          },
+          {
+            "resource": "limits.memory",
+            "remaining": "4294967296",
+            "increment": "1073741824",
+            "unit": "bytes",
+            "fits": true
+          },
+          {
+            "resource": "pods",
+            "remaining": "5",
+            "increment": "1",
+            "unit": "count",
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "O04",
+      "matches": true,
+      "classification": {
+        "class": "quota",
+        "state": "violated",
+        "evidence_ids": [
+          "OBS-2"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "declared incremental quota constraint only; admission and scheduling unproven",
+        "dimensions": [
+          {
+            "resource": "requests.cpu",
+            "remaining": "4",
+            "increment": "8",
+            "unit": "cores",
+            "fits": false
+          },
+          {
+            "resource": "limits.cpu",
+            "remaining": "8",
+            "increment": "8",
+            "unit": "cores",
+            "fits": true
+          },
+          {
+            "resource": "requests.memory",
+            "remaining": "4294967296",
+            "increment": "25769803776",
+            "unit": "bytes",
+            "fits": false
+          },
+          {
+            "resource": "limits.memory",
+            "remaining": "4294967296",
+            "increment": "34359738368",
+            "unit": "bytes",
+            "fits": false
+          },
+          {
+            "resource": "pods",
+            "remaining": "5",
+            "increment": "1",
+            "unit": "count",
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "O05",
+      "matches": true,
+      "classification": {
+        "class": "performance",
+        "state": "unresolved",
+        "evidence_ids": [
+          "OBS-1"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "required class has no registered measured observation evaluator"
+      }
+    },
+    {
+      "case_id": "O06",
+      "matches": true,
+      "classification": {
+        "class": "permission",
+        "state": "violated",
+        "evidence_ids": [
+          "OBS-4"
+        ],
+        "procedure_revision": "folsom.operational-constraints/v1-development",
+        "authorizes_execution": false,
+        "reason": "Kubernetes permission review only; no grant, MaaS permission or business-action authority"
+      }
+    }
+  ],
+  "packet_sha256": "fb46479783a0cb7abaefa2733be910316cf64c4804c9e745472943c367d01fa9",
+  "labels_sha256": "253d2083695f189c2ef3bcdc2d6cf95bac18dd90b4bcc1d1c4b86cef85d54b6e",
+  "history_fork": "none",
+  "requested_grader_model": "gpt-6-astra",
+  "exact_revision_attested": false,
+  "authority": false
+}

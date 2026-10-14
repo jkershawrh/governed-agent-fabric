@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-10-14T21:23:37.667015+00:00",
+  "scope": "bounded-read-only-assessment-v1/fidelity",
+  "source_revision": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+  "checks": {
+    "all_eight_exact": true
+  },
+  "metrics": {
+    "planned_calls": 8,
+    "completed_calls": 8,
+    "exact_passes": 8
+  },
+  "authorizes_execution": false
+}

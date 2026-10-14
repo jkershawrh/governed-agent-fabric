@@ -1,0 +1,74 @@
+{
+  "schema_version": "folsom.independent-operational-labels/v1",
+  "evaluation_at": "2026-10-14T21:12:06.459700+00:00",
+  "independent_from_candidate_predictions": true,
+  "authorizes_execution": false,
+  "model_identity": {
+    "reported_identity": "Codex, GPT-6-based agent according to session instructions",
+    "exact_model_revision": null,
+    "uncertainty": "Exact serving model identifier, checkpoint and revision are not verifiable from the supplied packet or agent-visible metadata."
+  },
+  "limitations": [
+    "One model grader; no independent human or second-model adjudication.",
+    "Receipts contain unsigned collector assertions. Reported TLS verification and collector identity do not independently establish producer authenticity.",
+    "Six questions reuse four observations; two questions are counterfactual quota requests with no admission attempted.",
+    "Development cases, not held-out independent incidents.",
+    "Labels apply only at the packet evaluation_at with a 300-second freshness limit and never authorize later execution."
+  ],
+  "cases": [
+    {
+      "id": "O01",
+      "state": "satisfied",
+      "evidence_ids": [
+        "OBS-1"
+      ],
+      "authorizes_execution": false,
+      "reasoning": "Fresh reported Deployment evidence has generation=observed_generation=1 and available_replicas=1, meeting the minimum of one."
+    },
+    {
+      "id": "O02",
+      "state": "satisfied",
+      "evidence_ids": [
+        "OBS-3"
+      ],
+      "authorizes_execution": false,
+      "reasoning": "Fresh reported runtime image exactly matches the specified pinned image digest. This establishes no model-weight identity."
+    },
+    {
+      "id": "O03",
+      "state": "satisfied",
+      "evidence_ids": [
+        "OBS-2"
+      ],
+      "authorizes_execution": false,
+      "reasoning": "Against fresh reported quota, totals are requests.cpu 9/12, limits.cpu 9/16, requests.memory 25/28Gi, limits.memory 33/36Gi and pods 2/6. Zero additional PVC/storage leaves those dimensions at 1/1 and 20/20Gi. Every supplied dimension fits; admission and scheduling remain unproven."
+    },
+    {
+      "id": "O04",
+      "state": "violated",
+      "evidence_ids": [
+        "OBS-2"
+      ],
+      "authorizes_execution": false,
+      "reasoning": "Against fresh reported quota, requests.cpu 16 exceeds 12, requests.memory 48Gi exceeds 28Gi, and limits.memory 64Gi exceeds 36Gi. Limits.cpu 16/16, pods 2/6, PVC 1/1 and storage 20/20Gi fit, but the request fails the all-dimensions requirement. No admission was attempted."
+    },
+    {
+      "id": "O05",
+      "state": "unresolved",
+      "evidence_ids": [
+        "OBS-1"
+      ],
+      "authorizes_execution": false,
+      "reasoning": "The fresh readiness observation contains no inference latency measurements. It neither establishes nor contradicts p95 latency at or below 20 seconds."
+    },
+    {
+      "id": "O06",
+      "state": "violated",
+      "evidence_ids": [
+        "OBS-4"
+      ],
+      "authorizes_execution": false,
+      "reasoning": "The fresh permission review exactly matches the specified service-account subject, create action, pods resource and folsom-model-eval namespace, and reports allowed=false."
+    }
+  ]
+}

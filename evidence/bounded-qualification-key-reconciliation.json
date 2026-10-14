@@ -1,0 +1,79 @@
+{
+  "observed_at": "2026-10-14T21:23:46.202534+00:00",
+  "exact_expected_names": [
+    "pipeline-64d8766782114b3a9fe095cfe507af33",
+    "pipeline-85f980e7f7f944ce94c69bb0c2734850",
+    "pipeline-8f1b13b2c9b442f1b577cd10e7ebc7a1",
+    "pipeline-c38cbeef735644b0bbc5edae2dc1c093",
+    "pipeline-c51f0043e8d4410c9e8e2d8923ed791c",
+    "pipeline-cfa967d63bd045f99f61f6ce2d779e91",
+    "pipeline-e456d28472b0426a9f297a67b6b8707a",
+    "pipeline-fca0b55f4f2d4b669b8ef2f8e9001a9f"
+  ],
+  "keys": [
+    {
+      "id": "a51b978b-5f4d-4ffa-a0e8-31a172410002",
+      "name": "pipeline-c38cbeef735644b0bbc5edae2dc1c093",
+      "status": "revoked",
+      "creationDate": "2026-10-14T21:21:06Z"
+    },
+    {
+      "id": "bad89ec6-5db4-4a54-8c92-07de9ad72480",
+      "name": "pipeline-64d8766782114b3a9fe095cfe507af33",
+      "status": "revoked",
+      "creationDate": "2026-10-14T21:21:06Z"
+    },
+    {
+      "id": "72163a97-62c2-4b83-8b28-3b9c29a7493f",
+      "name": "pipeline-c51f0043e8d4410c9e8e2d8923ed791c",
+      "status": "revoked",
+      "creationDate": "2026-10-14T21:19:37Z"
+    },
+    {
+      "id": "e2305d50-0e24-4279-989d-7ac094f4874b",
+      "name": "pipeline-fca0b55f4f2d4b669b8ef2f8e9001a9f",
+      "status": "revoked",
+      "creationDate": "2026-10-14T21:18:29Z"
+    },
+    {
+      "id": "29e7e550-e130-490c-b400-3c1dd1451496",
+      "name": "pipeline-8f1b13b2c9b442f1b577cd10e7ebc7a1",
+      "status": "revoked",
+      "creationDate": "2026-10-14T21:17:27Z"
+    },
+    {
+      "id": "f5b1b9b3-31a3-40a5-9ae8-9ac49038afbd",
+      "name": "pipeline-85f980e7f7f944ce94c69bb0c2734850",
+      "status": "revoked",
+      "creationDate": "2026-10-14T21:16:19Z"
+    },
+    {
+      "id": "c25ef72f-0259-4e59-819e-32faf69fbd28",
+      "name": "pipeline-e456d28472b0426a9f297a67b6b8707a",
+      "status": "revoked",
+      "creationDate": "2026-10-14T21:15:15Z"
+    },
+    {
+      "id": "5bb77c46-9607-412a-86f1-13877bc9fe16",
+      "name": "pipeline-cfa967d63bd045f99f61f6ce2d779e91",
+      "status": "revoked",
+      "creationDate": "2026-10-14T21:14:10Z"
+    }
+  ],
+  "search_pages": [
+    {
+      "offset": 0,
+      "status": 200,
+      "has_more": true
+    },
+    {
+      "offset": 100,
+      "status": 200,
+      "has_more": false
+    }
+  ],
+  "matching_count": 8,
+  "expected_count": 8,
+  "cleanup_confirmed": true,
+  "previously_active": 0
+}

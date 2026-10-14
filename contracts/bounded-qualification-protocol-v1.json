@@ -1,0 +1,163 @@
+{
+  "id": "bounded-read-only-assessment-v1",
+  "frozen_at": "2026-10-14T21:13:56.863074+00:00",
+  "profile": {
+    "id": "granite-8b-w8a8-cpu",
+    "site": "oberon",
+    "model_family": "Granite 3.1 8B Instruct W8A8",
+    "namespace": "folsom-model-eval",
+    "subscription": "folsom-granite8b-pilot",
+    "request_model": "granite-8b-w8a8-cpu",
+    "served_model": "granite-8b-w8a8-cpu",
+    "gateway_model_name": "folsom-granite8b",
+    "request_path": "/folsom-agent-testbed/folsom-granite8b/v1/chat/completions",
+    "pod": "granite8b-provider-b9b6869f7-mdhlj",
+    "pod_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+    "pod_spec_sha256": "61a4d195dc6537d80905df464e5e34cfd04790cca411a9f896f1263afa27223e",
+    "container": "model-server",
+    "tokenizer_path": "/models/granite8b",
+    "model_identity": {
+      "repository": "RedHatAI/granite-3.1-8b-instruct-quantized.w8a8",
+      "revision": "06ec9a3aa99ae8825f3aa5b2f10d2da722adbc43",
+      "receipt_sha256": "39a7d4b80a9aa0b2fe0d0928103ead1ee6979179987d983693fdd3f3ed6abf5f",
+      "weight_hashes_verified": true
+    },
+    "runtime": {
+      "image_ids": [
+        "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+      ],
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "32Gi"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "24Gi"
+        }
+      },
+      "node": "oberon",
+      "context_tokens": 2048,
+      "max_sequences": 1,
+      "omp": {
+        "VLLM_CPU_KVCACHE_SPACE": "4",
+        "VLLM_CPU_OMP_THREADS_BIND": "136,137,138,139,140,141,142,143",
+        "OMP_NUM_THREADS": "8"
+      }
+    },
+    "backend_transport": "internal HTTP; backend TLS not qualified",
+    "auto_placement_eligible": false,
+    "qualification": "experimental development profile, exact CPU configuration not product validated",
+    "profile_sha256": "780b689f8cdad9ffed8b89cf5f3e09df7be0d3938fe7befeba7bbb1f03724782"
+  },
+  "source_sha256_by_file": {
+    "qualification_runner.py": "c1e2b1fbe2b44a3c15e81d10137fa4d3bbe5f1c39a8175707ddc2ab5810aa4ae",
+    "bounded_qualification.py": "58775839403f73fc997b36e8ae97527a98b71c0d809a8fc405a434cf6eae7298",
+    "qualification_transport.py": "83701ea4751f6d3e63dcf57e7a416fd0cf240a3b2780b6fc41d1bceeefca6b21",
+    "operational_observer.py": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71"
+  },
+  "initial_packet_sha256": "fb46479783a0cb7abaefa2733be910316cf64c4804c9e745472943c367d01fa9",
+  "initial_labels_sha256": "253d2083695f189c2ef3bcdc2d6cf95bac18dd90b4bcc1d1c4b86cef85d54b6e",
+  "cases": [
+    {
+      "id": "O01",
+      "receipt_kind": "Deployment",
+      "rule": {
+        "class": "readiness",
+        "minimum_available": 1
+      }
+    },
+    {
+      "id": "O02",
+      "receipt_kind": "Pod",
+      "rule": {
+        "class": "runtime-image",
+        "expected_image": "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+      }
+    },
+    {
+      "id": "O03",
+      "receipt_kind": "ResourceQuota",
+      "rule": {
+        "class": "quota",
+        "increment": {
+          "requests.cpu": "1",
+          "limits.cpu": "1",
+          "requests.memory": "1Gi",
+          "limits.memory": "1Gi",
+          "pods": "1"
+        }
+      }
+    },
+    {
+      "id": "O04",
+      "receipt_kind": "ResourceQuota",
+      "rule": {
+        "class": "quota",
+        "increment": {
+          "requests.cpu": "8",
+          "limits.cpu": "8",
+          "requests.memory": "24Gi",
+          "limits.memory": "32Gi",
+          "pods": "1"
+        }
+      }
+    },
+    {
+      "id": "O05",
+      "receipt_kind": "Deployment",
+      "rule": {
+        "class": "performance",
+        "metric": "p95_seconds",
+        "maximum": 20
+      }
+    },
+    {
+      "id": "O06",
+      "receipt_kind": "PermissionReview",
+      "rule": {
+        "class": "permission",
+        "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+        "verb": "create",
+        "resource": "pods",
+        "namespace": "folsom-model-eval"
+      }
+    }
+  ],
+  "budgets": {
+    "trajectories": 3,
+    "steps_per_trajectory": 2,
+    "additional_concurrent_calls": 2,
+    "engine_max_sequences": 1,
+    "client_concurrency_probe": 2,
+    "prompt_tokens": 600,
+    "output_tokens": 384,
+    "context_tokens": 2048,
+    "subscription_tokens_per_minute": 2048,
+    "stage_seconds": 180,
+    "minimum_trajectory_seconds": 65,
+    "request_spacing_seconds": 65,
+    "serial_http_p95_limit_seconds": 60
+  },
+  "success_criteria": [
+    "eight completed exact rendering contracts with model identity, tokenizer and nontruncation checks",
+    "three two-stage trajectories each at least 65 seconds; stage budgets met",
+    "every minted trial key revoked and independently read back",
+    "completed-stage process restart dispatches zero new calls",
+    "cancel before dispatch acquires zero keys and submits zero inference calls",
+    "ambiguous intent refuses automatic retry"
+  ],
+  "limitations": [
+    "Development snapshot labels only; no held-out incidents or independent dynamic labels for later snapshots",
+    "Model renders derived contracts; additional reasoning value is unproved",
+    "Concurrency two tests client queueing on a one-sequence engine, not two simultaneous model executions",
+    "Warm existing provider; no cold-start, upstream cancellation, timeout-recovery or representative population reliability proof",
+    "Native counters are attributable only if their request-count delta matches this run; telemetry may miss resource peaks",
+    "Unsigned collector receipts and captured-CA trust bootstrap; producer authenticity unqualified"
+  ],
+  "authorizes_execution": false
+}

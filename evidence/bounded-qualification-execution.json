@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-10-14T21:23:37.667015+00:00",
+  "scope": "bounded-read-only-assessment-v1/execution",
+  "source_revision": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+  "checks": {
+    "all_eight_completed": true,
+    "all_identity_tokenizer_and_nontruncation": true,
+    "all_trial_keys_revoked": true,
+    "final_key_reconciliation": true,
+    "no_automatic_retries": true,
+    "stage_budgets_met": true
+  },
+  "metrics": {
+    "planned_calls": 8,
+    "completed_calls": 8,
+    "exact_passes": 8
+  },
+  "authorizes_execution": false
+}

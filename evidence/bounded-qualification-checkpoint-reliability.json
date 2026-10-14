@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-10-14T21:23:37.667015+00:00",
+  "scope": "bounded-read-only-assessment-v1/checkpoint-reliability",
+  "source_revision": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+  "checks": {
+    "three_bounded_trajectories_completed": true,
+    "process_resume_no_new_calls": true,
+    "pre_dispatch_cancel_no_keys_or_calls": true,
+    "ambiguous_intent_no_dispatch": true
+  },
+  "metrics": {
+    "planned_calls": 8,
+    "completed_calls": 8,
+    "exact_passes": 8
+  },
+  "authorizes_execution": false
+}

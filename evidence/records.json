@@ -3,10 +3,10 @@
     "gate_id": "rubric-tests",
     "scope": "local-harness",
     "status": "observed",
-    "observed_at": "2026-10-14T20:55:56.920714+00:00",
-    "source_revision": "06882ea5e485686746bb9308472be81649199c70f6a14be83526bb1e38f294ae",
+    "observed_at": "2026-10-14T21:23:46.691552+00:00",
+    "source_revision": "360e32d9d4ec9d72d0cd275624cba47359948df3644e469ac9579a7538f1714d",
     "artifact": "harness-tests.json",
-    "artifact_sha256": "56c008e1feb4b39d4a1dd5294fff071953afbd73665fe7ec3931719d582919ac",
+    "artifact_sha256": "7d073b4c03ac7d9d6b22b32badf87fdcd0fba42b6283024c50fd6f10f0462264",
     "checks": {
       "tests_pass": true,
       "red_recorded": true
@@ -346,7 +346,7 @@
     "scope": "private-maas-catalog-consistency",
     "status": "observed",
     "observed_at": "2026-10-14T05:14:59.347061+00:00",
-    "source_revision": "01b8fef3a9f5fedd61cedb1801abcff22dc5d19cd5adaa065b8aee42850f4f9a",
+    "source_revision": "3a94e08aba3f1e0f2e3ae96775bae5985f886d16dac47acd9e6556fee651a4a3",
     "artifact": "flightpath-model-catalog-consistency.json",
     "artifact_sha256": "ee446aa2c51f4f0e1a29280f19d3610ab181ce8a225bd7c9362c12daf14fef2c",
     "checks": {
@@ -925,6 +925,84 @@
       "observations": 4,
       "counterfactual_requests": 2,
       "passed": 6
+    }
+  },
+  {
+    "gate_id": "bounded-qualification-execution",
+    "scope": "bounded-read-only-assessment-v1/execution",
+    "status": "observed",
+    "observed_at": "2026-10-14T21:23:37.667015+00:00",
+    "source_revision": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+    "artifact": "bounded-qualification-execution.json",
+    "artifact_sha256": "799201c5e4175a542c55532dafbb820bb96cd0573db4727536ed124ca9068568",
+    "checks": {
+      "all_eight_completed": true,
+      "all_identity_tokenizer_and_nontruncation": true,
+      "all_trial_keys_revoked": true,
+      "final_key_reconciliation": true,
+      "no_automatic_retries": true,
+      "stage_budgets_met": true
+    },
+    "metrics": {
+      "planned_calls": 8,
+      "completed_calls": 8,
+      "exact_passes": 8
+    }
+  },
+  {
+    "gate_id": "bounded-qualification-fidelity",
+    "scope": "bounded-read-only-assessment-v1/fidelity",
+    "status": "observed",
+    "observed_at": "2026-10-14T21:23:37.667015+00:00",
+    "source_revision": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+    "artifact": "bounded-qualification-fidelity.json",
+    "artifact_sha256": "138fce6aecf975147ab171c6da2c1fddd11c72fa744d1a930ac0bfc2b14abf28",
+    "checks": {
+      "all_eight_exact": true
+    },
+    "metrics": {
+      "planned_calls": 8,
+      "completed_calls": 8,
+      "exact_passes": 8
+    }
+  },
+  {
+    "gate_id": "bounded-qualification-checkpoint-reliability",
+    "scope": "bounded-read-only-assessment-v1/checkpoint-reliability",
+    "status": "observed",
+    "observed_at": "2026-10-14T21:23:37.667015+00:00",
+    "source_revision": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+    "artifact": "bounded-qualification-checkpoint-reliability.json",
+    "artifact_sha256": "85e3207af4048299bf9a8b8963637c0fa6e4cb3d441760ee66fcbbff44268919",
+    "checks": {
+      "three_bounded_trajectories_completed": true,
+      "process_resume_no_new_calls": true,
+      "pre_dispatch_cancel_no_keys_or_calls": true,
+      "ambiguous_intent_no_dispatch": true
+    },
+    "metrics": {
+      "planned_calls": 8,
+      "completed_calls": 8,
+      "exact_passes": 8
+    }
+  },
+  {
+    "gate_id": "bounded-qualification-performance",
+    "scope": "bounded-read-only-assessment-v1/performance",
+    "status": "observed",
+    "observed_at": "2026-10-14T21:23:37.667015+00:00",
+    "source_revision": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+    "artifact": "bounded-qualification-performance.json",
+    "artifact_sha256": "58fa08719bcbbb7bcab0500754f72cd9e7373c1d0ed1fea5eea07e3a56b68147",
+    "checks": {
+      "serial_screening_p95_met": true,
+      "native_whole_counter_count_matches": true,
+      "native_paired_counter_count_matches": true
+    },
+    "metrics": {
+      "planned_calls": 8,
+      "completed_calls": 8,
+      "exact_passes": 8
     }
   },
   {

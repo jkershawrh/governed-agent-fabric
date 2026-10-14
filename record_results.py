@@ -119,6 +119,9 @@ if __name__ == "__main__":
     for gate_id, scope, filename in (('operational-constraints-agreement', 'six-read-only-operational-snapshot-classifications', 'operational-constraints-summary-v1.json'),):
         if (Path("evidence") / filename).is_file():
             records.append(bind(gate_id, scope, filename))
+    for gate_id, scope, filename in (('bounded-qualification-execution', 'bounded-read-only-assessment-v1/execution', 'bounded-qualification-execution.json'), ('bounded-qualification-fidelity', 'bounded-read-only-assessment-v1/fidelity', 'bounded-qualification-fidelity.json'), ('bounded-qualification-checkpoint-reliability', 'bounded-read-only-assessment-v1/checkpoint-reliability', 'bounded-qualification-checkpoint-reliability.json'), ('bounded-qualification-performance', 'bounded-read-only-assessment-v1/performance', 'bounded-qualification-performance.json')):
+        if (Path("evidence") / filename).is_file():
+            records.append(bind(gate_id, scope, filename))
     present = {r["gate_id"] for r in records}
     records.extend({"gate_id": g["id"], "scope": g["scope"], "status": "not_run"} for g in rubric["gates"] if g["id"] not in present)
     Path("evidence/records.json").write_text(json.dumps(records, indent=2) + "\n")

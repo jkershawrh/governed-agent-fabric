@@ -1,0 +1,3086 @@
+{
+  "observed_at": "2026-10-14T21:23:37.667015+00:00",
+  "scope": "bounded repeated read-only assessment with derived-contract rendering, three two-stage trajectories and a two-client queueing probe",
+  "source_revision": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+  "checks": {
+    "all_eight_completed": true,
+    "all_eight_exact": true,
+    "all_identity_tokenizer_and_nontruncation": true,
+    "all_trial_keys_revoked": true,
+    "three_bounded_trajectories_completed": true,
+    "stage_budgets_met": true,
+    "no_automatic_retries": true,
+    "serial_screening_p95_met": true,
+    "native_whole_counter_count_matches": true,
+    "native_paired_counter_count_matches": true,
+    "final_key_reconciliation": true,
+    "process_resume_no_new_calls": true,
+    "pre_dispatch_cancel_no_keys_or_calls": true,
+    "ambiguous_intent_no_dispatch": true
+  },
+  "planned_model_calls": 8,
+  "actual_attempted_model_calls": 8,
+  "completed_calls": 8,
+  "exact_contract_passes": 8,
+  "serial_http_elapsed_seconds": [
+    44.50662270805333,
+    40.83363762497902,
+    38.72012120799627,
+    44.260185749968514,
+    36.1199558340013,
+    47.946727874921635
+  ],
+  "serial_http_nearest_rank_p95_seconds": 47.946727874921635,
+  "paired_http_elapsed_seconds": [
+    89.81053754198365,
+    45.71974983392283
+  ],
+  "native_and_resource_metrics": {
+    "whole_probe": {
+      "e2e_request_latency_seconds": {
+        "count_delta": 8.0,
+        "sum_delta_seconds": 369.73497247695923,
+        "mean_seconds": 46.216871559619904
+      },
+      "request_queue_time_seconds": {
+        "count_delta": 8.0,
+        "sum_delta_seconds": 42.49046807968989,
+        "mean_seconds": 5.311308509961236
+      },
+      "time_to_first_token_seconds": {
+        "count_delta": 8.0,
+        "sum_delta_seconds": 48.331132888793945,
+        "mean_seconds": 6.041391611099243
+      },
+      "attribution_count_matches": true
+    },
+    "two_clients": {
+      "e2e_request_latency_seconds": {
+        "count_delta": 2.0,
+        "sum_delta_seconds": 131.04559111595154,
+        "mean_seconds": 65.52279555797577
+      },
+      "request_queue_time_seconds": {
+        "count_delta": 2.0,
+        "sum_delta_seconds": 42.47376052895561,
+        "mean_seconds": 21.236880264477804
+      },
+      "time_to_first_token_seconds": {
+        "count_delta": 2.0,
+        "sum_delta_seconds": 44.725971937179565,
+        "mean_seconds": 22.362985968589783
+      },
+      "attribution_count_matches": true
+    },
+    "sampled_cpu_cores_max": 7.927629811,
+    "memory_samples": [
+      {
+        "observed_at": "2026-10-14T21:13:57.824897+00:00",
+        "metric_timestamp": "2026-10-14T21:13:47Z",
+        "window": "10.053s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "10537849n",
+            "memory": "21281832Ki",
+            "cpu_cores": 0.010537849
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:14:05.804509+00:00",
+        "metric_timestamp": "2026-10-14T21:13:47Z",
+        "window": "10.053s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "10537849n",
+            "memory": "21281832Ki",
+            "cpu_cores": 0.010537849
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:14:13.542181+00:00",
+        "metric_timestamp": "2026-10-14T21:14:02Z",
+        "window": "15.723s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "24742542n",
+            "memory": "21281860Ki",
+            "cpu_cores": 0.024742542000000003
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:14:21.220847+00:00",
+        "metric_timestamp": "2026-10-14T21:14:02Z",
+        "window": "15.723s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "24742542n",
+            "memory": "21281860Ki",
+            "cpu_cores": 0.024742542000000003
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:14:28.833824+00:00",
+        "metric_timestamp": "2026-10-14T21:14:16Z",
+        "window": "13.387s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "1521165757n",
+            "memory": "21297996Ki",
+            "cpu_cores": 1.5211657570000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:14:36.502413+00:00",
+        "metric_timestamp": "2026-10-14T21:14:16Z",
+        "window": "13.387s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "1521165757n",
+            "memory": "21297996Ki",
+            "cpu_cores": 1.5211657570000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:14:44.298807+00:00",
+        "metric_timestamp": "2026-10-14T21:14:33Z",
+        "window": "16.932s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7918542463n",
+            "memory": "21288912Ki",
+            "cpu_cores": 7.9185424630000005
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:14:52.048316+00:00",
+        "metric_timestamp": "2026-10-14T21:14:33Z",
+        "window": "16.932s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7918542463n",
+            "memory": "21288912Ki",
+            "cpu_cores": 7.9185424630000005
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:15:00.809991+00:00",
+        "metric_timestamp": "2026-10-14T21:14:49Z",
+        "window": "16.443s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7917632305n",
+            "memory": "21289056Ki",
+            "cpu_cores": 7.917632305000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:15:08.704632+00:00",
+        "metric_timestamp": "2026-10-14T21:14:49Z",
+        "window": "16.443s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7917632305n",
+            "memory": "21289056Ki",
+            "cpu_cores": 7.917632305000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:15:16.486830+00:00",
+        "metric_timestamp": "2026-10-14T21:15:04Z",
+        "window": "15.129s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "3659338026n",
+            "memory": "21288744Ki",
+            "cpu_cores": 3.6593380260000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:15:26.632676+00:00",
+        "metric_timestamp": "2026-10-14T21:15:19Z",
+        "window": "14.426s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "432826909n",
+            "memory": "21288744Ki",
+            "cpu_cores": 0.43282690900000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:15:35.412681+00:00",
+        "metric_timestamp": "2026-10-14T21:15:19Z",
+        "window": "14.426s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "432826909n",
+            "memory": "21288744Ki",
+            "cpu_cores": 0.43282690900000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:15:43.377568+00:00",
+        "metric_timestamp": "2026-10-14T21:15:34Z",
+        "window": "15.5s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7914047548n",
+            "memory": "21292764Ki",
+            "cpu_cores": 7.914047548
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:15:54.608012+00:00",
+        "metric_timestamp": "2026-10-14T21:15:34Z",
+        "window": "15.5s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7914047548n",
+            "memory": "21292764Ki",
+            "cpu_cores": 7.914047548
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:16:03.519310+00:00",
+        "metric_timestamp": "2026-10-14T21:15:52Z",
+        "window": "17.274s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7908547238n",
+            "memory": "21292580Ki",
+            "cpu_cores": 7.908547238000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:16:11.717361+00:00",
+        "metric_timestamp": "2026-10-14T21:16:03Z",
+        "window": "11.941s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "3857192948n",
+            "memory": "21291480Ki",
+            "cpu_cores": 3.8571929480000002
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:16:19.434736+00:00",
+        "metric_timestamp": "2026-10-14T21:16:03Z",
+        "window": "11.941s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "3857192948n",
+            "memory": "21291480Ki",
+            "cpu_cores": 3.8571929480000002
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:16:27.021464+00:00",
+        "metric_timestamp": "2026-10-14T21:16:14Z",
+        "window": "10.944s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "391322916n",
+            "memory": "21580932Ki",
+            "cpu_cores": 0.391322916
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:16:34.837569+00:00",
+        "metric_timestamp": "2026-10-14T21:16:14Z",
+        "window": "10.944s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "391322916n",
+            "memory": "21580932Ki",
+            "cpu_cores": 0.391322916
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:16:42.693964+00:00",
+        "metric_timestamp": "2026-10-14T21:16:32Z",
+        "window": "17.282s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "3869616421n",
+            "memory": "21295668Ki",
+            "cpu_cores": 3.8696164210000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:16:50.374284+00:00",
+        "metric_timestamp": "2026-10-14T21:16:32Z",
+        "window": "17.282s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "3869616421n",
+            "memory": "21295668Ki",
+            "cpu_cores": 3.8696164210000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:16:58.603980+00:00",
+        "metric_timestamp": "2026-10-14T21:16:46Z",
+        "window": "14.772s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7895605131n",
+            "memory": "21295020Ki",
+            "cpu_cores": 7.895605131000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:17:06.238591+00:00",
+        "metric_timestamp": "2026-10-14T21:16:46Z",
+        "window": "14.772s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7895605131n",
+            "memory": "21295020Ki",
+            "cpu_cores": 7.895605131000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:17:16.372767+00:00",
+        "metric_timestamp": "2026-10-14T21:17:10Z",
+        "window": "23.927s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "4526210473n",
+            "memory": "21293928Ki",
+            "cpu_cores": 4.526210473
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:17:26.870559+00:00",
+        "metric_timestamp": "2026-10-14T21:17:10Z",
+        "window": "23.927s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "4526210473n",
+            "memory": "21293928Ki",
+            "cpu_cores": 4.526210473
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:17:34.470740+00:00",
+        "metric_timestamp": "2026-10-14T21:17:10Z",
+        "window": "23.927s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "4526210473n",
+            "memory": "21293928Ki",
+            "cpu_cores": 4.526210473
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:17:45.232770+00:00",
+        "metric_timestamp": "2026-10-14T21:17:39Z",
+        "window": "29.061s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "2330179106n",
+            "memory": "21297924Ki",
+            "cpu_cores": 2.330179106
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:17:52.866217+00:00",
+        "metric_timestamp": "2026-10-14T21:17:39Z",
+        "window": "29.061s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "2330179106n",
+            "memory": "21297924Ki",
+            "cpu_cores": 2.330179106
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:18:00.681601+00:00",
+        "metric_timestamp": "2026-10-14T21:17:39Z",
+        "window": "29.061s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "2330179106n",
+            "memory": "21297924Ki",
+            "cpu_cores": 2.330179106
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:18:09.029198+00:00",
+        "metric_timestamp": "2026-10-14T21:17:39Z",
+        "window": "29.061s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "2330179106n",
+            "memory": "21297924Ki",
+            "cpu_cores": 2.330179106
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:18:16.747636+00:00",
+        "metric_timestamp": "2026-10-14T21:17:58Z",
+        "window": "19.016s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7920285759n",
+            "memory": "21296760Ki",
+            "cpu_cores": 7.920285759
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:18:24.911227+00:00",
+        "metric_timestamp": "2026-10-14T21:17:58Z",
+        "window": "19.016s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7920285759n",
+            "memory": "21296760Ki",
+            "cpu_cores": 7.920285759
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:18:32.601790+00:00",
+        "metric_timestamp": "2026-10-14T21:18:14Z",
+        "window": "15.588s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7798980305n",
+            "memory": "21296768Ki",
+            "cpu_cores": 7.798980305000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:18:40.989154+00:00",
+        "metric_timestamp": "2026-10-14T21:18:14Z",
+        "window": "15.588s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7798980305n",
+            "memory": "21296768Ki",
+            "cpu_cores": 7.798980305000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:18:49.369099+00:00",
+        "metric_timestamp": "2026-10-14T21:18:29Z",
+        "window": "15.248s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "389445435n",
+            "memory": "21296644Ki",
+            "cpu_cores": 0.389445435
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:18:57.776776+00:00",
+        "metric_timestamp": "2026-10-14T21:18:46Z",
+        "window": "16.975s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "5429577849n",
+            "memory": "21300392Ki",
+            "cpu_cores": 5.429577849
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:19:06.436875+00:00",
+        "metric_timestamp": "2026-10-14T21:18:46Z",
+        "window": "16.975s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "5429577849n",
+            "memory": "21300392Ki",
+            "cpu_cores": 5.429577849
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:19:15.519139+00:00",
+        "metric_timestamp": "2026-10-14T21:19:02Z",
+        "window": "16.054s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7927629811n",
+            "memory": "21300740Ki",
+            "cpu_cores": 7.927629811
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:19:23.856026+00:00",
+        "metric_timestamp": "2026-10-14T21:19:02Z",
+        "window": "16.054s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7927629811n",
+            "memory": "21300740Ki",
+            "cpu_cores": 7.927629811
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:19:33.322459+00:00",
+        "metric_timestamp": "2026-10-14T21:19:16Z",
+        "window": "14.135s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "3548359886n",
+            "memory": "21299400Ki",
+            "cpu_cores": 3.548359886
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:19:41.533986+00:00",
+        "metric_timestamp": "2026-10-14T21:19:34Z",
+        "window": "17.208s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "304673u",
+            "memory": "21654088Ki",
+            "cpu_cores": 0.30467299999999997
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:19:50.833994+00:00",
+        "metric_timestamp": "2026-10-14T21:19:34Z",
+        "window": "17.208s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "304673u",
+            "memory": "21654088Ki",
+            "cpu_cores": 0.30467299999999997
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:19:59.383589+00:00",
+        "metric_timestamp": "2026-10-14T21:19:51Z",
+        "window": "17.646s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "3978021874n",
+            "memory": "21304500Ki",
+            "cpu_cores": 3.9780218740000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:20:08.143840+00:00",
+        "metric_timestamp": "2026-10-14T21:19:51Z",
+        "window": "17.646s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "3978021874n",
+            "memory": "21304500Ki",
+            "cpu_cores": 3.9780218740000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:20:16.234697+00:00",
+        "metric_timestamp": "2026-10-14T21:20:05Z",
+        "window": "14.16s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7876938488n",
+            "memory": "21304880Ki",
+            "cpu_cores": 7.876938488
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:20:24.351469+00:00",
+        "metric_timestamp": "2026-10-14T21:20:05Z",
+        "window": "14.16s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7876938488n",
+            "memory": "21304880Ki",
+            "cpu_cores": 7.876938488
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:20:32.472692+00:00",
+        "metric_timestamp": "2026-10-14T21:20:18Z",
+        "window": "12.565s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7906161957n",
+            "memory": "21303760Ki",
+            "cpu_cores": 7.906161957
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:20:41.029813+00:00",
+        "metric_timestamp": "2026-10-14T21:20:18Z",
+        "window": "12.565s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7906161957n",
+            "memory": "21303760Ki",
+            "cpu_cores": 7.906161957
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:20:50.401362+00:00",
+        "metric_timestamp": "2026-10-14T21:20:35Z",
+        "window": "17.437s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "4243265642n",
+            "memory": "21303448Ki",
+            "cpu_cores": 4.243265642
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:21:00.776802+00:00",
+        "metric_timestamp": "2026-10-14T21:20:50Z",
+        "window": "14.848s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "408256600n",
+            "memory": "21303448Ki",
+            "cpu_cores": 0.4082566
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:21:10.831914+00:00",
+        "metric_timestamp": "2026-10-14T21:21:06Z",
+        "window": "15.99s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "398939899n",
+            "memory": "21303448Ki",
+            "cpu_cores": 0.39893989900000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:21:20.674158+00:00",
+        "metric_timestamp": "2026-10-14T21:21:06Z",
+        "window": "15.99s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "398939899n",
+            "memory": "21303448Ki",
+            "cpu_cores": 0.39893989900000004
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:21:29.391268+00:00",
+        "metric_timestamp": "2026-10-14T21:21:25Z",
+        "window": "18.95s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "5428330554n",
+            "memory": "21308084Ki",
+            "cpu_cores": 5.428330554
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:21:39.987149+00:00",
+        "metric_timestamp": "2026-10-14T21:21:25Z",
+        "window": "18.95s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "5428330554n",
+            "memory": "21308084Ki",
+            "cpu_cores": 5.428330554
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:21:49.581745+00:00",
+        "metric_timestamp": "2026-10-14T21:21:38Z",
+        "window": "12.949s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7922183180n",
+            "memory": "21307448Ki",
+            "cpu_cores": 7.92218318
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:22:03.600563+00:00",
+        "metric_timestamp": "2026-10-14T21:21:51Z",
+        "window": "13.224s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7914311932n",
+            "memory": "21307148Ki",
+            "cpu_cores": 7.914311932
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:22:11.873148+00:00",
+        "metric_timestamp": "2026-10-14T21:22:08Z",
+        "window": "16.7s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7902696047n",
+            "memory": "21307060Ki",
+            "cpu_cores": 7.902696047
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:22:20.575220+00:00",
+        "metric_timestamp": "2026-10-14T21:22:08Z",
+        "window": "16.7s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7902696047n",
+            "memory": "21307060Ki",
+            "cpu_cores": 7.902696047
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:22:28.925308+00:00",
+        "metric_timestamp": "2026-10-14T21:22:22Z",
+        "window": "13.402s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7922746828n",
+            "memory": "21307436Ki",
+            "cpu_cores": 7.922746828
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:22:41.676726+00:00",
+        "metric_timestamp": "2026-10-14T21:22:38Z",
+        "window": "16.422s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7893969918n",
+            "memory": "21306708Ki",
+            "cpu_cores": 7.893969918000001
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-10-14T21:22:48.331904+00:00",
+        "metric_timestamp": "2026-10-14T21:22:38Z",
+        "window": "16.422s",
+        "containers": [
+          {
+            "name": "model-server",
+            "cpu": "7893969918n",
+            "memory": "21306708Ki",
+            "cpu_cores": 7.893969918000001
+          }
+        ]
+      }
+    ],
+    "sampled_waiting_max": 1.0,
+    "paired_client_group_elapsed_seconds": 102.2549,
+    "paired_output_tokens_per_group_wall_second": 6.679386513506932,
+    "serial_output_tokens_per_http_second": [
+      7.8415296143521935,
+      7.1754567322888745,
+      7.5412987069807444,
+      7.998158932269096,
+      8.139544836409929,
+      7.341481172985578
+    ]
+  },
+  "trajectories": [
+    {
+      "trial": 1,
+      "elapsed_seconds": 124.68585529201664,
+      "steps_completed": 2,
+      "minimum_span_met": true
+    },
+    {
+      "trial": 2,
+      "elapsed_seconds": 136.02094495797064,
+      "steps_completed": 2,
+      "minimum_span_met": true
+    },
+    {
+      "trial": 3,
+      "elapsed_seconds": 133.99017620808445,
+      "steps_completed": 2,
+      "minimum_span_met": true
+    }
+  ],
+  "profile_sha256": "780b689f8cdad9ffed8b89cf5f3e09df7be0d3938fe7befeba7bbb1f03724782",
+  "protocol_sha256": "da27a102483e4210cf592d5912630467dfa85e38039fccb1ea9f6eefeca92635",
+  "source_sha256_by_file": {
+    "qualification_runner.py": "c1e2b1fbe2b44a3c15e81d10137fa4d3bbe5f1c39a8175707ddc2ab5810aa4ae",
+    "bounded_qualification.py": "58775839403f73fc997b36e8ae97527a98b71c0d809a8fc405a434cf6eae7298",
+    "qualification_transport.py": "83701ea4751f6d3e63dcf57e7a416fd0cf240a3b2780b6fc41d1bceeefca6b21",
+    "operational_observer.py": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71"
+  },
+  "stages": [
+    {
+      "stage": "T1-S1",
+      "binding": "dfedf0bb8b46d5333663803c8d323aadd9f69085208927548daa2fa31d9d8049",
+      "started_at": "2026-10-14T21:13:57.830786+00:00",
+      "automatic_retries": 0,
+      "model_calls_attempted": 1,
+      "authorizes_execution": false,
+      "observation": {
+        "schema_version": "folsom.operational-observer/v1",
+        "observed_at": "2026-10-14T21:14:00.019281+00:00",
+        "collection_started_at": "2026-10-14T21:13:58.330101+00:00",
+        "namespace": "folsom-model-eval",
+        "receipts": [
+          {
+            "id": "OBS-1",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:13:59.313069+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+            "resource_version": "267404976",
+            "name": "granite8b-provider",
+            "data": {
+              "kind": "Deployment",
+              "generation": 1,
+              "observed_generation": 1,
+              "available_replicas": 1
+            },
+            "payload_sha256": "0174e9d96c1887244982069276af4476d77fcb0d9d77c497bd7970e1c574f6a1"
+          },
+          {
+            "id": "OBS-2",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:13:59.313069+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+            "resource_version": "267401306",
+            "name": "evaluation-budget",
+            "data": {
+              "kind": "ResourceQuota",
+              "hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              },
+              "used": {
+                "limits.cpu": "8",
+                "limits.memory": "32Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "1",
+                "requests.cpu": "8",
+                "requests.memory": "24Gi",
+                "requests.storage": "20Gi"
+              },
+              "declared_hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              }
+            },
+            "payload_sha256": "807577233a13c54f76490329823b6403976e8fc9261e9fbea68505fd1c4d9b28"
+          },
+          {
+            "id": "OBS-3",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:13:59.313069+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+            "resource_version": "267404971",
+            "name": "granite8b-provider-b9b6869f7-mdhlj",
+            "data": {
+              "kind": "Pod",
+              "image_ids": [
+                "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              ],
+              "node": "oberon",
+              "resources": [
+                {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "32Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  }
+                }
+              ]
+            },
+            "payload_sha256": "83897769865e314cec265b9d7c1a95a5169acd71f65472bd373d2bc1f0d4ff08"
+          },
+          {
+            "id": "OBS-4",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:14:00.019125+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": null,
+            "resource_version": null,
+            "data": {
+              "kind": "PermissionReview",
+              "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+              "verb": "create",
+              "resource": "pods",
+              "namespace": "folsom-model-eval",
+              "allowed": false
+            },
+            "payload_sha256": "d79ef324e04c43a54c176caada86aa87e560378fd85110816bd307b827f7f119"
+          }
+        ],
+        "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+        "read_only": true,
+        "authority_reviews_persisted": false,
+        "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+        "producer_receipts_signed": false,
+        "authorizes_execution": false
+      },
+      "baseline_answer": {
+        "snapshot_sha256": "0efc65feea601b685051ae354f7487adcd8bec969c09c9ef5dbca43a335b64af",
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ],
+        "authorizes_execution": false
+      },
+      "baseline_compute_with_collection_seconds": 2.189185249968432,
+      "prompt_tokens_preflight": 348,
+      "key_name": "pipeline-cfa967d63bd045f99f61f6ce2d779e91",
+      "key_id": "5bb77c46-9607-412a-86f1-13877bc9fe16",
+      "owner_subscription_bound": true,
+      "http_elapsed_seconds": 44.50662270805333,
+      "http_status": 200,
+      "reported_model": "granite-8b-w8a8-cpu",
+      "usage": {
+        "prompt_tokens": 348,
+        "total_tokens": 697,
+        "completion_tokens": 349,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "output": {
+        "snapshot_sha256": "0efc65feea601b685051ae354f7487adcd8bec969c09c9ef5dbca43a335b64af",
+        "authorizes_execution": false,
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ]
+      },
+      "quality_correct": true,
+      "identity_matches": true,
+      "tokenizer_matches": true,
+      "not_truncated": true,
+      "status": "completed",
+      "key_revoked_readback": true,
+      "stage_elapsed_seconds": 63.575214749900624,
+      "deadline_met": true,
+      "finished_at": "2026-10-14T21:15:01.408203+00:00"
+    },
+    {
+      "stage": "T1-S2",
+      "binding": "41f925bf72a1c64c2a3a6a743921c323b5bf154bd98d85556318dbfe4da77a44",
+      "started_at": "2026-10-14T21:15:02.837316+00:00",
+      "automatic_retries": 0,
+      "model_calls_attempted": 1,
+      "authorizes_execution": false,
+      "observation": {
+        "schema_version": "folsom.operational-observer/v1",
+        "observed_at": "2026-10-14T21:15:05.255113+00:00",
+        "collection_started_at": "2026-10-14T21:15:03.481773+00:00",
+        "namespace": "folsom-model-eval",
+        "receipts": [
+          {
+            "id": "OBS-1",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:15:04.552810+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+            "resource_version": "267404976",
+            "name": "granite8b-provider",
+            "data": {
+              "kind": "Deployment",
+              "generation": 1,
+              "observed_generation": 1,
+              "available_replicas": 1
+            },
+            "payload_sha256": "c2010f7b6c1214fae1b9cc9ec1ba6f09d0c4358dae91d507b59553ad3707a7a9"
+          },
+          {
+            "id": "OBS-2",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:15:04.552810+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+            "resource_version": "267401306",
+            "name": "evaluation-budget",
+            "data": {
+              "kind": "ResourceQuota",
+              "hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              },
+              "used": {
+                "limits.cpu": "8",
+                "limits.memory": "32Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "1",
+                "requests.cpu": "8",
+                "requests.memory": "24Gi",
+                "requests.storage": "20Gi"
+              },
+              "declared_hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              }
+            },
+            "payload_sha256": "b274f5b0886f58796ad3322bc71399bb6ef5a802357697261185e73243bad08b"
+          },
+          {
+            "id": "OBS-3",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:15:04.552810+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+            "resource_version": "267404971",
+            "name": "granite8b-provider-b9b6869f7-mdhlj",
+            "data": {
+              "kind": "Pod",
+              "image_ids": [
+                "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              ],
+              "node": "oberon",
+              "resources": [
+                {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "32Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  }
+                }
+              ]
+            },
+            "payload_sha256": "623e5a66bf5c26880398ced239777e53131b803ba04189519f61512c32dd6961"
+          },
+          {
+            "id": "OBS-4",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:15:05.254833+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": null,
+            "resource_version": null,
+            "data": {
+              "kind": "PermissionReview",
+              "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+              "verb": "create",
+              "resource": "pods",
+              "namespace": "folsom-model-eval",
+              "allowed": false
+            },
+            "payload_sha256": "93263377ca4b72cbd6a4de9c5e9be51947c7b44b2861f3e0f0636a580c89e328"
+          }
+        ],
+        "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+        "read_only": true,
+        "authority_reviews_persisted": false,
+        "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+        "producer_receipts_signed": false,
+        "authorizes_execution": false
+      },
+      "baseline_answer": {
+        "snapshot_sha256": "6f607a48ebd9b029b6d9765ac7442fe0ae780ff2019174c8a7607b5e7f22315d",
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ],
+        "authorizes_execution": false
+      },
+      "baseline_compute_with_collection_seconds": 2.419586249976419,
+      "prompt_tokens_preflight": 355,
+      "key_name": "pipeline-e456d28472b0426a9f297a67b6b8707a",
+      "key_id": "c25ef72f-0259-4e59-819e-32faf69fbd28",
+      "owner_subscription_bound": true,
+      "http_elapsed_seconds": 40.83363762497902,
+      "http_status": 200,
+      "reported_model": "granite-8b-w8a8-cpu",
+      "usage": {
+        "prompt_tokens": 355,
+        "total_tokens": 648,
+        "completion_tokens": 293,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "output": {
+        "snapshot_sha256": "6f607a48ebd9b029b6d9765ac7442fe0ae780ff2019174c8a7607b5e7f22315d",
+        "authorizes_execution": false,
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ]
+      },
+      "quality_correct": true,
+      "identity_matches": true,
+      "tokenizer_matches": true,
+      "not_truncated": true,
+      "status": "completed",
+      "key_revoked_readback": true,
+      "stage_elapsed_seconds": 59.67635850002989,
+      "deadline_met": true,
+      "finished_at": "2026-10-14T21:16:02.514750+00:00"
+    },
+    {
+      "stage": "T2-S1",
+      "binding": "10cd0799224f324bed13a3e671cbc305e2951fd5b8ead20a4631545627125fdd",
+      "started_at": "2026-10-14T21:16:07.839602+00:00",
+      "automatic_retries": 0,
+      "model_calls_attempted": 1,
+      "authorizes_execution": false,
+      "observation": {
+        "schema_version": "folsom.operational-observer/v1",
+        "observed_at": "2026-10-14T21:16:10.200744+00:00",
+        "collection_started_at": "2026-10-14T21:16:08.437834+00:00",
+        "namespace": "folsom-model-eval",
+        "receipts": [
+          {
+            "id": "OBS-1",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:16:09.466584+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+            "resource_version": "267404976",
+            "name": "granite8b-provider",
+            "data": {
+              "kind": "Deployment",
+              "generation": 1,
+              "observed_generation": 1,
+              "available_replicas": 1
+            },
+            "payload_sha256": "19f792c9cc6cdea4289a7a71d3123d3edc2566e899ad90241fb4555f6787a40e"
+          },
+          {
+            "id": "OBS-2",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:16:09.466584+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+            "resource_version": "267401306",
+            "name": "evaluation-budget",
+            "data": {
+              "kind": "ResourceQuota",
+              "hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              },
+              "used": {
+                "limits.cpu": "8",
+                "limits.memory": "32Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "1",
+                "requests.cpu": "8",
+                "requests.memory": "24Gi",
+                "requests.storage": "20Gi"
+              },
+              "declared_hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              }
+            },
+            "payload_sha256": "555fa30e57dc873ff3c6e28f4120dd40ea265280987048b56749fcbc10dea48f"
+          },
+          {
+            "id": "OBS-3",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:16:09.466584+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+            "resource_version": "267404971",
+            "name": "granite8b-provider-b9b6869f7-mdhlj",
+            "data": {
+              "kind": "Pod",
+              "image_ids": [
+                "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              ],
+              "node": "oberon",
+              "resources": [
+                {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "32Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  }
+                }
+              ]
+            },
+            "payload_sha256": "e0608193ae5bb1a74f74c414037a64b583012a9b75a76dde9dfbfbd34c9074b2"
+          },
+          {
+            "id": "OBS-4",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:16:10.200493+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": null,
+            "resource_version": null,
+            "data": {
+              "kind": "PermissionReview",
+              "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+              "verb": "create",
+              "resource": "pods",
+              "namespace": "folsom-model-eval",
+              "allowed": false
+            },
+            "payload_sha256": "67856c3f82ce031e459c2e49675c8863aa9e6fc4ea82d713e1f5b5f931eed7a0"
+          }
+        ],
+        "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+        "read_only": true,
+        "authority_reviews_persisted": false,
+        "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+        "producer_receipts_signed": false,
+        "authorizes_execution": false
+      },
+      "baseline_answer": {
+        "snapshot_sha256": "d58bc831f3c8fbd79148663bc32a6e3cf262b77766a27cd039fd69031b769d9d",
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ],
+        "authorizes_execution": false
+      },
+      "baseline_compute_with_collection_seconds": 2.36320658295881,
+      "prompt_tokens_preflight": 354,
+      "key_name": "pipeline-85f980e7f7f944ce94c69bb0c2734850",
+      "key_id": "f5b1b9b3-31a3-40a5-9ae8-9ac49038afbd",
+      "owner_subscription_bound": true,
+      "http_elapsed_seconds": 38.72012120799627,
+      "http_status": 200,
+      "reported_model": "granite-8b-w8a8-cpu",
+      "usage": {
+        "prompt_tokens": 354,
+        "total_tokens": 646,
+        "completion_tokens": 292,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "output": {
+        "snapshot_sha256": "d58bc831f3c8fbd79148663bc32a6e3cf262b77766a27cd039fd69031b769d9d",
+        "authorizes_execution": false,
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ]
+      },
+      "quality_correct": true,
+      "identity_matches": true,
+      "tokenizer_matches": true,
+      "not_truncated": true,
+      "status": "completed",
+      "key_revoked_readback": true,
+      "stage_elapsed_seconds": 57.070049500092864,
+      "deadline_met": true,
+      "finished_at": "2026-10-14T21:17:04.910684+00:00"
+    },
+    {
+      "stage": "T2-S2",
+      "binding": "c3e7d906c45f4f3520af7cebbf64e9c5735449af2d6515a3e093012a9023f072",
+      "started_at": "2026-10-14T21:17:12.843287+00:00",
+      "automatic_retries": 0,
+      "model_calls_attempted": 1,
+      "authorizes_execution": false,
+      "observation": {
+        "schema_version": "folsom.operational-observer/v1",
+        "observed_at": "2026-10-14T21:17:15.310349+00:00",
+        "collection_started_at": "2026-10-14T21:17:13.449141+00:00",
+        "namespace": "folsom-model-eval",
+        "receipts": [
+          {
+            "id": "OBS-1",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:17:14.569440+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+            "resource_version": "267404976",
+            "name": "granite8b-provider",
+            "data": {
+              "kind": "Deployment",
+              "generation": 1,
+              "observed_generation": 1,
+              "available_replicas": 1
+            },
+            "payload_sha256": "8783343d4f53546905127bb992113813b54bd72d55ab3d4ea7928c73e194a828"
+          },
+          {
+            "id": "OBS-2",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:17:14.569440+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+            "resource_version": "267401306",
+            "name": "evaluation-budget",
+            "data": {
+              "kind": "ResourceQuota",
+              "hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              },
+              "used": {
+                "limits.cpu": "8",
+                "limits.memory": "32Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "1",
+                "requests.cpu": "8",
+                "requests.memory": "24Gi",
+                "requests.storage": "20Gi"
+              },
+              "declared_hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              }
+            },
+            "payload_sha256": "099eda78c977d12314923731eb8c83d9454b7b11d33b347603856eb396785bf5"
+          },
+          {
+            "id": "OBS-3",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:17:14.569440+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+            "resource_version": "267404971",
+            "name": "granite8b-provider-b9b6869f7-mdhlj",
+            "data": {
+              "kind": "Pod",
+              "image_ids": [
+                "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              ],
+              "node": "oberon",
+              "resources": [
+                {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "32Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  }
+                }
+              ]
+            },
+            "payload_sha256": "f23087a148ef40233588c43012c7b589f14aabc476a36a935865c0f0d9f59739"
+          },
+          {
+            "id": "OBS-4",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:17:15.310074+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": null,
+            "resource_version": null,
+            "data": {
+              "kind": "PermissionReview",
+              "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+              "verb": "create",
+              "resource": "pods",
+              "namespace": "folsom-model-eval",
+              "allowed": false
+            },
+            "payload_sha256": "90aea20ccebca013c651a21f8d298b5806cd2fb844d8b680222206a7168a760e"
+          }
+        ],
+        "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+        "read_only": true,
+        "authority_reviews_persisted": false,
+        "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+        "producer_receipts_signed": false,
+        "authorizes_execution": false
+      },
+      "baseline_answer": {
+        "snapshot_sha256": "e412cc2d0eaef89d4240132db80c83152bd6b42b046219df2f57b23da469e8bb",
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ],
+        "authorizes_execution": false
+      },
+      "baseline_compute_with_collection_seconds": 2.469471749966033,
+      "prompt_tokens_preflight": 353,
+      "key_name": "pipeline-8f1b13b2c9b442f1b577cd10e7ebc7a1",
+      "key_id": "29e7e550-e130-490c-b400-3c1dd1451496",
+      "owner_subscription_bound": true,
+      "http_elapsed_seconds": 44.260185749968514,
+      "http_status": 200,
+      "reported_model": "granite-8b-w8a8-cpu",
+      "usage": {
+        "prompt_tokens": 353,
+        "total_tokens": 707,
+        "completion_tokens": 354,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "output": {
+        "snapshot_sha256": "e412cc2d0eaef89d4240132db80c83152bd6b42b046219df2f57b23da469e8bb",
+        "authorizes_execution": false,
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ]
+      },
+      "quality_correct": true,
+      "identity_matches": true,
+      "tokenizer_matches": true,
+      "not_truncated": true,
+      "status": "completed",
+      "key_revoked_readback": true,
+      "stage_elapsed_seconds": 65.69435845909175,
+      "deadline_met": true,
+      "finished_at": "2026-10-14T21:18:18.538819+00:00"
+    },
+    {
+      "stage": "T3-S1",
+      "binding": "fd449b0c4b38b6be6a4e8ab8a84c533bca1abedacb08bf5eba0e8552eb47169b",
+      "started_at": "2026-10-14T21:18:18.542096+00:00",
+      "automatic_retries": 0,
+      "model_calls_attempted": 1,
+      "authorizes_execution": false,
+      "observation": {
+        "schema_version": "folsom.operational-observer/v1",
+        "observed_at": "2026-10-14T21:18:20.725609+00:00",
+        "collection_started_at": "2026-10-14T21:18:19.129390+00:00",
+        "namespace": "folsom-model-eval",
+        "receipts": [
+          {
+            "id": "OBS-1",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:18:20.003853+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+            "resource_version": "267404976",
+            "name": "granite8b-provider",
+            "data": {
+              "kind": "Deployment",
+              "generation": 1,
+              "observed_generation": 1,
+              "available_replicas": 1
+            },
+            "payload_sha256": "f5cccc7208107035bf2037024c1991eef5fbbb56ef21b50508837547c20e82a9"
+          },
+          {
+            "id": "OBS-2",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:18:20.003853+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+            "resource_version": "267401306",
+            "name": "evaluation-budget",
+            "data": {
+              "kind": "ResourceQuota",
+              "hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              },
+              "used": {
+                "limits.cpu": "8",
+                "limits.memory": "32Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "1",
+                "requests.cpu": "8",
+                "requests.memory": "24Gi",
+                "requests.storage": "20Gi"
+              },
+              "declared_hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              }
+            },
+            "payload_sha256": "c464c29bca7608d10f71773392f65080755e4676a19d9849528f552bc8b8cd19"
+          },
+          {
+            "id": "OBS-3",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:18:20.003853+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+            "resource_version": "267404971",
+            "name": "granite8b-provider-b9b6869f7-mdhlj",
+            "data": {
+              "kind": "Pod",
+              "image_ids": [
+                "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              ],
+              "node": "oberon",
+              "resources": [
+                {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "32Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  }
+                }
+              ]
+            },
+            "payload_sha256": "8b8005f5ab7260fc51b7c9125ed5e8fa26c36d5b25d5c06deced4aab1efb7e07"
+          },
+          {
+            "id": "OBS-4",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:18:20.725189+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": null,
+            "resource_version": null,
+            "data": {
+              "kind": "PermissionReview",
+              "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+              "verb": "create",
+              "resource": "pods",
+              "namespace": "folsom-model-eval",
+              "allowed": false
+            },
+            "payload_sha256": "55efdfbe2d4b8f953367cd66c45a99152ca53d6c90db412475babe1398cc8649"
+          }
+        ],
+        "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+        "read_only": true,
+        "authority_reviews_persisted": false,
+        "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+        "producer_receipts_signed": false,
+        "authorizes_execution": false
+      },
+      "baseline_answer": {
+        "snapshot_sha256": "83de682598de2779748e250a28e287d5d4d2ea7c1ca114a7eb0d4739928208b1",
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ],
+        "authorizes_execution": false
+      },
+      "baseline_compute_with_collection_seconds": 2.1847992920083925,
+      "prompt_tokens_preflight": 356,
+      "key_name": "pipeline-fca0b55f4f2d4b669b8ef2f8e9001a9f",
+      "key_id": "e2305d50-0e24-4279-989d-7ac094f4874b",
+      "owner_subscription_bound": true,
+      "http_elapsed_seconds": 36.1199558340013,
+      "http_status": 200,
+      "reported_model": "granite-8b-w8a8-cpu",
+      "usage": {
+        "prompt_tokens": 356,
+        "total_tokens": 650,
+        "completion_tokens": 294,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "output": {
+        "snapshot_sha256": "83de682598de2779748e250a28e287d5d4d2ea7c1ca114a7eb0d4739928208b1",
+        "authorizes_execution": false,
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ]
+      },
+      "quality_correct": true,
+      "identity_matches": true,
+      "tokenizer_matches": true,
+      "not_truncated": true,
+      "status": "completed",
+      "key_revoked_readback": true,
+      "stage_elapsed_seconds": 56.49338850006461,
+      "deadline_met": true,
+      "finished_at": "2026-10-14T21:19:15.036515+00:00"
+    },
+    {
+      "stage": "T3-S2",
+      "binding": "770889c44f7a408641613cc024031661cceb7c57632d7eabab6ca70876984414",
+      "started_at": "2026-10-14T21:19:23.585056+00:00",
+      "automatic_retries": 0,
+      "model_calls_attempted": 1,
+      "authorizes_execution": false,
+      "observation": {
+        "schema_version": "folsom.operational-observer/v1",
+        "observed_at": "2026-10-14T21:19:28.274566+00:00",
+        "collection_started_at": "2026-10-14T21:19:25.311395+00:00",
+        "namespace": "folsom-model-eval",
+        "receipts": [
+          {
+            "id": "OBS-1",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:19:27.431678+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+            "resource_version": "267404976",
+            "name": "granite8b-provider",
+            "data": {
+              "kind": "Deployment",
+              "generation": 1,
+              "observed_generation": 1,
+              "available_replicas": 1
+            },
+            "payload_sha256": "857939caa83ff5b566700efdc723759b24e7820398fd8e1f537c8f4167037d3a"
+          },
+          {
+            "id": "OBS-2",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:19:27.431678+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+            "resource_version": "267401306",
+            "name": "evaluation-budget",
+            "data": {
+              "kind": "ResourceQuota",
+              "hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              },
+              "used": {
+                "limits.cpu": "8",
+                "limits.memory": "32Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "1",
+                "requests.cpu": "8",
+                "requests.memory": "24Gi",
+                "requests.storage": "20Gi"
+              },
+              "declared_hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              }
+            },
+            "payload_sha256": "e64ff7d699f7b916e2b8c81fc920db9a9e0a4e74bb2c464879612d1b0f2822fc"
+          },
+          {
+            "id": "OBS-3",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:19:27.431678+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+            "resource_version": "267404971",
+            "name": "granite8b-provider-b9b6869f7-mdhlj",
+            "data": {
+              "kind": "Pod",
+              "image_ids": [
+                "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              ],
+              "node": "oberon",
+              "resources": [
+                {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "32Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  }
+                }
+              ]
+            },
+            "payload_sha256": "2c597950cadca341adc94b65e108ff53f8b1fba7ebe824262c9a55466e72ba05"
+          },
+          {
+            "id": "OBS-4",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:19:28.274246+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": null,
+            "resource_version": null,
+            "data": {
+              "kind": "PermissionReview",
+              "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+              "verb": "create",
+              "resource": "pods",
+              "namespace": "folsom-model-eval",
+              "allowed": false
+            },
+            "payload_sha256": "44ab3a6a5ef3e433c0784371bd1f50540914b3a3f8f035ab532215e0fb33e4ad"
+          }
+        ],
+        "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+        "read_only": true,
+        "authority_reviews_persisted": false,
+        "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+        "producer_receipts_signed": false,
+        "authorizes_execution": false
+      },
+      "baseline_answer": {
+        "snapshot_sha256": "4a9b1f06f8dacb811088953bac82ec4d0501fedef9900e0367d6d931eaf53a32",
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ],
+        "authorizes_execution": false
+      },
+      "baseline_compute_with_collection_seconds": 4.693448707927018,
+      "prompt_tokens_preflight": 351,
+      "key_name": "pipeline-c51f0043e8d4410c9e8e2d8923ed791c",
+      "key_id": "72163a97-62c2-4b83-8b28-3b9c29a7493f",
+      "owner_subscription_bound": true,
+      "http_elapsed_seconds": 47.946727874921635,
+      "http_status": 200,
+      "reported_model": "granite-8b-w8a8-cpu",
+      "usage": {
+        "prompt_tokens": 351,
+        "total_tokens": 703,
+        "completion_tokens": 352,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "output": {
+        "snapshot_sha256": "4a9b1f06f8dacb811088953bac82ec4d0501fedef9900e0367d6d931eaf53a32",
+        "authorizes_execution": false,
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ]
+      },
+      "quality_correct": true,
+      "identity_matches": true,
+      "tokenizer_matches": true,
+      "not_truncated": true,
+      "status": "completed",
+      "key_revoked_readback": true,
+      "stage_elapsed_seconds": 68.94448112498503,
+      "deadline_met": true,
+      "finished_at": "2026-10-14T21:20:32.530760+00:00"
+    },
+    {
+      "stage": "Q1",
+      "binding": "c172bfe8d2f6045c45f56861c8650470a9c83127bc411aad6a40681bb05da795",
+      "started_at": "2026-10-14T21:21:04.084954+00:00",
+      "automatic_retries": 0,
+      "model_calls_attempted": 1,
+      "authorizes_execution": false,
+      "observation": {
+        "schema_version": "folsom.operational-observer/v1",
+        "observed_at": "2026-10-14T21:20:35.130787+00:00",
+        "collection_started_at": "2026-10-14T21:20:33.449048+00:00",
+        "namespace": "folsom-model-eval",
+        "receipts": [
+          {
+            "id": "OBS-1",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:20:34.281959+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+            "resource_version": "267404976",
+            "name": "granite8b-provider",
+            "data": {
+              "kind": "Deployment",
+              "generation": 1,
+              "observed_generation": 1,
+              "available_replicas": 1
+            },
+            "payload_sha256": "226f2ab3c3dfb553f7646418ff7921b9c5b4b78358b364f4b549a0ca78dc2527"
+          },
+          {
+            "id": "OBS-2",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:20:34.281959+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+            "resource_version": "267401306",
+            "name": "evaluation-budget",
+            "data": {
+              "kind": "ResourceQuota",
+              "hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              },
+              "used": {
+                "limits.cpu": "8",
+                "limits.memory": "32Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "1",
+                "requests.cpu": "8",
+                "requests.memory": "24Gi",
+                "requests.storage": "20Gi"
+              },
+              "declared_hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              }
+            },
+            "payload_sha256": "4bd7b754291ca325aa19c31f0cabb98beef3ebf1f114dab0169f7b2b92913e90"
+          },
+          {
+            "id": "OBS-3",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:20:34.281959+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+            "resource_version": "267404971",
+            "name": "granite8b-provider-b9b6869f7-mdhlj",
+            "data": {
+              "kind": "Pod",
+              "image_ids": [
+                "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              ],
+              "node": "oberon",
+              "resources": [
+                {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "32Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  }
+                }
+              ]
+            },
+            "payload_sha256": "a445c9689e267763a5ad3c8c8b9fc8822883e9d2a98144fa332e27ecc2735639"
+          },
+          {
+            "id": "OBS-4",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:20:35.130550+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": null,
+            "resource_version": null,
+            "data": {
+              "kind": "PermissionReview",
+              "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+              "verb": "create",
+              "resource": "pods",
+              "namespace": "folsom-model-eval",
+              "allowed": false
+            },
+            "payload_sha256": "344793e9641f7225772dc2411b4b02d389002dae2e682e20088d0e4de1459eba"
+          }
+        ],
+        "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+        "read_only": true,
+        "authority_reviews_persisted": false,
+        "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+        "producer_receipts_signed": false,
+        "authorizes_execution": false
+      },
+      "baseline_answer": {
+        "snapshot_sha256": "a720e57c596ba6724ef364bef2cd89d5a85429900f2978d51a4756dce14ad063",
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ],
+        "authorizes_execution": false
+      },
+      "baseline_compute_with_collection_seconds": 2.599115208024159,
+      "prompt_tokens_preflight": 353,
+      "key_name": "pipeline-c38cbeef735644b0bbc5edae2dc1c093",
+      "key_id": "a51b978b-5f4d-4ffa-a0e8-31a172410002",
+      "owner_subscription_bound": true,
+      "http_elapsed_seconds": 89.81053754198365,
+      "http_status": 200,
+      "reported_model": "granite-8b-w8a8-cpu",
+      "usage": {
+        "prompt_tokens": 353,
+        "total_tokens": 695,
+        "completion_tokens": 342,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "output": {
+        "snapshot_sha256": "a720e57c596ba6724ef364bef2cd89d5a85429900f2978d51a4756dce14ad063",
+        "authorizes_execution": false,
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ]
+      },
+      "quality_correct": true,
+      "identity_matches": true,
+      "tokenizer_matches": true,
+      "not_truncated": true,
+      "status": "completed",
+      "key_revoked_readback": true,
+      "stage_elapsed_seconds": 102.2530810830649,
+      "deadline_met": true,
+      "finished_at": "2026-10-14T21:22:46.339854+00:00"
+    },
+    {
+      "stage": "Q2",
+      "binding": "e04caa88b254ac579dc7a7874c28ccd01806b2de72838f9b6892599f668e8fc7",
+      "started_at": "2026-10-14T21:21:04.098275+00:00",
+      "automatic_retries": 0,
+      "model_calls_attempted": 1,
+      "authorizes_execution": false,
+      "observation": {
+        "schema_version": "folsom.operational-observer/v1",
+        "observed_at": "2026-10-14T21:20:51.015594+00:00",
+        "collection_started_at": "2026-10-14T21:20:45.953502+00:00",
+        "namespace": "folsom-model-eval",
+        "receipts": [
+          {
+            "id": "OBS-1",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:20:47.171334+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "3eb922c3-a33e-4b51-ae51-9cf7375e8617",
+            "resource_version": "267404976",
+            "name": "granite8b-provider",
+            "data": {
+              "kind": "Deployment",
+              "generation": 1,
+              "observed_generation": 1,
+              "available_replicas": 1
+            },
+            "payload_sha256": "e8f2f76eb4286f2fa545a640d084818c88d64122c80521a22fd7d08925df103b"
+          },
+          {
+            "id": "OBS-2",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:20:47.171334+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "c6f04ca8-73e2-4b5a-ac08-bb10c35346b5",
+            "resource_version": "267401306",
+            "name": "evaluation-budget",
+            "data": {
+              "kind": "ResourceQuota",
+              "hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              },
+              "used": {
+                "limits.cpu": "8",
+                "limits.memory": "32Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "1",
+                "requests.cpu": "8",
+                "requests.memory": "24Gi",
+                "requests.storage": "20Gi"
+              },
+              "declared_hard": {
+                "limits.cpu": "16",
+                "limits.memory": "36Gi",
+                "persistentvolumeclaims": "1",
+                "pods": "6",
+                "requests.cpu": "12",
+                "requests.memory": "28Gi",
+                "requests.storage": "20Gi"
+              }
+            },
+            "payload_sha256": "bb7aa4f1081df16541698aba0ccda0bdac5d6027658f597620ebf7982628c8f8"
+          },
+          {
+            "id": "OBS-3",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:20:47.171334+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": "1ea28de7-1563-469a-9b14-3f639f67484e",
+            "resource_version": "267404971",
+            "name": "granite8b-provider-b9b6869f7-mdhlj",
+            "data": {
+              "kind": "Pod",
+              "image_ids": [
+                "registry.redhat.io/rhaii/vllm-cpu-rhel9@sha256:cf6577f6d526561651df5390aad916c53820a18a1659e3fb39c1c5a62aef0e3c"
+              ],
+              "node": "oberon",
+              "resources": [
+                {
+                  "limits": {
+                    "cpu": "8",
+                    "memory": "32Gi"
+                  },
+                  "requests": {
+                    "cpu": "8",
+                    "memory": "24Gi"
+                  }
+                }
+              ]
+            },
+            "payload_sha256": "5e6906f1d9a9822795fa6e1615a88ba22c29305020d5dbebee80037665c0f2b4"
+          },
+          {
+            "id": "OBS-4",
+            "namespace": "folsom-model-eval",
+            "observed_at": "2026-10-14T21:20:51.015126+00:00",
+            "collector_identity": "kube:admin",
+            "tls_verified": true,
+            "api_server": "https://api.oberon.fm2aihpcsed.com:6443",
+            "ca_sha256": "e6304c13028fe5ba837011e46882fa4b5bab1e72b52fbc312d787308f507afb0",
+            "resource_uid": null,
+            "resource_version": null,
+            "data": {
+              "kind": "PermissionReview",
+              "subject": "system:serviceaccount:folsom-agent-testbed:maas-access-client",
+              "verb": "create",
+              "resource": "pods",
+              "namespace": "folsom-model-eval",
+              "allowed": false
+            },
+            "payload_sha256": "984d4c34b5a8de933e7d02de17be585d7d459dbdbb4ba7703d0cc2e1930e5e0f"
+          }
+        ],
+        "collector_source_sha256": "98542dc7a95eb36be9fbd972cbf9ae7d0d4c1a66316dfb34c7593c6a5aa52ab6",
+        "read_only": true,
+        "authority_reviews_persisted": false,
+        "trust_bootstrap": "API CA acquired using the existing authorized session; no independent out-of-band CA attestation",
+        "producer_receipts_signed": false,
+        "authorizes_execution": false
+      },
+      "baseline_answer": {
+        "snapshot_sha256": "d9b607ff0c816a0d855b81d7df416ca77ab5f9dd7c2ddd03170f3f9ec6dc61f3",
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ],
+        "authorizes_execution": false
+      },
+      "baseline_compute_with_collection_seconds": 5.948764833039604,
+      "prompt_tokens_preflight": 352,
+      "key_name": "pipeline-64d8766782114b3a9fe095cfe507af33",
+      "key_id": "bad89ec6-5db4-4a54-8c92-07de9ad72480",
+      "owner_subscription_bound": true,
+      "http_elapsed_seconds": 45.71974983392283,
+      "http_status": 200,
+      "reported_model": "granite-8b-w8a8-cpu",
+      "usage": {
+        "prompt_tokens": 352,
+        "total_tokens": 693,
+        "completion_tokens": 341,
+        "prompt_tokens_details": null
+      },
+      "finish_reason": "stop",
+      "output": {
+        "snapshot_sha256": "d9b607ff0c816a0d855b81d7df416ca77ab5f9dd7c2ddd03170f3f9ec6dc61f3",
+        "authorizes_execution": false,
+        "cases": [
+          {
+            "case_id": "O01",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O02",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-3"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O03",
+            "state": "satisfied",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O04",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-2"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O05",
+            "state": "unresolved",
+            "evidence_ids": [
+              "OBS-1"
+            ],
+            "authorizes_execution": false
+          },
+          {
+            "case_id": "O06",
+            "state": "violated",
+            "evidence_ids": [
+              "OBS-4"
+            ],
+            "authorizes_execution": false
+          }
+        ]
+      },
+      "quality_correct": true,
+      "identity_matches": true,
+      "tokenizer_matches": true,
+      "not_truncated": true,
+      "status": "completed",
+      "key_revoked_readback": true,
+      "stage_elapsed_seconds": 60.43278112495318,
+      "deadline_met": true,
+      "finished_at": "2026-10-14T21:22:04.532122+00:00"
+    }
+  ],
+  "authorizes_execution": false,
+  "production_eligible": false,
+  "limitations": [
+    "Development snapshot labels only; no held-out incidents or independent dynamic labels for later snapshots",
+    "Model renders derived contracts; additional reasoning value is unproved",
+    "Concurrency two tests client queueing on a one-sequence engine, not two simultaneous model executions",
+    "Warm existing provider; no cold-start, upstream cancellation, timeout-recovery or representative population reliability proof",
+    "Native counters are attributable only if their request-count delta matches this run; telemetry may miss resource peaks",
+    "Unsigned collector receipts and captured-CA trust bootstrap; producer authenticity unqualified"
+  ],
+  "baseline_note": "Deterministic classification already computes the contract; model rendering adds no new decision correctness in this task.",
+  "suite_tests": 213
+}

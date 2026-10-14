@@ -1,6 +1,6 @@
 {
   "schema_version": "folsom.matrix/v1",
-  "generated_at": "2026-10-14T20:55:57.215681+00:00",
+  "generated_at": "2026-10-14T21:26:23.966388+00:00",
   "overall": "RED",
   "rows": [
     {
@@ -354,6 +354,30 @@
     {
       "gate_id": "operational-constraints-agreement",
       "scope": "six-read-only-operational-snapshot-classifications",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "bounded-qualification-execution",
+      "scope": "bounded-read-only-assessment-v1/execution",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "bounded-qualification-fidelity",
+      "scope": "bounded-read-only-assessment-v1/fidelity",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "bounded-qualification-checkpoint-reliability",
+      "scope": "bounded-read-only-assessment-v1/checkpoint-reliability",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "bounded-qualification-performance",
+      "scope": "bounded-read-only-assessment-v1/performance",
       "color": "GREEN",
       "reason": "all declared checks passed for this exact scope"
     }

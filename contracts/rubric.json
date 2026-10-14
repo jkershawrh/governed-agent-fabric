@@ -870,6 +870,52 @@
         "eligible_stays_false"
       ],
       "forbidden": {}
+    },
+    {
+      "id": "bounded-qualification-execution",
+      "scope": "bounded-read-only-assessment-v1/execution",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "all_eight_completed",
+        "all_identity_tokenizer_and_nontruncation",
+        "all_trial_keys_revoked",
+        "final_key_reconciliation",
+        "no_automatic_retries",
+        "stage_budgets_met"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "bounded-qualification-fidelity",
+      "scope": "bounded-read-only-assessment-v1/fidelity",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "all_eight_exact"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "bounded-qualification-checkpoint-reliability",
+      "scope": "bounded-read-only-assessment-v1/checkpoint-reliability",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "three_bounded_trajectories_completed",
+        "process_resume_no_new_calls",
+        "pre_dispatch_cancel_no_keys_or_calls",
+        "ambiguous_intent_no_dispatch"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "bounded-qualification-performance",
+      "scope": "bounded-read-only-assessment-v1/performance",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "serial_screening_p95_met",
+        "native_whole_counter_count_matches",
+        "native_paired_counter_count_matches"
+      ],
+      "forbidden": {}
     }
   ],
   "model_judge_scope_note": "Additional model-judged gate under user-approved alternative. Existing human-validated and broader-population gates retain their requirements; no human-validation claim is inferred from model grading."
