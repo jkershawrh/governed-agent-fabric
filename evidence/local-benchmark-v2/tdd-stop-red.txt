@@ -1,0 +1,14 @@
+test_changed_local_identity_stops_remaining_attempts_and_retains_partial_record (test_local_identity_stop.IdentityStopTests) ... FAIL
+
+======================================================================
+FAIL: test_changed_local_identity_stops_remaining_attempts_and_retains_partial_record (test_local_identity_stop.IdentityStopTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_identity_stop.py", line 23, in test_changed_local_identity_stops_remaining_attempts_and_retains_partial_record
+    workload_pipeline.run(workload_pipeline.freeze(plan), target)
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)

@@ -1,0 +1,112 @@
+test_demonstrations_do_not_leak_evaluation_references (test_local_procedure_v2.ProcedureV2Tests) ... ERROR
+test_direct_procedure_retains_one_unaugmented_task (test_local_procedure_v2.ProcedureV2Tests) ... ERROR
+test_new_adapter_invokes_registered_procedure (test_local_procedure_v2.ProcedureV2Tests) ... ERROR
+test_revised_adapter_refuses_mismatched_binding (test_local_procedure_v2.ProcedureV2Tests) ... ERROR
+test_revised_adapter_requires_live_enablement (test_local_procedure_v2.ProcedureV2Tests) ... ERROR
+test_revised_trial_journals_call_and_grade_without_promoting (test_local_procedure_v2.ProcedureV2Tests) ... ERROR
+test_unknown_procedure_is_refused_before_network (test_local_procedure_v2.ProcedureV2Tests) ... ERROR
+test_insufficient_unused_contracts_fail_without_reuse (test_local_procedure_v2.UnusedContractSamplingTests) ... ERROR
+test_invalid_selection_parameters_are_rejected (test_local_procedure_v2.UnusedContractSamplingTests) ... ERROR
+test_sampling_repeats_without_new_case_selection (test_local_procedure_v2.UnusedContractSamplingTests) ... ERROR
+test_source_contract_exclusion_applies_across_categories_and_windows (test_local_procedure_v2.UnusedContractSamplingTests) ... ERROR
+
+======================================================================
+ERROR: test_demonstrations_do_not_leak_evaluation_references (test_local_procedure_v2.ProcedureV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 31, in test_demonstrations_do_not_leak_evaluation_references
+    messages = local_inference.build_messages(candidate_case(c)['input'], 'fewshot-v2')
+AttributeError: module 'local_inference' has no attribute 'build_messages'
+
+======================================================================
+ERROR: test_direct_procedure_retains_one_unaugmented_task (test_local_procedure_v2.ProcedureV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 48, in test_direct_procedure_retains_one_unaugmented_task
+    messages = local_inference.build_messages(case()['input'], 'direct-v1')
+AttributeError: module 'local_inference' has no attribute 'build_messages'
+
+======================================================================
+ERROR: test_new_adapter_invokes_registered_procedure (test_local_procedure_v2.ProcedureV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 73, in test_new_adapter_invokes_registered_procedure
+    workload_pipeline.invoke('ollama-local-fewshot', candidate_case(case()), {'profile': profile()})
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/workload_pipeline.py", line 106, in invoke
+    recording=case['recordings'][candidate['id']]
+KeyError: 'recordings'
+
+======================================================================
+ERROR: test_revised_adapter_refuses_mismatched_binding (test_local_procedure_v2.ProcedureV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 59, in test_revised_adapter_refuses_mismatched_binding
+    workload_pipeline.freeze(revised_manifest())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/workload_pipeline.py", line 47, in freeze
+    if w.get('adapter') not in ADAPTERS or not w.get('procedure_revision'):raise ValueError('adapter/procedure missing')
+ValueError: adapter/procedure missing
+
+======================================================================
+ERROR: test_revised_adapter_requires_live_enablement (test_local_procedure_v2.ProcedureV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 53, in test_revised_adapter_requires_live_enablement
+    bundle = workload_pipeline.freeze(revised_manifest())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/workload_pipeline.py", line 47, in freeze
+    if w.get('adapter') not in ADAPTERS or not w.get('procedure_revision'):raise ValueError('adapter/procedure missing')
+ValueError: adapter/procedure missing
+
+======================================================================
+ERROR: test_revised_trial_journals_call_and_grade_without_promoting (test_local_procedure_v2.ProcedureV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 81, in test_revised_trial_journals_call_and_grade_without_promoting
+    report = workload_pipeline.run(workload_pipeline.freeze(revised_manifest()), Path(directory)/'run')
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/workload_pipeline.py", line 47, in freeze
+    if w.get('adapter') not in ADAPTERS or not w.get('procedure_revision'):raise ValueError('adapter/procedure missing')
+ValueError: adapter/procedure missing
+
+======================================================================
+ERROR: test_unknown_procedure_is_refused_before_network (test_local_procedure_v2.ProcedureV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 44, in test_unknown_procedure_is_refused_before_network
+    local_inference.complete(case(), {'profile': profile()}, procedure='unregistered')
+TypeError: complete() got an unexpected keyword argument 'procedure'
+
+======================================================================
+ERROR: test_insufficient_unused_contracts_fail_without_reuse (test_local_procedure_v2.UnusedContractSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 128, in test_insufficient_unused_contracts_fail_without_reuse
+    public_benchmark.prepare(self.archive, excluded_documents={'document-'+str(i) for i in range(1, 17)}, seed='test-v2', per_label=2)
+TypeError: prepare() got an unexpected keyword argument 'excluded_documents'
+
+======================================================================
+ERROR: test_invalid_selection_parameters_are_rejected (test_local_procedure_v2.UnusedContractSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 134, in test_invalid_selection_parameters_are_rejected
+    public_benchmark.prepare(self.archive, **settings)
+TypeError: prepare() got an unexpected keyword argument 'per_label'
+
+======================================================================
+ERROR: test_sampling_repeats_without_new_case_selection (test_local_procedure_v2.UnusedContractSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 122, in test_sampling_repeats_without_new_case_selection
+    first = public_benchmark.prepare(self.archive, excluded_documents={'document-1'}, seed='test-v2', per_label=2)
+TypeError: prepare() got an unexpected keyword argument 'excluded_documents'
+
+======================================================================
+ERROR: test_source_contract_exclusion_applies_across_categories_and_windows (test_local_procedure_v2.UnusedContractSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_local_procedure_v2.py", line 111, in test_source_contract_exclusion_applies_across_categories_and_windows
+    result = public_benchmark.prepare(self.archive, excluded_documents=excluded, seed='test-v2', per_label=2)
+TypeError: prepare() got an unexpected keyword argument 'excluded_documents'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.008s
+
+FAILED (errors=11)

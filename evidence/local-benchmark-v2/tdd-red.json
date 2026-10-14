@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-14T23:22:09.837676+00:00",
+  "baseline_revision": "827fca54a473f095f00423bb09952188b6ae4e04",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_local_procedure_v2.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "test_sha256": "f01fdb6e018a2520f2c538601ad788b3533b0b43d2d972c60dadb3cdb4f04379",
+  "test_file": "tests/test_local_procedure_v2.py",
+  "scope": "New procedure registration, live-adapter boundary and unused-contract selection; not retrospective evidence for existing code."
+}

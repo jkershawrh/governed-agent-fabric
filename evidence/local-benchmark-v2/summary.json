@@ -1,0 +1,213 @@
+{
+  "scope": "Public benchmark development and previously unused-contract confirmation; no operational holdout, scale, business value or learning-transfer qualification.",
+  "prior_contract_count": 21,
+  "confirmation_contract_count": 14,
+  "source_contract_overlap": 0,
+  "stages": {
+    "development": {
+      "decisions": 96,
+      "models": {
+        "lexical-v1": {
+          "planned": 24,
+          "correct": 24,
+          "false_positive": 0,
+          "false_negative": 0,
+          "mechanical_errors": 0,
+          "model_calls": 0,
+          "elapsed_seconds": 3.066305,
+          "max_reported_prompt_tokens": 0,
+          "categories": {
+            "Governing Law": {
+              "planned": 12,
+              "correct": 12
+            },
+            "Notice Period To Terminate Renewal": {
+              "planned": 12,
+              "correct": 12
+            }
+          },
+          "all_correct_quality": "GREEN"
+        },
+        "qwen2.5:0.5b": {
+          "planned": 24,
+          "correct": 13,
+          "false_positive": 0,
+          "false_negative": 11,
+          "mechanical_errors": 0,
+          "model_calls": 24,
+          "elapsed_seconds": 12.571345,
+          "max_reported_prompt_tokens": 944,
+          "categories": {
+            "Governing Law": {
+              "planned": 12,
+              "correct": 7
+            },
+            "Notice Period To Terminate Renewal": {
+              "planned": 12,
+              "correct": 6
+            }
+          },
+          "all_correct_quality": "RED"
+        },
+        "qwen2.5:1.5b": {
+          "planned": 24,
+          "correct": 15,
+          "false_positive": 0,
+          "false_negative": 9,
+          "mechanical_errors": 0,
+          "model_calls": 24,
+          "elapsed_seconds": 24.500725,
+          "max_reported_prompt_tokens": 944,
+          "categories": {
+            "Governing Law": {
+              "planned": 12,
+              "correct": 7
+            },
+            "Notice Period To Terminate Renewal": {
+              "planned": 12,
+              "correct": 8
+            }
+          },
+          "all_correct_quality": "RED"
+        },
+        "granite3.3:2b": {
+          "planned": 24,
+          "correct": 19,
+          "false_positive": 0,
+          "false_negative": 5,
+          "mechanical_errors": 0,
+          "model_calls": 24,
+          "elapsed_seconds": 46.065495,
+          "max_reported_prompt_tokens": 1056,
+          "categories": {
+            "Governing Law": {
+              "planned": 12,
+              "correct": 9
+            },
+            "Notice Period To Terminate Renewal": {
+              "planned": 12,
+              "correct": 10
+            }
+          },
+          "all_correct_quality": "RED"
+        }
+      },
+      "overall": "RED"
+    },
+    "confirmation": {
+      "decisions": 64,
+      "models": {
+        "lexical-v1": {
+          "planned": 16,
+          "correct": 15,
+          "false_positive": 0,
+          "false_negative": 1,
+          "mechanical_errors": 0,
+          "model_calls": 0,
+          "elapsed_seconds": 2.635479,
+          "max_reported_prompt_tokens": 0,
+          "categories": {
+            "Governing Law": {
+              "planned": 8,
+              "correct": 8
+            },
+            "Notice Period To Terminate Renewal": {
+              "planned": 8,
+              "correct": 7
+            }
+          },
+          "all_correct_quality": "RED"
+        },
+        "qwen2.5:0.5b": {
+          "planned": 16,
+          "correct": 8,
+          "false_positive": 1,
+          "false_negative": 7,
+          "mechanical_errors": 0,
+          "model_calls": 16,
+          "elapsed_seconds": 8.12044,
+          "max_reported_prompt_tokens": 952,
+          "categories": {
+            "Governing Law": {
+              "planned": 8,
+              "correct": 4
+            },
+            "Notice Period To Terminate Renewal": {
+              "planned": 8,
+              "correct": 4
+            }
+          },
+          "all_correct_quality": "RED"
+        },
+        "qwen2.5:1.5b": {
+          "planned": 16,
+          "correct": 10,
+          "false_positive": 0,
+          "false_negative": 6,
+          "mechanical_errors": 0,
+          "model_calls": 16,
+          "elapsed_seconds": 15.696408,
+          "max_reported_prompt_tokens": 952,
+          "categories": {
+            "Governing Law": {
+              "planned": 8,
+              "correct": 5
+            },
+            "Notice Period To Terminate Renewal": {
+              "planned": 8,
+              "correct": 5
+            }
+          },
+          "all_correct_quality": "RED"
+        },
+        "granite3.3:2b": {
+          "planned": 16,
+          "correct": 12,
+          "false_positive": 0,
+          "false_negative": 4,
+          "mechanical_errors": 0,
+          "model_calls": 16,
+          "elapsed_seconds": 28.812698,
+          "max_reported_prompt_tokens": 1051,
+          "categories": {
+            "Governing Law": {
+              "planned": 8,
+              "correct": 6
+            },
+            "Notice Period To Terminate Renewal": {
+              "planned": 8,
+              "correct": 6
+            }
+          },
+          "all_correct_quality": "RED"
+        }
+      },
+      "overall": "RED"
+    }
+  },
+  "authorizes_execution": false,
+  "model_calls": 120,
+  "model_attempts": 120,
+  "retained_decisions": 160,
+  "automatic_retries": 0,
+  "artifact_sha256_by_file": {
+    "confirmation/feedback-quarantine.json": "0fe0d5bc488b758ee2525da3c75eea411884af4ebd62bc465175bff358ae065a",
+    "confirmation/frozen-bundle.json": "a8b19f6783571c0f5aac36d5f4d35e99ab25a7b96ea4ee35dc7c08c2254b467d",
+    "confirmation/report.json": "d927a15c48bb66ba5213742c63e38d02b1bfebdbc20e7d3a6f6a5c15613a7b6b",
+    "confirmation/trials.jsonl": "473bacc76460e999abc32470a065b73c9e2c195e00297ab0b2a571f6977dbae3",
+    "confirmation-frozen.json": "a8b19f6783571c0f5aac36d5f4d35e99ab25a7b96ea4ee35dc7c08c2254b467d",
+    "development/feedback-quarantine.json": "4862ed18bdbdc3e6147c25582533695f8e63f80c0fc4f867987583c3f53f6bc3",
+    "development/frozen-bundle.json": "6202c23b71e4db3343abd2acf9a6b130aeaed9dc9122b967abf3a70a522b3b4c",
+    "development/report.json": "672a4504e32d950a37730b7628febbec27b210ac1aab8e205c3342cb4f6dd693",
+    "development/trials.jsonl": "9101252d700f8b2c38927ec50dff2a1b6150c583119e97a716e87dd88ea5d169",
+    "development-frozen.json": "6202c23b71e4db3343abd2acf9a6b130aeaed9dc9122b967abf3a70a522b3b4c",
+    "full-tests.txt": "09a7de85ad56ba902330957f7bc64b01e2a995ee255132a79a74c4a04f780068",
+    "pre-run-freeze.json": "41018aae59daf2d029b7300d8f0a2923c5efb156714f41c576e904c28b1033a3",
+    "summarize.py": "8cf529a732389c83136df4672061a4846cbaf6d11492e1a136a4966953a70ee6",
+    "tdd-green.json": "7718522c63bd762cc96a3319644247295e22b23c8b435d074968deec3e76ec4b",
+    "tdd-red.json": "dc2be6711c692b1dbcd9f68c7143821de7c3d38bfb3008936f26d71bf8a31d49",
+    "tdd-red.txt": "bc22e8fb29960b6142cb3f8fd47155345a88900b8266f28cb41bf52a26be9e1a",
+    "tdd-stop-red.json": "4c997bbf4e3247df7357a15e2e2101f88bc5376b5a26faabbf1306797688a310",
+    "tdd-stop-red.txt": "078f5cfdc7d8b9bb087663a6000002c57e56e764fd7d9974d160fb004adff5bb"
+  }
+}

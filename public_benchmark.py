@@ -48,7 +48,13 @@ def baseline(data):
     return {'relevant': relevant}
 
 
-def prepare(archive):
+def prepare(archive, *, excluded_documents=(), seed='local-cuad-v1', per_label=6):
+    if (not isinstance(excluded_documents, (list, tuple, set, frozenset))
+            or any(not isinstance(name, str) or not name for name in excluded_documents)
+            or not isinstance(seed, str) or not 1 <= len(seed) <= 128
+            or type(per_label) is not int or not 1 <= per_label <= 100):
+        raise ValueError('Invalid public benchmark selection parameters')
+    excluded_documents = set(excluded_documents)
     data = Path(archive).read_bytes()
     if hashlib.sha256(data).hexdigest() != ARCHIVE_SHA256:
         raise ValueError('Public benchmark archive digest mismatch')
@@ -58,6 +64,8 @@ def prepare(archive):
     candidates = {category: {True: [], False: []} for category in DEFINITIONS}
     exclusions = {'format_discovery_document': documents[0]['title'], 'partial_windows': 0, 'invalid_reference_groups': 0}
     for document in documents[1:]:
+        if document['title'] in excluded_documents:
+            continue
         for paragraph_index, paragraph in enumerate(document['paragraphs']):
             text = paragraph['context']
             for category in DEFINITIONS:
@@ -79,7 +87,7 @@ def prepare(archive):
                         exclusions['partial_windows'] += 1
                         continue
                     identity = document['title'] + ':' + str(paragraph_index) + ':' + category + ':' + str(start)
-                    key = hashlib.sha256(('local-cuad-v1' + identity).encode()).hexdigest()
+                    key = hashlib.sha256((seed + identity).encode()).hexdigest()
                     reference = {'relevant': bool(full)}
                     case = {'id': 'CUAD-' + key[:16], 'origin': 'actual-exposed',
                             'input': {'category': category, 'excerpt': text[start:end]},
@@ -97,12 +105,13 @@ def prepare(archive):
                 name = case['reference_provenance']['source_document']
                 if name in used: continue
                 used.add(name); selected.append(case); count += 1
-                if count == 6: break
-            if count != 6:
+                if count == per_label: break
+            if count != per_label:
                 raise ValueError('Insufficient distinct contracts in a declared stratum')
     return {'schema_version': 'fabric.public-cuad-excerpts/v1', 'archive_sha256': ARCHIVE_SHA256,
             'source_test_json_sha256': hashlib.sha256(raw).hexdigest(), 'case_count': len(selected),
             'cases': selected, 'cases_sha256': digest(selected), 'exclusions': exclusions,
+            'selection': {'seed': seed, 'per_label': per_label, 'excluded_documents': sorted(excluded_documents)},
             'candidate_counts': {c: {str(k):len(v) for k,v in strata.items()} for c,strata in candidates.items()},
             'scope': 'Public benchmark excerpts; training contamination unknown; not operational holdout.',
             'authorizes_execution': False}

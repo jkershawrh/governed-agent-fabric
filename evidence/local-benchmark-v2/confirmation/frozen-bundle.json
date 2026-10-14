@@ -1,0 +1,975 @@
+{
+  "schema_version": "folsom.workload-pipeline/v1",
+  "frozen_at": "2026-10-14T23:23:22.831601+00:00",
+  "plan": {
+    "id": "local-cuad-fewshot-v2-confirmation",
+    "split": "development",
+    "description": "Frozen balanced-example procedure, confirmation public benchmark; no operational holdout claim.",
+    "workloads": [
+      {
+        "id": "cuad-1-cuad-lexical-v2-confirmation",
+        "adapter": "cuad-lexical",
+        "procedure_revision": "local-cuad-v1",
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "relevant": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "relevant"
+          ],
+          "additionalProperties": false
+        },
+        "verifier": "public-cuad-relevance-v1",
+        "budgets": {
+          "deadline_seconds": 40,
+          "trials": 1
+        },
+        "candidates": [
+          {
+            "id": "lexical-v1",
+            "kind": "deterministic",
+            "profile": {
+              "id": "lexical-v1"
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "CUAD-01aee3191c66bdc2",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "ation of this Agreement into any other language shall be for the convenience of the Parties and all questions arising from this Agreement shall be determined by reference to the official English-language version of the Agreement.   24.2   Governing Law: This Agreement shall be governed by and construed in accordance with the laws of India and the Delhi Courts shall have exclusive jurisdiction over any legal proceedings in respect of this Agreement. The Parties hereby stipulate irrevocably that they hereby submit to the exclusive jurisdiction of the above-referred courts and for such purpose hereby waive all and any challenges to the exclusive jurisdiction of the above referred courts.   24.3   Schedule or Exhibit: Each of the Schedule(s) or Exhibit(s) referred to herein be attached hereto as an integral part of this Agreement.   24.4   Entire Agreement: This Agreement sets forth the entire agreement between the Parties and supersedes all prior other agreements and understandings between the Parties, and their officers, directors, or employees as to the subject matter hereof. None of the Parties has relied upon any oral representation or oral information given to it by any representative of any of the other Parties. No change in this Agreement shall be effective either as a result of a course of conduct or oral statements, other than by an agreement in writing duly authorized by the representatives of each of the Parties hereto.   24.5   Counterparts: the Parties shall execute this Agreement hereto, in four counterparts and each executed copy thereof shall be deemed an original without production of the others.   24.6   Any amendment(s) to this Agreement shall be made in writing and signed by the Parties to this Agreement.   24.7   Legal Costs: The Parties agree that all"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT",
+              "source_start": 57600,
+              "source_end": 59400,
+              "question_id": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT__Governing Law",
+              "original_answers": [
+                {
+                  "text": "his Agreement shall be governed by and construed in accordance with the laws of India and the Delhi Courts shall have exclusive jurisdiction over any legal proceedings in respect of this Agreement.",
+                  "answer_start": 57855
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-02c18625a156e614",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": " HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.   17. Miscellaneous.   (a) Governing Law. This Agreement shall be governed by and construed in all respects in accordance with the laws of the State of New York, without giving effect to any conflicts of laws principles.   (b) Dispute Resolution. Any dispute, controversy and/or difference which may arise out of or in connection with or in relation to this Agreement, shall be solely and finally settled by binding arbitration pursuant to then-current rules of the International Chamber of Commerce. Such arbitration shall be held in New York, New York. The merits of the dispute shall be resolved in accordance with the laws of the State of New York, without reference to its choice of law rules. The tribunal shall consist of three arbitrators, each of whom shall be knowledgeable in the subject matter hereof. The arbitration shall be conducted in the English language, and all documents shall be submitted in English or be accompanied by a certified English translation. The arbitrators will provide a written explanation to the parties of any arbitration award. The award thereof shall be final and binding upon the parties hereto, and judgment on such award may be entered in any court or tribunal having jurisdiction, and the parties hereby irrevocably waive any objection to the jurisdiction of such courts based on any ground,\n\n  10\n\nSource: IDEANOMICS, INC., 8-K, 11/24/2015\n\n\n\n\n\n\n\n  including without limitation, improper venue or forum non conveniens. The parties and the arbitration panel shall be bound to maintain the confidentiality of this Agreement, the dispute and any award, except to the extent necessary to enforce any such award. The prevailing party, if a party is so designated in the arbitration award, shall be entitle"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+              "source_start": 27000,
+              "source_end": 28800,
+              "question_id": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement__Governing Law",
+              "original_answers": [
+                {
+                  "text": "The merits of the dispute shall be resolved in accordance with the laws of the State of New York, without reference to its choice of law rules.",
+                  "answer_start": 27609
+                },
+                {
+                  "text": "This Agreement shall be governed by and construed in all respects in accordance with the laws of the State of New York, without giving effect to any conflicts of laws principles.",
+                  "answer_start": 27096
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-02f18f7d96111797",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": " hereby are normally shipped. Seller shall not be obligated to purchase or obtain product, or feedstock to make product, to replace deliveries omitted or curtailed under this Paragraph.\n\nMODIFICATION AND AMENDMENTS There are no oral understandings, representations or warranties between the parties that conflict with these Standard Terms and\n\nSource: WEST PHARMACEUTICAL SERVICES INC, 8-K, 1/16/2020\n\n\n\n\n\nConditions or the details of price, payment, shipment or delivery schedule as communicated by Seller. No modification of any Standard Terms and Conditions shall be of any force or effect unless such modification is in writing and signed by the party to be bound thereby, and no modification of the same shall be effected by the acknowledgement of Buyer's purchase orders or equivalent forms containing terms and conditions at variance with those set forth herein and all such terms or conditions in Buyer's purchase orders or equivalent forms shall be considered null and void.\n\nGOVERNING LAW This Agreement shall be governed by Singapore law, without regard to its conflict of laws principles. Parties agree to exclude the application of the United Nations Convention on Contracts for the International Sale of Goods. A party that is not a party to this Agreement shall have no rights under the Contracts (Rights of Third Parties) Act (Cap 53B) to enforce any of the terms in this Agreement.\n\nASSIGNMENT This Agreement shall not be assigned, in whole or in part, by either party without the prior consent of the other party, but shall be binding upon and shall inure to the benefit of the legal successors of the respective parties hereto; except that Seller may assign this Agreement, in whole or in part, to any affiliate. For purposes of this Clause, an \"affiliate\" of Seller means the ulti"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "WestPharmaceuticalServicesInc_20200116_8-K_EX-10.1_11947529_EX-10.1_Supply Agreement",
+              "source_start": 61200,
+              "source_end": 63000,
+              "question_id": "WestPharmaceuticalServicesInc_20200116_8-K_EX-10.1_11947529_EX-10.1_Supply Agreement__Governing Law",
+              "original_answers": [
+                {
+                  "text": "This Agreement shall be governed by Singapore law, without regard to its conflict of laws principles.",
+                  "answer_start": 62199
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-0a8a318e706f254c",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "xecution, this Agreement shall supersede all prior negotiations, understandings and agreements, whether oral or written, and such prior  agreements shall thereupon be null and void and without further legal effect.     17. GOVERNING LAW.     This Agreement shall be governed by and construed in accordance with the laws of the State of Connecticut.     18. RELATIONSHIP BETWEEN THE PARTIES.     Nothing contained in this Agreement shall be construed as establishing an employer/employee relationship between Auriemma and Berkshire.  Accordingly, there shall be no withholding for tax purposes from any payments due Auriemma hereunder and Auriemma shall be responsible for  any and all income and other tax payments required by Auriemma. Nothing contained in this Agreement shall be construed to place the parties in  the relationship of legal representatives, partners or joint ventures. Neither Party shall have any power to bind the other in any manner  whatsoever, other than as otherwise stated in this Agreement. This paragraph shall survive termination of this Agreement.     19. REPRESENTATIONS AND WARRANTIES.     a) Auriemma represents and warrants to Berkshire that:     (i) Auriemma has full authority to enter into and perform under this Agreement subject only to approval by the University of Connecticut  department of athletics and consulting office;\n\nSource: BERKSHIRE HILLS BANCORP INC, 10-Q, 8/9/2012\n\n\n\n\n\n     (ii) by entering into and performing under this Agreement, Auriemma is not, and shall not be in conflict with any prior obligations to third  parties;     (iii) that Auriemma will not assign or transfer any of the License Rights described in Paragraph 2.     b) Berkshire represents and warrants to Auriemma that:     (i) it has full authority to enter into and perform u"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement",
+              "source_start": 19800,
+              "source_end": 21600,
+              "question_id": "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement__Governing Law",
+              "original_answers": [
+                {
+                  "text": "This Agreement shall be governed by and construed in accordance with the laws of the State of Connecticut.",
+                  "answer_start": 20042
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-002f4e3bf1ddfe6f",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "content (such as HTML Web pages and computer              graphics);\n\n      12. up to 10 mailboxes accessible via the POP3 mail protocol that are              mapped to the Hosted Site's Internet address;\n\n      13. up to 1 hour per month of Web site administration services at no              additional charge, limited to:\n\n               requests for changes to ftp/e-mail users and passwords;                   requests for e-mail configuration changes;                   modification of mail aliases;                   changes to server MIME types;                   files restored from backup;\n\n\n\n\n\n               answering questions about server-side scripts;                   ftp configuration changes;                   log file configuration changes;                   importing or exporting of database records;                   and consultation on site operation and administration.\n\n          Additional Web site administration services will be billed at $200              per hour.\n\n      14. a monthly report of user activity on the Hosted Site.\n\nRESPONSIBILITIES OF THE CUSTOMER\n\nThe Customer is responsible for paying i-on the recurring monthly fee in the amount of $450. The Customer is responsible for paying the recurring monthly fees by the 5th day of each month beginning in April 1, 1999. The Customer acknowledges that failure to pay such fees in a timely manner will result in the interruption or discontinuation of services for the Hosted Site.\n\nThe Customer is solely responsible for all content on the Hosted Site, including but not limited to, HTML pages, graphics, sounds, animations, video clips, Java applets, client-site scripts such as JavaScript and VBScript features, ActiveX controls, and other files and/or executable components for use or download by the user"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+              "source_start": 3600,
+              "source_end": 5400,
+              "question_id": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT__Governing Law",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-004701f9df6a648b",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "echnical and commercial know how). \"Law\" means all laws, statutes, ordinances, decrees, judgments, codes, standards, acts, orders, by-laws, rules, regulations, permits, legally binding policies and guidelines and legally binding requirements of all Governmental Authorities. \"Lead-Time\" means, as applicable, the minimum number of days required between the date of the Purchase Order and the date of Delivery requested in a Purchase Order as such number is listed in Schedule 2. \"Losses\" has the meaning ascribed thereto in clause 10.1. \"New Technology\" has the meaning ascribed thereto in clause 13.3. \"Other Transaction Documents\" has the meaning ascribed thereto in clause 6.6. \"Parties\" and \"Party\" have the meaning ascribed thereto in the Preamble. \"Permit\" has the meaning ascribed thereto in clause 8.2(c). \"Person\" includes any individual, sole proprietorship, partnership, unincorporated association, unincorporated syndicate, unincorporated organization, trust, body corporate and a natural person in his or her capacity as trustee, executor, administrator or other legal representative. \"Project Manager\" has the meaning ascribed thereto in clause 12.8(a). \"Project Team\" has the meaning ascribed thereto in clause 12.8. \"Quality Agreement\" has the meaning ascribed thereto in clause 8.1. \"Philips\" has the meaning ascribed thereto in the Preamble.\n\n- 5 -\n\n\n\n\n\n\"Philips Indemnitees\" has the meaning ascribed thereto in clause 10.1(ii) \"Product\" means the Sonalleve MR-guided HIFU device which Philips shall manufacture and supply according to this Agreement as specified in Schedule 1,including spare parts. \"Production Plan\" means the production plan setting forth the delivery limitations as specified in Schedule 3, and as may be updated in accordance with clause 3.1. \"Purchase Order\" "
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT",
+              "source_start": 9000,
+              "source_end": 10800,
+              "question_id": "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT__Governing Law",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-01412763a9c0441b",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "tances, and at their own expense, in the defense of any Asserted Liability.\n\nARTICLE 10 - TERMS, TERMINATION, AND FORCE MAJEURE\n\nSection 10.1 Terms. This Agreement shall commence as of the Effective Date and shall continue unless and until terminated as provided herein.\n\nSection 10.2 [Reserved].\n\nSection 10.3 [Reserved].\n\nSection 10.4 Termination by Monsanto.\n\n(a) Termination Rights. In addition to its right to terminate this Agreement pursuant to Section 10.9, Monsanto shall have the right to terminate this Agreement by giving the Agent a termination notice specified for each termination event upon the occurrence and continuance of either of the following:\n\n(1) An Event of Default occurring at any time; or\n\n43\n\n\n\n\n\n(2) A Change of Control with respect to Monsanto or a Roundup Sale, in each case, by giving the Agent a notice of termination, such termination to be effective at the end of the fifth (5th) full Program Year after such notice is provided.\n\n(b) Event of Default. An Event of Default shall mean any of the following occurrences:\n\n(1) a Material Breach of this Agreement committed by the Agent and established in accordance with the provisions of Section 10.4(g) of this Agreement;\n\n(2) a Material Fraud committed by the Agent and established in accordance with the provisions of Section 10.4(g) of this Agreement;\n\n(3) Material Willful Misconduct committed by the Agent and established in accordance with the provisions of Section 10.4(g) of this Agreement;\n\n(4) [Intentionally omitted.];\n\n(5) [Intentionally omitted.];\n\n(6) the Insolvency of Agent;\n\n(7) the occurrence of a Change of Control of an SMG Target without the prior written consent of Monsanto, unless the Agent has determined in its reasonable commercial opinion that such acquiror can and will fully perform the "
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
+              "source_start": 138600,
+              "source_end": 140400,
+              "question_id": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT __Governing Law",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-01938dbb9448922e",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "he terms and expressions below shall have the following meanings:     2\n\nTH\n\n\n\n\n\n     Affiliates means subsidiaries or other entities that will be mutually agreed in writing.     Agreement means the body of this agreement and its schedules, as each may be amended from time to time in accordance with its  provisions;     Alliance means the strategic alliance between the Parties facilitated under this Agreement;     SHBV Boiler means a boiler that is manufactured and supplied by SHBV from time to time;     SHBV Technologies has the meaning given in Recital A above;     Commencement Date means the date of this Agreement;     Dispute means any dispute, issue or claim arising out of or relating to this Agreement;     Engineered Solution has the meaning given in Recital B above;     Good Industry Practice means the exercise of that degree of skill, diligence, prudence, foresight and practice which would reasonably and  ordinarily be expected from a skilled and experienced person engaged in performing obligations the same as or similar to the obligations  under this Agreement or any part of them (as appropriate to the context in which this expression is used);     Group means, in relation to any company, that company and the following for the time being: (i) its Holding Company, (ii) its Subsidiaries  and (iii) the Subsidiaries of its Holding Company;     Holding Company has the meaning given in $1159 Companies Act 2006;     Intellectual Property Rights means (i) patents, designs, trade marks and trade names (whether registered or unregistered), copyright and  related rights, database rights, know-how and confidential information; (ii) all other intellectual property rights and similar or equivalent  rights anywhere in the world which currently exist or are recognised in the f"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+              "source_start": 1800,
+              "source_end": 3600,
+              "question_id": "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Governing Law",
+              "original_answers": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "cuad-1-ollama-local-v2-confirmation",
+        "adapter": "ollama-local-fewshot",
+        "procedure_revision": "local-cuad-fewshot-v2",
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "relevant": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "relevant"
+          ],
+          "additionalProperties": false
+        },
+        "verifier": "public-cuad-relevance-v1",
+        "budgets": {
+          "deadline_seconds": 40,
+          "trials": 1
+        },
+        "candidates": [
+          {
+            "id": "qwen2.5:0.5b",
+            "kind": "live-model",
+            "profile": {
+              "id": "qwen2.5:0.5b",
+              "model": "qwen2.5:0.5b",
+              "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+              "runtime_version": "0.40.0",
+              "num_ctx": 2048,
+              "num_predict": 64
+            }
+          },
+          {
+            "id": "qwen2.5:1.5b",
+            "kind": "live-model",
+            "profile": {
+              "id": "qwen2.5:1.5b",
+              "model": "qwen2.5:1.5b",
+              "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+              "runtime_version": "0.40.0",
+              "num_ctx": 2048,
+              "num_predict": 64
+            }
+          },
+          {
+            "id": "granite3.3:2b",
+            "kind": "live-model",
+            "profile": {
+              "id": "granite3.3:2b",
+              "model": "granite3.3:2b",
+              "model_digest": "07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947",
+              "runtime_version": "0.40.0",
+              "num_ctx": 2048,
+              "num_predict": 64
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "CUAD-01aee3191c66bdc2",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "ation of this Agreement into any other language shall be for the convenience of the Parties and all questions arising from this Agreement shall be determined by reference to the official English-language version of the Agreement.   24.2   Governing Law: This Agreement shall be governed by and construed in accordance with the laws of India and the Delhi Courts shall have exclusive jurisdiction over any legal proceedings in respect of this Agreement. The Parties hereby stipulate irrevocably that they hereby submit to the exclusive jurisdiction of the above-referred courts and for such purpose hereby waive all and any challenges to the exclusive jurisdiction of the above referred courts.   24.3   Schedule or Exhibit: Each of the Schedule(s) or Exhibit(s) referred to herein be attached hereto as an integral part of this Agreement.   24.4   Entire Agreement: This Agreement sets forth the entire agreement between the Parties and supersedes all prior other agreements and understandings between the Parties, and their officers, directors, or employees as to the subject matter hereof. None of the Parties has relied upon any oral representation or oral information given to it by any representative of any of the other Parties. No change in this Agreement shall be effective either as a result of a course of conduct or oral statements, other than by an agreement in writing duly authorized by the representatives of each of the Parties hereto.   24.5   Counterparts: the Parties shall execute this Agreement hereto, in four counterparts and each executed copy thereof shall be deemed an original without production of the others.   24.6   Any amendment(s) to this Agreement shall be made in writing and signed by the Parties to this Agreement.   24.7   Legal Costs: The Parties agree that all"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT",
+              "source_start": 57600,
+              "source_end": 59400,
+              "question_id": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT__Governing Law",
+              "original_answers": [
+                {
+                  "text": "his Agreement shall be governed by and construed in accordance with the laws of India and the Delhi Courts shall have exclusive jurisdiction over any legal proceedings in respect of this Agreement.",
+                  "answer_start": 57855
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-02c18625a156e614",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": " HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.   17. Miscellaneous.   (a) Governing Law. This Agreement shall be governed by and construed in all respects in accordance with the laws of the State of New York, without giving effect to any conflicts of laws principles.   (b) Dispute Resolution. Any dispute, controversy and/or difference which may arise out of or in connection with or in relation to this Agreement, shall be solely and finally settled by binding arbitration pursuant to then-current rules of the International Chamber of Commerce. Such arbitration shall be held in New York, New York. The merits of the dispute shall be resolved in accordance with the laws of the State of New York, without reference to its choice of law rules. The tribunal shall consist of three arbitrators, each of whom shall be knowledgeable in the subject matter hereof. The arbitration shall be conducted in the English language, and all documents shall be submitted in English or be accompanied by a certified English translation. The arbitrators will provide a written explanation to the parties of any arbitration award. The award thereof shall be final and binding upon the parties hereto, and judgment on such award may be entered in any court or tribunal having jurisdiction, and the parties hereby irrevocably waive any objection to the jurisdiction of such courts based on any ground,\n\n  10\n\nSource: IDEANOMICS, INC., 8-K, 11/24/2015\n\n\n\n\n\n\n\n  including without limitation, improper venue or forum non conveniens. The parties and the arbitration panel shall be bound to maintain the confidentiality of this Agreement, the dispute and any award, except to the extent necessary to enforce any such award. The prevailing party, if a party is so designated in the arbitration award, shall be entitle"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+              "source_start": 27000,
+              "source_end": 28800,
+              "question_id": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement__Governing Law",
+              "original_answers": [
+                {
+                  "text": "The merits of the dispute shall be resolved in accordance with the laws of the State of New York, without reference to its choice of law rules.",
+                  "answer_start": 27609
+                },
+                {
+                  "text": "This Agreement shall be governed by and construed in all respects in accordance with the laws of the State of New York, without giving effect to any conflicts of laws principles.",
+                  "answer_start": 27096
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-02f18f7d96111797",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": " hereby are normally shipped. Seller shall not be obligated to purchase or obtain product, or feedstock to make product, to replace deliveries omitted or curtailed under this Paragraph.\n\nMODIFICATION AND AMENDMENTS There are no oral understandings, representations or warranties between the parties that conflict with these Standard Terms and\n\nSource: WEST PHARMACEUTICAL SERVICES INC, 8-K, 1/16/2020\n\n\n\n\n\nConditions or the details of price, payment, shipment or delivery schedule as communicated by Seller. No modification of any Standard Terms and Conditions shall be of any force or effect unless such modification is in writing and signed by the party to be bound thereby, and no modification of the same shall be effected by the acknowledgement of Buyer's purchase orders or equivalent forms containing terms and conditions at variance with those set forth herein and all such terms or conditions in Buyer's purchase orders or equivalent forms shall be considered null and void.\n\nGOVERNING LAW This Agreement shall be governed by Singapore law, without regard to its conflict of laws principles. Parties agree to exclude the application of the United Nations Convention on Contracts for the International Sale of Goods. A party that is not a party to this Agreement shall have no rights under the Contracts (Rights of Third Parties) Act (Cap 53B) to enforce any of the terms in this Agreement.\n\nASSIGNMENT This Agreement shall not be assigned, in whole or in part, by either party without the prior consent of the other party, but shall be binding upon and shall inure to the benefit of the legal successors of the respective parties hereto; except that Seller may assign this Agreement, in whole or in part, to any affiliate. For purposes of this Clause, an \"affiliate\" of Seller means the ulti"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "WestPharmaceuticalServicesInc_20200116_8-K_EX-10.1_11947529_EX-10.1_Supply Agreement",
+              "source_start": 61200,
+              "source_end": 63000,
+              "question_id": "WestPharmaceuticalServicesInc_20200116_8-K_EX-10.1_11947529_EX-10.1_Supply Agreement__Governing Law",
+              "original_answers": [
+                {
+                  "text": "This Agreement shall be governed by Singapore law, without regard to its conflict of laws principles.",
+                  "answer_start": 62199
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-0a8a318e706f254c",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "xecution, this Agreement shall supersede all prior negotiations, understandings and agreements, whether oral or written, and such prior  agreements shall thereupon be null and void and without further legal effect.     17. GOVERNING LAW.     This Agreement shall be governed by and construed in accordance with the laws of the State of Connecticut.     18. RELATIONSHIP BETWEEN THE PARTIES.     Nothing contained in this Agreement shall be construed as establishing an employer/employee relationship between Auriemma and Berkshire.  Accordingly, there shall be no withholding for tax purposes from any payments due Auriemma hereunder and Auriemma shall be responsible for  any and all income and other tax payments required by Auriemma. Nothing contained in this Agreement shall be construed to place the parties in  the relationship of legal representatives, partners or joint ventures. Neither Party shall have any power to bind the other in any manner  whatsoever, other than as otherwise stated in this Agreement. This paragraph shall survive termination of this Agreement.     19. REPRESENTATIONS AND WARRANTIES.     a) Auriemma represents and warrants to Berkshire that:     (i) Auriemma has full authority to enter into and perform under this Agreement subject only to approval by the University of Connecticut  department of athletics and consulting office;\n\nSource: BERKSHIRE HILLS BANCORP INC, 10-Q, 8/9/2012\n\n\n\n\n\n     (ii) by entering into and performing under this Agreement, Auriemma is not, and shall not be in conflict with any prior obligations to third  parties;     (iii) that Auriemma will not assign or transfer any of the License Rights described in Paragraph 2.     b) Berkshire represents and warrants to Auriemma that:     (i) it has full authority to enter into and perform u"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement",
+              "source_start": 19800,
+              "source_end": 21600,
+              "question_id": "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement__Governing Law",
+              "original_answers": [
+                {
+                  "text": "This Agreement shall be governed by and construed in accordance with the laws of the State of Connecticut.",
+                  "answer_start": 20042
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-002f4e3bf1ddfe6f",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "content (such as HTML Web pages and computer              graphics);\n\n      12. up to 10 mailboxes accessible via the POP3 mail protocol that are              mapped to the Hosted Site's Internet address;\n\n      13. up to 1 hour per month of Web site administration services at no              additional charge, limited to:\n\n               requests for changes to ftp/e-mail users and passwords;                   requests for e-mail configuration changes;                   modification of mail aliases;                   changes to server MIME types;                   files restored from backup;\n\n\n\n\n\n               answering questions about server-side scripts;                   ftp configuration changes;                   log file configuration changes;                   importing or exporting of database records;                   and consultation on site operation and administration.\n\n          Additional Web site administration services will be billed at $200              per hour.\n\n      14. a monthly report of user activity on the Hosted Site.\n\nRESPONSIBILITIES OF THE CUSTOMER\n\nThe Customer is responsible for paying i-on the recurring monthly fee in the amount of $450. The Customer is responsible for paying the recurring monthly fees by the 5th day of each month beginning in April 1, 1999. The Customer acknowledges that failure to pay such fees in a timely manner will result in the interruption or discontinuation of services for the Hosted Site.\n\nThe Customer is solely responsible for all content on the Hosted Site, including but not limited to, HTML pages, graphics, sounds, animations, video clips, Java applets, client-site scripts such as JavaScript and VBScript features, ActiveX controls, and other files and/or executable components for use or download by the user"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+              "source_start": 3600,
+              "source_end": 5400,
+              "question_id": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT__Governing Law",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-004701f9df6a648b",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "echnical and commercial know how). \"Law\" means all laws, statutes, ordinances, decrees, judgments, codes, standards, acts, orders, by-laws, rules, regulations, permits, legally binding policies and guidelines and legally binding requirements of all Governmental Authorities. \"Lead-Time\" means, as applicable, the minimum number of days required between the date of the Purchase Order and the date of Delivery requested in a Purchase Order as such number is listed in Schedule 2. \"Losses\" has the meaning ascribed thereto in clause 10.1. \"New Technology\" has the meaning ascribed thereto in clause 13.3. \"Other Transaction Documents\" has the meaning ascribed thereto in clause 6.6. \"Parties\" and \"Party\" have the meaning ascribed thereto in the Preamble. \"Permit\" has the meaning ascribed thereto in clause 8.2(c). \"Person\" includes any individual, sole proprietorship, partnership, unincorporated association, unincorporated syndicate, unincorporated organization, trust, body corporate and a natural person in his or her capacity as trustee, executor, administrator or other legal representative. \"Project Manager\" has the meaning ascribed thereto in clause 12.8(a). \"Project Team\" has the meaning ascribed thereto in clause 12.8. \"Quality Agreement\" has the meaning ascribed thereto in clause 8.1. \"Philips\" has the meaning ascribed thereto in the Preamble.\n\n- 5 -\n\n\n\n\n\n\"Philips Indemnitees\" has the meaning ascribed thereto in clause 10.1(ii) \"Product\" means the Sonalleve MR-guided HIFU device which Philips shall manufacture and supply according to this Agreement as specified in Schedule 1,including spare parts. \"Production Plan\" means the production plan setting forth the delivery limitations as specified in Schedule 3, and as may be updated in accordance with clause 3.1. \"Purchase Order\" "
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT",
+              "source_start": 9000,
+              "source_end": 10800,
+              "question_id": "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT__Governing Law",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-01412763a9c0441b",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "tances, and at their own expense, in the defense of any Asserted Liability.\n\nARTICLE 10 - TERMS, TERMINATION, AND FORCE MAJEURE\n\nSection 10.1 Terms. This Agreement shall commence as of the Effective Date and shall continue unless and until terminated as provided herein.\n\nSection 10.2 [Reserved].\n\nSection 10.3 [Reserved].\n\nSection 10.4 Termination by Monsanto.\n\n(a) Termination Rights. In addition to its right to terminate this Agreement pursuant to Section 10.9, Monsanto shall have the right to terminate this Agreement by giving the Agent a termination notice specified for each termination event upon the occurrence and continuance of either of the following:\n\n(1) An Event of Default occurring at any time; or\n\n43\n\n\n\n\n\n(2) A Change of Control with respect to Monsanto or a Roundup Sale, in each case, by giving the Agent a notice of termination, such termination to be effective at the end of the fifth (5th) full Program Year after such notice is provided.\n\n(b) Event of Default. An Event of Default shall mean any of the following occurrences:\n\n(1) a Material Breach of this Agreement committed by the Agent and established in accordance with the provisions of Section 10.4(g) of this Agreement;\n\n(2) a Material Fraud committed by the Agent and established in accordance with the provisions of Section 10.4(g) of this Agreement;\n\n(3) Material Willful Misconduct committed by the Agent and established in accordance with the provisions of Section 10.4(g) of this Agreement;\n\n(4) [Intentionally omitted.];\n\n(5) [Intentionally omitted.];\n\n(6) the Insolvency of Agent;\n\n(7) the occurrence of a Change of Control of an SMG Target without the prior written consent of Monsanto, unless the Agent has determined in its reasonable commercial opinion that such acquiror can and will fully perform the "
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
+              "source_start": 138600,
+              "source_end": 140400,
+              "question_id": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT __Governing Law",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-01938dbb9448922e",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Governing Law",
+              "excerpt": "he terms and expressions below shall have the following meanings:     2\n\nTH\n\n\n\n\n\n     Affiliates means subsidiaries or other entities that will be mutually agreed in writing.     Agreement means the body of this agreement and its schedules, as each may be amended from time to time in accordance with its  provisions;     Alliance means the strategic alliance between the Parties facilitated under this Agreement;     SHBV Boiler means a boiler that is manufactured and supplied by SHBV from time to time;     SHBV Technologies has the meaning given in Recital A above;     Commencement Date means the date of this Agreement;     Dispute means any dispute, issue or claim arising out of or relating to this Agreement;     Engineered Solution has the meaning given in Recital B above;     Good Industry Practice means the exercise of that degree of skill, diligence, prudence, foresight and practice which would reasonably and  ordinarily be expected from a skilled and experienced person engaged in performing obligations the same as or similar to the obligations  under this Agreement or any part of them (as appropriate to the context in which this expression is used);     Group means, in relation to any company, that company and the following for the time being: (i) its Holding Company, (ii) its Subsidiaries  and (iii) the Subsidiaries of its Holding Company;     Holding Company has the meaning given in $1159 Companies Act 2006;     Intellectual Property Rights means (i) patents, designs, trade marks and trade names (whether registered or unregistered), copyright and  related rights, database rights, know-how and confidential information; (ii) all other intellectual property rights and similar or equivalent  rights anywhere in the world which currently exist or are recognised in the f"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+              "source_start": 1800,
+              "source_end": 3600,
+              "question_id": "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Governing Law",
+              "original_answers": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "cuad-2-cuad-lexical-v2-confirmation",
+        "adapter": "cuad-lexical",
+        "procedure_revision": "local-cuad-v1",
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "relevant": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "relevant"
+          ],
+          "additionalProperties": false
+        },
+        "verifier": "public-cuad-relevance-v1",
+        "budgets": {
+          "deadline_seconds": 40,
+          "trials": 1
+        },
+        "candidates": [
+          {
+            "id": "lexical-v1",
+            "kind": "deterministic",
+            "profile": {
+              "id": "lexical-v1"
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "CUAD-8493b7e03bb94954",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "VISP WEB SITE BUILDING AND HOSTING AGREEMENT\n\nThis Agreement is made on this 12th day of May 2003 by and between YourNetPlus.com, Inc., a New York Corporation; with its principle office located at 501 Route 208, Monroe, NY 10950 (\"Provider\") and Kingdom Connect, Inc., a Corporation with its principle office located at 1045 Stephanie Way, Minden, NV 89423 (\"KCI\").\n\nWhereas, Provider is in the business of providing websites and internet connectivity which may be Private Labeled or offered as same service.\n\nWhereas KCI wishes to purchase the services of Provider on behalf of KCI's customers.\n\nWhereas, Provider agrees to provide VISP setup, maintenance, and technical support services for five thousand (5,000) websites for KCI's customers over the next five years.\n\nBe it agreed on this day that the following agreement will govern the relationship between our two companies.\n\n1    TERM\n\nThis agreement shall be for a term of five years from the date of this document. This agreement shall renew automatically each year thereafter, unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\n\n2    PROVIDER'S  REPRESENTATIONS\n\nYournetplus, one of the largest private label internet service providers in the United States agrees to allow us to prepay for our customers all set up, development, maintenance, and service fees associated with five thousand VISP websites for the customers of KCI at no charge to the customer (churches). Provider represents that these fees normally are charged to the customer according to the following schedule:\n\n$299.00 one time start-up and developmental fee due at contract signing\n\n$29.95 monthly maintenance and service fee\n\n24/7 \"800\" Number Custo"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "BOLIVARMININGCORP_05_23_2003-EX-2.1-VISP WEB SITE BUILDING AND HOSTING AGREEMENT",
+              "source_start": 0,
+              "source_end": 1800,
+              "question_id": "BOLIVARMININGCORP_05_23_2003-EX-2.1-VISP WEB SITE BUILDING AND HOSTING AGREEMENT__Notice Period To Terminate Renewal",
+              "original_answers": [
+                {
+                  "text": "This agreement shall renew automatically each year thereafter, unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.",
+                  "answer_start": 974
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-99e756059c4acaab",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "t to terminate such agreement. 2.2. Term. The initial term of this Agreement shall commence on the Effective Date and shall continue for a period of five (5) years unless earlier terminated pursuant to Section 14 hereof (the \"Term\"). The initial term of this Agreement and any renewal term thereof shall be automatically extended at the end of the initial term and any renewal term thereof for an additional one (1) year period unless either Party notifies the other Party not less than six (6) months before the end of the then in effect term of its intent to terminate this Agreement. References in this Agreement to \"Term\" shall be deemed to include the initial five (5) year term as well as a reduction or extension of that time period that may occur as a result of the provision of this Section 0 or the provisions of Section 14. 3\n\nSource: RITTER PHARMACEUTICALS INC, S-4/A, 3/13/2020\n\n\n\n\n\n2.3. Customer Product Rentals. All instruments placed with customers under a rental program during the Term shall be owned by Sekisui (\"Sekisui Instruments\"), while Qualigen shall retain ownership of instruments placed with customers under a rental program before the execution of this Agreement (\"Qualigen Instruments\") and any instruments (including FastPack\u00ae 2.0) placed by Qualigen to the Qualigen Retained Customers. 2.4. Qualigen Retained Customers. In addition to the retention of the Qualigen Instruments, Qualigen shall be permitted to continue selling the existing Qualigen products directly to the Qualigen Retained Customers. However, Qualigen shall not engage any distributors (whether exclusive or non-exclusive) other than Sekisui for the Qualigen Retained Customers. Sekisui shall not, and shall cause its subdistributors not to, market, rent or sell any Products to the Qualigen Retained"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
+              "source_start": 9000,
+              "source_end": 10800,
+              "question_id": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement__Notice Period To Terminate Renewal",
+              "original_answers": [
+                {
+                  "text": "The initial term of this Agreement and any renewal term thereof shall be automatically extended at the end of the initial term and any renewal term thereof for an additional one (1) year period unless either Party notifies the other Party not less than six (6) months before the end of the then in effect term of its intent to terminate this Agreement",
+                  "answer_start": 9234
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-a39935b22e5db70d",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "\n      8.1. Automatic Renewal. This Agreement will automatically renew at the end of the Initial Term or a subsequent renewal term on a year to year basis (each, a \"Renewal Term\"), unless either party notifies the other at least 30 days prior to the end of the Initial Term or then current Renewal Term, as applicable, of its intention not to renew this Agreement.\n\n      8.2. Termination for Cause. Either party may terminate this Agreement immediately upon written notice to the other party in the event any material breach of a material term of this Agreement by such other party that remains uncured 30 days in the case of a breach of a payment obligation, or 45 days for all other breaches, after notice of such breach was received by such other party; provided, however that if such breach is not reasonably capable of cure within the applicable cure period, the breaching party shall have an additional 180 days to cure such breach so long as the cure is commenced within the applicable cure period and thereafter is diligently prosecuted to completion as soon as possible.\n\n      8.3. Upon Termination. Upon termination of this Agreement, (a) each party's liability for any charges, payments or expenses due to the other party that accrued prior to the date of termination shall not be extinguished by termination, and such amounts (if not otherwise due on an earlier date) shall be immediately due and payable on the termination date; (b) VerticalNet shall be responsible for all charges, payments or expenses incurred by it in connection with the removal of the PaperExchange Links from Co-Branded Sites and the modification of the Co-Branded Sites, including, but not limited to, the removal of PaperExchange Content; (c) PaperExchange shall be responsible for all charges, payments or exp"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement",
+              "source_start": 43200,
+              "source_end": 45000,
+              "question_id": "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement__Notice Period To Terminate Renewal",
+              "original_answers": [
+                {
+                  "text": "This Agreement will automatically renew at the end of the Initial Term or a subsequent renewal term on a year to year basis (each, a \"Renewal Term\"), unless either party notifies the other at least 30 days prior to the end of the Initial Term or then current Renewal Term, as applicable, of its intention not to renew this Agreement.",
+                  "answer_start": 43231
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-dbc2e0f823035de0",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "ODM - SUPPLY AGREEMENT BETWEEN: ORGANIC PREPARATIONS INC. 2nd Floor, Transpacific Haus Lini Highway, Port Vila. Vanuatu \"the Manufacturer\" -- AND -- AGAPE ATP INTERNATIONAL HOLDING LIMITED Unit 05, 4F, Energy Plaza No. 92, Granville Road Tsim Sha Tsui East Kowloon, Hong Kong \"the Customer\"\n\nSource: AGAPE ATP CORP, 10-K/A, 12/2/2019\n\n\n\n\n\nODM SUPPLY AGREEMENT THIS AGREEMENT is made on the 15t h day of January 2018. BETWEEN: ORGANIC PREPARATIONS INC. 2nd Floor, Transpacific Haus Lini Highway, Port Vila. Vanuatu ('the Manufacturer') of one part AND: AGAPE ATP INTERNATIONAL HOLDING LIMITED Unit 05, 4F, Energy Plaza No. 92, Granville Road Tsim Sha Tsui East Kowloon, Hong Kong ('the Customer') of the other part. RECITALS a. The Manufacturer wishes to appoint the Customer to be the sole and exclusive agent for the promotion, sales, marketing distribution and administration of the Products listed in schedule A of this agreement. b. The Manufacturer and the Customer wish to record their agreement under the stipulations of this Agreement. NOW IT IS AGREED as follows:- 1. TERMS OF AGREEMENT 1.1 Commencement This agreement commences upon execution of this document. 1.2 Term This agreement is for a term of ten (10) years. 1.3 Renewal This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term. A six (6) months notice must be given by either party of their intention to terminate relations due to any reason other than breach of this agreement. ODM Supply Agreement 2 Organic Preparations INC. & Agape ATP International Holding Limited\n\nSource: AGAPE ATP CORP, 10-K/A, 12/2/2019\n\n\n\n\n\n2. PROVISION OF DOCUMENTATION 2.1 Provision by the Manufacturer The Manufacturer agrees to supply to the Customer, w"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+              "source_start": 0,
+              "source_end": 1800,
+              "question_id": "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement__Notice Period To Terminate Renewal",
+              "original_answers": [
+                {
+                  "text": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term. A six (6) months notice must be given by either party of their intention to terminate relations due to any reason other than breach of this agreement.",
+                  "answer_start": 1240
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-0003db5d2f1a9665",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "do not agree that the Notifying Party's proposal is valid, the applicable item shall remain Shared Library Material under the terms of this Agreement. Without limiting the foregoing, the Parties agree and acknowledge that the Shared Library Materials may contain design standards and design manuals related solely to nuclear content set forth on Schedule 4.4 (collectively, the \"Nuclear Design Manuals\"), and that such Nuclear Design Manuals are deemed to be owned by RemainCo, subject only to SpinCo's right to confirm that such Nuclear Design Manuals, including each page therein, are marked with the engineering standards series and numbering set forth on Schedule 4.4. SpinCo's right to such confirmation is expressly limited to confirmation of the engineering standards series and numbering system contained in or on such Nuclear Design Materials for purposes of confirmation of the document's identification and does not include the right to analyze, review, or approve any of the content contained in any such Nuclear Design Manual.\n\nSection 4.5 Confidentiality and Trade Secret Status of Shared Library Materials. The Parties acknowledge that the Research Documents contained within the Shared Library Materials likely contain proprietary trade secret information. Each Party will use reasonable efforts to maintain confidentiality of any trade secret or proprietary information contained within the Shared Library Materials in a manner materially consistent with the how the applicable Party protects its own trade secret or proprietary information.\n\nSection 4.6 Third Party Materials Contained in the Shared Library Materials. The Parties acknowledge that the Shared Library Materials contain Third Party-owned material, including, without limitation, the Reference Materials, and this Agre"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.",
+              "source_start": 43200,
+              "source_end": 45000,
+              "question_id": "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.__Notice Period To Terminate Renewal",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-0026aa559c7e7fd7",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "ted with operating the information technology group.\n\nScotts costs will be allocated based on agreed to % of actual business unit information technology costs, net of developmental costs, but including service costs\n\n\n\nX\n\n  Finance and accounting Personnel and related support costs (salaries, incentives, fringes, travel & entertainment, computers, communications, and space & supplies) of the finance and accounting functions supporting the business unit which manages the L&G Roundup brand. Functions include financial planning and analysis, general accounting, order-to-cash functions assigned to finance, accounts payable and payroll. Costs will also include internal and external audit Tees, specialized IT services, and corporate treasury, tax and controllership functions.\n\nDirect for Roundup seconded people, including reasonable charges for fringe benefits and related support costs.\n\nScotts costs will be allocated based on agreed to % of actual business unit finance and accounting costs\n\n\n\nX X\n\nHuman resources Personnel and related support costs (salaries, incentives, fringes, travel & entertainment, computers, communications, and space & supplies) of the human resource function supporting the business unit which manages the L&G Roundup brand. Costs also include external fees and consulting related to human resource matters not assigned to other functional areas.\n\nScotts costs will be allocated based on agreed to % of headcount for actual business unit related human resource costs\n\n\n\nX\n\n\n\n\n\n\n\nSchedule 3.3(c) Allocations Monsanto and Scotts Exclusive Agency and Marketing Agreement for Roundup Schedule 3.3(c) Income Statement Definitions and Allocation Methods 8 of 10\n\nThe Determination/Allocation Method for the Revenue/Expense Categories set forth on this Schedule 3.3(c)  "
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
+              "source_start": 212400,
+              "source_end": 214200,
+              "question_id": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT __Notice Period To Terminate Renewal",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-0059df4c9ef49eb4",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "IONS, INC., 8-K, 4/6/2018\n\n\n\n\n\nIntellectual Property: Fruit of Life Productions LLC is the sole owner of all right, title and interest to all Kaya Fest information including Logo, tag lines, (Education before Recreation), Trademarks, trade names and copyrighted information. Sponsor agrees that it will not use Kaya Fest property in a manner that states or implies that Kaya Fest endorses Sponsor (or Sponsors products or services) without written approval from Fruit of Life Productions LLC.\n\nIdemnification: Sponsor shall indemnify and hold harmless, Fruit of Life Productions LLC, its related entities, partners, agents, officers, directors, employees, attorneys, heirs, successors, and assigns from against any and all claims, losses, damages, judgments, settlements, costs and expenses (including reasonable attorney's fees and expenses), and liabilities of every kind incurred as a result of: (i) any act or omission by Sponsor or its officers, directors, entities, employees, agents; (ii) any use of Sponsor's name, logo, Website, or other information, products, or service provided by Sponsor; and/or (iii) the inaccuracy or breach of any of the covenants, representations and warranties made by Sponsor in this Agreement. (iv) any changes in company value or brand value. The attendance and marketing reach estimates made in negotiations were made for the purposes of this agreement are mere estimate and not be interpreted as guaranties. . Confidentiality Confidential Information is all information that is marked such and all other information which a reasonable person would consider to be confidential. Confidential Information shall include, but is not limited to, information regarding the organization, its operations, programs, activities, financial condition, strategies, timelines"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "EcoScienceSolutionsInc_20180406_8-K_EX-10.1_11135398_EX-10.1_Sponsorship Agreement",
+              "source_start": 1800,
+              "source_end": 3600,
+              "question_id": "EcoScienceSolutionsInc_20180406_8-K_EX-10.1_11135398_EX-10.1_Sponsorship Agreement__Notice Period To Terminate Renewal",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-0061dbfc7deea687",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "r in the contractual relationship established by this Agreement. In the event that during the term of this Agreement, there is the acquisition of an interest in MINDA/MIL, or in this Agreement by a government official, MIL/MINDA agrees to make immediate disclosure to IMPCO and agrees that this Agreement may become subject to immediate termination. For the purpose of this Article, \"government official\" means any officer or employee of the government or any department, agency, corporation or instrumentality thereof, or any political party, and includes immediate family members and nominees of such governmental officials.   25\n\n\n\n\n\n  IN WITNESS WHEREOF, the Parties hereto have executed this Agreement and caused their respective corporate seals to be affixed by their officers thereunto duly authorized as of the day and year first written above.   Signed for & on behalf of :   MINDA INDUSTRIES LIMITED\n\n/s/ Nirmal K. Minda\n\nNirmal K. Minda Managing Director       MR. NIRMAL K. MINDA & ASSOCIATES\n\n/s/ Nirmal K. Minda\n\nNirmal K. Minda       IMPCO TECHNOLOGIES INC.\n\n/s/ Pearl Kamdar\n\nPearl Kamdar Director, Asia Pacific Operations     WITNESS:\n\n1.\n\n/s/ Rob Mercer\n\n2.\n\n/s/ Don Dominic\n\n3.\n\n  26\n\n\n\n\n\n  SCHEDULE - I   Schedule I to the Joint Venture Agreement (JVA) dated May 18, 2001     DETAILS OF MINDA AS REFERRED IN JVA;  A.   MINDA FAMILY     A.1   MR. S.L. MINDA & FAMILY     1.   MR. S.L. MINDA     2.   MRS. SAVITRI DEVI MINDA     3.   S.L. MINDA & SONS (HUF)       A.2.   MR. NIRMAL K. MINDA & FAMILY     1.   MR. NIRMAL K. MINDA     2.   MRS. SUMAN MINDA     3.   PALAK MINDA     4.   PRIDHI MINDA     5.   NIRMAL K.MINDA (HUF)       A.3.   1. MR. AND MRS. SHISHIR AGARWAL         2. MR. AND MRS. GAGAN AGARWAL   B.   ASSOCIATE COMPANIES     B1.   SWITCH AUTO PVT.LTD.     B2.   SOP"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT",
+              "source_start": 61200,
+              "source_end": 63000,
+              "question_id": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT__Notice Period To Terminate Renewal",
+              "original_answers": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "cuad-2-ollama-local-v2-confirmation",
+        "adapter": "ollama-local-fewshot",
+        "procedure_revision": "local-cuad-fewshot-v2",
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "relevant": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "relevant"
+          ],
+          "additionalProperties": false
+        },
+        "verifier": "public-cuad-relevance-v1",
+        "budgets": {
+          "deadline_seconds": 40,
+          "trials": 1
+        },
+        "candidates": [
+          {
+            "id": "qwen2.5:0.5b",
+            "kind": "live-model",
+            "profile": {
+              "id": "qwen2.5:0.5b",
+              "model": "qwen2.5:0.5b",
+              "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+              "runtime_version": "0.40.0",
+              "num_ctx": 2048,
+              "num_predict": 64
+            }
+          },
+          {
+            "id": "qwen2.5:1.5b",
+            "kind": "live-model",
+            "profile": {
+              "id": "qwen2.5:1.5b",
+              "model": "qwen2.5:1.5b",
+              "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+              "runtime_version": "0.40.0",
+              "num_ctx": 2048,
+              "num_predict": 64
+            }
+          },
+          {
+            "id": "granite3.3:2b",
+            "kind": "live-model",
+            "profile": {
+              "id": "granite3.3:2b",
+              "model": "granite3.3:2b",
+              "model_digest": "07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947",
+              "runtime_version": "0.40.0",
+              "num_ctx": 2048,
+              "num_predict": 64
+            }
+          }
+        ],
+        "cases": [
+          {
+            "id": "CUAD-8493b7e03bb94954",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "VISP WEB SITE BUILDING AND HOSTING AGREEMENT\n\nThis Agreement is made on this 12th day of May 2003 by and between YourNetPlus.com, Inc., a New York Corporation; with its principle office located at 501 Route 208, Monroe, NY 10950 (\"Provider\") and Kingdom Connect, Inc., a Corporation with its principle office located at 1045 Stephanie Way, Minden, NV 89423 (\"KCI\").\n\nWhereas, Provider is in the business of providing websites and internet connectivity which may be Private Labeled or offered as same service.\n\nWhereas KCI wishes to purchase the services of Provider on behalf of KCI's customers.\n\nWhereas, Provider agrees to provide VISP setup, maintenance, and technical support services for five thousand (5,000) websites for KCI's customers over the next five years.\n\nBe it agreed on this day that the following agreement will govern the relationship between our two companies.\n\n1    TERM\n\nThis agreement shall be for a term of five years from the date of this document. This agreement shall renew automatically each year thereafter, unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\n\n2    PROVIDER'S  REPRESENTATIONS\n\nYournetplus, one of the largest private label internet service providers in the United States agrees to allow us to prepay for our customers all set up, development, maintenance, and service fees associated with five thousand VISP websites for the customers of KCI at no charge to the customer (churches). Provider represents that these fees normally are charged to the customer according to the following schedule:\n\n$299.00 one time start-up and developmental fee due at contract signing\n\n$29.95 monthly maintenance and service fee\n\n24/7 \"800\" Number Custo"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "BOLIVARMININGCORP_05_23_2003-EX-2.1-VISP WEB SITE BUILDING AND HOSTING AGREEMENT",
+              "source_start": 0,
+              "source_end": 1800,
+              "question_id": "BOLIVARMININGCORP_05_23_2003-EX-2.1-VISP WEB SITE BUILDING AND HOSTING AGREEMENT__Notice Period To Terminate Renewal",
+              "original_answers": [
+                {
+                  "text": "This agreement shall renew automatically each year thereafter, unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.",
+                  "answer_start": 974
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-99e756059c4acaab",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "t to terminate such agreement. 2.2. Term. The initial term of this Agreement shall commence on the Effective Date and shall continue for a period of five (5) years unless earlier terminated pursuant to Section 14 hereof (the \"Term\"). The initial term of this Agreement and any renewal term thereof shall be automatically extended at the end of the initial term and any renewal term thereof for an additional one (1) year period unless either Party notifies the other Party not less than six (6) months before the end of the then in effect term of its intent to terminate this Agreement. References in this Agreement to \"Term\" shall be deemed to include the initial five (5) year term as well as a reduction or extension of that time period that may occur as a result of the provision of this Section 0 or the provisions of Section 14. 3\n\nSource: RITTER PHARMACEUTICALS INC, S-4/A, 3/13/2020\n\n\n\n\n\n2.3. Customer Product Rentals. All instruments placed with customers under a rental program during the Term shall be owned by Sekisui (\"Sekisui Instruments\"), while Qualigen shall retain ownership of instruments placed with customers under a rental program before the execution of this Agreement (\"Qualigen Instruments\") and any instruments (including FastPack\u00ae 2.0) placed by Qualigen to the Qualigen Retained Customers. 2.4. Qualigen Retained Customers. In addition to the retention of the Qualigen Instruments, Qualigen shall be permitted to continue selling the existing Qualigen products directly to the Qualigen Retained Customers. However, Qualigen shall not engage any distributors (whether exclusive or non-exclusive) other than Sekisui for the Qualigen Retained Customers. Sekisui shall not, and shall cause its subdistributors not to, market, rent or sell any Products to the Qualigen Retained"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
+              "source_start": 9000,
+              "source_end": 10800,
+              "question_id": "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement__Notice Period To Terminate Renewal",
+              "original_answers": [
+                {
+                  "text": "The initial term of this Agreement and any renewal term thereof shall be automatically extended at the end of the initial term and any renewal term thereof for an additional one (1) year period unless either Party notifies the other Party not less than six (6) months before the end of the then in effect term of its intent to terminate this Agreement",
+                  "answer_start": 9234
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-a39935b22e5db70d",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "\n      8.1. Automatic Renewal. This Agreement will automatically renew at the end of the Initial Term or a subsequent renewal term on a year to year basis (each, a \"Renewal Term\"), unless either party notifies the other at least 30 days prior to the end of the Initial Term or then current Renewal Term, as applicable, of its intention not to renew this Agreement.\n\n      8.2. Termination for Cause. Either party may terminate this Agreement immediately upon written notice to the other party in the event any material breach of a material term of this Agreement by such other party that remains uncured 30 days in the case of a breach of a payment obligation, or 45 days for all other breaches, after notice of such breach was received by such other party; provided, however that if such breach is not reasonably capable of cure within the applicable cure period, the breaching party shall have an additional 180 days to cure such breach so long as the cure is commenced within the applicable cure period and thereafter is diligently prosecuted to completion as soon as possible.\n\n      8.3. Upon Termination. Upon termination of this Agreement, (a) each party's liability for any charges, payments or expenses due to the other party that accrued prior to the date of termination shall not be extinguished by termination, and such amounts (if not otherwise due on an earlier date) shall be immediately due and payable on the termination date; (b) VerticalNet shall be responsible for all charges, payments or expenses incurred by it in connection with the removal of the PaperExchange Links from Co-Branded Sites and the modification of the Co-Branded Sites, including, but not limited to, the removal of PaperExchange Content; (c) PaperExchange shall be responsible for all charges, payments or exp"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement",
+              "source_start": 43200,
+              "source_end": 45000,
+              "question_id": "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement__Notice Period To Terminate Renewal",
+              "original_answers": [
+                {
+                  "text": "This Agreement will automatically renew at the end of the Initial Term or a subsequent renewal term on a year to year basis (each, a \"Renewal Term\"), unless either party notifies the other at least 30 days prior to the end of the Initial Term or then current Renewal Term, as applicable, of its intention not to renew this Agreement.",
+                  "answer_start": 43231
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-dbc2e0f823035de0",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "ODM - SUPPLY AGREEMENT BETWEEN: ORGANIC PREPARATIONS INC. 2nd Floor, Transpacific Haus Lini Highway, Port Vila. Vanuatu \"the Manufacturer\" -- AND -- AGAPE ATP INTERNATIONAL HOLDING LIMITED Unit 05, 4F, Energy Plaza No. 92, Granville Road Tsim Sha Tsui East Kowloon, Hong Kong \"the Customer\"\n\nSource: AGAPE ATP CORP, 10-K/A, 12/2/2019\n\n\n\n\n\nODM SUPPLY AGREEMENT THIS AGREEMENT is made on the 15t h day of January 2018. BETWEEN: ORGANIC PREPARATIONS INC. 2nd Floor, Transpacific Haus Lini Highway, Port Vila. Vanuatu ('the Manufacturer') of one part AND: AGAPE ATP INTERNATIONAL HOLDING LIMITED Unit 05, 4F, Energy Plaza No. 92, Granville Road Tsim Sha Tsui East Kowloon, Hong Kong ('the Customer') of the other part. RECITALS a. The Manufacturer wishes to appoint the Customer to be the sole and exclusive agent for the promotion, sales, marketing distribution and administration of the Products listed in schedule A of this agreement. b. The Manufacturer and the Customer wish to record their agreement under the stipulations of this Agreement. NOW IT IS AGREED as follows:- 1. TERMS OF AGREEMENT 1.1 Commencement This agreement commences upon execution of this document. 1.2 Term This agreement is for a term of ten (10) years. 1.3 Renewal This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term. A six (6) months notice must be given by either party of their intention to terminate relations due to any reason other than breach of this agreement. ODM Supply Agreement 2 Organic Preparations INC. & Agape ATP International Holding Limited\n\nSource: AGAPE ATP CORP, 10-K/A, 12/2/2019\n\n\n\n\n\n2. PROVISION OF DOCUMENTATION 2.1 Provision by the Manufacturer The Manufacturer agrees to supply to the Customer, w"
+            },
+            "reference": {
+              "relevant": true
+            },
+            "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+              "source_start": 0,
+              "source_end": 1800,
+              "question_id": "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement__Notice Period To Terminate Renewal",
+              "original_answers": [
+                {
+                  "text": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term. A six (6) months notice must be given by either party of their intention to terminate relations due to any reason other than breach of this agreement.",
+                  "answer_start": 1240
+                }
+              ]
+            }
+          },
+          {
+            "id": "CUAD-0003db5d2f1a9665",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "do not agree that the Notifying Party's proposal is valid, the applicable item shall remain Shared Library Material under the terms of this Agreement. Without limiting the foregoing, the Parties agree and acknowledge that the Shared Library Materials may contain design standards and design manuals related solely to nuclear content set forth on Schedule 4.4 (collectively, the \"Nuclear Design Manuals\"), and that such Nuclear Design Manuals are deemed to be owned by RemainCo, subject only to SpinCo's right to confirm that such Nuclear Design Manuals, including each page therein, are marked with the engineering standards series and numbering set forth on Schedule 4.4. SpinCo's right to such confirmation is expressly limited to confirmation of the engineering standards series and numbering system contained in or on such Nuclear Design Materials for purposes of confirmation of the document's identification and does not include the right to analyze, review, or approve any of the content contained in any such Nuclear Design Manual.\n\nSection 4.5 Confidentiality and Trade Secret Status of Shared Library Materials. The Parties acknowledge that the Research Documents contained within the Shared Library Materials likely contain proprietary trade secret information. Each Party will use reasonable efforts to maintain confidentiality of any trade secret or proprietary information contained within the Shared Library Materials in a manner materially consistent with the how the applicable Party protects its own trade secret or proprietary information.\n\nSection 4.6 Third Party Materials Contained in the Shared Library Materials. The Parties acknowledge that the Shared Library Materials contain Third Party-owned material, including, without limitation, the Reference Materials, and this Agre"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.",
+              "source_start": 43200,
+              "source_end": 45000,
+              "question_id": "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.__Notice Period To Terminate Renewal",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-0026aa559c7e7fd7",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "ted with operating the information technology group.\n\nScotts costs will be allocated based on agreed to % of actual business unit information technology costs, net of developmental costs, but including service costs\n\n\n\nX\n\n  Finance and accounting Personnel and related support costs (salaries, incentives, fringes, travel & entertainment, computers, communications, and space & supplies) of the finance and accounting functions supporting the business unit which manages the L&G Roundup brand. Functions include financial planning and analysis, general accounting, order-to-cash functions assigned to finance, accounts payable and payroll. Costs will also include internal and external audit Tees, specialized IT services, and corporate treasury, tax and controllership functions.\n\nDirect for Roundup seconded people, including reasonable charges for fringe benefits and related support costs.\n\nScotts costs will be allocated based on agreed to % of actual business unit finance and accounting costs\n\n\n\nX X\n\nHuman resources Personnel and related support costs (salaries, incentives, fringes, travel & entertainment, computers, communications, and space & supplies) of the human resource function supporting the business unit which manages the L&G Roundup brand. Costs also include external fees and consulting related to human resource matters not assigned to other functional areas.\n\nScotts costs will be allocated based on agreed to % of headcount for actual business unit related human resource costs\n\n\n\nX\n\n\n\n\n\n\n\nSchedule 3.3(c) Allocations Monsanto and Scotts Exclusive Agency and Marketing Agreement for Roundup Schedule 3.3(c) Income Statement Definitions and Allocation Methods 8 of 10\n\nThe Determination/Allocation Method for the Revenue/Expense Categories set forth on this Schedule 3.3(c)  "
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
+              "source_start": 212400,
+              "source_end": 214200,
+              "question_id": "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT __Notice Period To Terminate Renewal",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-0059df4c9ef49eb4",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "IONS, INC., 8-K, 4/6/2018\n\n\n\n\n\nIntellectual Property: Fruit of Life Productions LLC is the sole owner of all right, title and interest to all Kaya Fest information including Logo, tag lines, (Education before Recreation), Trademarks, trade names and copyrighted information. Sponsor agrees that it will not use Kaya Fest property in a manner that states or implies that Kaya Fest endorses Sponsor (or Sponsors products or services) without written approval from Fruit of Life Productions LLC.\n\nIdemnification: Sponsor shall indemnify and hold harmless, Fruit of Life Productions LLC, its related entities, partners, agents, officers, directors, employees, attorneys, heirs, successors, and assigns from against any and all claims, losses, damages, judgments, settlements, costs and expenses (including reasonable attorney's fees and expenses), and liabilities of every kind incurred as a result of: (i) any act or omission by Sponsor or its officers, directors, entities, employees, agents; (ii) any use of Sponsor's name, logo, Website, or other information, products, or service provided by Sponsor; and/or (iii) the inaccuracy or breach of any of the covenants, representations and warranties made by Sponsor in this Agreement. (iv) any changes in company value or brand value. The attendance and marketing reach estimates made in negotiations were made for the purposes of this agreement are mere estimate and not be interpreted as guaranties. . Confidentiality Confidential Information is all information that is marked such and all other information which a reasonable person would consider to be confidential. Confidential Information shall include, but is not limited to, information regarding the organization, its operations, programs, activities, financial condition, strategies, timelines"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "EcoScienceSolutionsInc_20180406_8-K_EX-10.1_11135398_EX-10.1_Sponsorship Agreement",
+              "source_start": 1800,
+              "source_end": 3600,
+              "question_id": "EcoScienceSolutionsInc_20180406_8-K_EX-10.1_11135398_EX-10.1_Sponsorship Agreement__Notice Period To Terminate Renewal",
+              "original_answers": []
+            }
+          },
+          {
+            "id": "CUAD-0061dbfc7deea687",
+            "origin": "actual-exposed",
+            "input": {
+              "category": "Notice Period To Terminate Renewal",
+              "excerpt": "r in the contractual relationship established by this Agreement. In the event that during the term of this Agreement, there is the acquisition of an interest in MINDA/MIL, or in this Agreement by a government official, MIL/MINDA agrees to make immediate disclosure to IMPCO and agrees that this Agreement may become subject to immediate termination. For the purpose of this Article, \"government official\" means any officer or employee of the government or any department, agency, corporation or instrumentality thereof, or any political party, and includes immediate family members and nominees of such governmental officials.   25\n\n\n\n\n\n  IN WITNESS WHEREOF, the Parties hereto have executed this Agreement and caused their respective corporate seals to be affixed by their officers thereunto duly authorized as of the day and year first written above.   Signed for & on behalf of :   MINDA INDUSTRIES LIMITED\n\n/s/ Nirmal K. Minda\n\nNirmal K. Minda Managing Director       MR. NIRMAL K. MINDA & ASSOCIATES\n\n/s/ Nirmal K. Minda\n\nNirmal K. Minda       IMPCO TECHNOLOGIES INC.\n\n/s/ Pearl Kamdar\n\nPearl Kamdar Director, Asia Pacific Operations     WITNESS:\n\n1.\n\n/s/ Rob Mercer\n\n2.\n\n/s/ Don Dominic\n\n3.\n\n  26\n\n\n\n\n\n  SCHEDULE - I   Schedule I to the Joint Venture Agreement (JVA) dated May 18, 2001     DETAILS OF MINDA AS REFERRED IN JVA;  A.   MINDA FAMILY     A.1   MR. S.L. MINDA & FAMILY     1.   MR. S.L. MINDA     2.   MRS. SAVITRI DEVI MINDA     3.   S.L. MINDA & SONS (HUF)       A.2.   MR. NIRMAL K. MINDA & FAMILY     1.   MR. NIRMAL K. MINDA     2.   MRS. SUMAN MINDA     3.   PALAK MINDA     4.   PRIDHI MINDA     5.   NIRMAL K.MINDA (HUF)       A.3.   1. MR. AND MRS. SHISHIR AGARWAL         2. MR. AND MRS. GAGAN AGARWAL   B.   ASSOCIATE COMPANIES     B1.   SWITCH AUTO PVT.LTD.     B2.   SOP"
+            },
+            "reference": {
+              "relevant": false
+            },
+            "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+            "reference_provenance": {
+              "dataset": "CUAD-v1",
+              "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+              "source_document": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT",
+              "source_start": 61200,
+              "source_end": 63000,
+              "question_id": "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT__Notice Period To Terminate Renewal",
+              "original_answers": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "plan_sha256": "1f1440f63415a19bcb0b06a35645874bcfbaf43a861cf669db25f070e4cf5cf2",
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "4f6856fabf01a736a9ec55a991d718ae6f4ac0cbc75458f3deba46dc97be51d7",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "local_inference.py": "70673be0ff0d3b47c66aa1853ea7362bdecdbbfd6f6010e48eede5519d99148a",
+    "public_benchmark.py": "4e9d8dac766e17f89ca68676ea0316a9cfaa876df1714c09ee3b9aa84d3b441d"
+  },
+  "authorizes_execution": false
+}

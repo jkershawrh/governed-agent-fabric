@@ -7,7 +7,7 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 - Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
 - Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
 - Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
-- **226 tests pass.** The earlier cluster model answers passed **0/2 independently graded exposed development cases**. A new local public-data screen completed 72 model calls: the three profiles scored 12/24, 12/24 and 14/24 against a fixed baseline's 24/24. Mechanical execution works; these model-quality results remain RED.
+- **238 tests pass.** The earlier cluster model answers passed **0/2 independently graded exposed development cases**. The first local public-data screen completed 72 model calls with failed quality. A revised procedure completed another 120 calls: its best model scored 19/24 on the original cases and 12/16 on previously unused-contract cases, versus the fixed baseline's 24/24 and 15/16. Mechanical execution works; model quality remains RED and the new cases also expose a baseline failure.
 - `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
 - Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
 
@@ -36,6 +36,7 @@ The first live synthetic comparison completed six Granite calls: **1/6 correct**
 
 ## Read next
 
+- [Revised procedure and unused-contract confirmation: 120 calls, failures retained](docs/local-benchmark-results-v2.md)
 - [Local public-data model comparison: 72 actual calls, quality failures retained](docs/local-benchmark-results-v1.md)
 - [TDD, evaluation-driven development, contracts, behaviors and component-check rules](CONTRIBUTING.md)
 - [Engineering RED/GREEN/AMBER rubric](contracts/rubric.json)

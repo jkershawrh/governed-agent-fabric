@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-14T23:23:27.700501+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests": [
+    {
+      "test_file": "tests/test_local_procedure_v2.py",
+      "test_sha256": "f01fdb6e018a2520f2c538601ad788b3533b0b43d2d972c60dadb3cdb4f04379",
+      "red_record": "tdd-red.json"
+    },
+    {
+      "test_file": "tests/test_local_identity_stop.py",
+      "test_sha256": "cc6403b76e1b8a85ee47a0b404f1443903d85ac191215e071aab51ab82af58fe",
+      "red_record": "tdd-stop-red.json"
+    }
+  ],
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "4f6856fabf01a736a9ec55a991d718ae6f4ac0cbc75458f3deba46dc97be51d7",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "local_inference.py": "70673be0ff0d3b47c66aa1853ea7362bdecdbbfd6f6010e48eede5519d99148a",
+    "public_benchmark.py": "4e9d8dac766e17f89ca68676ea0316a9cfaa876df1714c09ee3b9aa84d3b441d"
+  }
+}
