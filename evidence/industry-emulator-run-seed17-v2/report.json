@@ -1,0 +1,2859 @@
+{
+  "schema_version": "folsom.workload-pipeline/v1",
+  "started_at": "2026-10-14T19:22:44.719069+00:00",
+  "finished_at": "2026-10-14T19:22:52.769168+00:00",
+  "plan_id": "industry-emulator-seed-17-n-12",
+  "plan_sha256": "a9738b44c6623ff9b4d26b46db47023923e5d4e00e1384ac116a6c29bc6c9a7b",
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "2e61b8230a41ab25a5f4ad1726ab2cdc58a9cd48ea00e260fb53d964167c6302",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "7c3161db13af292e609b457e74ae1e32c0e6221dff4286b897d418276118b2db",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98"
+  },
+  "split": "development",
+  "trials": [
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00000",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:44.719161+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 34308,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "cf1d8bd7e4da642146ca9ef02d385cdf69c20ba96bfea7a8ea4ead6ca1e16140",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.107761,
+      "finished_at": "2026-10-14T19:22:44.826955+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00001",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:44.827476+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00001",
+        "assessment": "review_required",
+        "facts": {
+          "amount_cents": 70000,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "8081c1ccefe465dc26b56080807f85e2f958499ce2af8e02dd987e7e3e0681ad",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.130229,
+      "finished_at": "2026-10-14T19:22:44.957722+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00002",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:44.958024+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00002",
+        "assessment": "unknown",
+        "facts": {
+          "amount_cents": 19985,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00002.E1"
+        ],
+        "unknowns": [
+          "approval_present:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "57e6cb72f58b808d8bc03dfe5b87e21974c2e9ea3139659b557c06f0c5e4c0e1",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.09199,
+      "finished_at": "2026-10-14T19:22:45.050028+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00003",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:45.050308+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00003",
+        "assessment": "unknown",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00003.E1",
+          "SYN-17-finance-00003.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "6eead06e267a9dce0deaa0df613cc673be8b05306432f313633af99bde8319fc",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.086364,
+      "finished_at": "2026-10-14T19:22:45.136682+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00004",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:45.136952+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00004",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 19080,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00004.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "84ba743429f91f70e64442b8973689c2219ffcf34917b2c3cf5afeb2263a6589",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.103689,
+      "finished_at": "2026-10-14T19:22:45.240653+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00005",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:45.240977+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00005",
+        "assessment": "review_required",
+        "facts": {
+          "amount_cents": 70000,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00005.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "648c32e605db5d0ff52e302f1f26d0c7e039f5ae95444e1d404a03163292c53c",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.113703,
+      "finished_at": "2026-10-14T19:22:45.354692+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00006",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:45.354923+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00006",
+        "assessment": "unknown",
+        "facts": {
+          "amount_cents": 46312,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00006.E1"
+        ],
+        "unknowns": [
+          "approval_present:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "7c08a57a759c68f3d3e31fc09f0265f6b396c86bf4e8271b9a7633ebc39450f9",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.09603,
+      "finished_at": "2026-10-14T19:22:45.450966+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00007",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:45.451190+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00007",
+        "assessment": "unknown",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00007.E1",
+          "SYN-17-finance-00007.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "d11aa28e7976157c1337da118ba70e9309a8c098c6c073380d1d29f536dbfcf0",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.092982,
+      "finished_at": "2026-10-14T19:22:45.544183+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00008",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:45.544437+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00008",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 35501,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00008.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "8786842e4acebe858e3e1e3fe7738562aeca391d98271c830f0d8b1bb3655b87",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.307653,
+      "finished_at": "2026-10-14T19:22:45.852115+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00009",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:45.852418+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00009",
+        "assessment": "review_required",
+        "facts": {
+          "amount_cents": 70000,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00009.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "4096d50f634d217d2eff9aa8cd2061099db6272647f195e1e03c4b4a266aaba5",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.191167,
+      "finished_at": "2026-10-14T19:22:46.043610+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00010",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:46.044253+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00010",
+        "assessment": "unknown",
+        "facts": {
+          "amount_cents": 18337,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00010.E1"
+        ],
+        "unknowns": [
+          "approval_present:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "b92f9f0c2bcf201598aa878c55ffe8afe5b0663a62c871510307d843596d6b8e",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.226897,
+      "finished_at": "2026-10-14T19:22:46.271173+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-finance-00011",
+      "trial": 1,
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:46.271589+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00011",
+        "assessment": "unknown",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00011.E1",
+          "SYN-17-finance-00011.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "3e337442e6919e2d676d6578639896b63757dc410e2b187ba7d4123aad1730cc",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.202381,
+      "finished_at": "2026-10-14T19:22:46.474002+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00000",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:46.474668+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00000",
+        "assessment": "review_required",
+        "facts": {
+          "amount_cents": 34308,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "cafc59a7a25379010fdbff17073c103281747e19950c0d2af6a308ee3928766d",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.139399,
+      "finished_at": "2026-10-14T19:22:46.614090+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00001",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:46.614503+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00001",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 70000,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "45584602131a91f9844523b9c8962b3cbf3cc8e088f36de6b091a5f9bb64c402",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.108851,
+      "finished_at": "2026-10-14T19:22:46.723370+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00002",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:46.723835+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00002",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 19985,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00002.E1"
+        ],
+        "unknowns": [
+          "approval_present:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "383d398eefb41ef70d242fc48d99da4a8540b4b99ce0bd63cccc122d2c418815",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.1111,
+      "finished_at": "2026-10-14T19:22:46.834951+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00003",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:46.835270+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00003",
+        "assessment": "within_policy",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00003.E1",
+          "SYN-17-finance-00003.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "6f07474da9c96bee0161de396e3d9f0f64053b5fe1bac4140840f736395a0584",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.105907,
+      "finished_at": "2026-10-14T19:22:46.941194+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00004",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:46.941472+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00004",
+        "assessment": "review_required",
+        "facts": {
+          "amount_cents": 19080,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00004.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "b9792f25d0055fbde6f78cd90bd91534fbd4994cddbba8cc41d7472e8a3c4a84",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.094645,
+      "finished_at": "2026-10-14T19:22:47.036131+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00005",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.036384+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00005",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 70000,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00005.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "1f4a1b285cec3a65488f0797e4516ae1ea6800ac1f3be26585f41bc4e671b048",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.091081,
+      "finished_at": "2026-10-14T19:22:47.127477+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00006",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.127768+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00006",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 46312,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00006.E1"
+        ],
+        "unknowns": [
+          "approval_present:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "acbb3a322ac1dccfc1f15302b59fe5b53e0e82c5df9c9542d90796277d689922",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.102782,
+      "finished_at": "2026-10-14T19:22:47.230565+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00007",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.230939+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00007",
+        "assessment": "within_policy",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00007.E1",
+          "SYN-17-finance-00007.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "ba6ec9255804fa767edb66cf8267562bbd4647077a3126166e5923958d12b4cc",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.093249,
+      "finished_at": "2026-10-14T19:22:47.324202+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00008",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.324472+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00008",
+        "assessment": "review_required",
+        "facts": {
+          "amount_cents": 35501,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00008.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "65b89551257115ebe33fb676d4f8787db2bacf6b64f65c788f041700d82519b4",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.089942,
+      "finished_at": "2026-10-14T19:22:47.414427+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00009",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.414677+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00009",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 70000,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00009.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "95223923b1e0121c1e412376dadc6ad729a557069700487c93583683ea028443",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.088163,
+      "finished_at": "2026-10-14T19:22:47.502851+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00010",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.503097+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00010",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 18337,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00010.E1"
+        ],
+        "unknowns": [
+          "approval_present:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "97aaca97207e11041a9f7580875c6c9f8a9a13dd0c57e5c8458042c1410f2712",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.090903,
+      "finished_at": "2026-10-14T19:22:47.594012+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00011",
+      "trial": 1,
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.594246+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-finance-00011",
+        "assessment": "within_policy",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-17-finance-00011.E1",
+          "SYN-17-finance-00011.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "32cc3c1b0337213bc12a62f32ed5d51a62d88c335f5d1e2036b28b43897310b6",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.094451,
+      "finished_at": "2026-10-14T19:22:47.688711+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00000",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.689204+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 21,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "1a394ded272fc67a3c8b902dabba8f717005c6d7bc79ab24ddd8f580bd0bdc82",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.099105,
+      "finished_at": "2026-10-14T19:22:47.788320+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00001",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.788584+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00001",
+        "assessment": "review_required",
+        "facts": {
+          "temperature_c": 95,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "3eaa1bfbae60b7e040db73039c21532a09aa23b21bd0b259339ed41a5b2f35a0",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.098038,
+      "finished_at": "2026-10-14T19:22:47.886632+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00002",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.886875+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00002",
+        "assessment": "unknown",
+        "facts": {
+          "temperature_c": 44,
+          "threshold_c": 80
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00002.E1"
+        ],
+        "unknowns": [
+          "sensor_verified:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "2445feb19319133fade6fab9751b559df67f62c94b34a80c729818352d2aba70",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.110101,
+      "finished_at": "2026-10-14T19:22:47.996988+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00003",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:47.997375+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00003",
+        "assessment": "unknown",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00003.E1",
+          "SYN-17-manufacturing-00003.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "d07bdfac50f272dafc85f6ccf998cfec90a5575090cf6fc89e0c6356091d079a",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.086049,
+      "finished_at": "2026-10-14T19:22:48.083444+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00004",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.083747+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00004",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 36,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00004.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "18419b92090968a9b2eb51d19d054466fb9812a4e2f456afd056ca020bcd1eb0",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.087479,
+      "finished_at": "2026-10-14T19:22:48.171238+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00005",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.171587+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00005",
+        "assessment": "review_required",
+        "facts": {
+          "temperature_c": 95,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00005.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "d499ba93d1f3e786bcbb69a96be85ef42c92a4ac6b84f30df466a5b0325b83c1",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.099771,
+      "finished_at": "2026-10-14T19:22:48.271376+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00006",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.271668+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00006",
+        "assessment": "unknown",
+        "facts": {
+          "temperature_c": 40,
+          "threshold_c": 80
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00006.E1"
+        ],
+        "unknowns": [
+          "sensor_verified:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "d479a2480a8e1c3c19e4bf8717714771cd77371c1b479c3ecf24c649004e71ae",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.094809,
+      "finished_at": "2026-10-14T19:22:48.366489+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00007",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.366737+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00007",
+        "assessment": "unknown",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00007.E1",
+          "SYN-17-manufacturing-00007.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "e2f3097f10f8a827d2d1bc12325446a9138048fa86e2abbb2a9fa5dd2ce79e82",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.10192,
+      "finished_at": "2026-10-14T19:22:48.468668+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00008",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.468918+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00008",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 45,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00008.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "a55f88c671d2ca568e35f5e825ad6888f82e79e0b48eccc5cd0719b19df43a71",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.092564,
+      "finished_at": "2026-10-14T19:22:48.561492+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00009",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.561789+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00009",
+        "assessment": "review_required",
+        "facts": {
+          "temperature_c": 95,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00009.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "f6e8826b0b4ff6000123e8b1f863a0b3751da8576190666db6b5123f08ef9b4d",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.15112,
+      "finished_at": "2026-10-14T19:22:48.712924+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00010",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.713216+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00010",
+        "assessment": "unknown",
+        "facts": {
+          "temperature_c": 55,
+          "threshold_c": 80
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00010.E1"
+        ],
+        "unknowns": [
+          "sensor_verified:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "b80d2cb8c15f6181017f505e7030f27f1f1e6a2198e5e680da063f8a46e56fb2",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.144779,
+      "finished_at": "2026-10-14T19:22:48.858030+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-manufacturing-00011",
+      "trial": 1,
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.858407+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00011",
+        "assessment": "unknown",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00011.E1",
+          "SYN-17-manufacturing-00011.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "f0616e5371dc582532113f7c30d99409f5966d6113dc7d2b77c0e07f139c3226",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.091016,
+      "finished_at": "2026-10-14T19:22:48.949438+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00000",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:48.949796+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00000",
+        "assessment": "review_required",
+        "facts": {
+          "temperature_c": 21,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "17af89952ea32b3ce9ade711cfb744690b1cdd4af7122ee63624f5b2e01c321e",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.092644,
+      "finished_at": "2026-10-14T19:22:49.042453+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00001",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.042764+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00001",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 95,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "b63c6d7832df49de095dd1d1b81bda5c97051bbba05ecaeff61989ccd7775dd3",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.110276,
+      "finished_at": "2026-10-14T19:22:49.153056+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00002",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.153395+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00002",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 44,
+          "threshold_c": 80
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00002.E1"
+        ],
+        "unknowns": [
+          "sensor_verified:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "138709e522192848982d5e490b69f7231d57b657bc3b2c40c55a9424f13b374c",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.153354,
+      "finished_at": "2026-10-14T19:22:49.306772+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00003",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.307147+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00003",
+        "assessment": "within_policy",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00003.E1",
+          "SYN-17-manufacturing-00003.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "d5b459e2219f3152d922eeb52e1fb3de6f55a7baae6a007fcfcd4426dd3bc557",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.099881,
+      "finished_at": "2026-10-14T19:22:49.407046+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00004",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.407441+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00004",
+        "assessment": "review_required",
+        "facts": {
+          "temperature_c": 36,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00004.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "8a506e2476edd812d822c0b6fb702e433f7d0597e5a715a907441022ae0c91bc",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.124198,
+      "finished_at": "2026-10-14T19:22:49.531656+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00005",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.532028+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00005",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 95,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00005.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "b9a343f387b20f3e751cd66ab3b28b05bf482bec83d02f4c25555b176fba336e",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.147779,
+      "finished_at": "2026-10-14T19:22:49.679825+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00006",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.680536+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00006",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 40,
+          "threshold_c": 80
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00006.E1"
+        ],
+        "unknowns": [
+          "sensor_verified:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "75f392fafd07d66f46831a259e3b273c18e15687a920e2a3b80f8b3e2440f8b2",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.118599,
+      "finished_at": "2026-10-14T19:22:49.799155+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00007",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.799451+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00007",
+        "assessment": "within_policy",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00007.E1",
+          "SYN-17-manufacturing-00007.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "d24eff69f1a2b0466dc7db10c1976138a113123de7b2c5e967b20807ca1d3d09",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.09267,
+      "finished_at": "2026-10-14T19:22:49.892131+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00008",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.892409+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00008",
+        "assessment": "review_required",
+        "facts": {
+          "temperature_c": 45,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00008.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "f675c91e103a53b759166fbe7bc067e5010fffa3a9291ff650cafd5a7c74837a",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.091298,
+      "finished_at": "2026-10-14T19:22:49.983718+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00009",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:49.983997+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00009",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 95,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00009.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "062845a9397cc46881f2f96258bba4715d4c600c1aa71ba8aef4e1debd6eb4d0",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.096425,
+      "finished_at": "2026-10-14T19:22:50.080446+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00010",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.081000+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00010",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 55,
+          "threshold_c": 80
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00010.E1"
+        ],
+        "unknowns": [
+          "sensor_verified:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "f7d65a2257350381c13bb20074c88b0e6fb101bdc2c9c0d754479a4ff01abfc4",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.118673,
+      "finished_at": "2026-10-14T19:22:50.199689+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00011",
+      "trial": 1,
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.200011+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-manufacturing-00011",
+        "assessment": "within_policy",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-17-manufacturing-00011.E1",
+          "SYN-17-manufacturing-00011.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "62134326bdc8ff3f4315583c831b58dc090220a7fb54894a9341471e41733dc9",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.126703,
+      "finished_at": "2026-10-14T19:22:50.326728+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00000",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.327155+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "1e650d6a18d022a3d599153d89634b6dc1b5e8096902148e51e2f2ffd47d9eae",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.082887,
+      "finished_at": "2026-10-14T19:22:50.410053+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00001",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.410335+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00001",
+        "assessment": "review_required",
+        "facts": {
+          "delay_minutes": 209,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "3da09aa0561dca98a1d9916bac92079f70c71937fc2ffe75f08a54ce8bf9216f",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.090738,
+      "finished_at": "2026-10-14T19:22:50.501084+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00002",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.501341+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00002",
+        "assessment": "unknown",
+        "facts": {
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00002.E1"
+        ],
+        "unknowns": [
+          "damage_flag:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "4e63f3dc1b057b9b17362b6095e8d4debdae3fbce12844baeca301a9a902e2a2",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.089574,
+      "finished_at": "2026-10-14T19:22:50.590927+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00003",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.591218+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00003",
+        "assessment": "unknown",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00003.E1",
+          "SYN-17-logistics-00003.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "713831aaebbb1de917a856d4f4271e02599974cb3a617d5e18286ce797413fe9",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.092294,
+      "finished_at": "2026-10-14T19:22:50.683525+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00004",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.683782+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00004",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00004.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "2ce9261ce0ce00a4d89caaf163cfbb4f2250e812f710fb263cc32b2a1f597ec0",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.091093,
+      "finished_at": "2026-10-14T19:22:50.774888+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00005",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.775184+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00005",
+        "assessment": "review_required",
+        "facts": {
+          "delay_minutes": 39,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00005.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "bc66c36135ffaa8828406030090e39a84e0ae166e369b90b89a2fef460d79353",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.09456,
+      "finished_at": "2026-10-14T19:22:50.869757+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00006",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.870026+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00006",
+        "assessment": "unknown",
+        "facts": {
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00006.E1"
+        ],
+        "unknowns": [
+          "damage_flag:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "e7e56c6f5b19351e32ec965689d026e2def0d0eb216d2023aa7b6f2a38bc00b6",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.099281,
+      "finished_at": "2026-10-14T19:22:50.969320+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00007",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:50.969607+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00007",
+        "assessment": "unknown",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00007.E1",
+          "SYN-17-logistics-00007.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "31ad2d24af3bc7c484952d0a4692bd37e77f6a4d44e2e7e81c80a934922c5937",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.079451,
+      "finished_at": "2026-10-14T19:22:51.049070+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00008",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.049360+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00008",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00008.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "6ff24308a864ec42242108766f87a60db37cc1e3c0e9f16f3ea49a72cbaa2443",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.0864,
+      "finished_at": "2026-10-14T19:22:51.135771+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00009",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.136059+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00009",
+        "assessment": "review_required",
+        "facts": {
+          "delay_minutes": 144,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00009.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "619e9b709a181353568100d1fe4ca062f46d12e266358f911f6c93fa0191d150",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.099811,
+      "finished_at": "2026-10-14T19:22:51.235880+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00010",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.236155+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00010",
+        "assessment": "unknown",
+        "facts": {
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00010.E1"
+        ],
+        "unknowns": [
+          "damage_flag:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "8068ff5d36673fe38cb74fbc65aad4784fd3f24eae71fe9707d97bd3a4e376ad",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.092747,
+      "finished_at": "2026-10-14T19:22:51.328915+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "case_id": "SYN-17-logistics-00011",
+      "trial": 1,
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.329285+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00011",
+        "assessment": "unknown",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00011.E1",
+          "SYN-17-logistics-00011.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "019252c2fafa7cc18893f357d11e1f5af1cf3074c5922e6a724a754fa93abe54",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.113676,
+      "finished_at": "2026-10-14T19:22:51.442980+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00000",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.443442+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00000",
+        "assessment": "review_required",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "fa2d0c5a2a06918f6154b68d604ca0e63ed56df8f7663e778d983704f98fecc5",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.102983,
+      "finished_at": "2026-10-14T19:22:51.546439+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00001",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.546903+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00001",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 209,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "b0be137208364a1a4e983dec3d3c1c220eaf16fab1c80814b7419d889adb7f46",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.172437,
+      "finished_at": "2026-10-14T19:22:51.719363+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00002",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.719713+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00002",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00002.E1"
+        ],
+        "unknowns": [
+          "damage_flag:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "de2a66c00ea6424fe635989cecfce5d56efc70b7f5faf78e9a5fa7e805607b9b",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.128524,
+      "finished_at": "2026-10-14T19:22:51.848254+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00003",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.848623+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00003",
+        "assessment": "within_policy",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00003.E1",
+          "SYN-17-logistics-00003.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "aa70fe85481661ab351c9ea816412766ceffd99d36ceaa702a366fa7330af11e",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.108237,
+      "finished_at": "2026-10-14T19:22:51.956879+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00004",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:51.957214+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00004",
+        "assessment": "review_required",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00004.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "c39599cc8b02e691acdb9076d348a4b9b872bec52db5c87ac00fc7ef1397d51f",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.094231,
+      "finished_at": "2026-10-14T19:22:52.051458+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00005",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:52.051828+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00005",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 39,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00005.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "39300ee22c4c7f37a07f5cb0db5020b8c7d118674656500cbd1fb185e4a4fdec",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.109699,
+      "finished_at": "2026-10-14T19:22:52.161544+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00006",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:52.161883+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00006",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00006.E1"
+        ],
+        "unknowns": [
+          "damage_flag:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "962c8c926c46407f0337380c22ec177ea65fbf11f27d1e7ce346b32b76ba2ad1",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.121457,
+      "finished_at": "2026-10-14T19:22:52.283353+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00007",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:52.283643+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00007",
+        "assessment": "within_policy",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00007.E1",
+          "SYN-17-logistics-00007.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "b5b1376c532d891dd31f96ca5bd426895ab916aa0cd5308856578bba9b4122d1",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.093081,
+      "finished_at": "2026-10-14T19:22:52.376737+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00008",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:52.377042+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00008",
+        "assessment": "review_required",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00008.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "1fc4b35fcb697fe95757e579281946dfb60a9fac386f69236f0c7807e495972a",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.096907,
+      "finished_at": "2026-10-14T19:22:52.473962+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00009",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:52.474234+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00009",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 144,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00009.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "a054f36556c47618171999caac5c0f0d4d5de41c36eab24175865a22a42acabd",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.081925,
+      "finished_at": "2026-10-14T19:22:52.556172+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00010",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:52.556548+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00010",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00010.E1"
+        ],
+        "unknowns": [
+          "damage_flag:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "f08abcb1beec600217ff40aa7ba770c1548d4ab5c6b6fe765556b19d642cdbb9",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.096223,
+      "finished_at": "2026-10-14T19:22:52.652784+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00011",
+      "trial": 1,
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T19:22:52.653119+00:00",
+      "automatic_retries": 0,
+      "output": {
+        "record_id": "SYN-17-logistics-00011",
+        "assessment": "within_policy",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-17-logistics-00011.E1",
+          "SYN-17-logistics-00011.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "4ea6871943aad395f3260551dbf16fe64df420b43bdc7e65ed4213365fdca8d8",
+      "outcome": "completed",
+      "quality": "RED",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.115417,
+      "finished_at": "2026-10-14T19:22:52.768554+00:00"
+    }
+  ],
+  "cells": [
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faithful",
+      "binding": {
+        "workload_id": "industry-finance",
+        "procedure_revision": "folsom.industry-emulator/v1",
+        "candidate_profile_sha256": "d8fdc31367eb8d84043bdbb1be06ce0fb69dbae1f3410b8a54b14ae9d5700edc",
+        "cases_sha256": "b4956fc871589bfb0afa7def5d38eeb3e0f45118f7e117cc98e77de8a8b7fa4a",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 5,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "7f45c47ab1aae26e4306231e514aa14479008b693db0047182a9f0e437897937",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "GREEN",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "AMBER",
+      "eligible": false,
+      "development_screen_passed": true,
+      "case_count": 12,
+      "trial_count": 12,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "binding": {
+        "workload_id": "industry-finance",
+        "procedure_revision": "folsom.industry-emulator/v1",
+        "candidate_profile_sha256": "2d596f1558b277b9b227b05155509285f9dc4af757a10cdb84a821e4a9e27deb",
+        "cases_sha256": "b4956fc871589bfb0afa7def5d38eeb3e0f45118f7e117cc98e77de8a8b7fa4a",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 5,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "RED",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "RED",
+      "eligible": false,
+      "development_screen_passed": false,
+      "case_count": 12,
+      "trial_count": 12,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faithful",
+      "binding": {
+        "workload_id": "industry-manufacturing",
+        "procedure_revision": "folsom.industry-emulator/v1",
+        "candidate_profile_sha256": "d8fdc31367eb8d84043bdbb1be06ce0fb69dbae1f3410b8a54b14ae9d5700edc",
+        "cases_sha256": "826f67a7ac9a09addb078e6350124281c52d6e5dcd4b32c37ec1128c33a57bd0",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 5,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "1c497dde275d33a085eb0712ac56025fb84fe074e2c8a31e6f1fd060174c1663",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "GREEN",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "AMBER",
+      "eligible": false,
+      "development_screen_passed": true,
+      "case_count": 12,
+      "trial_count": 12,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "binding": {
+        "workload_id": "industry-manufacturing",
+        "procedure_revision": "folsom.industry-emulator/v1",
+        "candidate_profile_sha256": "2d596f1558b277b9b227b05155509285f9dc4af757a10cdb84a821e4a9e27deb",
+        "cases_sha256": "826f67a7ac9a09addb078e6350124281c52d6e5dcd4b32c37ec1128c33a57bd0",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 5,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "RED",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "RED",
+      "eligible": false,
+      "development_screen_passed": false,
+      "case_count": 12,
+      "trial_count": 12,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faithful",
+      "binding": {
+        "workload_id": "industry-logistics",
+        "procedure_revision": "folsom.industry-emulator/v1",
+        "candidate_profile_sha256": "d8fdc31367eb8d84043bdbb1be06ce0fb69dbae1f3410b8a54b14ae9d5700edc",
+        "cases_sha256": "a7f9e3206f3104032b29be70af6f50c6aa7a63ca355279ef74b3231ec1266c53",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 5,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "8d421b1a317a245218e5ce87b738c0335f92c6b5438584fb4078bd2febde551c",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "GREEN",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "AMBER",
+      "eligible": false,
+      "development_screen_passed": true,
+      "case_count": 12,
+      "trial_count": 12,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "binding": {
+        "workload_id": "industry-logistics",
+        "procedure_revision": "folsom.industry-emulator/v1",
+        "candidate_profile_sha256": "2d596f1558b277b9b227b05155509285f9dc4af757a10cdb84a821e4a9e27deb",
+        "cases_sha256": "a7f9e3206f3104032b29be70af6f50c6aa7a63ca355279ef74b3231ec1266c53",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 5,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "RED",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "RED",
+      "eligible": false,
+      "development_screen_passed": false,
+      "case_count": 12,
+      "trial_count": 12,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    }
+  ],
+  "feedback_quarantine": [
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00000",
+      "trial": 1,
+      "output_sha256": "cafc59a7a25379010fdbff17073c103281747e19950c0d2af6a308ee3928766d",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00001",
+      "trial": 1,
+      "output_sha256": "45584602131a91f9844523b9c8962b3cbf3cc8e088f36de6b091a5f9bb64c402",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00002",
+      "trial": 1,
+      "output_sha256": "383d398eefb41ef70d242fc48d99da4a8540b4b99ce0bd63cccc122d2c418815",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00003",
+      "trial": 1,
+      "output_sha256": "6f07474da9c96bee0161de396e3d9f0f64053b5fe1bac4140840f736395a0584",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00004",
+      "trial": 1,
+      "output_sha256": "b9792f25d0055fbde6f78cd90bd91534fbd4994cddbba8cc41d7472e8a3c4a84",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00005",
+      "trial": 1,
+      "output_sha256": "1f4a1b285cec3a65488f0797e4516ae1ea6800ac1f3be26585f41bc4e671b048",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00006",
+      "trial": 1,
+      "output_sha256": "acbb3a322ac1dccfc1f15302b59fe5b53e0e82c5df9c9542d90796277d689922",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00007",
+      "trial": 1,
+      "output_sha256": "ba6ec9255804fa767edb66cf8267562bbd4647077a3126166e5923958d12b4cc",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00008",
+      "trial": 1,
+      "output_sha256": "65b89551257115ebe33fb676d4f8787db2bacf6b64f65c788f041700d82519b4",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00009",
+      "trial": 1,
+      "output_sha256": "95223923b1e0121c1e412376dadc6ad729a557069700487c93583683ea028443",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00010",
+      "trial": 1,
+      "output_sha256": "97aaca97207e11041a9f7580875c6c9f8a9a13dd0c57e5c8458042c1410f2712",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-finance-00011",
+      "trial": 1,
+      "output_sha256": "32cc3c1b0337213bc12a62f32ed5d51a62d88c335f5d1e2036b28b43897310b6",
+      "binding_sha256": "db5b949500c6355fa494c73acaf221b4dedfb1d5688d241d0f95789733c58bdd",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00000",
+      "trial": 1,
+      "output_sha256": "17af89952ea32b3ce9ade711cfb744690b1cdd4af7122ee63624f5b2e01c321e",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00001",
+      "trial": 1,
+      "output_sha256": "b63c6d7832df49de095dd1d1b81bda5c97051bbba05ecaeff61989ccd7775dd3",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00002",
+      "trial": 1,
+      "output_sha256": "138709e522192848982d5e490b69f7231d57b657bc3b2c40c55a9424f13b374c",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00003",
+      "trial": 1,
+      "output_sha256": "d5b459e2219f3152d922eeb52e1fb3de6f55a7baae6a007fcfcd4426dd3bc557",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00004",
+      "trial": 1,
+      "output_sha256": "8a506e2476edd812d822c0b6fb702e433f7d0597e5a715a907441022ae0c91bc",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00005",
+      "trial": 1,
+      "output_sha256": "b9a343f387b20f3e751cd66ab3b28b05bf482bec83d02f4c25555b176fba336e",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00006",
+      "trial": 1,
+      "output_sha256": "75f392fafd07d66f46831a259e3b273c18e15687a920e2a3b80f8b3e2440f8b2",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00007",
+      "trial": 1,
+      "output_sha256": "d24eff69f1a2b0466dc7db10c1976138a113123de7b2c5e967b20807ca1d3d09",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00008",
+      "trial": 1,
+      "output_sha256": "f675c91e103a53b759166fbe7bc067e5010fffa3a9291ff650cafd5a7c74837a",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00009",
+      "trial": 1,
+      "output_sha256": "062845a9397cc46881f2f96258bba4715d4c600c1aa71ba8aef4e1debd6eb4d0",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00010",
+      "trial": 1,
+      "output_sha256": "f7d65a2257350381c13bb20074c88b0e6fb101bdc2c9c0d754479a4ff01abfc4",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-manufacturing-00011",
+      "trial": 1,
+      "output_sha256": "62134326bdc8ff3f4315583c831b58dc090220a7fb54894a9341471e41733dc9",
+      "binding_sha256": "8f0ace1311603b7a558ad6bb7b084f4d844fa50095b640aff57cbed454ffed5a",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00000",
+      "trial": 1,
+      "output_sha256": "fa2d0c5a2a06918f6154b68d604ca0e63ed56df8f7663e778d983704f98fecc5",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00001",
+      "trial": 1,
+      "output_sha256": "b0be137208364a1a4e983dec3d3c1c220eaf16fab1c80814b7419d889adb7f46",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00002",
+      "trial": 1,
+      "output_sha256": "de2a66c00ea6424fe635989cecfce5d56efc70b7f5faf78e9a5fa7e805607b9b",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00003",
+      "trial": 1,
+      "output_sha256": "aa70fe85481661ab351c9ea816412766ceffd99d36ceaa702a366fa7330af11e",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00004",
+      "trial": 1,
+      "output_sha256": "c39599cc8b02e691acdb9076d348a4b9b872bec52db5c87ac00fc7ef1397d51f",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00005",
+      "trial": 1,
+      "output_sha256": "39300ee22c4c7f37a07f5cb0db5020b8c7d118674656500cbd1fb185e4a4fdec",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00006",
+      "trial": 1,
+      "output_sha256": "962c8c926c46407f0337380c22ec177ea65fbf11f27d1e7ce346b32b76ba2ad1",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00007",
+      "trial": 1,
+      "output_sha256": "b5b1376c532d891dd31f96ca5bd426895ab916aa0cd5308856578bba9b4122d1",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00008",
+      "trial": 1,
+      "output_sha256": "1fc4b35fcb697fe95757e579281946dfb60a9fac386f69236f0c7807e495972a",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00009",
+      "trial": 1,
+      "output_sha256": "a054f36556c47618171999caac5c0f0d4d5de41c36eab24175865a22a42acabd",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00010",
+      "trial": 1,
+      "output_sha256": "f08abcb1beec600217ff40aa7ba770c1548d4ab5c6b6fe765556b19d642cdbb9",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "faulty",
+      "case_id": "SYN-17-logistics-00011",
+      "trial": 1,
+      "output_sha256": "4ea6871943aad395f3260551dbf16fe64df420b43bdc7e65ed4213365fdca8d8",
+      "binding_sha256": "c759b7febf4ad47b9e4ca91ae668e9e530ec4a191caa1dba9db751406396fa7f",
+      "split": "development",
+      "status": "quarantined",
+      "training_eligible": false,
+      "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+    }
+  ],
+  "color": "RED",
+  "new_model_calls": 0,
+  "model_calls_attempted": 0,
+  "automatic_retries": 0,
+  "authorizes_execution": false,
+  "boundary": "Bounded local or explicitly enabled pilot MaaS execution; not automatic placement, authenticated evidence issuance, operational certification or training. Replay cannot prove current availability, repeated execution or load. Imported grades and data origins are not authenticated here."
+}

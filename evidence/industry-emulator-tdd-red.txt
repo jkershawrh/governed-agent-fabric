@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_industry_emulator (unittest.loader._FailedTest.test_industry_emulator)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_industry_emulator
+Traceback (most recent call last):
+  File "/Users/jkershaw/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_industry_emulator.py", line 3, in <module>
+    from industry_emulator import generate, baseline, verify, candidate_case
+ModuleNotFoundError: No module named 'industry_emulator'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

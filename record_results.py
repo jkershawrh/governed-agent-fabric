@@ -105,6 +105,8 @@ if __name__ == "__main__":
     for gate_id, scope, filename in (('live-pipeline-execution', 'granite-only-isolated-openshift-job-v3', 'live-pipeline-execution-v3.json'), ('live-pipeline-quality', 'granite-only-exposed-live-job-quality-v3', 'live-pipeline-quality-v3.json')):
         if (Path("evidence") / filename).is_file():
             records.append(bind(gate_id, scope, filename))
+    if Path("evidence/industry-emulator-validation.json").is_file():
+        records.append(bind("industry-emulator-software", "seeded fictional-industry emulator and verifier integration only", "industry-emulator-validation.json"))
     present = {r["gate_id"] for r in records}
     records.extend({"gate_id": g["id"], "scope": g["scope"], "status": "not_run"} for g in rubric["gates"] if g["id"] not in present)
     Path("evidence/records.json").write_text(json.dumps(records, indent=2) + "\n")

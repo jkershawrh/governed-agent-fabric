@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-10-14T19:23:04.017265+00:00",
+  "scope": "seeded fictional-industry emulator and verifier integration only",
+  "seed": 17,
+  "industry_families": 3,
+  "unique_synthetic_cases": 36,
+  "trials": 72,
+  "faithful_fixture_passes": 36,
+  "fault_controls_rejected": 36,
+  "suite_tests": 174,
+  "new_tests": 12,
+  "new_model_calls": 0,
+  "operational_eligibility": false,
+  "independent_real_world_labels": false,
+  "quality_basis": "Constructed toy-policy ground truth; not independent operational evidence",
+  "training": false,
+  "reference_not_in_worker_payload": true,
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "2e61b8230a41ab25a5f4ad1726ab2cdc58a9cd48ea00e260fb53d964167c6302",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "7c3161db13af292e609b457e74ae1e32c0e6221dff4286b897d418276118b2db",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98"
+  },
+  "report_sha256": "4307b18cad17430def165ae1e20aeb447bef506f943b5bdf50e04b969f43255a",
+  "limitations": [
+    "Structured fictional documents and simple stated policies only",
+    "Generator and parser share a repository, so independent review remains necessary",
+    "No live model benchmark, arrival/load emulator, multi-step tool workflow or real industry qualification",
+    "rhoai-learning remains excluded from live execution"
+  ],
+  "report_artifact": "industry-emulator-run-seed17-v2/report.json",
+  "source_revision": "14f4ee895ec6b3b2c549f98c0743603dfee142a93437406e9d6f0c72b0a316ab",
+  "checks": {
+    "174_tests_passed": true,
+    "36_faithful_fixtures_passed": true,
+    "36_fault_controls_rejected": true,
+    "references_not_in_actor_payload": true,
+    "synthetic_never_operationally_eligible": true
+  }
+}

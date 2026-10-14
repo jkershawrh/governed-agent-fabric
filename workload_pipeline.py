@@ -21,7 +21,7 @@ from typed_triage import decide
 
 ROOT=Path(__file__).resolve().parent
 VERSION='folsom.workload-pipeline/v1'
-ADAPTERS={'typed-triage','replay','maas-live'}
+ADAPTERS={'typed-triage','replay','maas-live','industry-emulator'}
 
 
 def digest(value):
@@ -33,7 +33,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py']}
 
 
 def freeze(plan):
@@ -42,7 +42,7 @@ def freeze(plan):
     workloads=plan.get('workloads');ids=[]
     if not isinstance(workloads,list) or not workloads:raise ValueError('no workloads')
     for w in workloads:
-        if set(w)-{'id','adapter','procedure_revision','output_schema','budgets','candidates','cases','description'}:raise ValueError('unknown workload field')
+        if set(w)-{'id','adapter','procedure_revision','output_schema','budgets','candidates','cases','description','verifier'}:raise ValueError('unknown workload field')
         ids.append(w.get('id'))
         if w.get('adapter') not in ADAPTERS or not w.get('procedure_revision'):raise ValueError('adapter/procedure missing')
         Draft202012Validator.check_schema(w['output_schema'])
@@ -61,6 +61,10 @@ def freeze(plan):
         for c in w['cases']:
             if c.get('origin') not in ('actual-exposed','actual-unexposed','synthetic'):raise ValueError('case provenance missing')
             if plan['split']=='heldout' and c['origin']!='actual-unexposed':raise ValueError('holdout contamination')
+            if w.get('verifier'):
+                if w['verifier']!='constructed-industry-ground-truth-v1':raise ValueError('unknown verifier')
+                from industry_emulator import digest as reference_digest
+                if c.get('origin')!='synthetic' or reference_digest(c.get('reference'))!=c.get('reference_sha256'):raise ValueError('invalid synthetic ground truth')
     if any(not isinstance(n,str) or not n.strip() for n in ids) or len(ids)!=len(set(ids)):raise ValueError('invalid/duplicate workloads')
     return {'schema_version':VERSION,'frozen_at':datetime.now(timezone.utc).isoformat(),'plan':deepcopy(plan),'plan_sha256':digest(plan),'source_sha256_by_file':sources(),'authorizes_execution':False}
 
@@ -71,6 +75,9 @@ def grade(case,candidate,output_sha,procedure_revision):
 
 
 def invoke(adapter,case,candidate):
+    if adapter=='industry-emulator':
+        from industry_emulator import baseline
+        return {'answer':baseline(case['input'],candidate['profile']['mode'])}
     if adapter=='maas-live':
         from maas_live import complete
         return complete(case,candidate)
@@ -104,12 +111,16 @@ def run(bundle, output_dir=None):
                             from maas_live import Lease
                             lease=Lease(candidate['profile']);lease.acquire();key_dir=tempfile.TemporaryDirectory();key_path=Path(key_dir.name)/'key';key_path.write_text(lease.key);key_path.chmod(0o600);worker_env=dict(os.environ,FOLSOM_INFERENCE_KEY_FILE=str(key_path));t['owner_subscription_bound']=True;t['model_calls_attempted']=1
                             last_live[candidate['id']]=time.monotonic()
-                        worker=subprocess.run([sys.executable,str(Path(__file__).resolve()),'_invoke'],input=json.dumps({'adapter':w['adapter'],'case':case,'candidate':candidate}),capture_output=True,text=True,timeout=w['budgets']['deadline_seconds'],check=True,env=worker_env)
+                        from industry_emulator import candidate_case
+                        worker=subprocess.run([sys.executable,str(Path(__file__).resolve()),'_invoke'],input=json.dumps({'adapter':w['adapter'],'case':candidate_case(case),'candidate':candidate}),capture_output=True,text=True,timeout=w['budgets']['deadline_seconds'],check=True,env=worker_env)
                         result=json.loads(worker.stdout);answer=result.pop('answer');t.update(result)
                         t['output']=answer;t['output_sha256']=digest(answer)
                         valid=Draft202012Validator(w['output_schema']).is_valid(answer)
                         t['outcome']='completed' if valid else 'schema_failure'
                         t['quality']=grade(case,candidate,t['output_sha256'],w['procedure_revision']) if valid else 'RED'
+                        if valid and w.get('verifier')=='constructed-industry-ground-truth-v1':
+                            from industry_emulator import verify
+                            t['quality']=verify(case,answer);t['quality_basis']='constructed synthetic ground truth; not independent operational labels'
                     except subprocess.TimeoutExpired:
                         t['outcome']='deadline_exceeded';t['error_type']='TimeoutExpired';t['quality']='AMBER'
                     except subprocess.CalledProcessError as error:
@@ -137,7 +148,7 @@ def run(bundle, output_dir=None):
             mechanical='GREEN' if all(t['outcome']=='completed' for t in cell_trials) else 'RED'
             gates={'contract':mechanical,'quality':aggregate([t['quality'] for t in cell_trials]),'local_repeatability':'GREEN' if w['adapter']!='replay' and w['budgets']['trials']>=2 and mechanical=='GREEN' else 'AMBER',
                    'generalization':'AMBER','operational_safety':'AMBER','performance_load':'AMBER','reliability':'AMBER','source_origin':'AMBER','platform_support':'AMBER','value':'AMBER'}
-            cells.append({'workload_id':w['id'],'candidate_id':candidate['id'],'binding':binding,'binding_sha256':digest(binding),'gates':gates,'color':aggregate(list(gates.values())),'eligible':False,'development_screen_passed':mechanical=='GREEN' and gates['quality']=='GREEN','case_count':len(w['cases']),'trial_count':len(cell_trials),'scope':'local execution or historical replay; imported exact-output grades only; operational requirements remain unmeasured'})
+            cells.append({'workload_id':w['id'],'candidate_id':candidate['id'],'binding':binding,'binding_sha256':digest(binding),'gates':gates,'color':aggregate(list(gates.values())),'eligible':False,'development_screen_passed':mechanical=='GREEN' and gates['quality']=='GREEN','case_count':len(w['cases']),'trial_count':len(cell_trials),'scope':'constructed synthetic fixture evaluation; not independent operational labels' if w.get('verifier') else 'local, replay or pilot execution with imported exact-output grades; operational requirements remain unmeasured'})
     report={'schema_version':VERSION,'started_at':started,'finished_at':datetime.now(timezone.utc).isoformat(),'plan_id':bundle['plan']['id'],'plan_sha256':bundle['plan_sha256'],'source_sha256_by_file':bundle['source_sha256_by_file'],'split':bundle['plan']['split'],'trials':trials,'cells':cells,'feedback_quarantine':feedback,'color':aggregate([c['color'] for c in cells]),'new_model_calls':sum(t.get('model_calls',0) for t in trials),'model_calls_attempted':sum(t.get('model_calls_attempted',0) for t in trials),'automatic_retries':0,'authorizes_execution':False,'boundary':'Bounded local or explicitly enabled pilot MaaS execution; not automatic placement, authenticated evidence issuance, operational certification or training. Replay cannot prove current availability, repeated execution or load. Imported grades and data origins are not authenticated here.'}
     if out:
         (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')

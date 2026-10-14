@@ -743,6 +743,19 @@
         "no_adjudication"
       ],
       "forbidden": {}
+    },
+    {
+      "id": "industry-emulator-software",
+      "scope": "seeded fictional-industry emulator and verifier integration only",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "174_tests_passed",
+        "36_faithful_fixtures_passed",
+        "36_fault_controls_rejected",
+        "references_not_in_actor_payload",
+        "synthetic_never_operationally_eligible"
+      ],
+      "forbidden": {}
     }
   ],
   "model_judge_scope_note": "Additional model-judged gate under user-approved alternative. Existing human-validated and broader-population gates retain their requirements; no human-validation claim is inferred from model grading."

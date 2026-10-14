@@ -3,10 +3,10 @@
     "gate_id": "rubric-tests",
     "scope": "local-harness",
     "status": "observed",
-    "observed_at": "2026-10-14T18:56:21.494138+00:00",
-    "source_revision": "23bc5f40798ffcc018206bd8996aee4b32740c02e82504dae8ab45a8b22328c7",
+    "observed_at": "2026-10-14T19:23:04.017265+00:00",
+    "source_revision": "2680acf2efbeef468eed85e23e9ed31b79bc7bdd2e22d87b0639e0c8cb57e8f7",
     "artifact": "harness-tests.json",
-    "artifact_sha256": "392a08c5912fbf7d0c8704a06aeb8af83189eb4812c1398f4e81410eef2017cb",
+    "artifact_sha256": "0bbc8211e943cc783c47ef4feaf8f2e5db56d3b00e4ec0a2e9d3c7fc0a8ad3eb",
     "checks": {
       "tests_pass": true,
       "red_recorded": true
@@ -346,7 +346,7 @@
     "scope": "private-maas-catalog-consistency",
     "status": "observed",
     "observed_at": "2026-10-14T05:14:59.347061+00:00",
-    "source_revision": "840e884c0455718cc5001f3d47196cf327d50c4f1e043cb91d3bb3c467891dc6",
+    "source_revision": "e5514665538e4af22823eda1e297de5599afbeda0faf65eb48b87aa59a0ed8fe",
     "artifact": "flightpath-model-catalog-consistency.json",
     "artifact_sha256": "ee446aa2c51f4f0e1a29280f19d3610ab181ce8a225bd7c9362c12daf14fef2c",
     "checks": {
@@ -741,6 +741,23 @@
       "passed_cases": 0,
       "total_cases": 2
     }
+  },
+  {
+    "gate_id": "industry-emulator-software",
+    "scope": "seeded fictional-industry emulator and verifier integration only",
+    "status": "observed",
+    "observed_at": "2026-10-14T19:23:04.017265+00:00",
+    "source_revision": "14f4ee895ec6b3b2c549f98c0743603dfee142a93437406e9d6f0c72b0a316ab",
+    "artifact": "industry-emulator-validation.json",
+    "artifact_sha256": "aeb5e640278dbd79de75c25f770157f1f169b0f8eacc8e0ae8eec2c6e50da136",
+    "checks": {
+      "174_tests_passed": true,
+      "36_faithful_fixtures_passed": true,
+      "36_fault_controls_rejected": true,
+      "references_not_in_actor_payload": true,
+      "synthetic_never_operationally_eligible": true
+    },
+    "metrics": {}
   },
   {
     "gate_id": "canonical-services",

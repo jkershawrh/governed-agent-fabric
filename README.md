@@ -7,7 +7,7 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 - Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
 - Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
 - Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
-- **162 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
+- **174 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
 - `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
 - Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
 
@@ -27,6 +27,10 @@ mkdir -p runs
 Choose new paths each run. The seed suite intentionally exits **2 (RED)** because historical model failures remain failures. Exit 3 means AMBER and exit 0 means all reported gates are GREEN; no result grants execution permission. The current operational eligibility flags remain false until missing gates have measured evidence.
 
 `typed-triage` executes a deterministic task baseline. `replay` checks retained inference outputs without a new model call. `maas-live` requires explicit enablement and injected scoped identity, CA and gateway address; credentials are never committed. Do not apply cluster manifests without reviewing their exact resource and namespace scope. `deploy/live-workload-job-v3.json` records the exercised Granite-only pilot; the embedded bundle is bound to that historical source revision. Freeze and package current source before a new deployment.
+
+## Synthetic industry emulator
+
+A seeded generator now exercises fictional finance, manufacturing and logistics workflows with clean, breach, missing and conflicting cases. The recorded 36-case sample accepts 36 faithful baseline outputs and rejects 36 deliberately faulty outputs. This proves fixture/verifier integration, not industry or model quality. No live inference or training. See [generate, run and expand the emulator](docs/industry-emulator.md).
 
 ## Read next
 

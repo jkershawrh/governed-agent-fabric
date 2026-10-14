@@ -1,6 +1,6 @@
 {
   "schema_version": "folsom.matrix/v1",
-  "generated_at": "2026-10-14T18:56:21.631642+00:00",
+  "generated_at": "2026-10-14T19:23:04.192827+00:00",
   "overall": "RED",
   "rows": [
     {
@@ -296,6 +296,12 @@
       "scope": "granite-only-exposed-live-job-quality-v3",
       "color": "RED",
       "reason": "required behavior failed: zero_critical_misses"
+    },
+    {
+      "gate_id": "industry-emulator-software",
+      "scope": "seeded fictional-industry emulator and verifier integration only",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
     }
   ],
   "authorizes_execution": false,
