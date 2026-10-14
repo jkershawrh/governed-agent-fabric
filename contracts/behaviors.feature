@@ -49,3 +49,16 @@ Scenario: Restrict a private MaaS model to the qualified test identity
     Then each case receives one bounded model call with the unchanged prompt and budget
     And exact correctness is graded independently of serving readiness
     And a failed case remains RED without an automatic retry
+
+  Scenario: Conflicting evidence leaves a policy constraint unresolved
+    Given two cited DATA records disagree on a required typed fact
+    When the registered constraint procedure classifies the evidence
+    Then the disputed fact is omitted from supported facts
+    And the constraint remains unresolved with both evidence citations
+    And classification does not authorize a business action
+
+  Scenario: A provided false flag remains supported evidence
+    Given every cited DATA record provides the boolean value false
+    When evidence is classified under a registered toy policy
+    Then the flag is supported with its original boolean type
+    And it is not classified as missing

@@ -3,10 +3,10 @@
     "gate_id": "rubric-tests",
     "scope": "local-harness",
     "status": "observed",
-    "observed_at": "2026-10-14T20:25:38.354542+00:00",
-    "source_revision": "39442fc4e8afc2f6c1bc6015da4ca89608f1eca74a6e6e3c424485b971f85c31",
+    "observed_at": "2026-10-14T20:39:05.294573+00:00",
+    "source_revision": "57e1de12ddc567c970628bd49d50a0c71f79d8a9fc01483421ea88ceabc6063f",
     "artifact": "harness-tests.json",
-    "artifact_sha256": "b974d77207da00dab9597859d548e9777c671448e5d132c3d7438d61f9fee401",
+    "artifact_sha256": "f7f7131c0fff08fad23dc377af16edd2524636393f034181914db48b99010f90",
     "checks": {
       "tests_pass": true,
       "red_recorded": true
@@ -346,7 +346,7 @@
     "scope": "private-maas-catalog-consistency",
     "status": "observed",
     "observed_at": "2026-10-14T05:14:59.347061+00:00",
-    "source_revision": "89954036212c5d90a34dced141ea98940726f0e0be94010d10a59c9bb25e17f5",
+    "source_revision": "b97088d02a039cdabe0044abd63c160eb0113a73c8d22a3d2d770c2a87d58aad",
     "artifact": "flightpath-model-catalog-consistency.json",
     "artifact_sha256": "ee446aa2c51f4f0e1a29280f19d3610ab181ce8a225bd7c9362c12daf14fef2c",
     "checks": {
@@ -846,6 +846,62 @@
     },
     "metrics": {
       "passed_cases": 2,
+      "total_cases": 6
+    }
+  },
+  {
+    "gate_id": "evidence-constraint-classifier",
+    "scope": "synthetic-registered-evidence-constraint-contracts",
+    "status": "observed",
+    "observed_at": "2026-10-14T20:32:23.117405+00:00",
+    "source_revision": "7b1fd1fa2ea04f49547993aeb50960500fc3e45ede64564da3dc4e5a8293ccc7",
+    "artifact": "constraint-classification-contracts.json",
+    "artifact_sha256": "634bc72a93f35487e54b35487373f7a40873c834e41c0e7ead7547a7b97f01ad",
+    "checks": {
+      "twelve_cases_correct": true,
+      "eight_critical_contract_tests": true,
+      "frozen_sources_bound": true,
+      "eligibility_stays_false": true
+    },
+    "metrics": {
+      "passed_cases": 12,
+      "total_cases": 12
+    }
+  },
+  {
+    "gate_id": "constraint-grounded-live-execution",
+    "scope": "six-synthetic-constraint-grounded-8b-calls",
+    "status": "observed",
+    "observed_at": "2026-10-14T20:38:06.223992+00:00",
+    "source_revision": "07a0fa373789ca754deca462735a860ff8d16dc944b6351868eadfb465e7aa02",
+    "artifact": "constraint-grounded-live-summary-seed29.json",
+    "artifact_sha256": "cbeb70c777f4f5ce155d37ea4b2a8883432b2e5ab7e76c35b3d47f4f2046b2aa",
+    "checks": {
+      "six_calls_completed": true,
+      "tokenizer_counts_matched": true,
+      "all_keys_revoked": true,
+      "frozen_source_and_plan_bound": true,
+      "no_excluded_candidate": true,
+      "final_key_reconciliation": true,
+      "temporary_resources_removed": true,
+      "canonical_json_types_matched": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "constraint-grounded-live-fidelity",
+    "scope": "six-synthetic-constraint-grounded-8b-rendering-fidelity",
+    "status": "observed",
+    "observed_at": "2026-10-14T20:38:06.223992+00:00",
+    "source_revision": "07a0fa373789ca754deca462735a860ff8d16dc944b6351868eadfb465e7aa02",
+    "artifact": "constraint-grounded-live-fidelity-seed29.json",
+    "artifact_sha256": "4724723d4a698a6c555596bbfe3e796846d6550050318a3ddc61314219c51f92",
+    "checks": {
+      "all_six_correct": true,
+      "canonical_json_types_matched": true
+    },
+    "metrics": {
+      "passed_cases": 6,
       "total_cases": 6
     }
   },

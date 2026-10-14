@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-10-14T20:38:06.223992+00:00",
+  "scope": "six-synthetic-constraint-grounded-8b-rendering-fidelity",
+  "source_revision": "07a0fa373789ca754deca462735a860ff8d16dc944b6351868eadfb465e7aa02",
+  "checks": {
+    "all_six_correct": true,
+    "canonical_json_types_matched": true
+  },
+  "metrics": {
+    "passed_cases": 6,
+    "total_cases": 6
+  },
+  "authorizes_execution": false
+}

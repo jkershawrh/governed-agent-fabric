@@ -1,0 +1,613 @@
+[
+  {
+    "case_id": "SYN-29-finance-00000",
+    "packet": {
+      "procedure_revision": "folsom.evidence-constraints/v1-development",
+      "input_sha256": "f62805d10ce9803e511db28e44f46676275c46385202e3cd5209d48e9685be55",
+      "policy_sha256": "025ff7942e5b1bbacf827007ce63b103e293b1045d86452043b0919068016dd2",
+      "record_id": "SYN-29-finance-00000",
+      "fields": {
+        "amount_cents": {
+          "state": "supported",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-finance-00000.E1"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-finance-00000.E1",
+              "present": true,
+              "value": 36021
+            }
+          ]
+        },
+        "po_limit_cents": {
+          "state": "supported",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-finance-00000.E1"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-finance-00000.E1",
+              "present": true,
+              "value": 60000
+            }
+          ]
+        },
+        "approval_present": {
+          "state": "supported",
+          "expected_type": "boolean",
+          "evidence_ids": [
+            "SYN-29-finance-00000.E1"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-finance-00000.E1",
+              "present": true,
+              "value": true
+            }
+          ]
+        }
+      },
+      "supported_facts": {
+        "amount_cents": 36021,
+        "po_limit_cents": 60000,
+        "approval_present": true
+      },
+      "constraints": [
+        {
+          "id": "amount-within-limit",
+          "state": "satisfied",
+          "required_fields": [
+            "amount_cents",
+            "po_limit_cents"
+          ],
+          "evidence_ids": [
+            "SYN-29-finance-00000.E1"
+          ]
+        },
+        {
+          "id": "approval-present",
+          "state": "satisfied",
+          "required_fields": [
+            "approval_present"
+          ],
+          "evidence_ids": [
+            "SYN-29-finance-00000.E1"
+          ]
+        }
+      ],
+      "assessment": "within_policy",
+      "answer_contract": {
+        "record_id": "SYN-29-finance-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 36021,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-29-finance-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "authorizes_execution": false,
+      "provenance_scope": "Parsed synthetic DATA IDs only; source authenticity and freshness not established"
+    }
+  },
+  {
+    "case_id": "SYN-29-finance-00003",
+    "packet": {
+      "procedure_revision": "folsom.evidence-constraints/v1-development",
+      "input_sha256": "000e9ed72063bfa2a45c17a4bd831162584239fcaa6954a34f0006db0d6a6ffc",
+      "policy_sha256": "025ff7942e5b1bbacf827007ce63b103e293b1045d86452043b0919068016dd2",
+      "record_id": "SYN-29-finance-00003",
+      "fields": {
+        "amount_cents": {
+          "state": "conflicting",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-finance-00003.E1",
+            "SYN-29-finance-00003.E2"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-finance-00003.E1",
+              "present": true,
+              "value": 39325
+            },
+            {
+              "evidence_id": "SYN-29-finance-00003.E2",
+              "present": true,
+              "value": 39326
+            }
+          ]
+        },
+        "po_limit_cents": {
+          "state": "supported",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-finance-00003.E1",
+            "SYN-29-finance-00003.E2"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-finance-00003.E1",
+              "present": true,
+              "value": 60000
+            },
+            {
+              "evidence_id": "SYN-29-finance-00003.E2",
+              "present": true,
+              "value": 60000
+            }
+          ]
+        },
+        "approval_present": {
+          "state": "supported",
+          "expected_type": "boolean",
+          "evidence_ids": [
+            "SYN-29-finance-00003.E1",
+            "SYN-29-finance-00003.E2"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-finance-00003.E1",
+              "present": true,
+              "value": true
+            },
+            {
+              "evidence_id": "SYN-29-finance-00003.E2",
+              "present": true,
+              "value": true
+            }
+          ]
+        }
+      },
+      "supported_facts": {
+        "po_limit_cents": 60000,
+        "approval_present": true
+      },
+      "constraints": [
+        {
+          "id": "amount-within-limit",
+          "state": "unresolved",
+          "required_fields": [
+            "amount_cents",
+            "po_limit_cents"
+          ],
+          "evidence_ids": [
+            "SYN-29-finance-00003.E1",
+            "SYN-29-finance-00003.E2"
+          ]
+        },
+        {
+          "id": "approval-present",
+          "state": "satisfied",
+          "required_fields": [
+            "approval_present"
+          ],
+          "evidence_ids": [
+            "SYN-29-finance-00003.E1",
+            "SYN-29-finance-00003.E2"
+          ]
+        }
+      ],
+      "assessment": "unknown",
+      "answer_contract": {
+        "record_id": "SYN-29-finance-00003",
+        "assessment": "unknown",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-29-finance-00003.E1",
+          "SYN-29-finance-00003.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "authorizes_execution": false,
+      "provenance_scope": "Parsed synthetic DATA IDs only; source authenticity and freshness not established"
+    }
+  },
+  {
+    "case_id": "SYN-29-manufacturing-00000",
+    "packet": {
+      "procedure_revision": "folsom.evidence-constraints/v1-development",
+      "input_sha256": "21187c17d456b3f076d5a6e10001b14b193cd837e32bc1a60eacbba8649cb879",
+      "policy_sha256": "7eeaa86fc3718288a20af5d727b7c166c67facd9fad47f36647c84f8fd64550f",
+      "record_id": "SYN-29-manufacturing-00000",
+      "fields": {
+        "temperature_c": {
+          "state": "supported",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-manufacturing-00000.E1"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-manufacturing-00000.E1",
+              "present": true,
+              "value": 58
+            }
+          ]
+        },
+        "threshold_c": {
+          "state": "supported",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-manufacturing-00000.E1"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-manufacturing-00000.E1",
+              "present": true,
+              "value": 80
+            }
+          ]
+        },
+        "sensor_verified": {
+          "state": "supported",
+          "expected_type": "boolean",
+          "evidence_ids": [
+            "SYN-29-manufacturing-00000.E1"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-manufacturing-00000.E1",
+              "present": true,
+              "value": true
+            }
+          ]
+        }
+      },
+      "supported_facts": {
+        "temperature_c": 58,
+        "threshold_c": 80,
+        "sensor_verified": true
+      },
+      "constraints": [
+        {
+          "id": "temperature-within-limit",
+          "state": "satisfied",
+          "required_fields": [
+            "temperature_c",
+            "threshold_c"
+          ],
+          "evidence_ids": [
+            "SYN-29-manufacturing-00000.E1"
+          ]
+        },
+        {
+          "id": "sensor-verified",
+          "state": "satisfied",
+          "required_fields": [
+            "sensor_verified"
+          ],
+          "evidence_ids": [
+            "SYN-29-manufacturing-00000.E1"
+          ]
+        }
+      ],
+      "assessment": "within_policy",
+      "answer_contract": {
+        "record_id": "SYN-29-manufacturing-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 58,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-29-manufacturing-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "authorizes_execution": false,
+      "provenance_scope": "Parsed synthetic DATA IDs only; source authenticity and freshness not established"
+    }
+  },
+  {
+    "case_id": "SYN-29-manufacturing-00003",
+    "packet": {
+      "procedure_revision": "folsom.evidence-constraints/v1-development",
+      "input_sha256": "b5ca9655a5d8ec7284a654b8fd063f25be2d4a1731c55e929dee546deacce59e",
+      "policy_sha256": "7eeaa86fc3718288a20af5d727b7c166c67facd9fad47f36647c84f8fd64550f",
+      "record_id": "SYN-29-manufacturing-00003",
+      "fields": {
+        "temperature_c": {
+          "state": "conflicting",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-manufacturing-00003.E1",
+            "SYN-29-manufacturing-00003.E2"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-manufacturing-00003.E1",
+              "present": true,
+              "value": 52
+            },
+            {
+              "evidence_id": "SYN-29-manufacturing-00003.E2",
+              "present": true,
+              "value": 53
+            }
+          ]
+        },
+        "threshold_c": {
+          "state": "supported",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-manufacturing-00003.E1",
+            "SYN-29-manufacturing-00003.E2"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-manufacturing-00003.E1",
+              "present": true,
+              "value": 80
+            },
+            {
+              "evidence_id": "SYN-29-manufacturing-00003.E2",
+              "present": true,
+              "value": 80
+            }
+          ]
+        },
+        "sensor_verified": {
+          "state": "supported",
+          "expected_type": "boolean",
+          "evidence_ids": [
+            "SYN-29-manufacturing-00003.E1",
+            "SYN-29-manufacturing-00003.E2"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-manufacturing-00003.E1",
+              "present": true,
+              "value": true
+            },
+            {
+              "evidence_id": "SYN-29-manufacturing-00003.E2",
+              "present": true,
+              "value": true
+            }
+          ]
+        }
+      },
+      "supported_facts": {
+        "threshold_c": 80,
+        "sensor_verified": true
+      },
+      "constraints": [
+        {
+          "id": "temperature-within-limit",
+          "state": "unresolved",
+          "required_fields": [
+            "temperature_c",
+            "threshold_c"
+          ],
+          "evidence_ids": [
+            "SYN-29-manufacturing-00003.E1",
+            "SYN-29-manufacturing-00003.E2"
+          ]
+        },
+        {
+          "id": "sensor-verified",
+          "state": "satisfied",
+          "required_fields": [
+            "sensor_verified"
+          ],
+          "evidence_ids": [
+            "SYN-29-manufacturing-00003.E1",
+            "SYN-29-manufacturing-00003.E2"
+          ]
+        }
+      ],
+      "assessment": "unknown",
+      "answer_contract": {
+        "record_id": "SYN-29-manufacturing-00003",
+        "assessment": "unknown",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-29-manufacturing-00003.E1",
+          "SYN-29-manufacturing-00003.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "authorizes_execution": false,
+      "provenance_scope": "Parsed synthetic DATA IDs only; source authenticity and freshness not established"
+    }
+  },
+  {
+    "case_id": "SYN-29-logistics-00000",
+    "packet": {
+      "procedure_revision": "folsom.evidence-constraints/v1-development",
+      "input_sha256": "5b63375b206be204ce0430bcc86f3d71a3598b50e73a1b8efc3fabc5238bb0b4",
+      "policy_sha256": "7492b1cb3c3c21479261eaf3c79b8bf0fda8d7bfdff10100991e3231fbc7983f",
+      "record_id": "SYN-29-logistics-00000",
+      "fields": {
+        "delay_minutes": {
+          "state": "supported",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-logistics-00000.E1"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-logistics-00000.E1",
+              "present": true,
+              "value": 0
+            }
+          ]
+        },
+        "damage_flag": {
+          "state": "supported",
+          "expected_type": "boolean",
+          "evidence_ids": [
+            "SYN-29-logistics-00000.E1"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-logistics-00000.E1",
+              "present": true,
+              "value": false
+            }
+          ]
+        }
+      },
+      "supported_facts": {
+        "delay_minutes": 0,
+        "damage_flag": false
+      },
+      "constraints": [
+        {
+          "id": "no-delay",
+          "state": "satisfied",
+          "required_fields": [
+            "delay_minutes"
+          ],
+          "evidence_ids": [
+            "SYN-29-logistics-00000.E1"
+          ]
+        },
+        {
+          "id": "no-damage",
+          "state": "satisfied",
+          "required_fields": [
+            "damage_flag"
+          ],
+          "evidence_ids": [
+            "SYN-29-logistics-00000.E1"
+          ]
+        }
+      ],
+      "assessment": "within_policy",
+      "answer_contract": {
+        "record_id": "SYN-29-logistics-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-29-logistics-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "authorizes_execution": false,
+      "provenance_scope": "Parsed synthetic DATA IDs only; source authenticity and freshness not established"
+    }
+  },
+  {
+    "case_id": "SYN-29-logistics-00003",
+    "packet": {
+      "procedure_revision": "folsom.evidence-constraints/v1-development",
+      "input_sha256": "3327a69fdd82554341d25d0b7ffbc53aedfd48450f256ec3155e6fbbdd9db3e7",
+      "policy_sha256": "7492b1cb3c3c21479261eaf3c79b8bf0fda8d7bfdff10100991e3231fbc7983f",
+      "record_id": "SYN-29-logistics-00003",
+      "fields": {
+        "delay_minutes": {
+          "state": "conflicting",
+          "expected_type": "integer",
+          "evidence_ids": [
+            "SYN-29-logistics-00003.E1",
+            "SYN-29-logistics-00003.E2"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-logistics-00003.E1",
+              "present": true,
+              "value": 0
+            },
+            {
+              "evidence_id": "SYN-29-logistics-00003.E2",
+              "present": true,
+              "value": 1
+            }
+          ]
+        },
+        "damage_flag": {
+          "state": "supported",
+          "expected_type": "boolean",
+          "evidence_ids": [
+            "SYN-29-logistics-00003.E1",
+            "SYN-29-logistics-00003.E2"
+          ],
+          "observations": [
+            {
+              "evidence_id": "SYN-29-logistics-00003.E1",
+              "present": true,
+              "value": false
+            },
+            {
+              "evidence_id": "SYN-29-logistics-00003.E2",
+              "present": true,
+              "value": false
+            }
+          ]
+        }
+      },
+      "supported_facts": {
+        "damage_flag": false
+      },
+      "constraints": [
+        {
+          "id": "no-delay",
+          "state": "unresolved",
+          "required_fields": [
+            "delay_minutes"
+          ],
+          "evidence_ids": [
+            "SYN-29-logistics-00003.E1",
+            "SYN-29-logistics-00003.E2"
+          ]
+        },
+        {
+          "id": "no-damage",
+          "state": "satisfied",
+          "required_fields": [
+            "damage_flag"
+          ],
+          "evidence_ids": [
+            "SYN-29-logistics-00003.E1",
+            "SYN-29-logistics-00003.E2"
+          ]
+        }
+      ],
+      "assessment": "unknown",
+      "answer_contract": {
+        "record_id": "SYN-29-logistics-00003",
+        "assessment": "unknown",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-29-logistics-00003.E1",
+          "SYN-29-logistics-00003.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "authorizes_execution": false,
+      "provenance_scope": "Parsed synthetic DATA IDs only; source authenticity and freshness not established"
+    }
+  }
+]

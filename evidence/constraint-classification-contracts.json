@@ -1,0 +1,16 @@
+{
+  "observed_at": "2026-10-14T20:32:23.117405+00:00",
+  "scope": "synthetic-registered-evidence-constraint-contracts",
+  "source_revision": "7b1fd1fa2ea04f49547993aeb50960500fc3e45ede64564da3dc4e5a8293ccc7",
+  "checks": {
+    "twelve_cases_correct": true,
+    "eight_critical_contract_tests": true,
+    "frozen_sources_bound": true,
+    "eligibility_stays_false": true
+  },
+  "metrics": {
+    "passed_cases": 12,
+    "total_cases": 12
+  },
+  "authorizes_execution": false
+}

@@ -1,0 +1,60 @@
+{
+  "observed_at": "2026-10-14T20:38:57.023018+00:00",
+  "scope": "six constraint-grounded 8B synthetic trial credentials after first trial start; setup preflight excluded",
+  "created_after": "2026-10-14T20:31:11+00:00",
+  "search_pages": [
+    {
+      "offset": 0,
+      "status": 200,
+      "has_more": true,
+      "rows": 100
+    },
+    {
+      "offset": 100,
+      "status": 200,
+      "has_more": false,
+      "rows": 5
+    }
+  ],
+  "matching_keys": [
+    {
+      "id": "e26b8d7c-7bdf-4dc0-b518-2fb74b8218f7",
+      "name": "pipeline-04171511dba1483783600bc9eb4d8dcf",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:36:37Z"
+    },
+    {
+      "id": "85025dcc-8a05-43ba-bc9c-90c671db9f78",
+      "name": "pipeline-f9674afa556b4321ab71a48787943751",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:35:32Z"
+    },
+    {
+      "id": "5b083d06-5413-4548-8bf7-9b5fdf82bc9c",
+      "name": "pipeline-49d5c8bb520f4767a8e7db2ff91ad4ab",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:34:27Z"
+    },
+    {
+      "id": "f59a8213-d7a6-4dbb-9229-31bbd3c67c92",
+      "name": "pipeline-beda9566393c463284fe6d8c17fe6b57",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:33:22Z"
+    },
+    {
+      "id": "b5b181b8-a808-43b0-a416-21d61dc1837c",
+      "name": "pipeline-0f1cab34e01e4f79bb5cf7e7953dda5d",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:32:17Z"
+    },
+    {
+      "id": "043295d8-d6c8-4132-99f5-185e7880c7c1",
+      "name": "pipeline-55c53b3a91924ba1a205de4049f22ff7",
+      "status": "revoked",
+      "creationDate": "2026-10-14T20:31:11Z"
+    }
+  ],
+  "matching_keys_count": 6,
+  "cleanup_confirmed": true,
+  "previously_active_keys": 0
+}

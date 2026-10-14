@@ -1,6 +1,6 @@
 {
   "schema_version": "folsom.matrix/v1",
-  "generated_at": "2026-10-14T20:25:38.618697+00:00",
+  "generated_at": "2026-10-14T20:39:05.536984+00:00",
   "overall": "RED",
   "rows": [
     {
@@ -332,6 +332,24 @@
       "scope": "six-synthetic-industry-granite8b-quality",
       "color": "RED",
       "reason": "required behavior failed: all_six_correct"
+    },
+    {
+      "gate_id": "evidence-constraint-classifier",
+      "scope": "synthetic-registered-evidence-constraint-contracts",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "constraint-grounded-live-execution",
+      "scope": "six-synthetic-constraint-grounded-8b-calls",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "constraint-grounded-live-fidelity",
+      "scope": "six-synthetic-constraint-grounded-8b-rendering-fidelity",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
     }
   ],
   "authorizes_execution": false,

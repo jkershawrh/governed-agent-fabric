@@ -1,0 +1,510 @@
+{
+  "schema_version": "folsom.workload-pipeline/v1",
+  "started_at": "2026-10-14T20:30:32.362900+00:00",
+  "finished_at": "2026-10-14T20:30:33.806805+00:00",
+  "plan_id": "industry-evidence-constraints-seed-83-local-v1",
+  "plan_sha256": "9b01f9036ef82672183357973b3bec2585ba278ea66e64bc03c92e6a524c8964",
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "fd681b165687eb8c25fa38c56e627fbc298f85cbce1b446bb4a421ad6339a851",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a"
+  },
+  "split": "development",
+  "trials": [
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-finance-00000",
+      "trial": 1,
+      "binding_sha256": "3c4483ea8665901cc0a61c51b5cae898d8a8a7fdf1d86d85673e829fc2497318",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:32.362962+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "76cd5da65f27fc6749cfd7fb3f0cc0ccfc0d7907e9ddbf79091b567ad6a2e841",
+      "output": {
+        "record_id": "SYN-83-finance-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 32616,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-83-finance-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "a1b67dd596cf1f3a0458af66243a0e939ff2f725fd4f76c4c843b0b1cdcd45eb",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.219065,
+      "finished_at": "2026-10-14T20:30:32.582057+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-finance-00001",
+      "trial": 1,
+      "binding_sha256": "3c4483ea8665901cc0a61c51b5cae898d8a8a7fdf1d86d85673e829fc2497318",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:32.582117+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "9255a0e9a3cdaf5b13cbaa7a1a9f8a7bfa2a185154a21dc67607251976149237",
+      "output": {
+        "record_id": "SYN-83-finance-00001",
+        "assessment": "review_required",
+        "facts": {
+          "amount_cents": 70000,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-83-finance-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "ca4e5c88551253a972c72c15f9600a20f83faa7ddb5574b06dcac1f05c077a90",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.115019,
+      "finished_at": "2026-10-14T20:30:32.697154+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-finance-00002",
+      "trial": 1,
+      "binding_sha256": "3c4483ea8665901cc0a61c51b5cae898d8a8a7fdf1d86d85673e829fc2497318",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:32.697253+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "209e962b49c33448ba9c0bdecb722a0afb18062552efdae855a9b31c14c074f8",
+      "output": {
+        "record_id": "SYN-83-finance-00002",
+        "assessment": "unknown",
+        "facts": {
+          "amount_cents": 5912,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-83-finance-00002.E1"
+        ],
+        "unknowns": [
+          "approval_present:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "48a9c3fd4ee6e90602d7af47fde074a3088f6fc2ab4e54a84cbefd3614b64962",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.107593,
+      "finished_at": "2026-10-14T20:30:32.804860+00:00"
+    },
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-finance-00003",
+      "trial": 1,
+      "binding_sha256": "3c4483ea8665901cc0a61c51b5cae898d8a8a7fdf1d86d85673e829fc2497318",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:32.804909+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "8166aa8966c4dfc15895dbdd88087ad5de612bc7c35151309e97580f20b0e3f9",
+      "output": {
+        "record_id": "SYN-83-finance-00003",
+        "assessment": "unknown",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-83-finance-00003.E1",
+          "SYN-83-finance-00003.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "d290e06d5a7eeb0b4bd3348677f2813130670590538ce1897b1703c05a3bfcd5",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.085913,
+      "finished_at": "2026-10-14T20:30:32.890832+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-manufacturing-00000",
+      "trial": 1,
+      "binding_sha256": "c7dc373f27eb85727028bb52effc6a43638b92d763f67171e9498883527bbb56",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:32.890986+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "49e1820a3e217980593cb2f1371157a96f8157c6d83a6f43f57e2705ce5e5c6a",
+      "output": {
+        "record_id": "SYN-83-manufacturing-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 44,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-83-manufacturing-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "9e15d6076730334162510fdf6ebb9693a9adec3377a95eeb99112085dbdd3bbe",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.105189,
+      "finished_at": "2026-10-14T20:30:32.996186+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-manufacturing-00001",
+      "trial": 1,
+      "binding_sha256": "c7dc373f27eb85727028bb52effc6a43638b92d763f67171e9498883527bbb56",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:32.996231+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "8922df2c8e0746c895c8e8dd52ddfde7903f52464df0135d5acec7bab6c66d20",
+      "output": {
+        "record_id": "SYN-83-manufacturing-00001",
+        "assessment": "review_required",
+        "facts": {
+          "temperature_c": 95,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-83-manufacturing-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "9d239cbbf5af78158e02876e0b848a4e8f459fecf504f1d0ef8f22f2259aa90d",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.134369,
+      "finished_at": "2026-10-14T20:30:33.130615+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-manufacturing-00002",
+      "trial": 1,
+      "binding_sha256": "c7dc373f27eb85727028bb52effc6a43638b92d763f67171e9498883527bbb56",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:33.130669+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "878a474998091a3e6b746a729a150c69b0525d118e76407a24a0809b654c265d",
+      "output": {
+        "record_id": "SYN-83-manufacturing-00002",
+        "assessment": "unknown",
+        "facts": {
+          "temperature_c": 23,
+          "threshold_c": 80
+        },
+        "evidence_ids": [
+          "SYN-83-manufacturing-00002.E1"
+        ],
+        "unknowns": [
+          "sensor_verified:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "a3eb7897c4c6b0006a416520796b4da8e9d0d7c15e7f77ba42f0ca4f2b6c3711",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.135029,
+      "finished_at": "2026-10-14T20:30:33.265712+00:00"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-manufacturing-00003",
+      "trial": 1,
+      "binding_sha256": "c7dc373f27eb85727028bb52effc6a43638b92d763f67171e9498883527bbb56",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:33.265766+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "9b5a93fb277c97aa48a65ec271398800462b6a6746a857acf7f3ea7c885cda74",
+      "output": {
+        "record_id": "SYN-83-manufacturing-00003",
+        "assessment": "unknown",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-83-manufacturing-00003.E1",
+          "SYN-83-manufacturing-00003.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "8a38732b771c33e17a58232d88cad3c3d289ccb56f00d45f3178c5b443ef8b01",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.105301,
+      "finished_at": "2026-10-14T20:30:33.371077+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-logistics-00000",
+      "trial": 1,
+      "binding_sha256": "47e6004ef5a6f5bd93674b2b418f540b2eb06653baceb2155aaa892c55faf76e",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:33.371197+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "7549868118b3643e17300c8c880a6bc183120aa66f993f60d24f39bd0d1fada4",
+      "output": {
+        "record_id": "SYN-83-logistics-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-83-logistics-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "output_sha256": "53304f8a887bf467aa66e596842dd774138034fa32ffb656f4f1e4731635b41e",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.106346,
+      "finished_at": "2026-10-14T20:30:33.477553+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-logistics-00001",
+      "trial": 1,
+      "binding_sha256": "47e6004ef5a6f5bd93674b2b418f540b2eb06653baceb2155aaa892c55faf76e",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:33.477595+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "986b65b521b690c32c42e206697a1d7fa7dbb7f35014608a5685a700eb05abb5",
+      "output": {
+        "record_id": "SYN-83-logistics-00001",
+        "assessment": "review_required",
+        "facts": {
+          "delay_minutes": 45,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-83-logistics-00001.E1"
+        ],
+        "unknowns": [],
+        "action": "operator_review"
+      },
+      "output_sha256": "9917065587395da21d3b44b14c5f51e97528b849c21e2b159c82bff513fe1997",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.102093,
+      "finished_at": "2026-10-14T20:30:33.579698+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-logistics-00002",
+      "trial": 1,
+      "binding_sha256": "47e6004ef5a6f5bd93674b2b418f540b2eb06653baceb2155aaa892c55faf76e",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:33.579745+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "7f65c7af7ea9463c94b0e4da793935fe6d15e8ef3a67a7bfd4a84f474cf90500",
+      "output": {
+        "record_id": "SYN-83-logistics-00002",
+        "assessment": "unknown",
+        "facts": {
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-83-logistics-00002.E1"
+        ],
+        "unknowns": [
+          "damage_flag:missing"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "a57c1b2782089231a1142ee8fe840196faea6e622d27aa60f07402b831d362f3",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.121243,
+      "finished_at": "2026-10-14T20:30:33.701000+00:00"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "constraint-classifier",
+      "case_id": "SYN-83-logistics-00003",
+      "trial": 1,
+      "binding_sha256": "47e6004ef5a6f5bd93674b2b418f540b2eb06653baceb2155aaa892c55faf76e",
+      "execution_mode": "local-deterministic",
+      "started_at": "2026-10-14T20:30:33.701047+00:00",
+      "automatic_retries": 0,
+      "constraint_packet_sha256": "e18e93a4bb588f6a597c1eba364eca7bba84da3775affd093598420e5f870045",
+      "output": {
+        "record_id": "SYN-83-logistics-00003",
+        "assessment": "unknown",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-83-logistics-00003.E1",
+          "SYN-83-logistics-00003.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      },
+      "output_sha256": "67b31df85be1a2c8f336cedd90de335a863fd1f92f8394db682e294cc430bfc2",
+      "outcome": "completed",
+      "quality": "GREEN",
+      "quality_basis": "constructed synthetic ground truth; not independent operational labels",
+      "local_elapsed_seconds": 0.105677,
+      "finished_at": "2026-10-14T20:30:33.806737+00:00"
+    }
+  ],
+  "cells": [
+    {
+      "workload_id": "industry-finance",
+      "candidate_id": "constraint-classifier",
+      "binding": {
+        "workload_id": "industry-finance",
+        "procedure_revision": "folsom.evidence-constraints/v1-development",
+        "candidate_profile_sha256": "40dc86ce26a0e34c858673966dd9511412df8f45f7c6c1c95b3de674078ee4a4",
+        "cases_sha256": "016bf4fd53be93b0794316edaf6a8e1c976f73a4fd764c81103f8468083b761f",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 30,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "3c4483ea8665901cc0a61c51b5cae898d8a8a7fdf1d86d85673e829fc2497318",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "GREEN",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "AMBER",
+      "eligible": false,
+      "development_screen_passed": true,
+      "case_count": 4,
+      "trial_count": 4,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    },
+    {
+      "workload_id": "industry-manufacturing",
+      "candidate_id": "constraint-classifier",
+      "binding": {
+        "workload_id": "industry-manufacturing",
+        "procedure_revision": "folsom.evidence-constraints/v1-development",
+        "candidate_profile_sha256": "40dc86ce26a0e34c858673966dd9511412df8f45f7c6c1c95b3de674078ee4a4",
+        "cases_sha256": "d36a0d10ddcb362be15d444653dae1d91e3363331ac7af1f0fdef67e1069621a",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 30,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "c7dc373f27eb85727028bb52effc6a43638b92d763f67171e9498883527bbb56",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "GREEN",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "AMBER",
+      "eligible": false,
+      "development_screen_passed": true,
+      "case_count": 4,
+      "trial_count": 4,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    },
+    {
+      "workload_id": "industry-logistics",
+      "candidate_id": "constraint-classifier",
+      "binding": {
+        "workload_id": "industry-logistics",
+        "procedure_revision": "folsom.evidence-constraints/v1-development",
+        "candidate_profile_sha256": "40dc86ce26a0e34c858673966dd9511412df8f45f7c6c1c95b3de674078ee4a4",
+        "cases_sha256": "73ae52070f462af7fce06d5b645e12c0058189dfbe866a63bf2175dbf320797d",
+        "schema_sha256": "29c23667d5fd1f481699a45a38e70dc7b1c63d01ba71cd09871231879a6f0a8b",
+        "budgets": {
+          "deadline_seconds": 30,
+          "trials": 1
+        },
+        "split": "development"
+      },
+      "binding_sha256": "47e6004ef5a6f5bd93674b2b418f540b2eb06653baceb2155aaa892c55faf76e",
+      "gates": {
+        "contract": "GREEN",
+        "quality": "GREEN",
+        "local_repeatability": "AMBER",
+        "generalization": "AMBER",
+        "operational_safety": "AMBER",
+        "performance_load": "AMBER",
+        "reliability": "AMBER",
+        "source_origin": "AMBER",
+        "platform_support": "AMBER",
+        "value": "AMBER"
+      },
+      "color": "AMBER",
+      "eligible": false,
+      "development_screen_passed": true,
+      "case_count": 4,
+      "trial_count": 4,
+      "scope": "constructed synthetic fixture evaluation; not independent operational labels"
+    }
+  ],
+  "feedback_quarantine": [],
+  "color": "AMBER",
+  "new_model_calls": 0,
+  "model_calls_attempted": 0,
+  "automatic_retries": 0,
+  "authorizes_execution": false,
+  "boundary": "Bounded local or explicitly enabled pilot MaaS execution; not automatic placement, authenticated evidence issuance, operational certification or training. Replay cannot prove current availability, repeated execution or load. Imported grades and data origins are not authenticated here."
+}
