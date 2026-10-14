@@ -1,0 +1,103 @@
+{
+  "observed_at": "2026-10-14T23:12:52.132013+00:00",
+  "scope": "Pinned public CUAD excerpt development screen; no model-training holdout, scale or value claim.",
+  "trial_count": 96,
+  "model_calls": 72,
+  "baseline_decisions": 24,
+  "groups": [
+    {
+      "category": "Governing Law",
+      "candidate": "lexical-v1",
+      "total": 12,
+      "correct": 12,
+      "errors": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "elapsed_seconds": 1.484312
+    },
+    {
+      "category": "Governing Law",
+      "candidate": "qwen2.5:0.5b",
+      "total": 12,
+      "correct": 6,
+      "errors": 0,
+      "false_positive": 6,
+      "false_negative": 0,
+      "elapsed_seconds": 7.504265999999999
+    },
+    {
+      "category": "Governing Law",
+      "candidate": "qwen2.5:1.5b",
+      "total": 12,
+      "correct": 7,
+      "errors": 0,
+      "false_positive": 3,
+      "false_negative": 2,
+      "elapsed_seconds": 12.902173
+    },
+    {
+      "category": "Governing Law",
+      "candidate": "granite3.3:2b",
+      "total": 12,
+      "correct": 7,
+      "errors": 0,
+      "false_positive": 0,
+      "false_negative": 5,
+      "elapsed_seconds": 24.086103999999995
+    },
+    {
+      "category": "Notice Period To Terminate Renewal",
+      "candidate": "lexical-v1",
+      "total": 12,
+      "correct": 12,
+      "errors": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "elapsed_seconds": 1.5695450000000002
+    },
+    {
+      "category": "Notice Period To Terminate Renewal",
+      "candidate": "qwen2.5:0.5b",
+      "total": 12,
+      "correct": 6,
+      "errors": 0,
+      "false_positive": 6,
+      "false_negative": 0,
+      "elapsed_seconds": 6.4827200000000005
+    },
+    {
+      "category": "Notice Period To Terminate Renewal",
+      "candidate": "qwen2.5:1.5b",
+      "total": 12,
+      "correct": 5,
+      "errors": 0,
+      "false_positive": 1,
+      "false_negative": 6,
+      "elapsed_seconds": 13.470741
+    },
+    {
+      "category": "Notice Period To Terminate Renewal",
+      "candidate": "granite3.3:2b",
+      "total": 12,
+      "correct": 7,
+      "errors": 0,
+      "false_positive": 0,
+      "false_negative": 5,
+      "elapsed_seconds": 22.603131
+    }
+  ],
+  "model_quality": "RED",
+  "baseline_sample_quality": "GREEN",
+  "product_eligibility": false,
+  "authorizes_execution": false,
+  "artifacts": {
+    "live/report.json": "ba5d92ce41890dcdc5a0bc223475e862559355770aecf4966753d88e6398ccbe",
+    "live/trials.jsonl": "dc458c2b533f9b2704c7a9338b3e92d042879c3e9cc56b309e7dc7b8d194b4ab",
+    "frozen-bundle.json": "8a1a86c5e151b22c3fd927b971cd4d275e794fd30558f122eba1736140d393df",
+    "pre-run-freeze.json": "c9524aad7e57170382a7b9bdd5115bd7afae7fff4b9327e5d0f4c8a28cf49be4",
+    "full-tests.txt": "921498646972d1765af4d005d8b86b56135db61b2509c172553b67a1b748b077",
+    "tdd-red.txt": "bc131771ad7a4d64fb2dbb64e6f3ab0b031aba76c884617f3c116ae0c3be812f",
+    "tdd-red.json": "101e17762aece1f60c5faed862466ac7be6991c8ea4148fabdef1a745d773827",
+    "tdd-green.json": "384417567543b094f38728cceeef565e7470e652467fd26e5ca68413717cba28"
+  }
+}

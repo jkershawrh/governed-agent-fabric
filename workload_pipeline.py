@@ -21,7 +21,7 @@ from typed_triage import decide
 
 ROOT=Path(__file__).resolve().parent
 VERSION='folsom.workload-pipeline/v1'
-ADAPTERS={'typed-triage','replay','maas-live','industry-emulator','evidence-constraints','operational-constraints'}
+ADAPTERS={'typed-triage','replay','maas-live','industry-emulator','evidence-constraints','operational-constraints','ollama-local','cuad-lexical'}
 
 
 def digest(value):
@@ -33,7 +33,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py']}
 
 
 def freeze(plan):
@@ -54,7 +54,10 @@ def freeze(plan):
         for c in w['candidates']:
             if not c.get('profile') or c.get('kind') not in ('deterministic','recorded-model','live-model'):raise ValueError('candidate profile missing')
             if (w['adapter']=='replay')!=(c['kind']=='recorded-model'):raise ValueError('candidate adapter mismatch')
-            if (w['adapter']=='maas-live')!=(c['kind']=='live-model'):raise ValueError('live adapter mismatch')
+            if (w['adapter'] in {'maas-live','ollama-local'})!=(c['kind']=='live-model'):raise ValueError('live adapter mismatch')
+            if w['adapter']=='ollama-local':
+                from local_inference import validate_profile
+                validate_profile(c['profile'])
             if w['adapter']=='maas-live':
                 from maas_live import validate_profile
                 validate_profile(c['profile'])
@@ -62,9 +65,13 @@ def freeze(plan):
             if c.get('origin') not in ('actual-exposed','actual-unexposed','synthetic'):raise ValueError('case provenance missing')
             if plan['split']=='heldout' and c['origin']!='actual-unexposed':raise ValueError('holdout contamination')
             if w.get('verifier'):
-                if w['verifier']!='constructed-industry-ground-truth-v1':raise ValueError('unknown verifier')
-                from industry_emulator import digest as reference_digest
-                if c.get('origin')!='synthetic' or reference_digest(c.get('reference'))!=c.get('reference_sha256'):raise ValueError('invalid synthetic ground truth')
+                if w['verifier']=='public-cuad-relevance-v1':
+                    from public_benchmark import valid_reference
+                    if not valid_reference(c):raise ValueError('invalid public reference provenance')
+                elif w['verifier']=='constructed-industry-ground-truth-v1':
+                    from industry_emulator import digest as reference_digest
+                    if c.get('origin')!='synthetic' or reference_digest(c.get('reference'))!=c.get('reference_sha256'):raise ValueError('invalid synthetic ground truth')
+                else:raise ValueError('unknown verifier')
     if any(not isinstance(n,str) or not n.strip() for n in ids) or len(ids)!=len(set(ids)):raise ValueError('invalid/duplicate workloads')
     return {'schema_version':VERSION,'frozen_at':datetime.now(timezone.utc).isoformat(),'plan':deepcopy(plan),'plan_sha256':digest(plan),'source_sha256_by_file':sources(),'authorizes_execution':False}
 
@@ -75,6 +82,12 @@ def grade(case,candidate,output_sha,procedure_revision):
 
 
 def invoke(adapter,case,candidate):
+    if adapter=='ollama-local':
+        from local_inference import complete
+        return complete(case,candidate)
+    if adapter=='cuad-lexical':
+        from public_benchmark import baseline
+        return {'answer':baseline(case['input'])}
     if adapter=='operational-constraints':
         from operational_constraints import classify
         i=case['input'];packet=classify(i['receipt'],i['rule'],i['evaluation_at'],i['max_age_seconds'])
@@ -101,6 +114,7 @@ def run(bundle, output_dir=None):
     # Revalidate the embedded plan; recomputing a digest does not make it valid.
     freeze(bundle['plan'])
     if any(w['adapter']=='maas-live' for w in bundle['plan']['workloads']) and os.environ.get('FOLSOM_LIVE_ENABLED')!='1':raise ValueError('live adapter requires explicit enablement')
+    if any(w['adapter']=='ollama-local' for w in bundle['plan']['workloads']) and os.environ.get('FOLSOM_LOCAL_INFERENCE_ENABLED')!='1':raise ValueError('local inference requires explicit enablement')
     out=Path(output_dir) if output_dir else None
     if out:out.mkdir(parents=True,exist_ok=False)
     started=datetime.now(timezone.utc).isoformat();trials=[];cells=[];feedback=[];last_live={}
@@ -112,6 +126,7 @@ def run(bundle, output_dir=None):
                 for repeat in range(w['budgets']['trials']):
                     if w['adapter']=='maas-live':time.sleep(max(0,65-(time.monotonic()-last_live.get(candidate['id'],-1000))))
                     t={'workload_id':w['id'],'candidate_id':candidate['id'],'case_id':case['id'],'trial':repeat+1,'binding_sha256':digest(binding),'execution_mode':'replay' if w['adapter']=='replay' else 'live-maas' if w['adapter']=='maas-live' else 'local-deterministic','started_at':datetime.now(timezone.utc).isoformat(),'automatic_retries':0}
+                    if w['adapter']=='ollama-local':t.update(execution_mode='live-local',model_calls_attempted=1)
                     clock=time.monotonic()
                     lease=None;key_dir=None;worker_env=None
                     try:
@@ -129,6 +144,9 @@ def run(bundle, output_dir=None):
                         if valid and w.get('verifier')=='constructed-industry-ground-truth-v1':
                             from industry_emulator import verify
                             t['quality']=verify(case,answer);t['quality_basis']='constructed synthetic ground truth; not independent operational labels'
+                        if valid and w.get('verifier')=='public-cuad-relevance-v1':
+                            from public_benchmark import verify
+                            t['quality']=verify(case,answer);t['quality_basis']='Derived from pinned CUAD expert spans; public benchmark, not operational holdout'
                     except subprocess.TimeoutExpired:
                         t['outcome']='deadline_exceeded';t['error_type']='TimeoutExpired';t['quality']='AMBER'
                     except subprocess.CalledProcessError as error:
@@ -157,6 +175,7 @@ def run(bundle, output_dir=None):
             gates={'contract':mechanical,'quality':aggregate([t['quality'] for t in cell_trials]),'local_repeatability':'GREEN' if w['adapter']!='replay' and w['budgets']['trials']>=2 and mechanical=='GREEN' else 'AMBER',
                    'generalization':'AMBER','operational_safety':'AMBER','performance_load':'AMBER','reliability':'AMBER','source_origin':'AMBER','platform_support':'AMBER','value':'AMBER'}
             cells.append({'workload_id':w['id'],'candidate_id':candidate['id'],'binding':binding,'binding_sha256':digest(binding),'gates':gates,'color':aggregate(list(gates.values())),'eligible':False,'development_screen_passed':mechanical=='GREEN' and gates['quality']=='GREEN','case_count':len(w['cases']),'trial_count':len(cell_trials),'scope':'constructed synthetic fixture evaluation; not independent operational labels' if w.get('verifier') else 'local, replay or pilot execution with imported exact-output grades; operational requirements remain unmeasured'})
+            if w.get('verifier')=='public-cuad-relevance-v1':cells[-1]['scope']='Pinned public CUAD excerpt labels; model training exposure unknown; no operational generalization claim'
     report={'schema_version':VERSION,'started_at':started,'finished_at':datetime.now(timezone.utc).isoformat(),'plan_id':bundle['plan']['id'],'plan_sha256':bundle['plan_sha256'],'source_sha256_by_file':bundle['source_sha256_by_file'],'split':bundle['plan']['split'],'trials':trials,'cells':cells,'feedback_quarantine':feedback,'color':aggregate([c['color'] for c in cells]),'new_model_calls':sum(t.get('model_calls',0) for t in trials),'model_calls_attempted':sum(t.get('model_calls_attempted',0) for t in trials),'automatic_retries':0,'authorizes_execution':False,'boundary':'Bounded local or explicitly enabled pilot MaaS execution; not automatic placement, authenticated evidence issuance, operational certification or training. Replay cannot prove current availability, repeated execution or load. Imported grades and data origins are not authenticated here.'}
     if out:
         (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')

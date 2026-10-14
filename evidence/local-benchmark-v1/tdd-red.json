@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-10-14T23:05:18.459042+00:00",
+  "baseline_revision": "5c848348573ae66b0147c3772a23496466e02f34",
+  "command": "python -m unittest discover -s tests -p test_local_benchmark.py -v",
+  "exit_code": 1,
+  "expected_failure": "local_inference module absent",
+  "sources": {
+    "tests/test_local_benchmark.py": "cbd9e1ad9faac2f5cf59d40705cfd06ef32ab554756d27a72f7df337fd04879d",
+    "docs/local-benchmark-protocol-v1.md": "e9dc5ec7dde554900fb6e4fb459f3103fc2239de4a349d436b694c152d6ca52f"
+  },
+  "artifact_sha256": "bc131771ad7a4d64fb2dbb64e6f3ab0b031aba76c884617f3c116ae0c3be812f"
+}
