@@ -1,0 +1,51 @@
+{
+  "at": "2026-10-14T23:40:45.025459+00:00",
+  "review_phase": "post-run; no labels or scores changed",
+  "case_id": "CUAD-09b2d741e5d3fffd",
+  "category": "Governing Law",
+  "frozen_reference": {
+    "relevant": true
+  },
+  "model_answer": {
+    "relevant": false
+  },
+  "source_archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+  "source_test_json_sha256": "007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa89957494feed0765a1a073",
+  "original_question_and_answers": {
+    "answers": [
+      {
+        "text": "South Dakota",
+        "answer_start": 826
+      },
+      {
+        "text": "This Agreement shall be construed in accordance with and governed by the laws of the State of South Dakota.",
+        "answer_start": 64901
+      }
+    ],
+    "id": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement__Governing Law",
+    "question": "Highlight the parts (if any) of this contract related to \"Governing Law\" that should be reviewed by a lawyer. Details: Which state/country's law governs the interpretation of the contract?",
+    "is_impossible": false
+  },
+  "source_context_matches": [
+    {
+      "start": 826,
+      "context": "nd GLS LLC, (\"Distributor\") a limited liability company incorporated under the laws of the State of South Dakota having its principal office at 501 Fourth Street, Sergeant Bluff, IA 51054.\n\nWITNESSETH:\n\nWHEREAS, Airspan is engaged in the design and manufacture of various telecommunications product lines, includ"
+    },
+    {
+      "start": 22084,
+      "context": " and Software will be delivered by Airspan CIP (as      defined in Incoterms 2000) to an airport in South Dakota that completes      international customs clearances and shipped to a location within the city      limits of the above arrival airport, such airport and delivery location are      to be agreed upon "
+    },
+    {
+      "start": 64958,
+      "context": "t will not be unreasonably withheld.\n\n21.4 This Agreement shall be construed in accordance with and governed by the laws of the State of South Dakota.\n\n21.5  Any dispute, controversy or claim between the parties arising out of, or in connection with, this Agreement, or the breach, termination or validity th"
+    },
+    {
+      "start": 64995,
+      "context": "\n21.4 This Agreement shall be construed in accordance with and governed by the laws of the State of South Dakota.\n\n21.5  Any dispute, controversy or claim between the parties arising out of, or in connection with, this Agreement, or the breach, termination or validity thereof will be resolved by mutual agreemen"
+    }
+  ],
+  "assessment": "The derived positive window places the annotated answer South Dakota in the party-incorporation description, not an agreement governing-law clause. This raises a reference-location/task-definition mismatch; it is not yet an independently adjudicated correction.",
+  "reference_integrity": "AMBER",
+  "required_followup": "Review source alignment and semantic validity of all reference windows independently before a new confirmatory benchmark. Version any correction and keep this frozen run unchanged.",
+  "authorizes_execution": false
+}

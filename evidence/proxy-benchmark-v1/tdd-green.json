@@ -1,0 +1,36 @@
+{
+  "at": "2026-10-14T23:38:08.298605+00:00",
+  "test_file": "tests/test_proxy_inference.py",
+  "test_sha256": "3174c1f78bce5c813ccaef9f253ef2949fd2c1296543ebf868719bbe9be30253",
+  "results": {
+    "tdd-green": {
+      "command": [
+        "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_proxy_inference.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "a6fd899568626bac92c056fbf5ea8644aea41285d09e57e296ddc9957b55f1dd"
+    },
+    "full-tests": {
+      "command": [
+        "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "000503f04e8300d5b3673c85865b58c68c72cd8d3c02246208bcbd6434b8ac65"
+    }
+  },
+  "scope": "10 new proxy tests and full local regression inventory; mocked transport checks are not workload quality or hardware evidence."
+}

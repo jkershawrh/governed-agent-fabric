@@ -1,5 +1,7 @@
 # Balanced-example procedure results v2
 
+Later source review identified a suspected reference-location/task mismatch in one original governing-law case. These historical frozen scores are unchanged; see the [proxy experiment's reference-integrity finding](proxy-benchmark-results-v1.md#reference-problem-discovered-after-the-run) before interpreting them as semantic accuracy.
+
 Recorded 2026-10-14 against the [v2 protocol](local-benchmark-protocol-v2.md), with both case sets and plans frozen before candidate calls. The [summary and artifact hashes](../evidence/local-benchmark-v2/summary.json), [development report](../evidence/local-benchmark-v2/development/report.json), [unused-contract report](../evidence/local-benchmark-v2/confirmation/report.json) and [pre-run freeze](../evidence/local-benchmark-v2/pre-run-freeze.json) retain the complete experiment.
 
 ## Result and decision

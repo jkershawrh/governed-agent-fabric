@@ -1,0 +1,38 @@
+[
+  {
+    "workload_id": "cuad-1-ollama-local-proxy-v1-original24",
+    "candidate_id": "granite-3-2-8b-instruct-cpu-proxy-v1",
+    "case_id": "CUAD-09b2d741e5d3fffd",
+    "trial": 1,
+    "output_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+    "binding_sha256": "ea2a9ff11f271cab4c5ab58f848b5512c279959b95f3676d37f42959658aedce",
+    "split": "development",
+    "status": "quarantined",
+    "training_eligible": false,
+    "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+  },
+  {
+    "workload_id": "cuad-2-ollama-local-proxy-v1-original24",
+    "candidate_id": "granite-3-2-8b-instruct-cpu-proxy-v1",
+    "case_id": "CUAD-004aec2d29807c52",
+    "trial": 1,
+    "output_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+    "binding_sha256": "e10dcf3268819205dec387075a28cf9938190bbe2a3c53a51dbe202bdd539ad6",
+    "split": "development",
+    "status": "quarantined",
+    "training_eligible": false,
+    "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+  },
+  {
+    "workload_id": "cuad-2-cuad-lexical-proxy-v1-additional16",
+    "candidate_id": "lexical-v1",
+    "case_id": "CUAD-99e756059c4acaab",
+    "trial": 1,
+    "output_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+    "binding_sha256": "9360f742cc26aad39623b55b1b0b01dce960be72faf519ae5372a243f0a6aa4c",
+    "split": "development",
+    "status": "quarantined",
+    "training_eligible": false,
+    "reason": "Requires independent adjudication, data rights/secret review, failure attribution and explicit train/evaluation split assignment. Held-out cases stay evaluation-only."
+  }
+]

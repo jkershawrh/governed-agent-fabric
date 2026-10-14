@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-14T23:35:19.173635+00:00",
+  "baseline_revision": "c6fb754bf9a6440dec6443ec4e0d30a73fd408ad",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_proxy_inference.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "test_file": "tests/test_proxy_inference.py",
+  "test_sha256": "3174c1f78bce5c813ccaef9f253ef2949fd2c1296543ebf868719bbe9be30253",
+  "scope": "New proxy module absence; does not establish an observed transport vulnerability or historical TDD."
+}

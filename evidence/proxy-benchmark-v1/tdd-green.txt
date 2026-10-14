@@ -1,0 +1,15 @@
+test_credential_file_requires_private_regular_file_and_never_enters_profile (test_proxy_inference.ProxyBoundaryTests) ... ok
+test_destination_binding_precedes_network_and_credential_use (test_proxy_inference.ProxyBoundaryTests) ... ok
+test_identity_drift_and_incomplete_answers_are_refused (test_proxy_inference.ProxyBoundaryTests) ... ok
+test_missing_catalog_model_prevents_inference (test_proxy_inference.ProxyBoundaryTests) ... ok
+test_profiles_reject_secrets_and_unbounded_budgets (test_proxy_inference.ProxyBoundaryTests) ... ok
+test_profiles_reject_urls_that_can_misroute_credentials (test_proxy_inference.ProxyBoundaryTests) ... ok
+test_reference_is_absent_and_observed_usage_is_preserved (test_proxy_inference.ProxyBoundaryTests) ... ok
+test_identity_drift_stops_the_run_with_unrun_count (test_proxy_inference.ProxyPipelineTests) ... ok
+test_live_enablement_kind_and_procedure_are_bound (test_proxy_inference.ProxyPipelineTests) ... ok
+test_pipeline_records_real_execution_mode_without_promoting (test_proxy_inference.ProxyPipelineTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.016s
+
+OK

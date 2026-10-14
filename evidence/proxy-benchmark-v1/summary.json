@@ -1,0 +1,190 @@
+{
+  "scope": "Same 40 exposed public CUAD cases; reported proxy identity only. No physical CPU, operational, scale, value or learning-transfer qualification.",
+  "model_calls": 40,
+  "model_attempts": 40,
+  "preflight_model_calls": 1,
+  "retained_decisions": 80,
+  "automatic_retries": 0,
+  "cohorts": {
+    "original24": {
+      "lexical-v1": {
+        "planned": 24,
+        "correct": 24,
+        "false_positive": 0,
+        "false_negative": 0,
+        "mechanical_errors": 0,
+        "model_calls": 0,
+        "reported_prompt_tokens": 0,
+        "reported_completion_tokens": 0,
+        "usage_missing_trials": 0,
+        "categories": {
+          "Governing Law": {
+            "planned": 12,
+            "correct": 12,
+            "quality": "GREEN"
+          },
+          "Notice Period To Terminate Renewal": {
+            "planned": 12,
+            "correct": 12,
+            "quality": "GREEN"
+          }
+        },
+        "worker_seconds": {
+          "total": 3.286168,
+          "median": 0.118187,
+          "max": 0.457857
+        },
+        "quality": "GREEN"
+      },
+      "granite-3-2-8b-instruct-cpu-proxy-v1": {
+        "planned": 24,
+        "correct": 22,
+        "false_positive": 1,
+        "false_negative": 1,
+        "mechanical_errors": 0,
+        "model_calls": 24,
+        "reported_prompt_tokens": 19961,
+        "reported_completion_tokens": 144,
+        "usage_missing_trials": 0,
+        "categories": {
+          "Governing Law": {
+            "planned": 12,
+            "correct": 11,
+            "quality": "RED"
+          },
+          "Notice Period To Terminate Renewal": {
+            "planned": 12,
+            "correct": 11,
+            "quality": "RED"
+          }
+        },
+        "worker_seconds": {
+          "total": 50.429802,
+          "median": 2.0533665,
+          "max": 2.585387
+        },
+        "quality": "RED"
+      }
+    },
+    "additional16": {
+      "lexical-v1": {
+        "planned": 16,
+        "correct": 15,
+        "false_positive": 0,
+        "false_negative": 1,
+        "mechanical_errors": 0,
+        "model_calls": 0,
+        "reported_prompt_tokens": 0,
+        "reported_completion_tokens": 0,
+        "usage_missing_trials": 0,
+        "categories": {
+          "Governing Law": {
+            "planned": 8,
+            "correct": 8,
+            "quality": "GREEN"
+          },
+          "Notice Period To Terminate Renewal": {
+            "planned": 8,
+            "correct": 7,
+            "quality": "RED"
+          }
+        },
+        "worker_seconds": {
+          "total": 2.454093,
+          "median": 0.136068,
+          "max": 0.270571
+        },
+        "quality": "RED"
+      },
+      "granite-3-2-8b-instruct-cpu-proxy-v1": {
+        "planned": 16,
+        "correct": 16,
+        "false_positive": 0,
+        "false_negative": 0,
+        "mechanical_errors": 0,
+        "model_calls": 16,
+        "reported_prompt_tokens": 13211,
+        "reported_completion_tokens": 96,
+        "usage_missing_trials": 0,
+        "categories": {
+          "Governing Law": {
+            "planned": 8,
+            "correct": 8,
+            "quality": "GREEN"
+          },
+          "Notice Period To Terminate Renewal": {
+            "planned": 8,
+            "correct": 8,
+            "quality": "GREEN"
+          }
+        },
+        "worker_seconds": {
+          "total": 35.239721,
+          "median": 2.136658,
+          "max": 3.157251
+        },
+        "quality": "GREEN"
+      }
+    }
+  },
+  "mistakes": [
+    {
+      "cohort": "original24",
+      "category": "Governing Law",
+      "candidate": "granite-3-2-8b-instruct-cpu-proxy-v1",
+      "case_id": "CUAD-09b2d741e5d3fffd",
+      "expected": true,
+      "answer": {
+        "relevant": false
+      },
+      "outcome": "completed"
+    },
+    {
+      "cohort": "original24",
+      "category": "Notice Period To Terminate Renewal",
+      "candidate": "granite-3-2-8b-instruct-cpu-proxy-v1",
+      "case_id": "CUAD-004aec2d29807c52",
+      "expected": false,
+      "answer": {
+        "relevant": true
+      },
+      "outcome": "completed"
+    },
+    {
+      "cohort": "additional16",
+      "category": "Notice Period To Terminate Renewal",
+      "candidate": "lexical-v1",
+      "case_id": "CUAD-99e756059c4acaab",
+      "expected": true,
+      "answer": {
+        "relevant": false
+      },
+      "outcome": "completed"
+    }
+  ],
+  "authorizes_execution": false,
+  "reference_integrity": "AMBER",
+  "interpretation": "Scores measure agreement with frozen derived references. Post-run source review found a suspected annotation-location/task mismatch; independent adjudication is outstanding. No retrospective regrading.",
+  "reported_models": [
+    "granite-3-2-8b-instruct-cpu"
+  ],
+  "reported_system_fingerprints": [
+    "vllm-0.23.0-417872cc"
+  ],
+  "artifact_sha256_by_file": {
+    "frozen.json": "4c7b244ef077635394b4aaac0fc9a6a729b083f9566910180eb4a1afd5683418",
+    "full-tests.txt": "000503f04e8300d5b3673c85865b58c68c72cd8d3c02246208bcbd6434b8ac65",
+    "pre-run-freeze.json": "c51befc2d00f5b63560502c351b3a0e26b8c2b6c4f486355853a7d323aea61e2",
+    "preflight.json": "2b490b053b893c5b2353a6d1a226707e74178b03debc1075ab4dfd91643bfd15",
+    "reference-review-post-run.json": "f4155e9b8b9e6aeedf8160d99b82f43a016e947748ebfa0bed683652e870b3b4",
+    "run/feedback-quarantine.json": "1abf102e9d1c7fb76ae82658a1df0764402981828d8a8e84f0d73dc7f37b9ba8",
+    "run/frozen-bundle.json": "4c7b244ef077635394b4aaac0fc9a6a729b083f9566910180eb4a1afd5683418",
+    "run/report.json": "bcbb4df8837d1bffdf99c28b317f94d2140991a66dc0bd64805717390dcdb74e",
+    "run/trials.jsonl": "5656837455634ec3ddb339d272cc92ac4190cb90e5155db9297efa6c3b0dc30d",
+    "summarize.py": "42c035856b04db2d823acc3f89c06080e44d7049b92d1c10014c5dccdaef7004",
+    "tdd-green.json": "29cddd63a74726e851b50bc78a17a16ea19adc0234fa9901a829daf3057fb023",
+    "tdd-green.txt": "a6fd899568626bac92c056fbf5ea8644aea41285d09e57e296ddc9957b55f1dd",
+    "tdd-red.json": "bff52da199137a439f457f67091b4a4ee5ba4a718cdf1c5738f97c9910dc0308",
+    "tdd-red.txt": "f803ea1cfcdf356d5416ba43a86c1dc56432cccc4ccbfa805b8232622f645306"
+  }
+}

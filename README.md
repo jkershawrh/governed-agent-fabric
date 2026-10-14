@@ -7,7 +7,7 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 - Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
 - Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
 - Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
-- **238 tests pass.** The earlier cluster model answers passed **0/2 independently graded exposed development cases**. The first local public-data screen completed 72 model calls with failed quality. A revised procedure completed another 120 calls: its best model scored 19/24 on the original cases and 12/16 on previously unused-contract cases, versus the fixed baseline's 24/24 and 15/16. Mechanical execution works; model quality remains RED and the new cases also expose a baseline failure.
+- **248 tests pass.** A new 40-call comparison through the existing MaaS proxy gave the CPU-labeled Granite 8B endpoint **38/40 frozen-reference matches**, versus the previous local 2B profile's 31/40 and fixed baseline's 39/40. Its additional-case cohort passed 16/16, including the baseline's missed case. The overall screen remains RED. Post-run inspection also found a suspected reference-location error; label integrity remains AMBER pending independent review. Earlier failed screens and all new outcomes are retained.
 - `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
 - Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
 
@@ -28,6 +28,8 @@ Choose new paths each run. The seed suite intentionally exits **2 (RED)** becaus
 
 `typed-triage` executes a deterministic task baseline. `replay` checks retained inference outputs without a new model call. `maas-live` requires explicit enablement and injected scoped identity, CA and gateway address; credentials are never committed. Do not apply cluster manifests without reviewing their exact resource and namespace scope. `deploy/live-workload-job-v3.json` records the exercised Granite-only pilot; the embedded bundle is bound to that historical source revision. Freeze and package current source before a new deployment.
 
+`litellm-proxy` is an optional adapter for an existing compatible HTTPS endpoint, with explicit enablement, runtime-only credentials and reported-identity checks. Provider addresses and model choices belong to candidate profiles; the workload contract and separate SDAVL consumer stay provider agnostic. A CPU label in a catalog does not verify physical hardware. See the [proxy comparison and configuration boundary](docs/proxy-benchmark-results-v1.md).
+
 ## Synthetic industry emulator
 
 A seeded generator now exercises fictional finance, manufacturing and logistics workflows with clean, breach, missing and conflicting cases. The recorded 36-case sample accepts 36 faithful baseline outputs and rejects 36 deliberately faulty outputs. This proves fixture/verifier integration, not industry or model quality. No live inference or training. See [generate, run and expand the emulator](docs/industry-emulator.md).
@@ -36,6 +38,7 @@ The first live synthetic comparison completed six Granite calls: **1/6 correct**
 
 ## Read next
 
+- [Stronger CPU-labeled proxy profile: 40 calls, reference issue and retained outcomes](docs/proxy-benchmark-results-v1.md)
 - [Revised procedure and unused-contract confirmation: 120 calls, failures retained](docs/local-benchmark-results-v2.md)
 - [Local public-data model comparison: 72 actual calls, quality failures retained](docs/local-benchmark-results-v1.md)
 - [TDD, evaluation-driven development, contracts, behaviors and component-check rules](CONTRIBUTING.md)

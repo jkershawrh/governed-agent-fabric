@@ -1,5 +1,7 @@
 # Local public-benchmark results v1
 
+Later source review identified a suspected reference-location/task mismatch in one original governing-law case. These historical frozen scores are unchanged; see the [proxy experiment's reference-integrity finding](proxy-benchmark-results-v1.md#reference-problem-discovered-after-the-run) before interpreting them as semantic accuracy.
+
 Recorded 2026-10-14 against the [preregistered protocol](local-benchmark-protocol-v1.md). The retained [summary](../evidence/local-benchmark-v1/summary.json), [complete trial report](../evidence/local-benchmark-v1/live/report.json) and [frozen bundle](../evidence/local-benchmark-v1/frozen-bundle.json) bind inputs, labels, source and model profiles.
 
 ## Result and decision
