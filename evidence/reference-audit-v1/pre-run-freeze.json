@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-14T23:47:35.343289+00:00",
+  "files_sha256": {
+    "contracts/local-cuad-cases-v1.json": "7abc412c8d2cce82deabd9897785ff9b97dca36fac32aa41fd65eef364375045",
+    "contracts/local-cuad-cases-v2.json": "649cd86fc9d0436b4d9a4b69b8a92069ebf588195dfcb5156d8380096543d145",
+    "docs/reference-audit-protocol-v1.md": "e53b96376aed3f4c14a040f17de0378f1e05a5fa3e03c5dd8330fb252a035239",
+    "reference_audit.py": "44eea4a67e600bf3f676bcf461e796d0c3b640f4c65504b958f03a5e812eef5e",
+    "tests/test_reference_audit.py": "951f30ffd98f35061f938c48c965a5301af60c879cf74dd2cd0725c890fe3a96"
+  },
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "0fa44c0bb807dcf12246f2c6c5f4ec740be77550e876b3dab14ef24a76a4e1fb",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "local_inference.py": "70673be0ff0d3b47c66aa1853ea7362bdecdbbfd6f6010e48eede5519d99148a",
+    "public_benchmark.py": "4e9d8dac766e17f89ca68676ea0316a9cfaa876df1714c09ee3b9aa84d3b441d",
+    "proxy_inference.py": "f003f4592f31ddc91393be1ad3737a9d45f4b60b9607793cb0e0b508c4f2d9c1",
+    "reference_audit.py": "44eea4a67e600bf3f676bcf461e796d0c3b640f4c65504b958f03a5e812eef5e"
+  },
+  "planned_cases": 40,
+  "model_calls_planned": 0,
+  "ordering_seed": "public-reference-review-v1",
+  "authorizes_execution": false
+}

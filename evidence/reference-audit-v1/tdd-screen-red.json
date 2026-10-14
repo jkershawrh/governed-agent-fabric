@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-14T23:46:36.718002+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_reference_audit.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "test_sha256": "951f30ffd98f35061f938c48c965a5301af60c879cf74dd2cd0725c890fe3a96",
+  "pipeline_sha256": "1f6c69e158f1de81528802fc489256746998352a5f5631c1fb94283509b8001b",
+  "audit_sha256": "44eea4a67e600bf3f676bcf461e796d0c3b640f4c65504b958f03a5e812eef5e",
+  "scope": "Audit checks now implemented; legacy pipeline still lacks semantic reference-integrity gate."
+}

@@ -1,0 +1,24 @@
+test_matching_unreviewed_labels_cannot_pass_development_screen (test_reference_audit.ReferenceScreenTests) ... ERROR
+test_archive_identity_is_checked_before_labels (test_reference_audit.SourceAuditTests) ... ok
+test_bad_case_does_not_drop_other_denominators (test_reference_audit.SourceAuditTests) ... ok
+test_duplicate_case_ids_refuse_an_incomplete_audit (test_reference_audit.SourceAuditTests) ... ok
+test_full_clause_and_negative_still_require_review (test_reference_audit.SourceAuditTests) ... ok
+test_missing_source_and_wrong_question_or_category_are_rejected (test_reference_audit.SourceAuditTests) ... ok
+test_modified_excerpt_is_rejected_even_with_recomputed_hashes (test_reference_audit.SourceAuditTests) ... ok
+test_packet_is_label_blind_deterministic_and_input_bound (test_reference_audit.SourceAuditTests) ... ok
+test_partial_annotation_overlap_is_not_a_negative (test_reference_audit.SourceAuditTests) ... ok
+test_source_alignment_does_not_claim_semantic_validity (test_reference_audit.SourceAuditTests) ... ok
+test_wrong_label_and_forged_recorded_annotations_are_rejected (test_reference_audit.SourceAuditTests) ... ok
+
+======================================================================
+ERROR: test_matching_unreviewed_labels_cannot_pass_development_screen (test_reference_audit.ReferenceScreenTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_reference_audit.py", line 119, in test_matching_unreviewed_labels_cannot_pass_development_screen
+    self.assertEqual('AMBER', cell['gates']['reference_integrity'])
+KeyError: 'reference_integrity'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.144s
+
+FAILED (errors=1)

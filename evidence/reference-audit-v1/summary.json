@@ -1,0 +1,26 @@
+{
+  "planned_cases": 40,
+  "retained_cases": 40,
+  "source_contracts": 35,
+  "source_alignment": "GREEN",
+  "reference_integrity": "AMBER",
+  "model_calls": 0,
+  "short_span_flagged_cases": [
+    "CUAD-09b2d741e5d3fffd"
+  ],
+  "independent_reviews_completed": 0,
+  "authorizes_execution": false,
+  "artifact_sha256_by_file": {
+    "audit/report.json": "5780efe14e2856ff1cdeee0eb2d219ca48fe8ef60a777abb2742ba7065b43297",
+    "audit/review-packet.json": "b21edf6a534895f967a86396caf969c32a5909ec6587ac0f8d298c109acccb51",
+    "execution.json": "761028e81e36df0b781ee168568775f0bf929f937069a508d79977219525e15b",
+    "full-tests.txt": "20bee6ea8079ec750da589c52c70fbed41af7fb11aaf77adf6e2309735daae1c",
+    "pre-run-freeze.json": "f5650be4b38aed3a62ab5563c8677ee8652f802d00bf488152bacc5ff6042c6e",
+    "tdd-green.json": "39534dd653ce7544e390ab45a71f6f7d21f3e70c1deb3928cd260df807ec01a3",
+    "tdd-green.txt": "46792e5f71f4cdf68aa7294092d7cc2b5a1e90d3e31459e360186f8d2b27ac03",
+    "tdd-red.json": "771a2ee8f837246d8c1d327875c984b098aa1bb9829328aa54d4a5838773680b",
+    "tdd-red.txt": "4cbc23d856ecbef17e760e304f6d69bc9ca1019e0e3c8684e1831ac60d5d3f0d",
+    "tdd-screen-red.json": "44db9167d515fb0c5d65cca1c8921f73481bc4b94f3416fa5fa7f8965ce85e82",
+    "tdd-screen-red.txt": "6a255da025f094e883cfacb176c878ff348b6528b43e7caf34fc58160ac6771e"
+  }
+}

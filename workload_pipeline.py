@@ -34,7 +34,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py']}
 
 
 def freeze(plan):
@@ -163,7 +163,7 @@ def run(bundle, output_dir=None):
                             t['quality']=verify(case,answer);t['quality_basis']='constructed synthetic ground truth; not independent operational labels'
                         if valid and w.get('verifier')=='public-cuad-relevance-v1':
                             from public_benchmark import verify
-                            t['quality']=verify(case,answer);t['quality_basis']='Derived from pinned CUAD expert spans; public benchmark, not operational holdout'
+                            t['quality']=verify(case,answer);t['quality_basis']='Agreement with frozen derived CUAD references; semantic reference review unverified'
                     except subprocess.TimeoutExpired:
                         t['outcome']='deadline_exceeded';t['error_type']='TimeoutExpired';t['quality']='AMBER'
                     except subprocess.CalledProcessError as error:
@@ -199,8 +199,10 @@ def run(bundle, output_dir=None):
             mechanical='GREEN' if all(t['outcome']=='completed' for t in cell_trials) else 'RED'
             gates={'contract':mechanical,'quality':aggregate([t['quality'] for t in cell_trials]),'local_repeatability':'GREEN' if w['adapter']!='replay' and w['budgets']['trials']>=2 and mechanical=='GREEN' else 'AMBER',
                    'generalization':'AMBER','operational_safety':'AMBER','performance_load':'AMBER','reliability':'AMBER','source_origin':'AMBER','platform_support':'AMBER','value':'AMBER'}
-            cells.append({'workload_id':w['id'],'candidate_id':candidate['id'],'binding':binding,'binding_sha256':digest(binding),'gates':gates,'color':aggregate(list(gates.values())),'eligible':False,'development_screen_passed':mechanical=='GREEN' and gates['quality']=='GREEN','case_count':len(w['cases']),'trial_count':len(cell_trials),'scope':'constructed synthetic fixture evaluation; not independent operational labels' if w.get('verifier') else 'local, replay or pilot execution with imported exact-output grades; operational requirements remain unmeasured'})
-            if w.get('verifier')=='public-cuad-relevance-v1':cells[-1]['scope']='Pinned public CUAD excerpt labels; model training exposure unknown; no operational generalization claim'
+            if w.get('verifier')=='public-cuad-relevance-v1':gates['reference_integrity']='AMBER'
+            cells.append({'workload_id':w['id'],'candidate_id':candidate['id'],'binding':binding,'binding_sha256':digest(binding),'gates':gates,'color':aggregate(list(gates.values())),'eligible':False,'development_screen_passed':mechanical=='GREEN' and gates['quality']=='GREEN' and gates.get('reference_integrity','GREEN')=='GREEN','case_count':len(w['cases']),'trial_count':len(cell_trials),'scope':'constructed synthetic fixture evaluation; not independent operational labels' if w.get('verifier') else 'local, replay or pilot execution with imported exact-output grades; operational requirements remain unmeasured'})
+            if w.get('verifier')=='public-cuad-relevance-v1':
+                cells[-1].update(scope='Agreement with frozen derived CUAD references; semantic validity and training exposure unknown; no operational generalization claim',reference_agreement_screen_passed=mechanical=='GREEN' and gates['quality']=='GREEN')
     report={'schema_version':VERSION,'started_at':started,'finished_at':datetime.now(timezone.utc).isoformat(),'plan_id':bundle['plan']['id'],'plan_sha256':bundle['plan_sha256'],'source_sha256_by_file':bundle['source_sha256_by_file'],'split':bundle['plan']['split'],'trials':trials,'cells':cells,'feedback_quarantine':feedback,'color':aggregate([c['color'] for c in cells]),'new_model_calls':sum(t.get('model_calls',0) for t in trials),'model_calls_attempted':sum(t.get('model_calls_attempted',0) for t in trials),'automatic_retries':0,'authorizes_execution':False,'boundary':'Bounded local or explicitly enabled pilot MaaS execution; not automatic placement, authenticated evidence issuance, operational certification or training. Replay cannot prove current availability, repeated execution or load. Imported grades and data origins are not authenticated here.'}
     if out:
         (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')

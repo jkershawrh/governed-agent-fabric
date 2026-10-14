@@ -1,0 +1,36 @@
+{
+  "at": "2026-10-14T23:47:06.064474+00:00",
+  "test_file": "tests/test_reference_audit.py",
+  "test_sha256": "951f30ffd98f35061f938c48c965a5301af60c879cf74dd2cd0725c890fe3a96",
+  "results": {
+    "tdd-green": {
+      "command": [
+        "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reference_audit.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "46792e5f71f4cdf68aa7294092d7cc2b5a1e90d3e31459e360186f8d2b27ac03"
+    },
+    "full-tests": {
+      "command": [
+        "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "20bee6ea8079ec750da589c52c70fbed41af7fb11aaf77adf6e2309735daae1c"
+    }
+  },
+  "scope": "Source-audit, reference-blind packet and unreviewed-screen refusal tests; no semantic review claim."
+}

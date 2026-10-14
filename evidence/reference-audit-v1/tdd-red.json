@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-14T23:45:48.416987+00:00",
+  "baseline_revision": "617cebce008d33241a8ccdaf7a073e38e9d74038",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_reference_audit.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "test_file": "tests/test_reference_audit.py",
+  "test_sha256": "951f30ffd98f35061f938c48c965a5301af60c879cf74dd2cd0725c890fe3a96",
+  "scope": "New audit module absence; no historical provenance claim."
+}

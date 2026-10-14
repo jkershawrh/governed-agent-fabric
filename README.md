@@ -7,7 +7,7 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 - Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
 - Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
 - Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
-- **248 tests pass.** A new 40-call comparison through the existing MaaS proxy gave the CPU-labeled Granite 8B endpoint **38/40 frozen-reference matches**, versus the previous local 2B profile's 31/40 and fixed baseline's 39/40. Its additional-case cohort passed 16/16, including the baseline's missed case. The overall screen remains RED. Post-run inspection also found a suspected reference-location error; label integrity remains AMBER pending independent review. Earlier failed screens and all new outcomes are retained.
+- **259 tests pass.** A 40-call comparison through the existing MaaS proxy gave the CPU-labeled Granite 8B endpoint **38/40 frozen-reference matches**, versus the previous local 2B profile's 31/40 and fixed baseline's 39/40. Its additional-case cohort matched 16/16, including the baseline's missed case. The overall comparison remains RED. A source audit reproduced all 40 references but confirmed that structural alignment does not establish semantic validity. Current pipeline checks keep unreviewed reference integrity AMBER and prevent a development-screen pass. Earlier results remain unchanged.
 - `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
 - Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
 
@@ -38,6 +38,7 @@ The first live synthetic comparison completed six Granite calls: **1/6 correct**
 
 ## Read next
 
+- [All-case source audit, blinded review packet and unreviewed-screen refusal](docs/reference-audit-results-v1.md)
 - [Stronger CPU-labeled proxy profile: 40 calls, reference issue and retained outcomes](docs/proxy-benchmark-results-v1.md)
 - [Revised procedure and unused-contract confirmation: 120 calls, failures retained](docs/local-benchmark-results-v2.md)
 - [Local public-data model comparison: 72 actual calls, quality failures retained](docs/local-benchmark-results-v1.md)
