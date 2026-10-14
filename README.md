@@ -36,6 +36,8 @@ The first live synthetic comparison completed six Granite calls: **1/6 correct**
 
 ## Read next
 
+- [TDD, evaluation-driven development, contracts, behaviors and component-check rules](CONTRIBUTING.md)
+- [Engineering RED/GREEN/AMBER rubric](contracts/rubric.json)
 - [Product definition and separate workload-consumer boundary](docs/product-definition.md)
 - [Workload pipeline and onboarding](WORKLOAD-PIPELINE.md)
 - [Qualification standards](contracts/qualification-standards.json)
