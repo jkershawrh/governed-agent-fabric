@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "reference_audit.py",
+    "--archive",
+    "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/qualification-data/cuad-67faa0e-data.zip",
+    "--cases",
+    "contracts/local-cuad-cases-v1.json",
+    "contracts/local-cuad-cases-v2.json",
+    "--output-dir",
+    "evidence/reference-audit-v1/source-bytes-hardening/audit"
+  ],
+  "exit_code": 3,
+  "stdout": "{\"planned_cases\": 40, \"source_alignment\": \"GREEN\", \"reference_integrity\": \"AMBER\", \"model_calls\": 0}\n",
+  "stderr": "",
+  "finished_at": "2026-10-14T23:51:09.640476+00:00"
+}

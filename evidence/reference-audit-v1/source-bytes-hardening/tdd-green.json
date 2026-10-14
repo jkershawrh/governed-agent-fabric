@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-14T23:51:09.531617+00:00",
+  "test_file": "tests/test_reference_archive_bytes.py",
+  "test_sha256": "a7b99d505be34f83e78dee561cd1165452a63399ebc8603a4969155db9efc00e",
+  "results": {
+    "tdd-green": {
+      "command": [
+        "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reference_archive_bytes.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "cf7c17cd3e1379b2a0fe83dd441b6202c980bf42262506331e685747bf8fb7f7"
+    },
+    "full-tests": {
+      "command": [
+        "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_sha256": "630bad84718c5af0e0f20a37748b0d014bb05693494764f0e93ae9dc2887c39a"
+    }
+  }
+}

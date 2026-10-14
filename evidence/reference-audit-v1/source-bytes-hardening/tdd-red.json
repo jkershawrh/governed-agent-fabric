@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-14T23:50:49.100594+00:00",
+  "baseline_revision": "80c9b4d35bdc8c108e6c875c11dcd7e5a9e261f2",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_reference_archive_bytes.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "test_file": "tests/test_reference_archive_bytes.py",
+  "test_sha256": "a7b99d505be34f83e78dee561cd1165452a63399ebc8603a4969155db9efc00e",
+  "scope": "Controlled replacement of temporary source file after verification changed the bytes parsed by the reader."
+}

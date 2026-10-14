@@ -24,4 +24,8 @@ All **259 local tests pass**, including 11 new audit and pipeline checks. The re
 
 The tests cover wrong archive identity, altered excerpts, missing source/question, forged annotations, recomputed wrong labels, partial overlap, duplicate identities, complete audit denominators, reference-blind review packaging and refusal to pass an unreviewed development screen. These are component and observable-behavior checks under the frozen audit contract. They do not establish semantic truth or recover historical test-first provenance.
 
+A subsequent [source-byte integrity check](reference-audit-source-bytes.md) exposed and fixed a file-replacement race in the new reader. The audit now parses the exact bytes whose hash it verified. The controlled replacement test failed before the fix and passed afterward; the complete suite now has **260 passing tests**. The [retained follow-up](../evidence/reference-audit-v1/source-bytes-hardening/summary.json) includes a new freeze and repeat audit: all 40 structural rows and the complete review packet are unchanged. The first audit remains available at commit `80c9b4d`, whose source matches its original freeze.
+
+Dataset provenance and CC BY 4.0 attribution are retained in the [original public-data protocol](local-benchmark-protocol-v1.md).
+
 Next: complete independent reference review; retain disputes and unresolved cases; version any correction while preserving the original run. Freeze independently reviewed, unused cases before another confirmatory candidate evaluation. Qwen deployment is proceeding separately and has not been accessed or evaluated here. Fresh workload quality, scale/recovery, business value, learning transfer and production eligibility remain unproved.

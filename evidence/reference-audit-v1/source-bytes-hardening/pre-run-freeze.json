@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-14T23:51:09.532053+00:00",
+  "files_sha256": {
+    "contracts/local-cuad-cases-v1.json": "7abc412c8d2cce82deabd9897785ff9b97dca36fac32aa41fd65eef364375045",
+    "contracts/local-cuad-cases-v2.json": "649cd86fc9d0436b4d9a4b69b8a92069ebf588195dfcb5156d8380096543d145",
+    "docs/reference-audit-source-bytes.md": "d9cbafc0b747765481cbccaffbcc1b2f7c95e28915e591eb8b748fd3541a1a9f",
+    "tests/test_reference_archive_bytes.py": "a7b99d505be34f83e78dee561cd1165452a63399ebc8603a4969155db9efc00e"
+  },
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "0fa44c0bb807dcf12246f2c6c5f4ec740be77550e876b3dab14ef24a76a4e1fb",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "local_inference.py": "70673be0ff0d3b47c66aa1853ea7362bdecdbbfd6f6010e48eede5519d99148a",
+    "public_benchmark.py": "4e9d8dac766e17f89ca68676ea0316a9cfaa876df1714c09ee3b9aa84d3b441d",
+    "proxy_inference.py": "f003f4592f31ddc91393be1ad3737a9d45f4b60b9607793cb0e0b508c4f2d9c1",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498"
+  },
+  "planned_cases": 40,
+  "model_calls_planned": 0,
+  "authorizes_execution": false
+}

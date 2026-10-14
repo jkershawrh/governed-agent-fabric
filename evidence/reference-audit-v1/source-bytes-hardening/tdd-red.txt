@@ -1,0 +1,17 @@
+test_file_replacement_cannot_change_the_already_verified_archive (test_reference_archive_bytes.VerifiedArchiveBytesTests) ... FAIL
+
+======================================================================
+FAIL: test_file_replacement_cannot_change_the_already_verified_archive (test_reference_archive_bytes.VerifiedArchiveBytesTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_reference_archive_bytes.py", line 28, in test_file_replacement_cannot_change_the_already_verified_archive
+    self.assertEqual('GREEN', result['source_alignment'])
+AssertionError: 'GREEN' != 'RED'
+- GREEN
++ RED
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

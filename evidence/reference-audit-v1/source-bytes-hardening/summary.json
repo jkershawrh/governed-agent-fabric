@@ -1,0 +1,20 @@
+{
+  "cases": 40,
+  "source_alignment": "GREEN",
+  "reference_integrity": "AMBER",
+  "audit_rows_unchanged": true,
+  "review_packet_unchanged": true,
+  "model_calls": 0,
+  "authorizes_execution": false,
+  "artifact_sha256_by_file": {
+    "audit/report.json": "a09818327ffc34a49314aabb530ff7411fa97ef6703f06906ad3ee2a9f037a75",
+    "audit/review-packet.json": "b21edf6a534895f967a86396caf969c32a5909ec6587ac0f8d298c109acccb51",
+    "execution.json": "5d2508307914d1c9ce90b750dc47b4fb1ad4fcef655226d2a362e631a3087455",
+    "full-tests.txt": "630bad84718c5af0e0f20a37748b0d014bb05693494764f0e93ae9dc2887c39a",
+    "pre-run-freeze.json": "7f811040482a79634924c76d1788434caaabe8b29af118c0138a304ec6e3d288",
+    "tdd-green.json": "666b8bba72dbc83c73d5b4acc908597b50d7f8f6dca6c6c54d82dfc379770596",
+    "tdd-green.txt": "cf7c17cd3e1379b2a0fe83dd441b6202c980bf42262506331e685747bf8fb7f7",
+    "tdd-red.json": "16c9e97b6417441f6acee736291df8bc20907f23cae74862adb648282ade56f4",
+    "tdd-red.txt": "e14c0fd117e060f49b1f6ff7fa58777be335535465abee8fc4a5ab15758b7d49"
+  }
+}

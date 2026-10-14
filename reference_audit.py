@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 from pathlib import Path
 import zipfile
@@ -22,10 +23,11 @@ def case_ids(cases):
 
 def source_data(archive):
     path = Path(archive)
-    archive_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+    verified_bytes = path.read_bytes()
+    archive_hash = hashlib.sha256(verified_bytes).hexdigest()
     if archive_hash != public_benchmark.ARCHIVE_SHA256:
         raise ValueError('Untrusted public benchmark archive')
-    with zipfile.ZipFile(path) as source:
+    with zipfile.ZipFile(io.BytesIO(verified_bytes)) as source:
         raw = source.read('test.json')
     documents = json.loads(raw)['data']
     titles = [document['title'] for document in documents]
