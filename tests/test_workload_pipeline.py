@@ -9,7 +9,8 @@ def manifest():
     return {'id':'synthetic-suite','split':'development','workloads':[{
         'id':'quota','adapter':'typed-triage','procedure_revision':'test',
         'output_schema':{'type':'object','required':['assessment','findings','unknowns','recommended_next_action']},
-        'budgets':{'deadline_seconds':1,'trials':2},
+        # These test grading/binding, not desktop process startup performance.
+        'budgets':{'deadline_seconds':30,'trials':2},
         'candidates':[{'id':'rules','kind':'deterministic','profile':{'revision':'test'}}],
         'cases':[{'id':'x','origin':'synthetic','input':{'case_id':'x','site':'test','task':'triage','evidence_time':'2026-10-14T00:00:00Z','source_sha256':'a'*64,'observations':[{'id':'E1','fact_type':'resourcequota_snapshot','value':[]}]}}]}]}
 

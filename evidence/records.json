@@ -3,10 +3,10 @@
     "gate_id": "rubric-tests",
     "scope": "local-harness",
     "status": "observed",
-    "observed_at": "2026-10-14T19:23:04.017265+00:00",
-    "source_revision": "2680acf2efbeef468eed85e23e9ed31b79bc7bdd2e22d87b0639e0c8cb57e8f7",
+    "observed_at": "2026-10-14T19:40:17.948804+00:00",
+    "source_revision": "4339b3df82c8a4608545d542b7250ce6a9c7deb1e39521b539f3cfa1b9e7f077",
     "artifact": "harness-tests.json",
-    "artifact_sha256": "0bbc8211e943cc783c47ef4feaf8f2e5db56d3b00e4ec0a2e9d3c7fc0a8ad3eb",
+    "artifact_sha256": "954348d5d604afe9ebe9ba2dbf5e07059d18e5f06233808558169a85ba210e94",
     "checks": {
       "tests_pass": true,
       "red_recorded": true
@@ -346,7 +346,7 @@
     "scope": "private-maas-catalog-consistency",
     "status": "observed",
     "observed_at": "2026-10-14T05:14:59.347061+00:00",
-    "source_revision": "e5514665538e4af22823eda1e297de5599afbeda0faf65eb48b87aa59a0ed8fe",
+    "source_revision": "a933eb580130eeda526dfa5985cd15c65598d4629f93930f9ce2d95227fc5a2c",
     "artifact": "flightpath-model-catalog-consistency.json",
     "artifact_sha256": "ee446aa2c51f4f0e1a29280f19d3610ab181ce8a225bd7c9362c12daf14fef2c",
     "checks": {
@@ -758,6 +758,41 @@
       "synthetic_never_operationally_eligible": true
     },
     "metrics": {}
+  },
+  {
+    "gate_id": "industry-live-execution",
+    "scope": "granite-only-synthetic-six-case-pilot",
+    "status": "observed",
+    "observed_at": "2026-10-14T19:40:17.948804+00:00",
+    "source_revision": "a0b7bf499925e5dd599162707a2464d0f834c917fc194c447f6d1a7cd11f19aa",
+    "artifact": "industry-live-summary-seed29.json",
+    "artifact_sha256": "08f4b9b6d0768fd95a4943b1690caedda3ed74182510986cd21120bb5d2152a4",
+    "checks": {
+      "six_calls_completed": true,
+      "tokenizer_counts_matched": true,
+      "all_keys_revoked": true,
+      "frozen_source_and_plan_bound": true,
+      "no_excluded_candidate": true,
+      "final_key_reconciliation": true,
+      "temporary_resources_removed": true
+    },
+    "metrics": {}
+  },
+  {
+    "gate_id": "industry-live-quality",
+    "scope": "six-synthetic-industry-records-granite-v1-quality",
+    "status": "observed",
+    "observed_at": "2026-10-14T19:40:17.948804+00:00",
+    "source_revision": "a0b7bf499925e5dd599162707a2464d0f834c917fc194c447f6d1a7cd11f19aa",
+    "artifact": "industry-live-quality-seed29.json",
+    "artifact_sha256": "eff6038b8282d3cbe403f15583f04dd365fc31b9e9c1ec83aad21fd0bb6bc9e6",
+    "checks": {
+      "all_six_correct": false
+    },
+    "metrics": {
+      "passed_cases": 1,
+      "total_cases": 6
+    }
   },
   {
     "gate_id": "canonical-services",

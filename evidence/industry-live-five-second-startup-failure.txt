@@ -1,0 +1,68 @@
+.............................F.................................................................................................................................F.E.EE........EF...
+======================================================================
+ERROR: test_duplicate_grades_are_ambiguous (test_workload_pipeline.PipelineTests.test_duplicate_grades_are_ambiguous)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_workload_pipeline.py", line 55, in test_duplicate_grades_are_ambiguous
+    m=manifest();r=run(freeze(m));g={'candidate_id':'rules','output_sha256':r['trials'][0]['output_sha256'],'color':'GREEN','provenance':'fixture'};m['workloads'][0]['cases'][0]['grades']=[g,g]
+                                                                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'output_sha256'
+
+======================================================================
+ERROR: test_exact_output_grade_binding_and_no_development_promotion (test_workload_pipeline.PipelineTests.test_exact_output_grade_binding_and_no_development_promotion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_workload_pipeline.py", line 46, in test_exact_output_grade_binding_and_no_development_promotion
+    m=manifest();first=run(freeze(m));output=first['trials'][0]['output_sha256'];m['workloads'][0]['cases'][0]['grades']=[{'candidate_id':'rules','output_sha256':output,'color':'GREEN','provenance':'synthetic-test-label'}]
+                                             ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'output_sha256'
+
+======================================================================
+ERROR: test_failed_quality_veto_survives_missing_other_evidence (test_workload_pipeline.PipelineTests.test_failed_quality_veto_survives_missing_other_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_workload_pipeline.py", line 59, in test_failed_quality_veto_survives_missing_other_evidence
+    m=manifest();r=run(freeze(m));m['workloads'][0]['cases'][0]['grades']=[{'candidate_id':'rules','output_sha256':r['trials'][0]['output_sha256'],'color':'RED','provenance':'fixture'}]
+                                                                                                                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'output_sha256'
+
+======================================================================
+ERROR: test_same_candidate_name_cannot_transfer_grade_to_changed_profile (test_workload_pipeline.PipelineTests.test_same_candidate_name_cannot_transfer_grade_to_changed_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_workload_pipeline.py", line 92, in test_same_candidate_name_cannot_transfer_grade_to_changed_profile
+    m=manifest();r=run(freeze(m));g=bind_grade(m,{'candidate_id':'rules','output_sha256':r['trials'][0]['output_sha256'],'color':'GREEN','provenance':'fixture'})
+                                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'output_sha256'
+
+======================================================================
+FAIL: test_pipeline_detects_fault_controls_without_operational_promotion (test_industry_emulator.IndustryEmulatorTests.test_pipeline_detects_fault_controls_without_operational_promotion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_industry_emulator.py", line 43, in test_pipeline_detects_fault_controls_without_operational_promotion
+    self.assertEqual(3,sum(c['gates']['quality']=='GREEN' for c in r['cells']));self.assertEqual(3,sum(c['gates']['quality']=='RED' for c in r['cells']))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 1
+
+======================================================================
+FAIL: test_adapter_failure_recorded_not_repaired (test_workload_pipeline.PipelineTests.test_adapter_failure_recorded_not_repaired)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_workload_pipeline.py", line 67, in test_adapter_failure_recorded_not_repaired
+    m=manifest();m['workloads'][0]['cases'][0]['input']={};r=run(freeze(m));self.assertTrue(all(t['outcome']=='adapter_failure' for t in r['trials']));self.assertEqual('RED',r['color'])
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_schema_failure_retained_without_retry (test_workload_pipeline.PipelineTests.test_schema_failure_retained_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-13/came-up-with-an-idea-x20/outputs/governed-agent-fabric/tests/test_workload_pipeline.py", line 64, in test_schema_failure_retained_without_retry
+    m=manifest();m['workloads'][0]['output_schema']={'type':'object','required':['absent']};r=run(freeze(m));self.assertEqual(2,len(r['trials']));self.assertTrue(all(t['outcome']=='schema_failure' for t in r['trials']));self.assertEqual('RED',r['color']);self.assertEqual(0,r['automatic_retries'])
+                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 178 tests in 190.035s
+
+FAILED (failures=3, errors=4)

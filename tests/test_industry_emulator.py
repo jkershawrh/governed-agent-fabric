@@ -39,7 +39,9 @@ class IndustryEmulatorTests(unittest.TestCase):
         p=generate(2,4);p['split']='heldout'
         with self.assertRaises(ValueError):freeze(p)
     def test_pipeline_detects_fault_controls_without_operational_promotion(self):
-        r=run(freeze(generate(2,1)));self.assertEqual(6,len(r['trials']))
+        p=generate(2,1)
+        for w in p['workloads']:w['budgets']['deadline_seconds']=30
+        r=run(freeze(p));self.assertEqual(6,len(r['trials']))
         self.assertEqual(3,sum(c['gates']['quality']=='GREEN' for c in r['cells']));self.assertEqual(3,sum(c['gates']['quality']=='RED' for c in r['cells']))
         self.assertTrue(all(not c['eligible'] and c['gates']['generalization']=='AMBER' for c in r['cells']));self.assertEqual(0,r['new_model_calls'])
     def test_invalid_scale_rejected(self):

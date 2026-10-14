@@ -756,6 +756,30 @@
         "synthetic_never_operationally_eligible"
       ],
       "forbidden": {}
+    },
+    {
+      "id": "industry-live-execution",
+      "scope": "granite-only-synthetic-six-case-pilot",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "six_calls_completed",
+        "tokenizer_counts_matched",
+        "all_keys_revoked",
+        "frozen_source_and_plan_bound",
+        "no_excluded_candidate",
+        "final_key_reconciliation",
+        "temporary_resources_removed"
+      ],
+      "forbidden": {}
+    },
+    {
+      "id": "industry-live-quality",
+      "scope": "six-synthetic-industry-records-granite-v1-quality",
+      "max_age_seconds": 86400,
+      "required_checks": [
+        "all_six_correct"
+      ],
+      "forbidden": {}
     }
   ],
   "model_judge_scope_note": "Additional model-judged gate under user-approved alternative. Existing human-validated and broader-population gates retain their requirements; no human-validation claim is inferred from model grading."

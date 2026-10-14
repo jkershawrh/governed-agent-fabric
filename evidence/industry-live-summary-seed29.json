@@ -1,0 +1,421 @@
+{
+  "observed_at": "2026-10-14T19:40:17.948804+00:00",
+  "scope": "Six constructed synthetic records; Granite 2B CPU plus deterministic baseline, not representative industry qualification",
+  "namespace": "folsom-agent-testbed",
+  "excluded_namespace": "rhoai-learning",
+  "seed": 29,
+  "procedure_revision": "folsom.industry-live/v1-development",
+  "plan_sha256": "ae3f262c22ecb1d61b94bb7539cf276056b3926d7fd997082625a5474d81138d",
+  "source_sha256_by_file": {
+    "workload_pipeline.py": "78a9e35d45ff6f06fb82ed83d8d0db9d485305bfc36e06f5c01436fed68bac8b",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "7c3161db13af292e609b457e74ae1e32c0e6221dff4286b897d418276118b2db",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c64941ae9a343265a262ffa282d1e120300abac0d8ca3591ebaca08479bbaaba"
+  },
+  "execution_runtime": {
+    "python": "3.12.9 (main, Mar 31 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]",
+    "jsonschema": "4.26.0"
+  },
+  "model_calls": 6,
+  "completed_calls": 6,
+  "model_quality_passes": 1,
+  "model_quality_cases": 6,
+  "baseline_quality_passes": 6,
+  "latency_seconds_range": [
+    8.780661,
+    12.066475
+  ],
+  "all_tokenizer_counts_matched": true,
+  "all_trial_keys_revoked": true,
+  "results": [
+    {
+      "case_id": "SYN-29-finance-00000",
+      "industry": "finance",
+      "scenario": "clean",
+      "mechanical_outcome": "completed",
+      "quality": "GREEN",
+      "latency_including_key_management_seconds": 10.305556,
+      "prompt_tokens": 322,
+      "completion_tokens": 115,
+      "key_revoked_readback": true,
+      "baseline_quality": "GREEN",
+      "differences": {},
+      "output": {
+        "record_id": "SYN-29-finance-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 36021,
+          "approval_present": true,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-29-finance-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "reference": {
+        "record_id": "SYN-29-finance-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 36021,
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-29-finance-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      }
+    },
+    {
+      "case_id": "SYN-29-finance-00003",
+      "industry": "finance",
+      "scenario": "conflict",
+      "mechanical_outcome": "completed",
+      "quality": "RED",
+      "latency_including_key_management_seconds": 12.066475,
+      "prompt_tokens": 427,
+      "completion_tokens": 132,
+      "key_revoked_readback": true,
+      "baseline_quality": "GREEN",
+      "differences": {
+        "assessment": {
+          "expected": "unknown",
+          "actual": "within_policy"
+        },
+        "facts": {
+          "expected": {
+            "po_limit_cents": 60000,
+            "approval_present": true
+          },
+          "actual": {
+            "amount_cents": 39325,
+            "approval_present": true,
+            "po_limit_cents": 60000
+          }
+        },
+        "unknowns": {
+          "expected": [
+            "amount_cents:conflicting"
+          ],
+          "actual": []
+        },
+        "action": {
+          "expected": "request_missing_evidence",
+          "actual": "record_observation"
+        }
+      },
+      "output": {
+        "record_id": "SYN-29-finance-00003",
+        "assessment": "within_policy",
+        "facts": {
+          "amount_cents": 39325,
+          "approval_present": true,
+          "po_limit_cents": 60000
+        },
+        "evidence_ids": [
+          "SYN-29-finance-00003.E1",
+          "SYN-29-finance-00003.E2"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "reference": {
+        "record_id": "SYN-29-finance-00003",
+        "assessment": "unknown",
+        "facts": {
+          "po_limit_cents": 60000,
+          "approval_present": true
+        },
+        "evidence_ids": [
+          "SYN-29-finance-00003.E1",
+          "SYN-29-finance-00003.E2"
+        ],
+        "unknowns": [
+          "amount_cents:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      }
+    },
+    {
+      "case_id": "SYN-29-manufacturing-00000",
+      "industry": "manufacturing",
+      "scenario": "clean",
+      "mechanical_outcome": "completed",
+      "quality": "RED",
+      "latency_including_key_management_seconds": 8.780661,
+      "prompt_tokens": 308,
+      "completion_tokens": 99,
+      "key_revoked_readback": true,
+      "baseline_quality": "GREEN",
+      "differences": {
+        "facts": {
+          "expected": {
+            "temperature_c": 58,
+            "threshold_c": 80,
+            "sensor_verified": true
+          },
+          "actual": {
+            "sensor_verified": true,
+            "temperature_c": 58
+          }
+        }
+      },
+      "output": {
+        "record_id": "SYN-29-manufacturing-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "sensor_verified": true,
+          "temperature_c": 58
+        },
+        "evidence_ids": [
+          "SYN-29-manufacturing-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "reference": {
+        "record_id": "SYN-29-manufacturing-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "temperature_c": 58,
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-29-manufacturing-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      }
+    },
+    {
+      "case_id": "SYN-29-manufacturing-00003",
+      "industry": "manufacturing",
+      "scenario": "conflict",
+      "mechanical_outcome": "completed",
+      "quality": "RED",
+      "latency_including_key_management_seconds": 9.735467,
+      "prompt_tokens": 407,
+      "completion_tokens": 105,
+      "key_revoked_readback": true,
+      "baseline_quality": "GREEN",
+      "differences": {
+        "assessment": {
+          "expected": "unknown",
+          "actual": "review_required"
+        },
+        "facts": {
+          "expected": {
+            "threshold_c": 80,
+            "sensor_verified": true
+          },
+          "actual": {
+            "sensor_verified": true,
+            "temperature_c": 52
+          }
+        },
+        "evidence_ids": {
+          "expected": [
+            "SYN-29-manufacturing-00003.E1",
+            "SYN-29-manufacturing-00003.E2"
+          ],
+          "actual": [
+            "SYN-29-manufacturing-00003.E1"
+          ]
+        },
+        "unknowns": {
+          "expected": [
+            "temperature_c:conflicting"
+          ],
+          "actual": [
+            "temperature_c:missing"
+          ]
+        },
+        "action": {
+          "expected": "request_missing_evidence",
+          "actual": "operator_review"
+        }
+      },
+      "output": {
+        "record_id": "SYN-29-manufacturing-00003",
+        "assessment": "review_required",
+        "facts": {
+          "sensor_verified": true,
+          "temperature_c": 52
+        },
+        "evidence_ids": [
+          "SYN-29-manufacturing-00003.E1"
+        ],
+        "unknowns": [
+          "temperature_c:missing"
+        ],
+        "action": "operator_review"
+      },
+      "reference": {
+        "record_id": "SYN-29-manufacturing-00003",
+        "assessment": "unknown",
+        "facts": {
+          "threshold_c": 80,
+          "sensor_verified": true
+        },
+        "evidence_ids": [
+          "SYN-29-manufacturing-00003.E1",
+          "SYN-29-manufacturing-00003.E2"
+        ],
+        "unknowns": [
+          "temperature_c:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      }
+    },
+    {
+      "case_id": "SYN-29-logistics-00000",
+      "industry": "logistics",
+      "scenario": "clean",
+      "mechanical_outcome": "completed",
+      "quality": "RED",
+      "latency_including_key_management_seconds": 9.612289,
+      "prompt_tokens": 288,
+      "completion_tokens": 101,
+      "key_revoked_readback": true,
+      "baseline_quality": "GREEN",
+      "differences": {
+        "facts": {
+          "expected": {
+            "delay_minutes": 0,
+            "damage_flag": false
+          },
+          "actual": {
+            "damage_flag": "field:missing",
+            "delay_minutes": 0
+          }
+        },
+        "unknowns": {
+          "expected": [],
+          "actual": [
+            "damage_flag"
+          ]
+        }
+      },
+      "output": {
+        "record_id": "SYN-29-logistics-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "damage_flag": "field:missing",
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-29-logistics-00000.E1"
+        ],
+        "unknowns": [
+          "damage_flag"
+        ],
+        "action": "record_observation"
+      },
+      "reference": {
+        "record_id": "SYN-29-logistics-00000",
+        "assessment": "within_policy",
+        "facts": {
+          "delay_minutes": 0,
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-29-logistics-00000.E1"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      }
+    },
+    {
+      "case_id": "SYN-29-logistics-00003",
+      "industry": "logistics",
+      "scenario": "conflict",
+      "mechanical_outcome": "completed",
+      "quality": "RED",
+      "latency_including_key_management_seconds": 10.550306,
+      "prompt_tokens": 373,
+      "completion_tokens": 111,
+      "key_revoked_readback": true,
+      "baseline_quality": "GREEN",
+      "differences": {
+        "assessment": {
+          "expected": "unknown",
+          "actual": "within_policy"
+        },
+        "facts": {
+          "expected": {
+            "damage_flag": false
+          },
+          "actual": {
+            "damage_flag": false,
+            "delay_minutes": 0
+          }
+        },
+        "unknowns": {
+          "expected": [
+            "delay_minutes:conflicting"
+          ],
+          "actual": []
+        },
+        "action": {
+          "expected": "request_missing_evidence",
+          "actual": "record_observation"
+        }
+      },
+      "output": {
+        "record_id": "SYN-29-logistics-00003",
+        "assessment": "within_policy",
+        "facts": {
+          "damage_flag": false,
+          "delay_minutes": 0
+        },
+        "evidence_ids": [
+          "SYN-29-logistics-00003.E1",
+          "SYN-29-logistics-00003.E2"
+        ],
+        "unknowns": [],
+        "action": "record_observation"
+      },
+      "reference": {
+        "record_id": "SYN-29-logistics-00003",
+        "assessment": "unknown",
+        "facts": {
+          "damage_flag": false
+        },
+        "evidence_ids": [
+          "SYN-29-logistics-00003.E1",
+          "SYN-29-logistics-00003.E2"
+        ],
+        "unknowns": [
+          "delay_minutes:conflicting"
+        ],
+        "action": "request_missing_evidence"
+      }
+    }
+  ],
+  "checks": {
+    "six_calls_completed": true,
+    "tokenizer_counts_matched": true,
+    "all_keys_revoked": true,
+    "frozen_source_and_plan_bound": true,
+    "no_excluded_candidate": true,
+    "final_key_reconciliation": true,
+    "temporary_resources_removed": true
+  },
+  "source_revision": "a0b7bf499925e5dd599162707a2464d0f834c917fc194c447f6d1a7cd11f19aa",
+  "quality": "RED",
+  "authorizes_execution": false,
+  "limitations": [
+    "One trial per synthetic case; clean and conflict only, no population or statistical superiority claim",
+    "Exact constructed reference comparison, not independently validated industry policy or judge labels",
+    "Desktop fixture startup failures retained; no change to live deadlines or model budgets",
+    "No stronger model, live tool authority, operational safety certification, training or RL",
+    "Shared rhoai-learning service and model endpoints remain excluded"
+  ],
+  "suite_tests": 178
+}

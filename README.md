@@ -7,7 +7,7 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 - Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
 - Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
 - Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
-- **174 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
+- **178 tests pass.** The latest live model answers passed **0/2 independently graded exposed development cases**. Mechanical execution works; model reasoning quality remains RED.
 - `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
 - Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
 
@@ -31,6 +31,8 @@ Choose new paths each run. The seed suite intentionally exits **2 (RED)** becaus
 ## Synthetic industry emulator
 
 A seeded generator now exercises fictional finance, manufacturing and logistics workflows with clean, breach, missing and conflicting cases. The recorded 36-case sample accepts 36 faithful baseline outputs and rejects 36 deliberately faulty outputs. This proves fixture/verifier integration, not industry or model quality. No live inference or training. See [generate, run and expand the emulator](docs/industry-emulator.md).
+
+The first live synthetic comparison completed six Granite calls: **1/6 correct**, versus **6/6** for the deterministic baseline. All token counts matched preflight and all keys were revoked; temporary resources were removed. These are six fictional clean/conflict cases, not industry qualification. See [live protocol and limitations](docs/industry-live-pilot.md).
 
 ## Read next
 

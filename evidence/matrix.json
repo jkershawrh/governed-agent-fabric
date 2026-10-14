@@ -1,6 +1,6 @@
 {
   "schema_version": "folsom.matrix/v1",
-  "generated_at": "2026-10-14T19:23:04.192827+00:00",
+  "generated_at": "2026-10-14T19:41:16.834691+00:00",
   "overall": "RED",
   "rows": [
     {
@@ -302,6 +302,18 @@
       "scope": "seeded fictional-industry emulator and verifier integration only",
       "color": "GREEN",
       "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "industry-live-execution",
+      "scope": "granite-only-synthetic-six-case-pilot",
+      "color": "GREEN",
+      "reason": "all declared checks passed for this exact scope"
+    },
+    {
+      "gate_id": "industry-live-quality",
+      "scope": "six-synthetic-industry-records-granite-v1-quality",
+      "color": "RED",
+      "reason": "required behavior failed: all_six_correct"
     }
   ],
   "authorizes_execution": false,
