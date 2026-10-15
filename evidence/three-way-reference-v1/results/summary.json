@@ -1,0 +1,1349 @@
+{
+  "schema_version": "fabric.three-way-qualification-summary/v1",
+  "candidate_statistics": {
+    "lexical-v1": {
+      "planned_cases": 40,
+      "decision_correct": 35,
+      "accepted_completions": 35,
+      "correct_review_requests": 0,
+      "outcomes": {
+        "accepted_completion": 35,
+        "unsupported_decision": 5
+      },
+      "decision_quality_passed": false,
+      "recorded_trials": 40,
+      "completed_serial_worker_seconds": {
+        "total": 7.443975000000002,
+        "median": 0.1847545,
+        "p95_nearest_rank": 0.22518,
+        "maximum": 0.264338
+      },
+      "reported_prompt_tokens": 0,
+      "reported_completion_tokens": 0
+    },
+    "rac-qwen3-4b-cpu-pilot-v1": {
+      "planned_cases": 40,
+      "decision_correct": 39,
+      "accepted_completions": 39,
+      "correct_review_requests": 0,
+      "outcomes": {
+        "accepted_completion": 39,
+        "unsupported_decision": 1
+      },
+      "decision_quality_passed": false,
+      "recorded_trials": 40,
+      "completed_serial_worker_seconds": {
+        "total": 201.79337399999994,
+        "median": 4.6363780000000006,
+        "p95_nearest_rank": 8.438192,
+        "maximum": 9.667861
+      },
+      "reported_prompt_tokens": 35047,
+      "reported_completion_tokens": 300
+    }
+  },
+  "case_diagnostics": [
+    {
+      "case_id": "CUAD-004103f0852a150b",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004103f0852a150b",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-01318b414693be15",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-01318b414693be15",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-02625195f2fdd9ea",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-02625195f2fdd9ea",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-033317e61f8c6813",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-033317e61f8c6813",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-033fb144e231b630",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-033fb144e231b630",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-03ab751d2d626d1c",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-03ab751d2d626d1c",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-04a9d62c7e721d08",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-04a9d62c7e721d08",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-05deda8da7e6c255",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-05deda8da7e6c255",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-075d74a0b7b7b82b",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-075d74a0b7b7b82b",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-078e3636bd2fd70c",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-078e3636bd2fd70c",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-00019f108d780291",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-00019f108d780291",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0001db7507e559a7",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0001db7507e559a7",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-000818b789550e26",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-000818b789550e26",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0013626627d6c08f",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0013626627d6c08f",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0019f23196e2d445",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0019f23196e2d445",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0021979d9d912f90",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0021979d9d912f90",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-002662dc638b0cf8",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-002662dc638b0cf8",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-00439d2b2d458527",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-00439d2b2d458527",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004423f6d9a6ff25",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004423f6d9a6ff25",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004b597d2d7f2ad2",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "unsupported_decision",
+      "decision_correct": false,
+      "accepted_completion": false,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004b597d2d7f2ad2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Governing Law",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0677bc833f0634b8",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "unsupported_decision",
+      "decision_correct": false,
+      "accepted_completion": false,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0677bc833f0634b8",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0790551a662826cf",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "unsupported_decision",
+      "decision_correct": false,
+      "accepted_completion": false,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0790551a662826cf",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0a80fe896cb45222",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0a80fe896cb45222",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-17d056f3c6cde0bf",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-17d056f3c6cde0bf",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-18ce433285ed4a1c",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-18ce433285ed4a1c",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "unsupported_decision",
+      "decision_correct": false,
+      "accepted_completion": false,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "unsupported_decision",
+      "decision_correct": false,
+      "accepted_completion": false,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-1c238dd85647014f",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-1c238dd85647014f",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-1e6a31e7b11e8d05",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "unsupported_decision",
+      "decision_correct": false,
+      "accepted_completion": false,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-1e6a31e7b11e8d05",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-245c6499d4654af9",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-245c6499d4654af9",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-24f731dba2ec2559",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-24f731dba2ec2559",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0007b16fe09913ae",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0007b16fe09913ae",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-000868ab88b2168b",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-000868ab88b2168b",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0009a73327b172f4",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0009a73327b172f4",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0017e2a90ec9de7a",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0017e2a90ec9de7a",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-002baf1c58852329",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-002baf1c58852329",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-00352fac60e193a0",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-00352fac60e193a0",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0042550cc6121f40",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0042550cc6121f40",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0048a5290a72f790",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-0048a5290a72f790",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004a0462be37011e",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004a0462be37011e",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004a493d69ed6c53",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    },
+    {
+      "case_id": "CUAD-004a493d69ed6c53",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "outcome": "completed",
+      "disposition": "accepted_completion",
+      "decision_correct": true,
+      "accepted_completion": true,
+      "correct_review_request": false
+    }
+  ],
+  "recorded_decisions": 80,
+  "unrun_decisions": 0,
+  "stop_reason": null,
+  "observed_pacing": {
+    "minimum_gap_seconds": 31.165129
+  },
+  "maximum_reported_total_tokens": 1374,
+  "reference_integrity": "GREEN",
+  "reference_scope": "Owner-adopted model review; no human legal validation",
+  "scope": "First use of qualification40, for development; confirmation40 untouched",
+  "confirmation_candidate_calls": 0,
+  "eligible": false,
+  "authorizes_execution": false,
+  "identity": {
+    "id": "rac-qwen3-4b-cpu-pilot-v1",
+    "model": "qwen3-4b-instruct-2507-cpu",
+    "system_fingerprint": "b11610-091b6a7fc",
+    "max_tokens": 64,
+    "timeout_seconds": 30
+  },
+  "freeze_sha256": "66a0090693d4a86f65fcdbbd3bfa2af7a310586b3de2ebac19fc9756268aa0ab",
+  "local_report_sha256": "a404bb6b53edc3816e0300f1a8fd19de3a6c2bcb8014ba21aa5c536170eea81b"
+}
