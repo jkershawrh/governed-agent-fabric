@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-10-15T15:37:19.050458+00:00",
+  "baseline_commit": "0abf91f3a7beb67948e9baaba7d58748fae16d14",
+  "source_sha256": {
+    "clause_context_experiment_v9.py": "4208ee1c408bc4d6faba18aebc58e079481050e096abc855761a489c8cae4d73",
+    "tests/test_clause_context_experiment_v9.py": "7b65aed1fa33c662ad886f0919a742d70881d9f3a165356c9dfa5f2af978e0bf",
+    "docs/clause-context-experiment-v9.md": "f292a06bb33360f4149431e9fda6b18dd8876d2a5495ee6117272d8bdccdca38",
+    "contracts/clause-context-cases-v9.json": "f32c260a9b641075f816e04e563b0bf9e70f0784d689e14cddf52105608c9baa"
+  },
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_context_experiment_v9.py",
+    "-v"
+  ],
+  "finished_at": "2026-10-15T15:37:19.379722+00:00",
+  "exit_code": 1
+}

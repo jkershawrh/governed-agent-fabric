@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-10-15T15:40:46.217530+00:00",
+  "source_sha256": {
+    "clause_context_experiment_v9.py": "7c1c86882d054ddac1c8b61931f1e9f70026ba01146ad9551e45fbf4b616ef31",
+    "tests/test_clause_context_experiment_v9.py": "752e0cda1bb030cf22099ffe42fde42447581a0af7360c61d9140512fc4d8dc6"
+  },
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_context_experiment_v9.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "finished_at": "2026-10-15T15:40:46.821318+00:00"
+}

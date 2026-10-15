@@ -85,6 +85,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Source composition v7: prospective tests and complete exposed replay](../evidence/clause-evidence-v7/README.md)
 - [Renewal decision v8: implementation and pre-run evidence](../evidence/clause-decision-v8/README.md)
 - [Complete blinded renewal-boundary review](../evidence/renewal-boundary-review-v1/README.md)
+- [Visible term context v9: implementation and freeze](../evidence/clause-context-v9/README.md)
 - [Optional live adapter v6: engineering evidence](../evidence/clause-live-v6/README.md)
 - [Live relationship probe: implementation and freeze](../evidence/clause-probe-v6/README.md)
 - [New reference boundary: engineering and unadopted proposal](../evidence/clause-reference-v2/README.md)

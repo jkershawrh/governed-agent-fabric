@@ -1,0 +1,92 @@
+test_audit_reconstructs_complete_trace_and_preserves_task_failure (test_clause_context_experiment_v9.ContextExperimentTests) ... FAIL
+test_audit_requires_matching_valid_claim_and_post_claim_rows (test_clause_context_experiment_v9.ContextExperimentTests) ... FAIL
+test_both_transport_arms_use_the_repaired_checker (test_clause_context_experiment_v9.ContextExperimentTests) ... FAIL
+test_cases_and_counterbalanced_plan_are_complete (test_clause_context_experiment_v9.ContextExperimentTests) ... FAIL
+test_catalog_ambiguity_and_changed_budget_prevent_completion (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+test_development_adjudication_retains_every_original_and_public_reference (test_clause_context_experiment_v9.ContextExperimentTests) ... FAIL
+test_freeze_refuses_source_plan_messages_and_profile_tampering (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+test_prompt_contract_excludes_labels_and_preserves_governing_law (test_clause_context_experiment_v9.ContextExperimentTests) ... FAIL
+test_provider_usage_details_do_not_replace_required_counts (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+test_public_freeze_metadata_is_consistent_with_executable_plan (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+test_reference_artifact_and_all_review_source_bytes_are_bound (test_clause_context_experiment_v9.ContextExperimentTests) ... FAIL
+test_response_identity_schema_finish_and_token_failures_stop (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+test_selected_arm_messages_are_the_actual_transport_payload (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+test_shared_claim_consumes_even_zero_journal_attempt (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+test_unknown_arm_and_disabled_access_rejected_before_transport (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+test_worker_deadline_and_failure_are_sanitized_and_not_retried (test_clause_context_experiment_v9.ContextExperimentTests) ... ok
+
+======================================================================
+FAIL: test_audit_reconstructs_complete_trace_and_preserves_task_failure (test_clause_context_experiment_v9.ContextExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_context_experiment_v9.py", line 247, in test_audit_reconstructs_complete_trace_and_preserves_task_failure
+    self.assertFalse(summary['stage_passed']);self.assertEqual(36,summary['completed_model_calls'])
+AssertionError: 36 != 28
+
+======================================================================
+FAIL: test_audit_requires_matching_valid_claim_and_post_claim_rows (test_clause_context_experiment_v9.ContextExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_context_experiment_v9.py", line 211, in test_audit_requires_matching_valid_claim_and_post_claim_rows
+    self.assertEqual(35,experiment.audit(local,freeze)[0]['unrun_model_calls'])
+AssertionError: 35 != 27
+
+======================================================================
+FAIL: test_both_transport_arms_use_the_repaired_checker (test_clause_context_experiment_v9.ContextExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_context_experiment_v9.py", line 43, in test_both_transport_arms_use_the_repaired_checker
+    self.assertEqual(expected, result['procedure_revision'])
+AssertionError: 'public-clause-renewal-policy-v8+composition-v7' != 'public-clause-evidence-prompt-v3+composition-v7'
+- public-clause-renewal-policy-v8+composition-v7
+?               ^   ---   ^^^^  ^
++ public-clause-evidence-prompt-v3+composition-v7
+?               ^^^^  +   + ^^^  ^
+
+
+======================================================================
+FAIL: test_cases_and_counterbalanced_plan_are_complete (test_clause_context_experiment_v9.ContextExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_context_experiment_v9.py", line 110, in test_cases_and_counterbalanced_plan_are_complete
+    self.assertEqual(18,len(cases));self.assertEqual(18,len({c['id'] for c in cases}))
+AssertionError: 18 != 14
+
+======================================================================
+FAIL: test_development_adjudication_retains_every_original_and_public_reference (test_clause_context_experiment_v9.ContextExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_context_experiment_v9.py", line 122, in test_development_adjudication_retains_every_original_and_public_reference
+    self.assertEqual(18, len(cases))
+AssertionError: 18 != 14
+
+======================================================================
+FAIL: test_prompt_contract_excludes_labels_and_preserves_governing_law (test_clause_context_experiment_v9.ContextExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_context_experiment_v9.py", line 69, in test_prompt_contract_excludes_labels_and_preserves_governing_law
+    self.assertEqual(previous.build_messages(DATA, 'treatment'), experiment.build_messages(DATA, 'control'))
+AssertionError: Lists differ: [{'ro[919 chars]ions. First identify the kind of term before e[3802 chars]"}'}] != [{'ro[919 chars]ions.'}, {'role': 'user', 'content': '{"catego[1493 chars]"}'}]
+
+First differing element 0:
+{'rol[918 chars]ions. First identify the kind of term before e[956 chars]ct.'}
+{'rol[918 chars]ions.'}
+
+First list contains 6 additional elements.
+First extra element 8:
+{'role': 'assistant', 'content': '{"decision": "irrelevant", "evidence": null, "fact": null}'}
+
+Diff is 6145 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_reference_artifact_and_all_review_source_bytes_are_bound (test_clause_context_experiment_v9.ContextExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_context_experiment_v9.py", line 137, in test_reference_artifact_and_all_review_source_bytes_are_bound
+    self.assertEqual(18, len(experiment.cases()))
+AssertionError: 18 != 14
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.114s
+
+FAILED (failures=7)

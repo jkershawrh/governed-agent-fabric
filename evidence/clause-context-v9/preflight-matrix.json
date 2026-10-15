@@ -1,0 +1,54 @@
+{
+  "at": "2026-10-15T15:44:51.226044+00:00",
+  "scope": "v9 bounded experiment implementation and pre-run evidence only",
+  "methods": {
+    "TDD": {
+      "color": "GREEN",
+      "initial_assertion_failures": 7,
+      "additional_claim_timing_failure": 1,
+      "component_tests_passed": 19,
+      "scope": "Actual prospective legacy-behavior and claim-timing tests; not repository-wide historical TDD."
+    },
+    "CDD": {
+      "color": "GREEN",
+      "checks": "Complete pinned development references, exact public reference preservation, actor boundary, profile and freeze bindings"
+    },
+    "BDD": {
+      "color": "GREEN",
+      "checks": "Dispatch, reject, consume claim, deadline, complete and partial-outcome scenarios; semantic model behavior remains unrun"
+    },
+    "CBT": {
+      "color": "GREEN",
+      "checks": "Independent transport, reference loading, claim, audit, gate and deadline checks"
+    },
+    "EDD": {
+      "color": "GREEN",
+      "checks": "Hypothesis, control/baseline, full denominator, 18/18 threshold, resource/stopping rules declared before implementation and model access"
+    }
+  },
+  "engineering": {
+    "color": "GREEN",
+    "tests": 444,
+    "source_unchanged": true
+  },
+  "live_experiment": {
+    "color": "AMBER",
+    "planned_cases": 18,
+    "planned_model_calls": 36,
+    "planned_baseline_decisions": 18,
+    "candidate_calls": 0
+  },
+  "prior_v8_quality": "RED",
+  "prior_fresh_qualification": "RED",
+  "consumer_product_gates": "AMBER",
+  "authorizes_execution": false,
+  "secret_scan": {
+    "findings": 275,
+    "classified": {
+      "known_base_commit": 2,
+      "sha256": 273
+    },
+    "unclassified": []
+  },
+  "freeze_sha256": "207c0e5eb5e1c3069f4ca789f7a1a16ca48b3ae41f47c8b4933a9a64ed84fa0b"
+}
