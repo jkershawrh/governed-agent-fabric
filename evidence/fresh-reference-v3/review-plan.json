@@ -1,0 +1,40 @@
+{
+  "schema_version": "fabric.fresh-reference-review-plan/v3",
+  "recorded_at": "2026-10-15T20:19:17.654614+00:00",
+  "reviewer_id": "/root/blinded_reference_review",
+  "method": "model-based",
+  "context": "independent-context",
+  "context_limits": "Existing independent reviewer context has reviewed prior disjoint packets and policy; not a newly created context, human legal review, double blinding or attested isolation. No new packet labels, annotations, candidate outputs or cohort identity are supplied.",
+  "packet_relative_path": "evidence/fresh-reference-v3/prepared/review-packet.json",
+  "packet_file_sha256": "c61a25be34bb4e6c3a6330ccb4d4ecb8a38612f65bdcab6c2a6f0f316cdfa3b5",
+  "packet_sha256": "5407b8c6db04f9a70cea9101df3c28d99bce92a1276e081233b0f0bd8f2abf5a",
+  "planned_cases": 80,
+  "allowed_case_fields": [
+    "case_id",
+    "category",
+    "definition",
+    "excerpt",
+    "input_sha256"
+  ],
+  "forbidden_access": [
+    "candidate cohort files",
+    "provisional labels or annotations",
+    "source offsets",
+    "candidate code or responses",
+    "trial journals",
+    "other task chats",
+    "full contracts or external case sources"
+  ],
+  "output_path": "../blinded-reference-v3/raw-review.json",
+  "review_integrity": "AMBER/pending",
+  "reference_adopted": false,
+  "instructions": "Judge all eighty inputs using only their supplied definition and excerpt. Preserve ambiguous cases as unresolved. Positive judgments require an exact quote with Unicode offsets. Retain specific rationales and all cases; do not optimize for candidate agreement. Return only completion metadata to the parent.",
+  "declarations_required": [
+    "only_allowed_case_fields_used_for_judgments",
+    "no_new_packet_labels_provisional_annotations_or_prior_judgments_accessed",
+    "no_candidate_cohorts_code_results_trial_journals_or_other_task_chats_accessed",
+    "no_full_contracts_or_external_case_sources_accessed",
+    "judgments_not_optimized_for_candidate_agreement"
+  ],
+  "authorizes_execution": false
+}

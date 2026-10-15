@@ -1,0 +1,17 @@
+# Fresh-reference v3 preparation: source integrity GREEN
+
+The fixed preparation completed twice in separate fresh processes. Both produced exactly forty qualification cases and forty confirmation cases from **eighty globally distinct source documents**. All four artifacts match byte for byte. Source alignment is GREEN; semantic reference integrity remains AMBER. No candidate model requests were made.
+
+The [preparation freeze](../evidence/fresh-reference-v3/preparation-freeze.json), SHA-256 `03ad948a03084dd93232bad5baa948c70082af763fe73990626ddb4a791e56ae`, was committed at `59c9cdf07182a85bc9b99dc155fc84f3718b952c`. [CI passed for that exact commit](../evidence/fresh-reference-v3/ci-before-preparation.json) before the first slot. Ten component tests and 620 repository tests passed locally. The [exact invocation](../evidence/fresh-reference-v3/control-protocol.md) was frozen before selection. Both permanent slot claims and success receipts are retained; neither slot was retried.
+
+The [integrity record](../evidence/fresh-reference-v3/integrity-check.json) verifies all 120 source bindings and four identical outputs. The [preparation report](../evidence/fresh-reference-v3/prepared/preparation-report.json) retains exclusions and allocation metadata. The original test split contributes 102 excluded documents, the six historical bundles contribute 184, and 244 distinct historical or exposed excerpt hashes are excluded. The document sets overlap; their counts must not be added as though disjoint. Selected sources and exact excerpts have zero overlap with the applicable exclusions and with the other cohort.
+
+Each cohort preserves the declared ten provisional positives and ten provisional negatives for each category. Those annotation-derived strata are sampling inputs, not adopted semantic truth. Source-disjoint preparation does not establish absence from model pretraining or all external uses of this public data. The selected candidate, earlier reference sets, historical scores and reserved older confirmation remain unchanged.
+
+## Independent review and remaining gates
+
+The [review plan](../evidence/fresh-reference-v3/review-plan.json) records the independent reviewer's identity, allowed fields and limitations before packet access. The complete label-blind packet contains all eighty inputs and their frozen definitions and digests. The existing independent reviewer context has prior disjoint review and policy context; it is not a newly created context, human legal review, double blinding or externally attested isolation. Individual new excerpts and judgments are kept out of the candidate implementation context.
+
+Review is underway. Complete-input intake must preserve unresolved cases and disagreements. Explicit reference adoption is still required, followed by a separately frozen runner using the unchanged candidate. Qualification and confirmation each require 40/40 correct final decisions and all model/baseline decisions complete. A preparation pass cannot close either quality stage.
+
+The [post-preparation matrix](../evidence/fresh-reference-v3/post-preparation-matrix.json) keeps fresh independent quality, connected scale/recovery, measured business value and independent learning transfer AMBER. No compatible capability is exported, no production action is authorized, and no RHPDS/StarGate collection or automatic memory promotion follows from preparation.

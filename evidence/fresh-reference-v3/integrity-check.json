@@ -1,0 +1,25 @@
+{
+  "schema_version": "fabric.public-review-preparation-integrity/v3",
+  "at": "2026-10-15T20:19:06.499021+00:00",
+  "freeze_sha256": "03ad948a03084dd93232bad5baa948c70082af763fe73990626ddb4a791e56ae",
+  "preparation_processes": 2,
+  "all_four_artifacts_byte_identical": true,
+  "planned_cases": 80,
+  "source_document_count": 80,
+  "prior_source_overlap": 0,
+  "prior_exact_excerpt_overlap": 0,
+  "cross_cohort_source_overlap": 0,
+  "cross_cohort_exact_excerpt_overlap": 0,
+  "artifact_sha256": {
+    "qualification-candidates.json": "925c2a19fff0b0d5678ed1a4b95a061d22c0182e6503f426f7ae0273ea926208",
+    "confirmation-candidates.json": "cf9a06230b147d8a6f954127b266599974bcbaa206f8615e181b551b852ffb5e",
+    "review-packet.json": "c61a25be34bb4e6c3a6330ccb4d4ecb8a38612f65bdcab6c2a6f0f316cdfa3b5",
+    "preparation-report.json": "08f56949a0ece1e1779cac1e176bcfe5121c7c0f2c8bcd1d502e00197d6087ba"
+  },
+  "source_files": 120,
+  "sources_unchanged": true,
+  "model_calls": 0,
+  "reference_integrity": "AMBER",
+  "authorizes_execution": false,
+  "scope": "Source and preparation integrity only; no semantic reference, model-quality or production claim"
+}

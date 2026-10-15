@@ -1,0 +1,24 @@
+"""Record reviewer identity and access limits before packet access; aggregates only."""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+REPO=ROOT/'governed-agent-fabric'
+packet=REPO/'evidence/fresh-reference-v3/prepared/review-packet.json'
+raw=packet.read_bytes(); value=json.loads(raw)
+assert len(value['cases'])==80 and len({c['case_id'] for c in value['cases']})==80
+plan={'schema_version':'fabric.fresh-reference-review-plan/v3','recorded_at':datetime.now(timezone.utc).isoformat(),
+      'reviewer_id':'/root/blinded_reference_review','method':'model-based','context':'independent-context',
+      'context_limits':'Existing independent reviewer context has reviewed prior disjoint packets and policy; not a newly created context, human legal review, double blinding or attested isolation. No new packet labels, annotations, candidate outputs or cohort identity are supplied.',
+      'packet_relative_path':'evidence/fresh-reference-v3/prepared/review-packet.json',
+      'packet_file_sha256':hashlib.sha256(raw).hexdigest(),'packet_sha256':value['packet_sha256'],'planned_cases':80,
+      'allowed_case_fields':['case_id','category','definition','excerpt','input_sha256'],
+      'forbidden_access':['candidate cohort files','provisional labels or annotations','source offsets','candidate code or responses','trial journals','other task chats','full contracts or external case sources'],
+      'output_path':'../blinded-reference-v3/raw-review.json','review_integrity':'AMBER/pending','reference_adopted':False,
+      'instructions':'Judge all eighty inputs using only their supplied definition and excerpt. Preserve ambiguous cases as unresolved. Positive judgments require an exact quote with Unicode offsets. Retain specific rationales and all cases; do not optimize for candidate agreement. Return only completion metadata to the parent.',
+      'declarations_required':['only_allowed_case_fields_used_for_judgments','no_new_packet_labels_provisional_annotations_or_prior_judgments_accessed','no_candidate_cohorts_code_results_trial_journals_or_other_task_chats_accessed','no_full_contracts_or_external_case_sources_accessed','judgments_not_optimized_for_candidate_agreement'],
+      'authorizes_execution':False}
+folder=ROOT/'blinded-reference-v3';folder.mkdir(exist_ok=False,mode=0o700)
+with (REPO/'evidence/fresh-reference-v3/review-plan.json').open('x') as stream:json.dump(plan,stream,indent=2);stream.write('\n')
+print(json.dumps({k:plan[k] for k in ['reviewer_id','packet_file_sha256','packet_sha256','planned_cases','review_integrity']}))
