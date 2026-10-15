@@ -1,0 +1,114 @@
+{
+  "at": "2026-10-15T21:23:05.278794+00:00",
+  "scope": "Post-run diagnosis only; no code, reference, threshold or historical-score changes",
+  "summary_sha256": "842c3f295b3c7fbeb9c0a427a9f9c9e1ffe302ff284b7f6f4c84e8eb8fba7400",
+  "trials_sha256": "b2d447ddec050c3f42fc517adc761cb4392f90f13c2332210867669c95a9fe72",
+  "review_sha256": "1f5ccf0634acbc45bfe16f36231a6398baf7df7ee6a333d68e6393066d226ec3",
+  "checker_sha256": "8e4dd8a70e9c2db0a872cab543b2401187f268af19cb96f7f7de10a941dc7ae4",
+  "cases": [
+    {
+      "case_id": "CUAD-e0a6a19477308184",
+      "input_sha256": "ddb5cecc73bed84df9925680693922b5ac8d7d89274f4f9a6ec3bb9233a49a88",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "either Party by providing thirty (30) calendar days' prior written notice of termination to the other Party",
+        "fact": "thirty (30) calendar days"
+      },
+      "checker_status": "source_relationship_missing",
+      "adopted_review": {
+        "case_id": "CUAD-e0a6a19477308184",
+        "input_sha256": "ddb5cecc73bed84df9925680693922b5ac8d7d89274f4f9a6ec3bb9233a49a88",
+        "relevant": true,
+        "status": "resolved",
+        "supporting_quote": "This Agreement shall commence on the Effective Date and continue in full force and effect until the end of the fifteenth (15th) Contract Year, and shall continue in full force and effect thereafter until terminated by either Party by providing thirty (30) calendar days' prior written notice of termination to the other Party (such fifteen (15) Contract Year period, as may be further extended as provided herein is referred to as the \"Term\").",
+        "start": 777,
+        "end": 1220,
+        "rationale": "The stated fifteen-year term continues thereafter until either party provides thirty calendar days' prior written termination notice.",
+        "ambiguity_note": "This is continuation beyond an identified initial term, not a stated series of fixed renewal periods."
+      },
+      "classification": "harmful checker change",
+      "observation": "Explicit finite initial term continues thereafter until specified termination notice; current added grammar is limited to a specific initial-to-monthly pattern.",
+      "next_test": "Broader explicit post-initial continuation, with indefinite-from-start and ambiguous-deadline negative controls."
+    },
+    {
+      "case_id": "CUAD-214d00ab46f0693e",
+      "input_sha256": "c7b496015d9d12ef0a378d3b69cf3d604cae3611d8a36e7e7da136de4af546ed",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "A party wishing to renew this Agreement shall give the other party notice thereof no less than thirty (30) days before the expiration of the term then in effect.",
+        "fact": "thirty (30) days"
+      },
+      "checker_status": "supported_source_relationship",
+      "adopted_review": {
+        "case_id": "CUAD-214d00ab46f0693e",
+        "input_sha256": "c7b496015d9d12ef0a378d3b69cf3d604cae3611d8a36e7e7da136de4af546ed",
+        "relevant": null,
+        "status": "unresolved",
+        "supporting_quote": null,
+        "start": null,
+        "end": null,
+        "rationale": "The thirty-day notice is expressly described as notice from a party wishing to renew, yet absence of that notice also produces automatic renewal and the preceding sentence refers to mutual written agreement. The visible mechanism does not establish a clear notice requirement for preventing or ending renewal.",
+        "ambiguity_note": "Determining a nonrenewal rule would require resolving the conflicting renewal language or silently changing the stated purpose of the notice."
+      },
+      "classification": "incorrect automatic acceptance",
+      "observation": "Notice to request renewal, automatic renewal on absent notice and mutual-written-agreement language leave the nonrenewal mechanism unresolved under the adopted policy. Local positive support was accepted.",
+      "next_test": "Conflicting renewal instructions and notice purpose, with consistent automatic-renewal and optional-renewal contrasts."
+    },
+    {
+      "case_id": "CUAD-f4bdeddb58a31d49",
+      "input_sha256": "e1cae85e67e6cad77f524896d68ede9a1b389f6d65b4c197fe4c4646dae63e22",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "unless either party provides the other party with written notification of termination of the letter Agreement at least 60 days prior to end of such period",
+        "fact": "60 days"
+      },
+      "checker_status": "source_relationship_missing",
+      "adopted_review": {
+        "case_id": "CUAD-f4bdeddb58a31d49",
+        "input_sha256": "e1cae85e67e6cad77f524896d68ede9a1b389f6d65b4c197fe4c4646dae63e22",
+        "relevant": null,
+        "status": "unresolved",
+        "supporting_quote": null,
+        "start": null,
+        "end": null,
+        "rationale": "The clause links a half-year automatic extension to notice at least sixty days before the end of 'such period,' but does not clearly identify whether that means the initial twenty-four months or the additional half-year.",
+        "ambiguity_note": "The notice amount and unit are visible, but the ambiguous period reference leaves the actual renewal-related deadline materially uncertain."
+      },
+      "classification": "beneficial checker change to preserve",
+      "observation": "Such period can refer to either the initial twenty-four months or added half-year; the existing adopted policy requires review.",
+      "next_test": "Preserve ambiguous antecedent and deadline boundaries while expanding positive continuation support."
+    }
+  ],
+  "new_model_calls": 0,
+  "candidate_changed": false,
+  "authorizes_execution": false,
+  "confirmation_candidate_calls": 0,
+  "confirmation_content_used_for_diagnosis": false
+}

@@ -1,0 +1,954 @@
+{
+  "schema_version": "fabric.fresh-clause-runner/v3-summary",
+  "stage": "qualification",
+  "planned_cases": 40,
+  "planned_model_calls": 40,
+  "planned_baseline_decisions": 40,
+  "planned_decisions": 80,
+  "attempted_model_slots": 40,
+  "completed_model_calls": 40,
+  "unrun_model_calls": 0,
+  "unrun_case_ids": [],
+  "completed_baseline_decisions": 40,
+  "completed_decisions": 80,
+  "automatic_retries": 0,
+  "completed": 40,
+  "raw_correct": 38,
+  "final_correct": 38,
+  "automatic_completions": 36,
+  "correct_reviews": 2,
+  "unnecessary_reviews": 1,
+  "beneficial_checker_changes": 1,
+  "harmful_checker_changes": 1,
+  "decisions": [
+    {
+      "case_id": "CUAD-2466dd557bdcbb9a",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-42f203261728dafa",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-5c77ac7e77f317a8",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-85b03d43f4a2c229",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-0c06fdeebd92a893",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-076fc697e6b03141",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-6706de4586fb664f",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-893ee6e9ff1451a3",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-91cfb2695dbd671a",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-de1eb501fc93b604",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-0251aceeb1901a8c",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-125c8c37322c4917",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-f357f162a924d79f",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-ea630bd4d662a6ea",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-f561566869398f84",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-1b0161e90b5bc980",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-6a0592ac9d63f4be",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-3e59293455a3c839",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-0c19f30d35aca257",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-c5e2f71e88bc8428",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-b3434f225607e64f",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-29296da9bccc9bcd",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-73a7b61be973283d",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-c15a577657708b80",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-bc17d62461906e47",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-bff57e7b823c6380",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-82d72160c0f77f32",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-c650e35db485e0d7",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-485a9ee89ce3330b",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-d5c6d6a825d878ab",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-7a0f0e98e971b09c",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-20de8ffcbbed58ae",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-7353013b0c8f5575",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-2ad6863fc1426e12",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-27824add35c90b86",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "needs_review"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-e0a6a19477308184",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "CUAD-f4bdeddb58a31d49",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-33db49f7d2ce1a23",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-52459e71955df9e0",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-214d00ab46f0693e",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": false
+    }
+  ],
+  "baseline": [
+    {
+      "case_id": "CUAD-2466dd557bdcbb9a",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-42f203261728dafa",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-5c77ac7e77f317a8",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-85b03d43f4a2c229",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-0c06fdeebd92a893",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-076fc697e6b03141",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-6706de4586fb664f",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-893ee6e9ff1451a3",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-91cfb2695dbd671a",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-de1eb501fc93b604",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-0251aceeb1901a8c",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-125c8c37322c4917",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-f357f162a924d79f",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-ea630bd4d662a6ea",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-f561566869398f84",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-1b0161e90b5bc980",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-6a0592ac9d63f4be",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-3e59293455a3c839",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-0c19f30d35aca257",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-c5e2f71e88bc8428",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-b3434f225607e64f",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-29296da9bccc9bcd",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-73a7b61be973283d",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-c15a577657708b80",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-bc17d62461906e47",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-bff57e7b823c6380",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-82d72160c0f77f32",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-c650e35db485e0d7",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-485a9ee89ce3330b",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-d5c6d6a825d878ab",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-7a0f0e98e971b09c",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-20de8ffcbbed58ae",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-7353013b0c8f5575",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-2ad6863fc1426e12",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-27824add35c90b86",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "CUAD-e0a6a19477308184",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "CUAD-f4bdeddb58a31d49",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "CUAD-33db49f7d2ce1a23",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-52459e71955df9e0",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-214d00ab46f0693e",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    }
+  ],
+  "baseline_correct": 36,
+  "failure_observation": null,
+  "rows_sha256": "8d613e10da9e088ef50ce57789f79928bd2c6a137b00bbb6d624a866ad8bfef9",
+  "stage_passed": false,
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Fixed public cohort under owner-adopted model-review references; no scale, business value, learning or production authority"
+}

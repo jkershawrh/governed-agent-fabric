@@ -1,0 +1,50 @@
+{
+  "at": "2026-10-15T21:20:49.768261+00:00",
+  "scope": "One frozen forty-case fresh qualification, with separate conditional confirmation still required",
+  "engineering": {
+    "color": "GREEN",
+    "component_tests": 17,
+    "repository_tests": 643
+  },
+  "reference_policy_integrity": "GREEN; owner-adopted model-review policy, not human legal truth",
+  "mechanics": {
+    "color": "GREEN",
+    "planned": 40,
+    "attempted": 40,
+    "completed": 40,
+    "unrun": 0,
+    "baseline_decisions": 40,
+    "retries": 0
+  },
+  "qualification_quality": {
+    "color": "RED",
+    "correct": 38,
+    "planned": 40,
+    "required_correct": 40,
+    "required_complete_decisions": 80,
+    "completed_decisions": 80,
+    "stage_passed": false
+  },
+  "raw_decision_observations": {
+    "correct": 38,
+    "planned": 40,
+    "beneficial_checker_changes": 1,
+    "harmful_checker_changes": 1
+  },
+  "audit_reconstruction": {
+    "color": "GREEN",
+    "matching_processes": 2,
+    "source_files_unchanged": 140
+  },
+  "confirmation": "UNRUN; blocked by failed qualification",
+  "product_gates": {
+    "fresh_independent_quality": "AMBER",
+    "connected_scale_recovery": "AMBER",
+    "measured_business_value": "AMBER",
+    "independent_learning_transfer": "AMBER"
+  },
+  "historical_fresh_v2": "RED 34/40, unchanged",
+  "historical_v11": "RED 48/49, unchanged",
+  "eligible": false,
+  "authorizes_execution": false
+}

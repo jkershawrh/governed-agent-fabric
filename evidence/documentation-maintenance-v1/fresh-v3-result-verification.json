@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-15T21:24:15.304931+00:00",
+  "scope": "Audited result and documentation publication only; no candidate or consumer implementation change",
+  "validation_record_sha256": "a387d4184482c2cbf8276c3b4036b8f0a6c3eac1fa20f016ad94da8b77138f46",
+  "tests_previously_passed": 643,
+  "tests_rerun_for_data_and_documentation_only_change": false,
+  "source_files": 234,
+  "artifact_files": 0,
+  "all_bindings_unchanged": true,
+  "documents_sha256": {
+    "README.md": "05c1a5942d864ad4ee854e977ce18132a783de4113441656c3ac726c1ca6f23b",
+    "docs/status.md": "58239eb6f3dffa64b362795a9aed3dcd2502a148080234c823325d8eeaca111e",
+    "docs/index.md": "3fa68c11cdd0d899c7af7cabfad29676d2c6d951a4f9a0e4d973f65ee52dbd9d",
+    "docs/fresh-clause-qualification-results-v3.md": "1c12e8b49481ce521db9337d9e346b346e5e607f744da4376575f1640f07c89a",
+    "evidence/fresh-clause-qualification-v3/README.md": "cf2e67cafebb7e62b6ca044cca9627409ae99c2f84bdf6566f59a1e7af55191d"
+  },
+  "links_checked": 554,
+  "broken_links": [],
+  "external_links_unchecked": 11,
+  "qualification": "RED 38/40 final; all80 decisions complete",
+  "confirmation": "UNRUN; failed prerequisite",
+  "product_gates": "all four AMBER",
+  "authorizes_execution": false
+}

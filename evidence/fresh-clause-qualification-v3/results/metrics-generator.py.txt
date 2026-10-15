@@ -1,0 +1,100 @@
+"""Descriptive full-denominator metrics after two successful reconstruction audits."""
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+from pathlib import Path
+
+WORK=Path(__file__).resolve().parent
+ROOT=WORK/'governed-agent-fabric'
+OUT=ROOT/'evidence/fresh-clause-qualification-v3/results'
+LOCAL=WORK/'fresh-clause-v3-qualification-local'
+FREEZE=ROOT/'evidence/fresh-clause-qualification-v3/pre-run-freeze.json'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+s=json.loads((OUT/'summary.json').read_text())
+proof=json.loads((OUT/'integrity-check.json').read_text())
+frozen=json.loads(FREEZE.read_text())
+plan=json.loads((LOCAL/'plan.json').read_text())
+rows=[json.loads(line) for line in (OUT/'trials.jsonl').read_text().splitlines()]
+assert s['stage']=='qualification' and s['planned_model_calls']==40 and s['planned_decisions']==80
+assert proof['audit_processes']==2 and proof['all_three_artifacts_byte_identical'] is True
+assert proof['freeze_sha256']==sha(FREEZE) and proof['sources_unchanged'] is True
+assert set(proof['artifact_sha256'])=={'summary.json','trials.jsonl','experiment-started.json'}
+assert all(sha(OUT/name)==pin for name,pin in proof['artifact_sha256'].items())
+assert all(sha(ROOT/name)==pin for name,pin in frozen['source_sha256'].items())
+assert sha(LOCAL/'plan.json')==frozen['plan_sha256']
+marker=json.loads((OUT/'experiment-started.json').read_text())
+ci=json.loads((OUT/'ci-before-dispatch.json').read_text())
+t=lambda value:datetime.fromisoformat(value.replace('Z','+00:00'))
+assert ci['headSha']==marker['head_sha'] and ci['status']=='completed' and ci['conclusion']=='success'
+assert t(frozen['at'])<=t(ci['observed_at'])<=t(marker['at'])<=t(rows[0]['started_at'])
+baseline={row['case_id']:row for row in s['baseline']}
+judgments={row['case_id']:row for row in s['decisions']}
+observations={row['case_id']:row for row in rows}
+assert len(baseline)==40 and len(observations)==len(rows)==s['attempted_model_slots']
+assert len(judgments)==s['completed_model_calls']
+outcomes=[];groups={}
+for case in plan['cases']:
+    identity=case['id'];row=observations.get(identity);judgment=judgments.get(identity)
+    outcome={'case_id':identity,'category':case['input']['category'],'reference':case['reference'],
+             'model_slot_status':row['outcome'] if row else 'unrun',
+             'raw':judgment['raw'] if judgment else None,'final':judgment['final'] if judgment else None,
+             'raw_correct':judgment['raw']==case['reference'] if judgment else None,
+             'final_correct':judgment['correct'] if judgment else None,'baseline':baseline[identity],
+             'diagnostics':row['diagnostics'] if row else None}
+    outcomes.append(outcome)
+    g=groups.setdefault(outcome['category'],Counter(planned=0,attempted=0,completed=0,raw_correct=0,final_correct=0,baseline_correct=0,unrun=0))
+    g.update(planned=1,attempted=int(row is not None),completed=int(judgment is not None),
+             raw_correct=int(outcome['raw_correct'] is True),final_correct=int(outcome['final_correct'] is True),
+             baseline_correct=int(baseline[identity]['correct']),unrun=int(row is None))
+assert len(outcomes)==40 and sum(g['completed'] for g in groups.values())==s['completed_model_calls']
+assert sum(o['final_correct'] is True for o in outcomes)==s['final_correct']
+assert sum(o['raw_correct'] is True for o in outcomes)==s['raw_correct']
+assert sum(o['baseline']['correct'] for o in outcomes)==s['baseline_correct']
+completed=[r for r in rows if r['outcome']=='completed']
+worker=[(t(r['finished_at'])-t(r['started_at'])).total_seconds() for r in completed]
+gaps=[(t(b['started_at'])-t(a['finished_at'])).total_seconds() for a,b in zip(rows,rows[1:])]
+metrics={'at':datetime.now(timezone.utc).isoformat(),'generator_sha256':sha(Path(__file__)),
+ 'planned_model_slots':40,'planned_baseline_decisions':40,'all_planned_outcomes':outcomes,
+ 'category_counts':{k:dict(v) for k,v in groups.items()},
+ 'started_at':rows[0]['started_at'],'finished_at':rows[-1]['finished_at'],
+ 'wall_seconds':(t(rows[-1]['finished_at'])-t(rows[0]['started_at'])).total_seconds(),
+ 'completed_worker_seconds_min':min(worker) if worker else None,
+ 'completed_worker_seconds_max':max(worker) if worker else None,
+ 'completed_worker_seconds_p95':sorted(worker)[math.ceil(0.95*len(worker))-1] if worker else None,
+ 'p95_method':'Empirical nearest-rank over completed workers only; descriptive, not a new acceptance threshold',
+ 'minimum_completion_gap_seconds':min(gaps) if gaps else None,
+ 'reported_tokens':{k:sum(r['result']['usage'][k] for r in completed) for k in ('prompt_tokens','completion_tokens','total_tokens')},
+ 'missing_failed_slot_usage':len(rows)-len(completed),
+ 'usage_scope':'Provider-reported tokens for completed validated responses only; failed-slot usage is unknown; no physical-resource or cost claim',
+ 'beneficial_checker_case_ids':[o['case_id'] for o in outcomes if o['final_correct'] is True and o['raw_correct'] is False],
+ 'harmful_checker_case_ids':[o['case_id'] for o in outcomes if o['raw_correct'] is True and o['final_correct'] is False],
+ 'scope':'Complete fixed qualification cohort under owner-adopted model-review references; all forty planned model cases remain in the denominator; not human legal truth or business value'}
+mechanics=s['completed_model_calls']==40 and s['completed_decisions']==80 and s['unrun_model_calls']==0
+quality='GREEN' if s['stage_passed'] else 'RED' if any(o['final_correct'] is False for o in outcomes) or mechanics else 'AMBER'
+matrix={'at':datetime.now(timezone.utc).isoformat(),'scope':'One frozen forty-case fresh qualification, with separate conditional confirmation still required',
+ 'engineering':{'color':'GREEN','component_tests':17,'repository_tests':643},
+ 'reference_policy_integrity':'GREEN; owner-adopted model-review policy, not human legal truth',
+ 'mechanics':{'color':'GREEN' if mechanics else 'RED','planned':40,'attempted':s['attempted_model_slots'],
+              'completed':s['completed_model_calls'],'unrun':s['unrun_model_calls'],'baseline_decisions':40,'retries':s['automatic_retries']},
+ 'qualification_quality':{'color':quality,'correct':s['final_correct'],'planned':40,'required_correct':40,
+                          'required_complete_decisions':80,'completed_decisions':s['completed_decisions'],'stage_passed':s['stage_passed']},
+ 'raw_decision_observations':{'correct':s['raw_correct'],'planned':40,'beneficial_checker_changes':s['beneficial_checker_changes'],
+                            'harmful_checker_changes':s['harmful_checker_changes']},
+ 'audit_reconstruction':{'color':'GREEN','matching_processes':2,'source_files_unchanged':proof['source_files']},
+ 'confirmation':'UNRUN; eligible for a separate freeze and exact-head CI' if s['stage_passed'] else 'UNRUN; blocked by failed qualification',
+ 'product_gates':dict.fromkeys(('fresh_independent_quality','connected_scale_recovery','measured_business_value','independent_learning_transfer'),'AMBER'),
+ 'historical_fresh_v2':'RED 34/40, unchanged','historical_v11':'RED 48/49, unchanged','eligible':False,'authorizes_execution':False}
+for name,value in [('metrics.json',metrics),('post-run-matrix.json',matrix)]:
+    with (OUT/name).open('x') as f:json.dump(value,f,indent=2);f.write('\n')
+with (OUT/'metrics-generator.py.txt').open('xb') as f:f.write(Path(__file__).read_bytes())
+print(json.dumps({'all_planned_outcomes_inspected':len(outcomes),'category_counts':metrics['category_counts'],
+ 'mechanics':matrix['mechanics'],'qualification_quality':matrix['qualification_quality'],
+ 'raw_correct':s['raw_correct'],'baseline_correct':s['baseline_correct'],
+ 'automatic_completions':s['automatic_completions'],'correct_reviews':s['correct_reviews'],
+ 'unnecessary_reviews':s['unnecessary_reviews'],'beneficial_checker_changes':s['beneficial_checker_changes'],
+ 'harmful_checker_changes':s['harmful_checker_changes'],
+ 'wall_seconds':metrics['wall_seconds'],'worker_seconds_range':[metrics['completed_worker_seconds_min'],metrics['completed_worker_seconds_max']],
+ 'minimum_completion_gap_seconds':metrics['minimum_completion_gap_seconds'],'reported_tokens':metrics['reported_tokens'],
+ 'product_gates':matrix['product_gates']},indent=2))

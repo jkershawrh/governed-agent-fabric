@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-15T21:20:31.527912+00:00",
+  "audit_processes": 2,
+  "audit_terminals": [
+    {
+      "name": "audit-one",
+      "exit_code": 2,
+      "stage_passed": false
+    },
+    {
+      "name": "audit-two",
+      "exit_code": 2,
+      "stage_passed": false
+    }
+  ],
+  "all_three_artifacts_byte_identical": true,
+  "source_files": 140,
+  "sources_unchanged": true,
+  "freeze_sha256": "4c2d2cd74744717009904d0bcf49d79f4547f09924f41f05d6189cc59ad4d0a5",
+  "inference_calls_during_audits": 0,
+  "artifact_sha256": {
+    "summary.json": "842c3f295b3c7fbeb9c0a427a9f9c9e1ffe302ff284b7f6f4c84e8eb8fba7400",
+    "trials.jsonl": "b2d447ddec050c3f42fc517adc761cb4392f90f13c2332210867669c95a9fe72",
+    "experiment-started.json": "6d67adcd6a37f2abfee436dccd4504434802faa2c18ef2fa99bec3ddbc102b97"
+  },
+  "scope": "Two fresh local reconstruction processes; not provider attestation or independent semantic review"
+}
