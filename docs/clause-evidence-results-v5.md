@@ -1,0 +1,11 @@
+# Source alignment v5: replay passes; live stages pending
+
+The source-alignment revision passes all 49 retained v4 responses under unchanged references: **9/9 diagnostic decisions and 40/40 development decisions**. This makes **zero new model calls** and is not a live qualification result. The raw model responses are unchanged: 4/9 correct on diagnostics and 39/40 on development. The combined replay yields three automatic completions and six correct reviews on diagnostics, then 39 automatic completions and one correct review on development. Correct review remains separate from business completion.
+
+The checker retains the full prior v4 trace, raw evidence and exact recovered source offsets. Four development quotations need declared case/whitespace/hyphen alignment, one uses explicit partial suffix recovery, fifteen match literally, and twenty nonpositive decisions do not receive positive-support validation. Fact alignment also handles equivalent spelled/digit amounts and the supporting occurrence among repeated jurisdiction mentions. Notification and automatic-continuation wording have bounded relationship checks. Unsupported, missing and contradictory facts remain review requests; the checker does not provide complete semantic or legal validation.
+
+The original [v4 live development result](clause-evidence-results-v4.md) remains **RED at 30/40**. No earlier label, threshold or output changes. Thirteen v5 tests, including two additional test-first repairs during implementation, bring the full suite to **341 passing tests**. The retained RED/GREEN logs distinguish initial missing-module failure from subsequent behavior failures.
+
+The [protocol](clause-evidence-protocol-v5.md) requires a separate frozen live nine-case prerequisite, followed conditionally by all forty exposed development cases. Each phase must achieve full final correctness, reconstructable traces and unchanged mechanical limits; any unnecessary review fails. Neither phase has a live result in this report yet. Confirmation40 remains unused. No independent quality, consumer capability, scale/recovery, business-value, learning-transfer or RHPDS gate changes.
+
+See [replay evidence](../evidence/clause-evidence-v5/replay.json) and [test/provenance details](../evidence/clause-evidence-v5/README.md).

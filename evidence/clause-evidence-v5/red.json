@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-15T04:23:54.259292+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_evidence_v5.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "baseline_revision": "5c6608fbae7966a583170d4aefa20d6e4087af63",
+  "test_source_sha256": "7228c2a3c09ecb257255c2844dafe854d1c0718c9eea7d46d5e9e49ec8a0e772",
+  "protocol_sha256": "ac119274f988eb50c184e182c3cc6defd6cc6cd434a084268c631a205e071ce8",
+  "scope": "Pre-implementation missing-module RED; prior live v4 results separately demonstrate the behavioral failures",
+  "model_calls": 0
+}

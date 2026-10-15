@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-15T04:26:48.399747+00:00",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_evidence_v5.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "source_sha256": {
+    "tests/test_clause_evidence_v5.py": "46bf2029658cca8988caf858f2459236d4dc7575a08537c850ecf1b1f4e8794a",
+    "clause_evidence_alignment.py": "19451e0443cdbf00d533adf79f0a13eedbc0a4c1323311ca2f42ac7639e1af6e"
+  },
+  "scope": "New written-notification test failed before the notification relationship repair; full replay also failed on that wording",
+  "model_calls": 0
+}

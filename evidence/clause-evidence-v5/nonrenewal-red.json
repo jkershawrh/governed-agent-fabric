@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-15T04:27:46.139835+00:00",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_evidence_v5.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "source_sha256": {
+    "tests/test_clause_evidence_v5.py": "5f7c67c890e145c0bd2ed20bdf2960eb7131c8c633ad48e1923c486fc0a901a0",
+    "clause_evidence_alignment.py": "8666e0355458f134c92eea4e3c51ac658e222ec061aa3bddb57a53a94d80ab78"
+  },
+  "scope": "Right-not-to-renew counterexample and retained full replay failed before narrowing the negation check",
+  "model_calls": 0
+}

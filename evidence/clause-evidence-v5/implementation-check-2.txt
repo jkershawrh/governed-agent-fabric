@@ -1,0 +1,50 @@
+test_authored_references_and_original_prompts_remain_unchanged (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_fabricated_ambiguous_or_redacted_quotes_never_support_relevant (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_jurisdiction_from_other_clause_cannot_supply_governing_fact (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_known_real_failure_is_not_silently_repaired (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_law_evidence_requires_governing_relationship_and_literal_fact (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_malformed_internal_response_is_an_error_not_correct_review (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_missing_or_invented_unit_routes_to_review_and_retains_raw_answer (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_negative_and_review_decisions_are_retained_without_fabricated_proof (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_pipeline_rejects_wrong_procedure_and_preserves_all_new_source_bindings (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_prompt_and_adapter_keep_reference_hidden_and_retain_evidence (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_supported_unit_forms_and_notice_before_or_after_duration (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_unrelated_and_same_sentence_periods_do_not_supply_notice_duration (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_valid_notice_evidence_is_bound_to_exact_source_offsets (test_clause_evidence.ClauseEvidenceTests) ... ok
+test_all_case_gate_retains_wrong_missing_late_and_stopped_trials (test_clause_evidence_runner.EvidenceRunnerTests) ... ok
+test_grade_distinguishes_guarded_correction_from_raw_model_correctness (test_clause_evidence_runner.EvidenceRunnerTests) ... ok
+test_probe_keeps_real_failure_and_confirmation_separate (test_clause_evidence_runner.EvidenceRunnerTests) ... ok
+test_tampered_trace_identity_and_output_never_pass_audit (test_clause_evidence_runner.EvidenceRunnerTests) ... ok
+test_audit_reconstructs_context_and_rejects_a_changed_span (test_clause_evidence_v4.SourceContextTests) ... ok
+test_missing_ambiguous_invalid_and_negative_outputs_keep_v3_meaning (test_clause_evidence_v4.SourceContextTests) ... ok
+test_replay_all_exposed_v3_responses_recovers_two_regressions_without_new_calls (test_clause_evidence_v4.SourceContextTests) ... ok
+test_short_literal_quote_recovers_only_its_own_source_context (test_clause_evidence_v4.SourceContextTests) ... ok
+test_unrelated_fact_or_made_up_unit_cannot_be_rescued_by_other_sentence (test_clause_evidence_v4.SourceContextTests) ... ok
+test_v4_plan_adapter_and_runner_bind_the_context_checker (test_clause_evidence_v4.SourceContextTests) ... ok
+test_absent_ambiguous_malformed_and_nonpositive_outputs_remain_visible (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_adapter_procedure_source_and_runner_binding (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_audit_reconstructs_alignment_and_rejects_changed_source_span (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_automatic_continuation_support_is_not_general_termination (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_case_whitespace_and_word_hyphen_preserve_source_offsets (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_equivalent_notice_amount_keeps_literal_fact_and_rejects_changes (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_missing_units_cannot_be_borrowed_from_other_clauses (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_partial_quote_does_not_erase_negation_or_accept_an_unrelated_fact (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_partial_quote_recovery_keeps_full_source_and_omitted_prefix (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_repeated_jurisdiction_uses_the_supporting_occurrence (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_replay_all_49_exposed_responses_without_new_calls_or_raw_changes (test_clause_evidence_v5.SourceAlignmentTests) ... FAIL
+test_written_notification_binds_duration_but_invoice_notification_does_not (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+
+======================================================================
+FAIL: test_replay_all_49_exposed_responses_without_new_calls_or_raw_changes (test_clause_evidence_v5.SourceAlignmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v5.py", line 129, in test_replay_all_49_exposed_responses_without_new_calls_or_raw_changes
+    self.assertEqual(case['reference'], r['answer'], row['case_id'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'} : CUAD-0a80fe896cb45222
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.523s
+
+FAILED (failures=1)

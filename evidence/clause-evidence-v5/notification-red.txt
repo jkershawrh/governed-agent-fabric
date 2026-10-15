@@ -1,0 +1,37 @@
+test_absent_ambiguous_malformed_and_nonpositive_outputs_remain_visible (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_adapter_procedure_source_and_runner_binding (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_audit_reconstructs_alignment_and_rejects_changed_source_span (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_automatic_continuation_support_is_not_general_termination (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_case_whitespace_and_word_hyphen_preserve_source_offsets (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_equivalent_notice_amount_keeps_literal_fact_and_rejects_changes (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_missing_units_cannot_be_borrowed_from_other_clauses (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_partial_quote_does_not_erase_negation_or_accept_an_unrelated_fact (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_partial_quote_recovery_keeps_full_source_and_omitted_prefix (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_repeated_jurisdiction_uses_the_supporting_occurrence (test_clause_evidence_v5.SourceAlignmentTests) ... ok
+test_replay_all_49_exposed_responses_without_new_calls_or_raw_changes (test_clause_evidence_v5.SourceAlignmentTests) ... FAIL
+test_written_notification_binds_duration_but_invoice_notification_does_not (test_clause_evidence_v5.SourceAlignmentTests) ... FAIL
+
+======================================================================
+FAIL: test_replay_all_49_exposed_responses_without_new_calls_or_raw_changes (test_clause_evidence_v5.SourceAlignmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v5.py", line 129, in test_replay_all_49_exposed_responses_without_new_calls_or_raw_changes
+    self.assertEqual(case['reference'], r['answer'], row['case_id'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'} : CUAD-0677bc833f0634b8
+
+======================================================================
+FAIL: test_written_notification_binds_duration_but_invoice_notification_does_not (test_clause_evidence_v5.SourceAlignmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v5.py", line 72, in test_written_notification_binds_duration_but_invoice_notification_does_not
+    self.assertEqual({'decision': 'relevant'}, check(text, text, '6 weeks', NOTICE)['answer'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.305s
+
+FAILED (failures=2)
