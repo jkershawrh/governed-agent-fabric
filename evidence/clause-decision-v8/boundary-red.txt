@@ -1,0 +1,79 @@
+test_audit_reconstructs_complete_trace_and_preserves_task_failure (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_audit_requires_matching_valid_claim_and_post_claim_rows (test_clause_decision_experiment_v8.DecisionExperimentTests) ... test_both_transport_arms_use_the_repaired_checker (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_cases_and_counterbalanced_plan_are_complete (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_catalog_ambiguity_and_changed_budget_prevent_completion (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_freeze_refuses_source_plan_messages_and_profile_tampering (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_prompt_contract_excludes_labels_and_preserves_governing_law (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_provider_usage_details_do_not_replace_required_counts (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ERROR
+test_public_freeze_metadata_is_consistent_with_executable_plan (test_clause_decision_experiment_v8.DecisionExperimentTests) ... test_response_identity_schema_finish_and_token_failures_stop (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_selected_arm_messages_are_the_actual_transport_payload (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_shared_claim_consumes_even_zero_journal_attempt (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_unknown_arm_and_disabled_access_rejected_before_transport (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_worker_deadline_and_failure_are_sanitized_and_not_retried (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+
+======================================================================
+ERROR: test_provider_usage_details_do_not_replace_required_counts (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 101, in test_provider_usage_details_do_not_replace_required_counts
+    result=experiment.complete(DATA,PROFILE,'treatment')
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 132, in complete
+    validate_result(data, profile, arm, result)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 99, in validate_result
+    require(isinstance(usage, dict) and set(usage) == {'prompt_tokens', 'completion_tokens', 'total_tokens'}, 'Missing usage')
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Missing usage
+
+======================================================================
+FAIL: test_audit_requires_matching_valid_claim_and_post_claim_rows (test_clause_decision_experiment_v8.DecisionExperimentTests) (change='schema')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 169, in test_audit_requires_matching_valid_claim_and_post_claim_rows
+    with self.subTest(change=change),self.assertRaises(ValueError):experiment.audit(local,freeze)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_audit_requires_matching_valid_claim_and_post_claim_rows (test_clause_decision_experiment_v8.DecisionExperimentTests) (change='extra')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 169, in test_audit_requires_matching_valid_claim_and_post_claim_rows
+    with self.subTest(change=change),self.assertRaises(ValueError):experiment.audit(local,freeze)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_public_freeze_metadata_is_consistent_with_executable_plan (test_clause_decision_experiment_v8.DecisionExperimentTests) (field='profile')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 150, in test_public_freeze_metadata_is_consistent_with_executable_plan
+    with self.subTest(field=field),self.assertRaises(ValueError):experiment.load(local,freeze)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_public_freeze_metadata_is_consistent_with_executable_plan (test_clause_decision_experiment_v8.DecisionExperimentTests) (field='destination_sha256')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 150, in test_public_freeze_metadata_is_consistent_with_executable_plan
+    with self.subTest(field=field),self.assertRaises(ValueError):experiment.load(local,freeze)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_public_freeze_metadata_is_consistent_with_executable_plan (test_clause_decision_experiment_v8.DecisionExperimentTests) (field='at')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 150, in test_public_freeze_metadata_is_consistent_with_executable_plan
+    with self.subTest(field=field),self.assertRaises(ValueError):experiment.load(local,freeze)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_public_freeze_metadata_is_consistent_with_executable_plan (test_clause_decision_experiment_v8.DecisionExperimentTests) (field='undeclared')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 150, in test_public_freeze_metadata_is_consistent_with_executable_plan
+    with self.subTest(field=field),self.assertRaises(ValueError):experiment.load(local,freeze)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.184s
+
+FAILED (failures=6, errors=1)

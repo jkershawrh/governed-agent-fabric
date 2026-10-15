@@ -1,0 +1,9 @@
+"""Prospective transport scaffold using the unchanged v6 live procedure."""
+import clause_evidence_composition as checker
+import proxy_inference as proxy
+
+build_messages = checker.build_messages
+
+
+def complete(data, profile, arm):
+    return proxy.complete({'input': data}, {'profile': profile}, procedure='public-clause-source-relations-v6')

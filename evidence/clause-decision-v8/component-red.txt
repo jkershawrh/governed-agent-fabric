@@ -1,0 +1,102 @@
+test_audit_reconstructs_complete_trace_and_preserves_task_failure (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ERROR
+test_both_transport_arms_use_the_repaired_checker (test_clause_decision_experiment_v8.DecisionExperimentTests) ... FAIL
+test_cases_and_counterbalanced_plan_are_complete (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ERROR
+test_catalog_ambiguity_and_changed_budget_prevent_completion (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_freeze_refuses_source_plan_messages_and_profile_tampering (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ERROR
+test_prompt_contract_excludes_labels_and_preserves_governing_law (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ERROR
+test_response_identity_schema_finish_and_token_failures_stop (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_selected_arm_messages_are_the_actual_transport_payload (test_clause_decision_experiment_v8.DecisionExperimentTests) ... FAIL
+test_shared_claim_consumes_even_zero_journal_attempt (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ERROR
+test_unknown_arm_and_disabled_access_rejected_before_transport (test_clause_decision_experiment_v8.DecisionExperimentTests) ... FAIL
+test_worker_deadline_and_failure_are_sanitized_and_not_retried (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ERROR
+
+======================================================================
+ERROR: test_audit_reconstructs_complete_trace_and_preserves_task_failure (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 150, in test_audit_reconstructs_complete_trace_and_preserves_task_failure
+    plan=experiment.plan_for(PROFILE)
+AttributeError: module 'clause_decision_experiment_v8' has no attribute 'plan_for'
+
+======================================================================
+ERROR: test_cases_and_counterbalanced_plan_are_complete (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 98, in test_cases_and_counterbalanced_plan_are_complete
+    cases=experiment.cases();plan=experiment.plan_for(PROFILE)
+AttributeError: module 'clause_decision_experiment_v8' has no attribute 'cases'
+
+======================================================================
+ERROR: test_freeze_refuses_source_plan_messages_and_profile_tampering (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 112, in test_freeze_refuses_source_plan_messages_and_profile_tampering
+    experiment.prepare(PROFILE,local,freeze)
+AttributeError: module 'clause_decision_experiment_v8' has no attribute 'prepare'
+
+======================================================================
+ERROR: test_prompt_contract_excludes_labels_and_preserves_governing_law (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 63, in test_prompt_contract_excludes_labels_and_preserves_governing_law
+    with self.assertRaises(ValueError):experiment.build_messages(dict(DATA, reference={'decision':'irrelevant'}), arm)
+TypeError: build_messages() takes 1 positional argument but 2 were given
+
+======================================================================
+ERROR: test_shared_claim_consumes_even_zero_journal_attempt (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 129, in test_shared_claim_consumes_even_zero_journal_attempt
+    with tempfile.TemporaryDirectory() as d, patch.object(experiment,'CLAIM_ROOT',Path(d)/'claims'):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1405, in __enter__
+    original, local = self.get_original()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1378, in get_original
+    raise AttributeError(
+AttributeError: <module 'clause_decision_experiment_v8' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py'> does not have the attribute 'CLAIM_ROOT'
+
+======================================================================
+ERROR: test_worker_deadline_and_failure_are_sanitized_and_not_retried (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 139, in test_worker_deadline_and_failure_are_sanitized_and_not_retried
+    with patch.object(experiment.subprocess,'run',side_effect=error) as worker:
+AttributeError: module 'clause_decision_experiment_v8' has no attribute 'subprocess'
+
+======================================================================
+FAIL: test_both_transport_arms_use_the_repaired_checker (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 37, in test_both_transport_arms_use_the_repaired_checker
+    self.assertEqual({'decision': 'relevant'}, result['answer'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_selected_arm_messages_are_the_actual_transport_payload (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 48, in test_selected_arm_messages_are_the_actual_transport_payload
+    builder.assert_called_once_with(DATA, 'treatment')
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 918, in assert_called_once_with
+    raise AssertionError(msg)
+AssertionError: Expected 'build_messages' to be called once. Called 0 times.
+
+======================================================================
+FAIL: test_unknown_arm_and_disabled_access_rejected_before_transport (test_clause_decision_experiment_v8.DecisionExperimentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_decision_experiment_v8.py", line 59, in test_unknown_arm_and_disabled_access_rejected_before_transport
+    transport.assert_not_called()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 868, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'request' to not have been called. Called 2 times.
+Calls: [call({'id': 'test', 'api_base': 'https://example.test/v1', 'model': 'test', 'system_fingerprint': 'test-fp', 'max_tokens': 128, 'timeout_seconds': 30}, '/models'),
+ call().get('data'),
+ call({'id': 'test', 'api_base': 'https://example.test/v1', 'model': 'test', 'system_fingerprint': 'test-fp', 'max_tokens': 128, 'timeout_seconds': 30}, '/models'),
+ call().get('data')].
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.013s
+
+FAILED (failures=3, errors=6)

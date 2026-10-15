@@ -1,0 +1,19 @@
+test_audit_reconstructs_complete_trace_and_preserves_task_failure (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_audit_requires_matching_valid_claim_and_post_claim_rows (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_both_transport_arms_use_the_repaired_checker (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_cases_and_counterbalanced_plan_are_complete (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_catalog_ambiguity_and_changed_budget_prevent_completion (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_freeze_refuses_source_plan_messages_and_profile_tampering (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_prompt_contract_excludes_labels_and_preserves_governing_law (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_provider_usage_details_do_not_replace_required_counts (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_public_freeze_metadata_is_consistent_with_executable_plan (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_response_identity_schema_finish_and_token_failures_stop (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_selected_arm_messages_are_the_actual_transport_payload (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_shared_claim_consumes_even_zero_journal_attempt (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_unknown_arm_and_disabled_access_rejected_before_transport (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+test_worker_deadline_and_failure_are_sanitized_and_not_retried (test_clause_decision_experiment_v8.DecisionExperimentTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.178s
+
+OK

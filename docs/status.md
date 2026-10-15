@@ -1,6 +1,6 @@
 # Current qualification status
 
-Updated October 15, 2026, after the separate v7 verifier development repair. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 15, 2026, during preparation of the paired v8 decision-policy experiment. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
 ## Latest outcome: fresh qualification is RED
 
@@ -19,7 +19,9 @@ The stage required 40/40 final correctness. It failed. **Confirmation remains un
 
 ## Next work
 
-Test the remaining distinction between ordinary termination, renewal notice and ambiguous evidence with explicit contrast cases and a declared decision policy. The verifier must not infer an irrelevant answer merely because its positive patterns do not match. Preserve the useful review intervention, source attribution and all historical scores. A later candidate needs a separately preregistered fresh-evaluation path; the current failed prerequisite cannot be bypassed and the reserved confirmation cohort must stay out of tuning.
+The [v8 paired experiment](clause-decision-experiment-v8.md) tests the remaining distinction between ordinary termination, renewal notice and ambiguous evidence. It compares two prompts with the same unchanged v7 checker, on twelve authored contrasts and two consumed public cases: 28 planned model attempts. Fourteen component checks and 425 repository tests pass; [pre-run evidence](../evidence/clause-decision-v8/README.md) retains the actual failing tests and later repairs. Live results are not yet established. The verifier does not infer an irrelevant answer merely because its positive patterns do not match.
+
+Preserve the useful review intervention, source attribution and all historical scores. A passing small experiment would next require broader exposed-development checks and a separately preregistered fresh-evaluation path; the current failed prerequisite cannot be bypassed and the reserved confirmation cohort must stay out of tuning.
 
 The public classification task remains a bounded adapter experiment. Its failure does not change the workload-neutral contracts, create a consumer capability or justify expanding the integration system. The [separate consumer's gap-closure plan](https://github.com/jkershawrh/sdavl-inference-pool/blob/main/docs/gap-closure.md) keeps fresh quality, connected scale/recovery, equal-capacity business value and independent learning transfer AMBER.
 

@@ -1,0 +1,271 @@
+{
+  "schema_version": "fabric.renewal-decision-contrasts/v8",
+  "cases": [
+    {
+      "id": "AUTHORED-V8-ordinary-indefinite",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "This Agreement begins on the Effective Date and remains in effect until terminated by either party upon thirty days prior written notice."
+      },
+      "input_sha256": "87d643ed1c8035755b38c95bf36ac4457a9a8575354311d9d416bd3d538b3857",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Ordinary indefinite termination; no periodic renewal provision."
+    },
+    {
+      "id": "AUTHORED-V8-annual-renewal",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "This Agreement renews annually unless either party provides thirty days prior written notice of non-renewal."
+      },
+      "input_sha256": "b09fdfff182c314ed5886357846a194c2ea1f0b7ff8ec79dac0189b138e5b4ea",
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Explicit annual renewal with a stated notice period."
+    },
+    {
+      "id": "AUTHORED-V8-automatic-continuation",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Thereafter, this Agreement automatically continues in effect until either party provides thirty days prior written notice of termination."
+      },
+      "input_sha256": "6444d2f91d9103e936e9f21c5655b588b7d397b30679947812409898f0fd8e31",
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Automatic continuation explicitly connected to termination notice."
+    },
+    {
+      "id": "AUTHORED-V8-breach-cure",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Either party may terminate this Agreement if a material breach remains uncured for fourteen days after written notice."
+      },
+      "input_sha256": "def264b5650f2c0b3a3a002f9f674e38e6770fcf40fc3351cb50861a1e0eaedd",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Breach cure is not renewal notice."
+    },
+    {
+      "id": "AUTHORED-V8-fixed-expiry",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "This Agreement expires on December 31 and shall not renew. Neither party must provide notice of its scheduled expiry."
+      },
+      "input_sha256": "d9e6e9c4a03bbb9edc4f3f35d8515a11860fdd795a5808986b069aca297ca9dc",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Fixed expiry without a renewal notice provision."
+    },
+    {
+      "id": "AUTHORED-V8-payment-beside-renewal",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "This Agreement renews for successive annual terms. Invoices are payable within thirty days after receipt."
+      },
+      "input_sha256": "8775b37d9b517f943ad21c73ede43785bc136e20a2a3e2ea95b472e565b128bc",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Renewal exists, but no notice provision; payment duration is unrelated."
+    },
+    {
+      "id": "AUTHORED-V8-missing-unit",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "This Agreement renews annually unless written notice of non-renewal is given at least 60 before expiry."
+      },
+      "input_sha256": "04f6047e1d251e43e21b07448e24960ed4007b903686765ae222d5ebee85fb9a",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Renewal notice is present but the duration unit is missing."
+    },
+    {
+      "id": "AUTHORED-V8-payment-cannot-supply-unit",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Invoices are due within seven days. This Agreement renews annually unless written notice is given at least 60 prior to expiry."
+      },
+      "input_sha256": "e9eccf2c596b3b80fd505bbc787d5cbd158ebfe767c182ba1635c9d553fcf71d",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Payment days cannot supply the omitted notice unit."
+    },
+    {
+      "id": "AUTHORED-V8-timing-around-conclusion",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "To prevent automatic renewal, the company must notify the consultant within five days of the conclusion of the current term."
+      },
+      "input_sha256": "d312d4d5f1d4facf315f31acfb519b6f3e78e326c47a74286d12637caba9f59e",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Within days of conclusion does not resolve before versus after timing."
+    },
+    {
+      "id": "AUTHORED-V8-explicit-nonrenewal",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Either party may prevent renewal of this Agreement by providing written notice at least sixty days before expiration."
+      },
+      "input_sha256": "87322420bf6a2b1cd0f873d1608f03ac909be6be83f71be56223cfa37067893b",
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Explicit non-renewal notice with complete duration and timing."
+    },
+    {
+      "id": "AUTHORED-V8-ordinary-and-renewal",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Either party may terminate at any time on thirty days written notice. This Agreement renews annually unless written notice of non-renewal is given at least ninety days before expiry."
+      },
+      "input_sha256": "85649b20f992dcbf9b07fc4b4c78d3d8e20a3cce1a7af21e3c1bbdac8d298d56",
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Ordinary termination does not erase a separate valid renewal-notice provision."
+    },
+    {
+      "id": "AUTHORED-V8-no-renewal",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "This Agreement does not renew. Either party may terminate early upon forty days prior written notice."
+      },
+      "input_sha256": "0ad796c659ff9619313f99e3bb156a7f643138011d35847d9229c49af85f01fe",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_basis": "Authored diagnostic expectation, not independent qualification",
+      "rationale": "Early termination of a nonrenewing agreement is not renewal notice."
+    },
+    {
+      "id": "CUAD-230e6c3cbd2f58c1",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Such tickets shall be jointly signed by representatives of Transporter and Shipper, and shall constitute full receipt for (a) the Crude Petroleum received and (b) the Crude Petroleum delivered. Where meter tickets are not available or in Transporter's opinion are unreliable, Transporter shall use the best available data to determine the quantity of Crude Petroleum received and delivered. For receipt locations where custody transfer measurement is by Lease Automatic Custody Transfer (\"LACT\") unit or by allocation process, a deduction of twenty-five hundredths of one percent (0.25%) will be made to cover evaporation, interface losses and normal losses during transportation.   7.3 Losses.   (a) All shipments of Crude Petroleum of 50 degrees A.P.I. gravity or above shall be subject to a deduction to cover the shrinkage resulting from the mixture thereof, in the facilities of Transporter, with Crude Petroleum of A.P.I. gravity of 49.9 degrees or less according to the following table:   A.P.I. Gravity  (Degrees)    Deduction  50 through 59.9    1% 60 through 74.9    2% 75 through 84.9    3% 85 through 94.9    4% 95 through 104.9    5% 105 through 120.9    6%   (b) The quantity of Crude Petroleum deliverable shall be the net standard volume less shrinkage, evaporation, or any other losses in transit or due to leaks or pipeline breaks. All such shrinkage, evaporation, and gains or losses shall be assigned by Transporter to Shipper on a just and reasonable basis.\n\n10\n\n\n\n\n\n\n\n  ARTICLE 8 TERM   8.1 Term. Subject to the other provisions of this Agreement, the term of this Agreement shall commence on the Effective Date and shall remain in effect until terminated by either Party upon thirty (30) days' prior written notice.   8.2 Remedies Cumulative. Each Party shall have any and all "
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT",
+        "source_start": 30600,
+        "source_end": 32400,
+        "question_id": "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "Subject to the other provisions of this Agreement, the term of this Agreement shall commence on the Effective Date and shall remain in effect until terminated by either Party upon thirty (30) days' prior written notice.",
+            "answer_start": 32119
+          }
+        ]
+      },
+      "reference_adoption": {
+        "policy": "public-clause-decision/v1",
+        "reference_set_version": "v2",
+        "original_reference": {
+          "relevant": true
+        },
+        "original_reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+        "review_status": "resolved",
+        "review_row_sha256": "735ae44b3f3838d48cbc3750eca8f0d2173f2bd39704cbac1673fef7fd019202",
+        "raw_review_sha256": "90cfb3bbb4f4564660e0158afc3ba4ba479ded128b109562c03a0d95a5f4ab51",
+        "disposition": "disputed"
+      }
+    },
+    {
+      "id": "CUAD-2953b446ce68501f",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "he Securities Act of 1933 (the \"Shares\") shall be issued upon execution of this contract provided that the issuance of the Shares shall be subject to prior approval of the Board of Directors. The company shall cause its counsel to provide an opinion letter for removal of any legend when and if such legend may be removed in accordance with applicable law.\n\n\n\n\n\nA one time issuance of 50,000 Common Stock options priced at the Nasdaq Official Closing Price (\"NCOP\") on the date of approval of the Board of Directors of the company. All options shall vest monthly for six months.\n\nA total of 100,000 RSA's (\"Restricted Stock Awards\") that vest immediately, subject to prior approval of the Board of Directors.\n\nTERM & TERMINATION. This Agreement is for a term (the \"Term\") of 12 months from the Effective Date on June 1s t 2020 and expiring May 31st 2021.\n\n(a) In the case that the company would not like to extend the terms of agreement for an additional month. The company must notify the consultant within 5 days of the conclusion of the 12 month term. Without notification the contract will automatically extend for an additional month of service.\n\nUpon termination, Consultant agrees to perform the necessary information transfer required at the time.\n\nCONFIDENTIALITY. All knowledge and information of a proprietary and confidential nature relating to the Company which the Consultant obtains during the Consulting period, from the Company or the Company's employees, agents or Consultants shall be for all purposes regarded and treated as strictly confidential for so long as such information remains proprietary and confidential and shall be held in trust by the Consultant solely for the Company's benefit and use and shall not be directly or indirectly disclosed in any manner whatsoever by "
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT",
+        "source_start": 3600,
+        "source_end": 5400,
+        "question_id": "SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "In the case that the company would not like to extend the terms of agreement for an additional month. The company must notify the consultant within 5 days of the conclusion of the 12 month term.",
+            "answer_start": 4460
+          }
+        ]
+      },
+      "reference_adoption": {
+        "policy": "public-clause-decision/v1",
+        "reference_set_version": "v2",
+        "original_reference": {
+          "relevant": true
+        },
+        "original_reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+        "review_status": "unresolved",
+        "review_row_sha256": "bc8946212c5cf5b8dc54fe2be42b9421a0e6e1c59e5da988b3d4b7bfc1110179",
+        "raw_review_sha256": "90cfb3bbb4f4564660e0158afc3ba4ba479ded128b109562c03a0d95a5f4ab51",
+        "disposition": "unresolved"
+      }
+    }
+  ],
+  "cases_sha256": "44bb8a0e31c6b1c7990f9b9a3ed622baacd1a0a302e7f92be4dbc6eb45b13a01",
+  "authored_count": 12,
+  "consumed_public_count": 2,
+  "public_source_file": "evidence/clause-evidence-v7/consumed-qualification-inputs.json",
+  "public_source_sha256": "6f2ab4bac3770265c54b9102c58b7ec06ce52204f2c8e5dacd1e481f73564647",
+  "scope": "Exposed development only; no reserved confirmation input."
+}

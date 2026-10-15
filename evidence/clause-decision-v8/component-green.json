@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-15T14:54:25.246659+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_decision_experiment_v8.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "clause_decision_experiment_v8.py": "4208ee1c408bc4d6faba18aebc58e079481050e096abc855761a489c8cae4d73",
+    "tests/test_clause_decision_experiment_v8.py": "51cd73d3c004e9b411d2fe47b00dfeaa6fb7110647911e9eeb907bebd08f5fe0",
+    "docs/clause-decision-experiment-v8.md": "7fa18e0983dc7179ad57dd06abf114c6b36c330bf5bd2b37d486f31def22f66a",
+    "contracts/clause-decision-contrasts-v8.json": "6238834e51bed58c1938c480bccc5ab7649719f381f9e8588c8d4b0e6c829734"
+  }
+}
