@@ -1,0 +1,55 @@
+{
+  "schema_version": "fabric.public-reference-review-intake-receipt/v2",
+  "at": "2026-10-15T05:34:05.584885+00:00",
+  "raw_submission_sha256": "90cfb3bbb4f4564660e0158afc3ba4ba479ded128b109562c03a0d95a5f4ab51",
+  "report_sha256": "625cf83c8a639df49fedbb5efe4f6cabc89f7d04830a71661751597e7e2ed112",
+  "input_file_sha256": {
+    "evidence/fresh-reference-v2/prepared/review-packet.json": "73e84476659defd2009ca0223b578805c0b5951fcfb12bac42c1dd89751e260e",
+    "evidence/fresh-reference-v2/prepared/qualification-candidates.json": "15acc1901221d8a3ed3f25ea16dffa959eaef312ba855dcf8e60d5b282c053cf",
+    "evidence/fresh-reference-v2/prepared/confirmation-candidates.json": "cf805124b18ac9a99fa549c2fddeea7262e9008cf1846a5e368310429ec9f4b7"
+  },
+  "planned_cases": 80,
+  "counts": {
+    "agreement": 73,
+    "disputed": 1,
+    "unresolved": 6
+  },
+  "judgments": {
+    "relevant": 33,
+    "irrelevant": 41,
+    "unresolved": 6
+  },
+  "cohorts": {
+    "qualification": {
+      "planned_cases": 40,
+      "counts": {
+        "unresolved": 3,
+        "agreement": 36,
+        "disputed": 1
+      },
+      "candidate_calls": 0
+    },
+    "confirmation": {
+      "planned_cases": 40,
+      "counts": {
+        "agreement": 37,
+        "unresolved": 3
+      },
+      "candidate_calls": 0
+    }
+  },
+  "normalization_preserved_all_decisions": true,
+  "repeat_assessment_identical": true,
+  "exact_packet_case_quote_and_offset_checks_passed": true,
+  "intake_integrity": "GREEN",
+  "reference_integrity": "AMBER",
+  "reference_adopted": false,
+  "new_candidate_inference_calls": 0,
+  "authorizes_execution": false,
+  "source_sha256": {
+    "reference_review.py": "8bc99aa0ef7c971971bd0375b36ac7418750b57937750ee7c137fe56e3b46600",
+    "tests/test_reference_review.py": "f44f787d8fa2bc622df72aa1ae0c0dd0b407b5c2c0d02964d35f8d4a26d53cf1"
+  },
+  "orchestration_sha256": "2473bad0960bfab6e6702a7bc3fe3d25202e15aa4832c5824c8924d433b74a32",
+  "scope": "Mechanical intake only. Reused independent-context model reviewer with prior policy context; not human legal review, double blind or attested isolation. Individual case contents and judgments not displayed to candidate implementer."
+}

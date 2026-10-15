@@ -1,0 +1,19 @@
+# Public confirmation v1: 34/40, RED
+
+The unchanged source-alignment v5 candidate failed its frozen forty-case confirmation criterion: **34/40 final correct decisions**, versus **39/40 raw model decisions** and **36/40 for the unchanged fixed baseline**. Final outcomes were 33 automatic completions, one correct review request and six unnecessary reviews. Correct review is not a completed business task. The checker corrected one raw error but caused six errors by rejecting supported answers. The all-correct threshold and all original references remain unchanged.
+
+Both candidate and baseline completed every planned case: **80/80 recorded decisions**, zero unrun decisions, retries or mechanical failures. The confirmation freeze was committed at `ef6df5654743aedc77b3286cf15a8196f69ae72f` before the first request. The candidate, profile, references and frozen source bindings remained unchanged. The shared and local cohort claims match and precede every model request. The whole cohort is consumed for future fresh-selection claims, including successful cases.
+
+The [summary](../evidence/clause-confirmation-v1/results/summary.json), [all decisions](../evidence/clause-confirmation-v1/results/trials.jsonl) and [integrity receipt](../evidence/clause-confirmation-v1/results/integrity-check.json) preserve the complete experiment. Two independent executions of the audit reproduced the summary, trials and access receipt byte for byte. Every trace, source/profile/reference/output binding and journal was checked, and the deterministic baseline was recomputed. Audit integrity passes while candidate quality stays RED.
+
+## Failure mechanism and next hypothesis
+
+Governing Law scored **15/20 final**, versus **20/20 raw**. Notice Period To Terminate Renewal scored **19/20 final**, versus **19/20 raw**, including one correct review and one unnecessary review. All six harmful interventions reported `source_relationship_missing`; evidence alignment itself succeeded. The bounded lexical relationship checker fails on legitimate clause wording. Five failures concern governing-law relationships; one concerns a renewal notice relationship. This supports repairing and challenging the checker before attributing the failure to model size.
+
+A revision must declare its supported relationship forms and test paired counterexamples, including negation, unrelated dates or jurisdictions, missing units and ambiguous facts. Retained responses may be replayed as exposed development evidence. A repaired score on these cases cannot reverse this confirmation failure or become fresh evidence. The separately prepared [v2 cohorts](fresh-reference-protocol-v2.md) require reference adoption and a new candidate/procedure freeze before evaluation; their case texts and individual judgments have not been inspected in the main implementation context.
+
+## Operating conditions and limits
+
+The existing Qwen3 4B CPU pilot reported the expected alias and fingerprint throughout. One request was active at a time, with at least **31.186 seconds** between completion and the next request. Model-worker median was **6.796 seconds**, p95 by nearest rank **9.606 seconds**, maximum **11.304 seconds**, and total **278.122 seconds**. Usage was 34,425 prompt tokens and 1,391 completion tokens; maximum total context was 1,063. These are serial worker measurements, excluding the deliberate pacing gaps, and are not equal-capacity business value or a scale test.
+
+The public cases were candidate-unused at this experiment's freeze, source-separated from development and graded against owner-adopted independent-context model-review references. Their original `actual-exposed` provenance remains intact; model-training exposure is unknown. This is not private-workload validation or human legal review. No consumer capability, live scale/recovery, business-value, learning-transfer or RHPDS gate is promoted. No execution authority is granted.

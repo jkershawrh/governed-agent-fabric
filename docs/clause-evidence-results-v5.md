@@ -6,6 +6,8 @@ All eighty planned decisions completed without retries, omissions or mechanical 
 
 The [development summary](../evidence/clause-evidence-v5/qualification-results/summary.json), [all eighty decisions](../evidence/clause-evidence-v5/qualification-results/trials.jsonl) and [integrity receipt](../evidence/clause-evidence-v5/qualification-results/integrity-check.json) retain the complete result. This is GREEN for the exposed development phase only. It satisfies the prerequisite for the separately [frozen public confirmation experiment](../evidence/clause-confirmation-v1/pre-run-freeze.json); it does not establish independent quality or production eligibility.
 
+The later unchanged-candidate [confirmation failed at 34/40](clause-confirmation-results-v1.md), with six unnecessary reviews. That failure does not alter the historical development scores above.
+
 ## Live diagnostic prerequisite
 
 The frozen live diagnostic passed **9/9 final decisions**, with three automatic completions and six correct review requests. Raw model correctness was **4/9**; the checker corrected five errors without causing an unnecessary review. The unchanged lexical baseline scored 2/9. All nine raw evidence responses were identical to v4. This is GREEN only for nine authored/exposed diagnostic cases, not a forty-case or independent-quality pass.

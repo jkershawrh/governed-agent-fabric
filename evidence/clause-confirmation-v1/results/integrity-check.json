@@ -1,0 +1,62 @@
+{
+  "schema_version": "fabric.public-clause-confirmation-integrity/v1",
+  "at": "2026-10-15T05:32:41.247297+00:00",
+  "byte_identical_reproduction": {
+    "summary.json": "9485219b626817c6febf2fbc30524f7b0e81178ef1e981a0015e1340a76ba6c5",
+    "trials.jsonl": "58332029712143e04b388ed90bb980d5fe9c2a78ea879566d7a4448cd1e3be49",
+    "access-started.json": "4e2cfad29100eca27e1b7fad2db95be82acbf2dc2a12c655006a079f04e41c73"
+  },
+  "all_bindings_traces_baseline_and_journals_checked": true,
+  "shared_and_local_access_claim_match": true,
+  "claim_precedes_all_model_requests": true,
+  "planned_decisions": 80,
+  "recorded_decisions": 80,
+  "unrun_decisions": 0,
+  "beneficial_guard_corrections": 1,
+  "harmful_guard_corrections": 6,
+  "failure_check_status_counts": {
+    "source_relationship_missing": 6
+  },
+  "category_statistics": {
+    "Governing Law": {
+      "planned": 20,
+      "correct": 15,
+      "raw_correct": 20,
+      "outcomes": {
+        "accepted_completion": 15,
+        "unnecessary_review": 5
+      }
+    },
+    "Notice Period To Terminate Renewal": {
+      "planned": 20,
+      "correct": 19,
+      "raw_correct": 19,
+      "outcomes": {
+        "accepted_completion": 18,
+        "correct_review_request": 1,
+        "unnecessary_review": 1
+      }
+    }
+  },
+  "runtime_statistics": {
+    "completed_model_workers": 40,
+    "worker_seconds_median": 6.7959325,
+    "worker_seconds_p95_nearest_rank": 9.605605,
+    "worker_seconds_maximum": 11.304318,
+    "worker_seconds_total": 278.122102,
+    "prompt_tokens": 34425,
+    "completion_tokens": 1391,
+    "maximum_total_tokens": 1063,
+    "reported_models": [
+      "qwen3-4b-instruct-2507-cpu"
+    ],
+    "reported_fingerprints": [
+      "b11610-091b6a7fc"
+    ]
+  },
+  "minimum_model_gap_seconds": 31.185585,
+  "confirmation_stage_gate": "RED",
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Forty public candidate-unused-at-freeze cases; owner-adopted independent-context model review; training exposure unknown. Cohort is consumed. No consumer, scale, value, transfer or production pass."
+}

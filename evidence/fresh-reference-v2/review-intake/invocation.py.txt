@@ -1,0 +1,84 @@
+"""Fixed submission intake using the unchanged review validator; no inference.
+
+Only aggregate statistics are printed, keeping case content out of the candidate
+implementation context. References remain unadopted.
+"""
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path('/Users/jkershaw/Documents/Codex/2026-10-14/jus')
+REPO = ROOT / 'work/governed-agent-fabric'
+sys.path.insert(0, str(REPO))
+import public_benchmark as benchmark
+import reference_review
+
+raw_path = ROOT / 'work/blinded-reference-v2/review-20261015T052236Z.json'
+raw_bytes = raw_path.read_bytes()
+raw_sha = hashlib.sha256(raw_bytes).hexdigest()
+assert raw_sha == '90cfb3bbb4f4564660e0158afc3ba4ba479ded128b109562c03a0d95a5f4ab51'
+raw = json.loads(raw_bytes)
+for field in ('only_allowed_case_fields_used_for_judgments',
+              'no_new_packet_labels_provisional_annotations_or_prior_judgments_accessed',
+              'no_candidate_cohorts_code_results_trial_journals_or_other_task_chats_accessed',
+              'no_full_contracts_or_external_case_sources_accessed',
+              'judgments_not_optimized_for_candidate_agreement'):
+    assert raw['declarations'][field] is True
+packet_path = REPO / 'evidence/fresh-reference-v2/prepared/review-packet.json'
+packet_bytes = packet_path.read_bytes()
+assert len(raw['input_packets']) == 1
+assert raw['input_packets'][0]['raw_file_sha256'] == hashlib.sha256(packet_bytes).hexdigest()
+packet = json.loads(packet_bytes)
+groups = {}
+inputs = {str(packet_path.relative_to(REPO)): hashlib.sha256(packet_bytes).hexdigest()}
+for name in ('qualification', 'confirmation'):
+    path = REPO / ('evidence/fresh-reference-v2/prepared/' + name + '-candidates.json')
+    data = path.read_bytes()
+    bundle = json.loads(data)
+    assert bundle['cases_sha256'] == benchmark.digest(bundle['cases'])
+    groups[name] = bundle['cases']
+    inputs[str(path.relative_to(REPO))] = hashlib.sha256(data).hexdigest()
+normalized = {
+    'schema_version': reference_review.REVIEW_VERSION,
+    'raw_submission_sha256': raw_sha,
+    'completed_at': raw['reviewer_provenance']['review_completed_at_utc'],
+    'reviewer': {'id': '/root/blinded_reference_review', 'method': 'model-based',
+                 'context': 'independent-context', 'prior_labels_accessed': False,
+                 'candidate_results_accessed': False},
+    'packet_sha256': [packet['packet_sha256']], 'cases': raw['cases']}
+cases = [c for group in groups.values() for c in group]
+report = reference_review.assess(cases, [packet], normalized)
+assert report == reference_review.assess(cases, [packet], normalized)
+assert normalized['cases'] == raw['cases']
+judgments = Counter('unresolved' if r['relevant'] is None else 'relevant' if r['relevant'] else 'irrelevant' for r in raw['cases'])
+assert judgments == {'relevant': 33, 'irrelevant': 41, 'unresolved': 6}
+by_id = {r['case_id']: r for r in report['cases']}
+cohorts = {}
+for name, group in groups.items():
+    counts = Counter(by_id[c['id']]['disposition'] for c in group)
+    cohorts[name] = {'planned_cases': len(group), 'counts': dict(counts), 'candidate_calls': 0}
+out = REPO / 'evidence/fresh-reference-v2/review-intake'
+out.mkdir(exist_ok=False)
+summary = {
+    'schema_version': 'fabric.public-reference-review-intake-receipt/v2',
+    'at': datetime.now(timezone.utc).isoformat(),
+    'raw_submission_sha256': raw_sha, 'report_sha256': benchmark.digest(report),
+    'input_file_sha256': inputs, 'planned_cases': len(cases),
+    'counts': report['counts'], 'judgments': dict(judgments), 'cohorts': cohorts,
+    'normalization_preserved_all_decisions': True, 'repeat_assessment_identical': True,
+    'exact_packet_case_quote_and_offset_checks_passed': True,
+    'intake_integrity': 'GREEN', 'reference_integrity': 'AMBER',
+    'reference_adopted': False, 'new_candidate_inference_calls': 0,
+    'authorizes_execution': False,
+    'source_sha256': {name: hashlib.sha256((REPO/name).read_bytes()).hexdigest()
+                      for name in ('reference_review.py', 'tests/test_reference_review.py')},
+    'orchestration_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    'scope': 'Mechanical intake only. Reused independent-context model reviewer with prior policy context; not human legal review, double blind or attested isolation. Individual case contents and judgments not displayed to candidate implementer.'}
+(out / 'raw-review.json').write_bytes(raw_bytes)
+for name, value in [('normalized-review.json', normalized), ('intake-report.json', report), ('summary.json', summary)]:
+    (out/name).write_text(json.dumps(value, indent=2) + '\n')
+(out/'invocation.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps(summary, indent=2))
