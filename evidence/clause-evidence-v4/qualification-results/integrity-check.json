@@ -1,0 +1,44 @@
+{
+  "schema_version": "fabric.clause-evidence-integrity/v4",
+  "at": "2026-10-15T04:17:25.557380+00:00",
+  "phase": "qualification",
+  "frozen_revision": "fe9e1e3672b8a63a5d10d9e03104a2b26f6c1e95",
+  "all_bindings_and_traces_reconstructed": true,
+  "journal_aggregate_match": true,
+  "byte_identical_reproduction": {
+    "summary.json": "dae8c5e69b4a89a24ba5f06824dfbf1ba83c0ab7007f7bd12b665aa5dd72b30c",
+    "trials.jsonl": "b14ae6301ec3eaf4ad630b8c4bf5e68cc7c2a899bfb78d7376770aa24d975609"
+  },
+  "recorded_decisions": 80,
+  "model_calls": 40,
+  "beneficial_guard_corrections": 1,
+  "harmful_guard_corrections": 10,
+  "failure_check_status_counts": {
+    "fact_not_in_evidence": 3,
+    "fact_not_unique_in_evidence": 1,
+    "evidence_not_unique_literal_source": 5,
+    "duration_not_bound_to_notice": 1
+  },
+  "runtime_statistics": {
+    "worker_seconds_median": 6.792567999999999,
+    "worker_seconds_p95_nearest_rank": 10.585949,
+    "worker_seconds_maximum": 12.635793,
+    "worker_seconds_total": 280.33899,
+    "baseline_worker_seconds_median": 0.18728,
+    "prompt_tokens": 34167,
+    "completion_tokens": 1386,
+    "maximum_total_tokens": 1355,
+    "reported_models": [
+      "qwen3-4b-instruct-2507-cpu"
+    ],
+    "reported_fingerprints": [
+      "b11610-091b6a7fc"
+    ]
+  },
+  "confirmation_candidate_calls": 0,
+  "minimum_model_gap_seconds": 31.18012,
+  "development_stage_gate": "RED",
+  "scope": "Forty exposed development cases only; no independent quality, scale, value or transfer pass",
+  "eligible": false,
+  "authorizes_execution": false
+}
