@@ -1,0 +1,124 @@
+import copy
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import clause_broader_development_v11 as stage
+from test_clause_transport_observation_v1 import PROFILE, response
+
+
+def good_observation(case):
+    prior={r['case_id']:r for r in stage.prior_replay()}
+    raw=copy.deepcopy(prior[case['id']]['result']['model_evidence'])
+    if case['id']=='CUAD-230e6c3cbd2f58c1':raw={'decision':'irrelevant','evidence':None,'fact':None}
+    reply=response();reply['choices'][0]['message']['content']=json.dumps(raw)
+    result=stage.observer.validate_response(reply,case['input'],PROFILE,'treatment',1.0)
+    return {'outcome':'completed','result':result,'diagnostics':None}
+
+
+def complete_rows(plan):
+    base=datetime.now(timezone.utc)+timedelta(seconds=1)
+    return [dict(case_id=c['id'],started_at=(base+timedelta(seconds=33*i)).isoformat(),
+                 finished_at=(base+timedelta(seconds=33*i+1)).isoformat(),**good_observation(c))
+            for i,c in enumerate(plan['cases'])]
+
+
+class BroaderDevelopmentTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name);self.local=self.root/'local';self.freeze=self.root/'freeze.json'
+        for obj in (stage,stage.observed):
+            p=patch.object(obj,'CLAIM_ROOT',self.root/'claims');p.start();self.addCleanup(p.stop)
+        # This unit fixture replaces only the private destination equality check;
+        # the real profile guard has its own negative test and is used by live CLI.
+        p=patch.object(stage,'require_runtime_profile',side_effect=stage.candidate.validate_profile)
+        p.start();self.addCleanup(p.stop);self.profile_patch=p
+
+    def test_exact_coverage_and_unchanged_reference_digest(self):
+        cases=stage.cases()
+        self.assertEqual(49,len(cases));self.assertEqual(49,len({c['id'] for c in cases}))
+        self.assertEqual(49,len({stage.canonical(c['input']) for c in cases}))
+        self.assertEqual('ce76c83c529df31589dfe9038ce87f2ef6c11fc88a236b655aaff27e9f3a47d0',stage.candidate.pipeline.digest(cases))
+        self.assertEqual(29,sum(c['input']['category']=='Notice Period To Terminate Renewal' for c in cases))
+
+    def test_prior_replay_has_all_49_outcomes_and_retains_failure(self):
+        rows=stage.prior_replay()
+        self.assertEqual(49,len(rows));self.assertEqual(48,sum(r['correct'] for r in rows))
+        self.assertEqual(['CUAD-230e6c3cbd2f58c1'],[r['case_id'] for r in rows if not r['correct']])
+
+    def test_plan_has_single_treatment_slot_per_case(self):
+        plan=stage.plan_for(PROFILE)
+        self.assertEqual(49,len(plan['slots']))
+        self.assertEqual([c['id'] for c in plan['cases']],[s['case_id'] for s in plan['slots']])
+        self.assertTrue(all(s['arm']=='treatment' for s in plan['slots']))
+        self.assertEqual(49,len(plan['prior_replay']))
+
+    def test_only_complete_perfect_result_passes(self):
+        plan=stage.plan_for(PROFILE);rows=complete_rows(plan);result=stage.summarize(plan,rows)
+        self.assertTrue(result['stage_passed']);self.assertEqual(49,result['final_correct'])
+        self.assertEqual(49,result['completed_model_calls']);self.assertEqual(49,len(result['baseline']))
+        self.assertEqual(48,result['prior_replay_correct']);self.assertEqual([],result['prior_correct_regressions'])
+        self.assertFalse(result['eligible']);self.assertFalse(result['authorizes_execution'])
+        self.assertEqual((9,40),(result['group_statistics']['diagnostics']['planned'],result['group_statistics']['consumed_qualification']['planned']))
+
+    def test_semantic_failure_remains_in_denominator_and_vetoes_pass(self):
+        plan=stage.plan_for(PROFILE);rows=complete_rows(plan)
+        i=next(i for i,c in enumerate(plan['cases']) if c['reference']['decision']=='relevant')
+        reply=response();result=stage.observer.validate_response(reply,plan['cases'][i]['input'],PROFILE,'treatment',1)
+        rows[i].update(result=result)
+        summary=stage.summarize(plan,rows)
+        self.assertFalse(summary['stage_passed']);self.assertEqual(48,summary['final_correct'])
+        self.assertEqual(49,summary['completed_model_calls']);self.assertIn(rows[i]['case_id'],summary['prior_correct_regressions'])
+
+    def test_first_mechanical_stop_preserves_49_and_diagnostics(self):
+        plan=stage.plan_for(PROFILE);row=complete_rows(plan)[0]
+        row.update(outcome='adapter_failure',result=None,diagnostics=stage.observer.diagnostic('completion','timeout'))
+        result=stage.summarize(plan,[row])
+        self.assertEqual((49,1,0,48),(result['planned_model_calls'],result['attempted_model_slots'],result['completed_model_calls'],result['unrun_model_calls']))
+        self.assertEqual(row['diagnostics'],result['failure_observation']);self.assertFalse(result['stage_passed'])
+
+    def test_changed_plan_and_success_tail_truncation_are_rejected(self):
+        plan=stage.plan_for(PROFILE);rows=complete_rows(plan)
+        for value in (rows[:-1],list(reversed(rows)),rows+[rows[-1]]):
+            with self.assertRaises(ValueError):stage.summarize(plan,value)
+        bad=copy.deepcopy(plan);bad['cases'][0]['reference']={'decision':'irrelevant'}
+        with self.assertRaises(ValueError):stage.summarize(bad,rows)
+
+    def test_runtime_equality_rejects_different_destination_or_identity(self):
+        self.profile_patch.stop()
+        with self.assertRaises(ValueError):stage.require_runtime_profile(PROFILE)
+
+    def test_freeze_binds_broader_sources_and_plan(self):
+        stage.prepare(PROFILE,self.local,self.freeze);f=json.loads(self.freeze.read_text())
+        self.assertEqual(49,f['planned_model_calls']);self.assertEqual(49,f['planned_baseline_decisions'])
+        self.assertIn('clause_broader_development_v11.py',f['source_sha256'])
+        self.assertNotIn(PROFILE['api_base'],self.freeze.read_text())
+        self.assertEqual(stage.plan_for(PROFILE),stage.load(self.local,self.freeze))
+
+    def test_changed_source_message_profile_and_budget_refused(self):
+        stage.prepare(PROFILE,self.local,self.freeze)
+        with patch.object(stage,'source_hashes',return_value={}):
+            with self.assertRaises(ValueError):stage.load(self.local,self.freeze)
+        with patch.object(stage.candidate,'build_messages',return_value=[]):
+            with self.assertRaises(ValueError):stage.load(self.local,self.freeze)
+        record=json.loads(self.freeze.read_text());record['automatic_retries']=False
+        self.freeze.write_text(json.dumps(record))
+        with self.assertRaises(ValueError):stage.load(self.local,self.freeze)
+
+    def test_permanent_claim_prevents_new_directory_and_refreeze(self):
+        stage.prepare(PROFILE,self.local,self.freeze);stage.claim(self.local,self.freeze,'a'*40)
+        self.assertTrue((stage.CLAIM_ROOT/(stage.IDENTITY+'.json')).exists())
+        with self.assertRaises(FileExistsError):stage.claim(self.root/'other',self.freeze,'a'*40)
+        with self.assertRaises(FileExistsError):stage.prepare(PROFILE,self.root/'again',self.root/'again.json')
+
+    def test_failed_ci_prevents_claim_and_worker(self):
+        stage.prepare(PROFILE,self.local,self.freeze)
+        with patch.object(stage,'require_ready',side_effect=ValueError('CI failed')), \
+             patch.object(stage.observed,'require_ready',side_effect=ValueError('CI failed')), \
+             patch.object(stage.observed,'execute_one') as worker:
+            with self.assertRaises(ValueError):stage.run(self.local,self.freeze,{})
+            worker.assert_not_called()
+        self.assertFalse((stage.CLAIM_ROOT/(stage.IDENTITY+'.json')).exists())

@@ -1,0 +1,24 @@
+"""Broader exposed development after the complete observed paired comparison."""
+from pathlib import Path
+import clause_observed_comparison_v10 as observed
+from clause_observed_comparison_v10 import candidate, observer, require, sha, encoded, exclusive, timestamp, canonical, now
+
+ROOT = Path(__file__).resolve().parent
+CLAIM_ROOT = ROOT.parent/'.clause-decision-experiment-claims'
+IDENTITY = 'clause-broader-development-v11'
+cases = candidate.cases
+plan_for = candidate.plan_for
+source_hashes = observed.source_hashes
+verify_prerequisite = observed.verify_prerequisites
+require_runtime_profile = candidate.validate_profile
+require_ready = observed.require_ready
+prepare = observed.prepare
+load = observed.load
+summarize = observed.summarize
+claim = observed.claim
+run = observed.run
+audit = observed.audit
+
+
+def prior_replay():
+    return []
