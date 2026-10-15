@@ -46,14 +46,15 @@ def validate_bundles(bundles):
     case_ids(cases)
 
 
-def execute(bundles,output,*,progress=False):
-    validate_bundles(bundles)
+def execute(bundles,output,*,progress=False,validator=validate_bundles,
+            reference_scope='owner-adopted independent model review'):
+    validator(bundles)
     output=Path(output);output.mkdir(mode=0o700,parents=True,exist_ok=False)
     report={'schema_version':'fabric.three-way-qualification-run/v1',
         'started_at':datetime.now(timezone.utc).isoformat(),'planned_cases':len(bundles),
         'planned_decisions':2*len(bundles),'trials':[],'cells':[],'visited_cases':0,
         'stop_reason':None,'minimum_seconds_after_completion':INTERVAL,'automatic_retries':0,
-        'authorizes_execution':False,'reference_scope':'owner-adopted independent model review'}
+        'authorizes_execution':False,'reference_scope':reference_scope}
     last_finished=None
     for index,bundle in enumerate(bundles):
         now=time.monotonic()

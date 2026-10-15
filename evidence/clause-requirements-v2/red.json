@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-15T03:09:26.627727+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_requirements.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "baseline": "0c66fb52556472a6f3afecc26b4571432979c061",
+  "test_sha256": "bd60a4f043382831c3153b05c0db3daf348bc70d4b79df60736ca373ac46cb19",
+  "failure_kind": "Missing revised procedure and stage-gated runner before implementation"
+}

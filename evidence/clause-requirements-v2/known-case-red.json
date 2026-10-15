@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-15T03:14:36.473751+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_requirements.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "test_sha256": "fd99713be135a7ef8dcef0838d346f01a540fe06fe4c58adf596fe14736a8d75",
+  "failure_kind": "Diagnostics omit original failing public case before strengthening the stage gate"
+}

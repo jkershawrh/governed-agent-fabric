@@ -99,6 +99,10 @@ def complete(case, candidate, *, procedure="public-cuad-fewshot-proxy-v1"):
     elif procedure == 'public-clause-three-way-v1':
         from clause_decision import build_messages as three_way_messages, SCHEMA
         messages = three_way_messages(case['input'])
+    elif procedure == 'public-clause-requirements-v2':
+        from clause_requirements import build_messages as requirements_messages
+        from clause_decision import SCHEMA
+        messages = requirements_messages(case['input'])
     else:
         raise ValueError('Unknown proxy procedure')
     inventory = request(profile, '/models')

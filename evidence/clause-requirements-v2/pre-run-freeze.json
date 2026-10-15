@@ -1,0 +1,45 @@
+{
+  "schema_version": "fabric.clause-requirements-freeze/v2",
+  "at": "2026-10-15T03:16:21.391801+00:00",
+  "source_sha256": {
+    "scripts/run_clause_requirements_v2.py": "d8d7d4d73fcd48b25871db7009fe15e21d6aa757f8201e687d74b88032fb2f4c",
+    "scripts/run_three_way_qualification_v1.py": "02ad4a7b4ae6dd749ea54619d51ade12034af998b6264630010e0bb255822b4d",
+    "docs/clause-requirements-protocol-v2.md": "4d0e070194ef50294b688c9ac0a89a3548109cf208af04d405f188fcedb74d10",
+    "evidence/clause-requirements-v2/v1-prompt-digests.json": "b740ccf882009ccfc99ced1b55aea58ee524a866ad4470970465dd40521281cf",
+    "evidence/fresh-reference-v1/prepared/qualification-candidates.json": "3b35152cf1135d79872106a76458987ba5e7d0f0285cad6ab977ff37e8a7b43c",
+    "evidence/fresh-reference-v1/prepared/confirmation-candidates.json": "2d0a4a569b3a3ab462db660c30306ae755d1aad945f93f4358b3c05a9d354f1b"
+  },
+  "pipeline_sources": {
+    "workload_pipeline.py": "9947990ee3ac4f559b63a9ddce1980b6107c6e641a4c16438dfab58483a9b86a",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "local_inference.py": "70673be0ff0d3b47c66aa1853ea7362bdecdbbfd6f6010e48eede5519d99148a",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "proxy_inference.py": "07ea601d2b326bdd361d554f6bc06e0a316514e8f777fa753bace76a26917a79",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "clause_decision.py": "17939d0ba4ed8406e62e0fe0931da3dbd6279125a0196e9c92eb45e921c9a244",
+    "evidence/three-way-reference-v1/adoption.json": "e5ad7faa5fcf7f4f091763299490b93fd4d664de9176d650cea725f3e0f3cd7f",
+    "clause_requirements.py": "bcccbdef7c7e6760fe09b19111026c053e39cbaf49131b2f0157a52d88ea25ee",
+    "contracts/clause-requirements-diagnostics-v1.json": "9ab4d70347a948d1fca4df983492b1fea4d12e16afabf42637dc890fb7beea92"
+  },
+  "local_bundles_sha256": "81cd22608819f532e53f2110786cf9c9aa0c148395fa380051950ee540d11e79",
+  "runtime_profile_sha256": "e5a74412b85c2824ee126aa46cad0ff54c6f882e69c451fd09e38c6f9df4d2eb",
+  "profile": {
+    "id": "rac-qwen3-4b-cpu-pilot-v1",
+    "model": "qwen3-4b-instruct-2507-cpu",
+    "system_fingerprint": "b11610-091b6a7fc",
+    "max_tokens": 64,
+    "timeout_seconds": 30
+  },
+  "runtime_destination_sha256": "828d441ef196a5c7f11b65fe8adfa6fac1fc573b7d8d9bcf63584e4fbf59ef1b",
+  "probe_model_calls": 18,
+  "conditional_qualification_model_calls": 40,
+  "baseline_decisions": 58,
+  "confirmation_candidate_calls": 0,
+  "authorizes_execution": false
+}

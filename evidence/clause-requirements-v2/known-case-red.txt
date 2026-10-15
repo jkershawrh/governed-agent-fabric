@@ -1,0 +1,40 @@
+test_authored_references_are_separate_and_all_outcomes_count (test_clause_requirements.ClauseRequirementsTests) ... ok
+test_changed_or_missing_diagnostic_evidence_never_passes (test_clause_requirements.ClauseRequirementsTests) ... ok
+test_diagnostic_gate_requires_all_nine_revised_trials_without_excluding_control (test_clause_requirements.ClauseRequirementsTests) ... FAIL
+test_known_real_failure_is_reproduced_in_both_diagnostic_arms (test_clause_requirements.ClauseRequirementsTests) ... FAIL
+test_new_proxy_procedure_uses_exact_schema_and_actor_visible_prompt (test_clause_requirements.ClauseRequirementsTests) ... ok
+test_old_prompts_are_unchanged_and_new_prompt_has_no_reference_fields (test_clause_requirements.ClauseRequirementsTests) ... ok
+test_phase_plans_keep_paired_diagnostics_separate_from_confirmation (test_clause_requirements.ClauseRequirementsTests) ... FAIL
+test_pipeline_versions_authored_scope_and_proxy_enablement (test_clause_requirements.ClauseRequirementsTests) ... ok
+
+======================================================================
+FAIL: test_diagnostic_gate_requires_all_nine_revised_trials_without_excluding_control (test_clause_requirements.ClauseRequirementsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_requirements.py", line 103, in test_diagnostic_gate_requires_all_nine_revised_trials_without_excluding_control
+    self.assertTrue(runner.diagnostics_passed(report,bundles))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_known_real_failure_is_reproduced_in_both_diagnostic_arms (test_clause_requirements.ClauseRequirementsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_requirements.py", line 122, in test_known_real_failure_is_reproduced_in_both_diagnostic_arms
+    self.assertEqual('CUAD-1be1b6967cd0e20c',w['cases'][0]['id'])
+AssertionError: 'CUAD-1be1b6967cd0e20c' != 'AUTHORED-breach-only'
+- CUAD-1be1b6967cd0e20c
++ AUTHORED-breach-only
+
+
+======================================================================
+FAIL: test_phase_plans_keep_paired_diagnostics_separate_from_confirmation (test_clause_requirements.ClauseRequirementsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_requirements.py", line 82, in test_phase_plans_keep_paired_diagnostics_separate_from_confirmation
+    self.assertEqual(18,len(probes));self.assertEqual(40,len(qualification))
+AssertionError: 18 != 16
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.650s
+
+FAILED (failures=3)

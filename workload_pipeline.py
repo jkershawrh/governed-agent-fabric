@@ -22,8 +22,8 @@ from typed_triage import decide
 ROOT=Path(__file__).resolve().parent
 VERSION='folsom.workload-pipeline/v1'
 LOCAL_ADAPTERS={'ollama-local','ollama-local-fewshot'}
-PROXY_ADAPTERS={'litellm-proxy','litellm-clause-three-way'}
-CLAUSE_ADAPTERS={'litellm-clause-three-way','clause-lexical-three-way'}
+PROXY_ADAPTERS={'litellm-proxy','litellm-clause-three-way','litellm-clause-requirements'}
+CLAUSE_ADAPTERS={'litellm-clause-three-way','clause-lexical-three-way','litellm-clause-requirements'}
 ADAPTERS={'typed-triage','replay','maas-live','litellm-proxy','industry-emulator','evidence-constraints','operational-constraints','cuad-lexical'} | LOCAL_ADAPTERS | CLAUSE_ADAPTERS
 
 
@@ -36,7 +36,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json','clause_requirements.py','contracts/clause-requirements-diagnostics-v1.json']}
 
 
 def freeze(plan):
@@ -55,7 +55,9 @@ def freeze(plan):
                     or w.get('output_schema')!=SCHEMA):raise ValueError('local procedure binding mismatch')
         if w['adapter'] in CLAUSE_ADAPTERS:
             from clause_decision import SCHEMA, PROCEDURE, VERIFIER
-            if (w['procedure_revision']!=PROCEDURE or w.get('verifier')!=VERIFIER
+            from clause_requirements import PROCEDURE as REQUIREMENTS_PROCEDURE, VERIFIER as AUTHORED_VERIFIER
+            expected=REQUIREMENTS_PROCEDURE if w['adapter']=='litellm-clause-requirements' else PROCEDURE
+            if (w['procedure_revision']!=expected or w.get('verifier') not in {VERIFIER,AUTHORED_VERIFIER}
                     or w.get('output_schema')!=SCHEMA):raise ValueError('three-way procedure binding mismatch')
         Draft202012Validator.check_schema(w['output_schema'])
         budgets=w.get('budgets',{})
@@ -86,6 +88,9 @@ def freeze(plan):
                 elif w['verifier']=='public-clause-adopted-review-v1':
                     from clause_decision import valid_reference
                     if not valid_reference(c):raise ValueError('invalid adopted clause reference')
+                elif w['verifier']=='authored-clause-requirements-v1':
+                    from clause_requirements import valid_reference
+                    if not valid_reference(c):raise ValueError('invalid authored diagnostic reference')
                 elif w['verifier']=='constructed-industry-ground-truth-v1':
                     from industry_emulator import digest as reference_digest
                     if c.get('origin')!='synthetic' or reference_digest(c.get('reference'))!=c.get('reference_sha256'):raise ValueError('invalid synthetic ground truth')
@@ -100,6 +105,10 @@ def grade(case,candidate,output_sha,procedure_revision):
 
 
 def invoke(adapter,case,candidate):
+    if adapter=='litellm-clause-requirements':
+        from proxy_inference import complete
+        from clause_requirements import PROCEDURE
+        return complete(case,candidate,procedure=PROCEDURE)
     if adapter=='litellm-clause-three-way':
         from proxy_inference import complete
         from clause_decision import PROCEDURE
@@ -183,6 +192,9 @@ def run(bundle, output_dir=None):
                         if valid and w.get('verifier')=='public-clause-adopted-review-v1':
                             from clause_decision import verify
                             t['quality']=verify(case,answer);t['quality_basis']='Owner-adopted independent-context model review; no human legal validation'
+                        if valid and w.get('verifier')=='authored-clause-requirements-v1':
+                            from clause_requirements import verify
+                            t['quality']=verify(case,answer);t['quality_basis']='Authored diagnostic expectation; not independent qualification'
                     except subprocess.TimeoutExpired:
                         t['outcome']='deadline_exceeded';t['error_type']='TimeoutExpired';t['quality']='AMBER'
                     except subprocess.CalledProcessError as error:
@@ -220,6 +232,7 @@ def run(bundle, output_dir=None):
                    'generalization':'AMBER','operational_safety':'AMBER','performance_load':'AMBER','reliability':'AMBER','source_origin':'AMBER','platform_support':'AMBER','value':'AMBER'}
             if w.get('verifier')=='public-cuad-relevance-v1':gates['reference_integrity']='AMBER'
             if w.get('verifier')=='public-clause-adopted-review-v1':gates['reference_integrity']='GREEN'
+            if w.get('verifier')=='authored-clause-requirements-v1':gates['reference_integrity']='AMBER'
             cells.append({'workload_id':w['id'],'candidate_id':candidate['id'],'binding':binding,'binding_sha256':digest(binding),'gates':gates,'color':aggregate(list(gates.values())),'eligible':False,'development_screen_passed':mechanical=='GREEN' and gates['quality']=='GREEN' and gates.get('reference_integrity','GREEN')=='GREEN','case_count':len(w['cases']),'trial_count':len(cell_trials),'scope':'constructed synthetic fixture evaluation; not independent operational labels' if w.get('verifier') else 'local, replay or pilot execution with imported exact-output grades; operational requirements remain unmeasured'})
             if w.get('verifier')=='public-clause-adopted-review-v1':
                 cells[-1].update(scope='Agreement with owner-adopted model-review three-way references; no human legal validation, load or production claim')

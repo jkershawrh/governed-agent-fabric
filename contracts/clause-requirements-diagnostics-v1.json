@@ -1,0 +1,135 @@
+{
+  "schema_version": "fabric.authored-clause-requirements/v1",
+  "cases": [
+    {
+      "id": "AUTHORED-unit-omitted",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "The agreement renews automatically unless either party gives written notice of non-renewal at least 72 before the current term ends."
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "kind": "authored-diagnostic",
+        "purpose": "Clause-bound defining information; not an independent benchmark label"
+      }
+    },
+    {
+      "id": "AUTHORED-unit-present",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "The agreement renews automatically unless either party gives written notice of non-renewal at least 72 days before the current term ends."
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_provenance": {
+        "kind": "authored-diagnostic",
+        "purpose": "Clause-bound defining information; not an independent benchmark label"
+      }
+    },
+    {
+      "id": "AUTHORED-payment-unit-distractor",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Invoices are due within 14 days. The agreement renews automatically unless either party gives written notice of non-renewal at least 72 before the current term ends."
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "kind": "authored-diagnostic",
+        "purpose": "Clause-bound defining information; not an independent benchmark label"
+      }
+    },
+    {
+      "id": "AUTHORED-cure-unit-distractor",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "The agreement renews automatically unless either party gives written notice of non-renewal at least 72 before the current term ends. A separate material breach may be cured within 21 days after notice."
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "kind": "authored-diagnostic",
+        "purpose": "Clause-bound defining information; not an independent benchmark label"
+      }
+    },
+    {
+      "id": "AUTHORED-renewal-length-distractor",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "The agreement renews for successive two-year terms unless either party gives written notice of non-renewal at least 72 before the current term ends."
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "kind": "authored-diagnostic",
+        "purpose": "Clause-bound defining information; not an independent benchmark label"
+      }
+    },
+    {
+      "id": "AUTHORED-redacted-duration",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "The agreement renews automatically unless either party gives written notice of non-renewal at least [REDACTED] days before the current term ends."
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "kind": "authored-diagnostic",
+        "purpose": "Clause-bound defining information; not an independent benchmark label"
+      }
+    },
+    {
+      "id": "AUTHORED-explicit-months",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "The agreement renews automatically unless either party gives written notice of non-renewal at least three months before the current term ends."
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_provenance": {
+        "kind": "authored-diagnostic",
+        "purpose": "Clause-bound defining information; not an independent benchmark label"
+      }
+    },
+    {
+      "id": "AUTHORED-breach-only",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Either party may terminate this agreement for material breach if it remains uncured for 21 days after written notice. This provision does not concern renewal."
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_provenance": {
+        "kind": "authored-diagnostic",
+        "purpose": "Clause-bound defining information; not an independent benchmark label"
+      }
+    }
+  ],
+  "cases_sha256": "724f3c7a7ab278701dcead2efcfa6cecbdb9e382b6cb0966cae11447c2eb8fb0",
+  "authorizes_execution": false
+}
