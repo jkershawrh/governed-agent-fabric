@@ -1,0 +1,61 @@
+..FEF.E...F....F
+======================================================================
+ERROR: test_existing_rejection_and_trace_are_retained (test_clause_term_scope_v1.TermScopeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_term_scope_v1.py", line 91, in test_existing_rejection_and_trace_are_retained
+    self.assertEqual(before['evidence_check'],r['evidence_check']['prior_v7_check']);self.assertEqual(raw,r['model_evidence']);self.assertFalse(r['authorizes_execution']);self.assertEqual(before['model_evidence_sha256'],r['model_evidence_sha256'])
+KeyError: 'prior_v7_check'
+
+======================================================================
+ERROR: test_governing_law_answer_and_old_trace_are_preserved (test_clause_term_scope_v1.TermScopeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_term_scope_v1.py", line 95, in test_governing_law_answer_and_old_trace_are_preserved
+    before=prior.check(data,raw);r=candidate.check(data,raw);self.assertEqual(before['answer'],r['answer']);self.assertEqual(before['evidence_check'],r['evidence_check']['prior_v7_check']);self.assertIs(candidate.SCHEMA,prior.SCHEMA)
+KeyError: 'prior_v7_check'
+
+======================================================================
+FAIL: test_each_alternative_keeps_its_own_condition (test_clause_term_scope_v1.TermScopeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_term_scope_v1.py", line 38, in test_each_alternative_keeps_its_own_condition
+    r=check(fact=fact);self.assertEqual({'decision':'relevant'},r['answer']);self.assertIn(condition,r['evidence_check']['condition_span']['text']);self.assertEqual(fact,r['evidence_check']['fact_span']['text']);self.spans(r,BASE)
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_explicit_initial_term_and_monthly_notice_variants (test_clause_term_scope_v1.TermScopeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_term_scope_v1.py", line 32, in test_explicit_initial_term_and_monthly_notice_variants
+    r=check(text,fact);self.assertEqual({'decision':'relevant'},r['answer']);self.assertEqual('supported_explicit_monthly_scope',r['evidence_check']['status']);self.spans(r,text)
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_no_condition_is_needed_for_one_explicit_notice_period (test_clause_term_scope_v1.TermScopeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_term_scope_v1.py", line 46, in test_no_condition_is_needed_for_one_explicit_notice_period
+    text=BASE[:BASE.index(' for standard service')]+'.';r=check(text);self.assertEqual({'decision':'relevant'},r['answer']);self.assertIsNone(r['evidence_check']['condition_span'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_whitespace_case_and_short_quote_map_to_exact_source (test_clause_term_scope_v1.TermScopeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_term_scope_v1.py", line 43, in test_whitespace_case_and_short_quote_map_to_exact_source
+    r=check(text,fact,quote);self.assertEqual({'decision':'relevant'},r['answer']);self.spans(r,text)
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.052s
+
+FAILED (failures=4, errors=2)

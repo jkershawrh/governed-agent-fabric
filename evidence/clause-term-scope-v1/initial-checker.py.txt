@@ -1,0 +1,3 @@
+"""Initial delegation; prospective tests precede bounded scope implementation."""
+from clause_evidence_composition import check, SCHEMA, build_messages
+PROCEDURE='public-clause-explicit-monthly-scope-v1'

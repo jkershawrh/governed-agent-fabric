@@ -1,0 +1,109 @@
+"""Reconstruct retained offline evidence without inference or rewriting results."""
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parent / 'governed-agent-fabric'
+sys.path.insert(0, str(root))
+import clause_evidence_composition as old
+import clause_evidence_term_scope_v1 as new
+import clause_context_experiment_v9 as v9
+import clause_broader_development_v11 as v11
+import clause_requirements as requirements
+from workload_pipeline import digest
+
+folder = root / 'evidence/clause-term-scope-v1'
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+read = lambda p: json.loads(p.read_text())
+summary = read(folder / 'replay-summary.json')
+rows = read(folder / 'replay-results.json')
+fixtures = read(folder / 'authored-fixture-results.json')
+assert digest(rows) == summary['rows_sha256']
+assert digest(fixtures) == summary['authored_rows_sha256']
+assert all(sha(root / name) == expected for name, expected in summary['source_sha256'].items())
+frozen = read(root / 'evidence/clause-broader-development-v11/pre-run-freeze.json')['source_sha256']
+assert len(frozen) == 71 and all(sha(root / name) == expected for name, expected in frozen.items())
+
+# Both v1 cohorts here are already consumed; the reserved v2 cohort is not read.
+refs = v9.clause.load_references()['cohorts']
+registry = {}
+for case in requirements.load_authored() + refs['qualification40'] + refs['confirmation40'] + v11.cases() + v9.cases():
+    if case['id'] in registry:
+        assert registry[case['id']]['input'] == case['input']
+        assert registry[case['id']]['reference'] == case['reference']
+    registry[case['id']] = case
+originals = {
+    'v7_history': read(root / 'evidence/clause-evidence-v7/replay-results.json'),
+    'v10_observed': [json.loads(line) for line in (root / 'evidence/clause-observed-comparison-v10/results/trials.jsonl').read_text().splitlines()],
+    'v11_broader': [json.loads(line) for line in (root / 'evidence/clause-broader-development-v11/results/trials.jsonl').read_text().splitlines()],
+}
+counts = {name: Counter(planned=len(value), correct=0, previous_correct=0, answer_changes=0, regressions=0) for name, value in originals.items()}
+seen = set()
+for row in rows:
+    key = (row['phase'], row['source_row'])
+    assert key not in seen
+    seen.add(key)
+    source = originals[row['phase']][row['source_row']]
+    assert row['case_id'] == source['case_id']
+    case = registry[row['case_id']]
+    assert row['input_sha256'] == digest(case['input'])
+    assert row['reference'] == case['reference'] and row['reference_sha256'] == digest(case['reference'])
+    raw = source['result']['model_evidence']
+    previous, actual = old.check(case['input'], raw), new.check(case['input'], raw)
+    assert actual == row['result'] and previous['answer'] == row['prior_answer']
+    assert all(source['result'][key] == value for key, value in previous.items())
+    correct, was_correct = actual['answer'] == case['reference'], previous['answer'] == case['reference']
+    assert row['correct'] == correct
+    counts[row['phase']].update(correct=int(correct), previous_correct=int(was_correct), answer_changes=int(actual['answer'] != previous['answer']), regressions=int(was_correct and not correct))
+assert sum(len(value) for value in originals.values()) == len(seen) == len(rows) == 223
+assert {name: dict(value) for name, value in counts.items()} == summary['groups']
+assert sum(row['correct'] for row in rows) == summary['historical_correct'] == 219
+assert len({row['case_id'] for row in rows}) == summary['distinct_historical_case_ids'] == 144
+assert len({row['input_sha256'] for row in rows}) == summary['distinct_historical_inputs'] == 144
+assert summary['historical_answer_changes'] == summary['new_historical_regressions'] == 0
+failures = [{'phase': row['phase'], 'case_id': row['case_id'], 'source_row': row['source_row']} for row in rows if not row['correct']]
+assert failures == summary['historical_failures']
+authored = {case['id']: case for case in read(root / 'contracts/clause-single-fact-contrasts-v12.json')['cases']}
+for row in fixtures:
+    case = authored[row['case_id']]
+    assert row['input'] == case['input'] and row['reference'] == case['reference']
+    assert new.check(row['input'], row['raw_authored_fixture']) == row['result']
+    assert old.check(row['input'], row['raw_authored_fixture'])['answer'] == row['prior_answer']
+    assert row['correct'] and row['result']['answer'] == row['reference']
+assert len(fixtures) == 9 and len({row['case_id'] for row in fixtures}) == 8
+assert sum(row['prior_answer'] == row['reference'] for row in fixtures) == 7
+counterexample = read(root / 'evidence/clause-single-fact-v12/feasibility-counterexample.json')
+assert all(sha(root / name) == expected for name, expected in counterexample['source_sha256'].items())
+for row in counterexample['rows']:
+    assert old.check(row['input'], row['raw']) == row['result']
+    assert not row['correct'] and row['result']['answer'] != row['reference']
+assert counterexample['candidate_live_stage'] == 'UNRUN' and counterexample['new_model_calls'] == 0
+for filename, snapshot in [('docs/clause-single-fact-v12.md', 'evidence/clause-single-fact-v12/declared-protocol.md.txt'), ('docs/clause-term-scope-v1.md', 'evidence/clause-term-scope-v1/declared-protocol.md.txt')]:
+    assert (root / filename).read_bytes() == (root / snapshot).read_bytes()
+union = {case['id']: case for case in v11.cases()}
+for case in v9.cases():
+    if case['id'] in union:
+        assert union[case['id']]['input'] == case['input'] and union[case['id']]['reference'] == case['reference']
+    union[case['id']] = case
+assert len(union) == 65 and not set(authored) & set(union)
+assert len({digest(case['input']) for case in list(union.values()) + list(authored.values())}) == 73
+assert summary['new_model_calls'] == 0 and summary['eligible'] is False and summary['authorizes_execution'] is False
+result = {
+    'at': datetime.now(timezone.utc).isoformat(), 'scope': 'Separate offline reconstruction of retained artifacts; no new inference or independent reference adjudication',
+    'source_bindings_verified': len(summary['source_sha256']), 'old_v11_frozen_sources_unchanged': len(frozen),
+    'historical_response_instances_reconstructed': len(rows), 'distinct_historical_inputs': 144,
+    'historical_correct': 219, 'answer_changes': 0, 'new_regressions': 0, 'historical_failures_preserved': len(failures),
+    'authored_fixtures_reconstructed': 9, 'authored_cases': 8, 'authored_correct': 9, 'old_authored_correct': 7,
+    'v12_feasibility_counterexamples_reproduced': len(counterexample['rows']), 'original_protocols_unchanged': True,
+    'proposed_development_case_union': 73, 'combined_live_candidate': 'UNRUN', 'new_model_calls': 0,
+    'artifact_sha256': {name: sha(folder / name) for name in ['replay-summary.json', 'replay-results.json', 'authored-fixture-results.json']},
+    'eligible': False, 'authorizes_execution': False,
+}
+(folder / 'audit-invocation.py.txt').write_bytes(Path(__file__).read_bytes())
+with (folder / 'integrity-check.json').open('x') as stream:
+    json.dump(result, stream, indent=2)
+    stream.write('\n')
+print(json.dumps(result, indent=2))

@@ -1,0 +1,9 @@
+# Explicit monthly-scope checker evidence
+
+The [prospective protocol](../../docs/clause-term-scope-v1.md) requires preservation of all prior answers while adding one bounded positive source rule. The initial implementation delegates to unchanged v7. The [initial sixteen checks](component-red.txt) retain four behavioral assertion failures and two missing-trace errors, counted separately. The [first implementation](component-first-implementation.txt) had one overly strict trace expectation on an already-supported variant. Correcting that expectation preserved the old status; the checker was not relaxed for that failure. [Twenty-one final checks pass](component-green.txt).
+
+The [replay summary](replay-summary.json) retains all 223 response instances across 144 unique inputs: zero answer changes or new regressions, with all four historical errors preserved. [Nine authored response fixtures](authored-fixture-results.json) across eight cases pass, compared with seven for the old checker. These include negative/review preservation fixtures and are not model quality observations. [All historical traces](replay-results.json) and the exact invocation are retained.
+
+The [separate reconstruction](integrity-check.json) validates the rows, references, source bindings, original protocols and counterexample. All 77 replay source bindings and the older 71-source freeze match. The full [repository regression log](full-regression.txt) and [validation matrix](validation-matrix.json) record the current component scope and remaining gates.
+
+The [result and next boundary](../../docs/clause-term-scope-results-v1.md) preserve prompt-only feasibility RED and live development UNRUN. No adapter selects this checker, no new model requests occurred, and neither this replay nor the authored fixtures qualify a candidate. Fresh quality, connected scale/recovery, business value and independent transfer remain AMBER in the separate consumer.

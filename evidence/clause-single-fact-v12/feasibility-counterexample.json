@@ -1,0 +1,531 @@
+{
+  "at": "2026-10-15T18:24:16.934920+00:00",
+  "candidate": "public-clause-single-literal-fact-v12+composition-v7",
+  "source_sha256": {
+    "clause_single_fact_v12.py": "4a6d97e96a4747e43855e06f143e3ab7f6eb68075b152cb37d2d7a4bde2ea86e",
+    "tests/test_clause_single_fact_v12.py": "761349b6e137eee169c29a7aae9677a02612f90639e6efdf9b743a578725e9c1",
+    "docs/clause-single-fact-v12.md": "13648625de44293bc9522ff10c984b1b60dd381d8672381e697ece50ac13336a",
+    "contracts/clause-single-fact-contrasts-v12.json": "e0d9c1b7226b2a8815a35906f9cc2a2928157005580f284d1459b7d04cb71c65",
+    "clause_evidence_composition.py": "8bb1660225afea5bf8fcb4ee01b0efe45a3627e6eada83660c31edd43d5be0fd"
+  },
+  "scope": "Offline feasibility counterexample, using authored literal responses rather than model calls",
+  "rows": [
+    {
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant",
+        "evidence": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service.",
+        "fact": "thirty-five (35) days"
+      },
+      "result": {
+        "answer": {
+          "decision": "needs_review"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service.",
+          "fact": "thirty-five (35) days"
+        },
+        "model_evidence_sha256": "b690c3e925b570f7872ea63779ffa4a6ed253a9b88ab2f4b95d302378dad64ee",
+        "evidence_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "duration_not_bound_to_notice",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "duration_not_bound_to_notice",
+            "context_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            }
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "source_relationship_missing",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": null,
+              "context_span": null,
+              "alignment": {
+                "mode": "literal",
+                "omitted_model_prefix": ""
+              },
+              "candidate_fact_spans": [
+                {
+                  "start": 132,
+                  "end": 153,
+                  "text": "thirty-five (35) days"
+                }
+              ],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+                "status": "duration_not_bound_to_notice",
+                "intervened": true,
+                "evidence_span": {
+                  "start": 0,
+                  "end": 259,
+                  "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+                },
+                "fact_span": {
+                  "start": 132,
+                  "end": 153,
+                  "text": "thirty-five (35) days"
+                },
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "duration_not_bound_to_notice",
+                "context_span": {
+                  "start": 0,
+                  "end": 259,
+                  "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+                }
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "authorizes_execution": false
+      },
+      "correct": false
+    },
+    {
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant",
+        "evidence": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service.",
+        "fact": "eighty (80) days"
+      },
+      "result": {
+        "answer": {
+          "decision": "needs_review"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service.",
+          "fact": "eighty (80) days"
+        },
+        "model_evidence_sha256": "441d36ae6813094e8d633217c9ccbb3b87e4ff619afab9848b8a6be0d7403bce",
+        "evidence_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "duration_not_bound_to_notice",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "duration_not_bound_to_notice",
+            "context_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            }
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "source_relationship_missing",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": null,
+              "context_span": null,
+              "alignment": {
+                "mode": "literal",
+                "omitted_model_prefix": ""
+              },
+              "candidate_fact_spans": [
+                {
+                  "start": 200,
+                  "end": 216,
+                  "text": "eighty (80) days"
+                }
+              ],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+                "status": "duration_not_bound_to_notice",
+                "intervened": true,
+                "evidence_span": {
+                  "start": 0,
+                  "end": 259,
+                  "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+                },
+                "fact_span": {
+                  "start": 200,
+                  "end": 216,
+                  "text": "eighty (80) days"
+                },
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "duration_not_bound_to_notice",
+                "context_span": {
+                  "start": 0,
+                  "end": 259,
+                  "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+                }
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "authorizes_execution": false
+      },
+      "correct": false
+    }
+  ],
+  "new_model_calls": 0,
+  "candidate_live_stage": "UNRUN",
+  "prompt_only_feasibility": "RED",
+  "reason": "Both independently supporting literal notice periods are refused by the old monthly relationship grammar. This does not prove every conceivable quotation would fail, but the tested literal outputs do not meet the new case requirement.",
+  "next_step": "Do not dispatch v12 unchanged. Preserve its declared73-case set and all references; develop and test a separately versioned checker boundary before selecting a new combined candidate."
+}

@@ -16,7 +16,7 @@ Implemented experiments include operational evidence classification, synthetic i
 
 The [current status and next gate](docs/status.md) is the maintained source for progress, test evidence and remaining gaps. The [documentation index](docs/index.md) separates current guides from frozen protocols and historical results.
 
-The latest [broader development test](docs/clause-broader-results-v11.md) completed all 49 requests but failed its fixed quality gate at 48/49 final decisions. It corrected a known error and introduced one unnecessary review. Both audits matched; the earlier paired pass and all failed studies remain preserved. The next step is a bounded evidence-format repair, followed by new evaluation. No capability is qualified for deployment.
+The latest [broader development test](docs/clause-broader-results-v11.md) completed all 49 requests but failed its fixed quality gate at 48/49 final decisions. It corrected a known error and introduced one unnecessary review. Subsequent [offline component work](docs/clause-term-scope-results-v1.md) adds a literal-fact instruction and a separately versioned source checker, preserving all 223 historical responses. A combined candidate still needs complete development testing and fresh independent qualification. No capability is qualified for deployment.
 
 ## Two separate responsibilities
 

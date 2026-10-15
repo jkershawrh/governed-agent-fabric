@@ -1,0 +1,15 @@
+"""Initial delegation to the previous procedure, retained for prospective tests."""
+import clause_context_experiment_v9 as previous
+import clause_transport_observation_v1 as observer
+PROCEDURE='public-clause-single-literal-fact-v12+composition-v7'
+validate_profile=previous.validate_profile
+checker=previous.checker
+proxy=previous.proxy
+require=previous.require
+
+def build_messages(data):return previous.build_messages(data,'treatment')
+def validate_response(response,data,profile,elapsed):return observer.validate_response(response,data,profile,'treatment',elapsed)
+def validate_result(data,profile,result):return previous.validate_result(data,profile,'treatment',result)
+def observe(data,profile,emit):return observer.observe(data,profile,'treatment',emit)
+def decode_worker(stdout,returncode,data,profile):return observer.decode_worker(stdout,returncode,data,profile,'treatment')
+def run_worker(data,profile):return observer.run_worker(data,profile,'treatment')

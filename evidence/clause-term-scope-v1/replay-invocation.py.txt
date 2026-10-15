@@ -1,0 +1,56 @@
+"""Zero-inference historical preservation and authored support fixtures."""
+from collections import Counter
+from datetime import datetime,timezone
+import hashlib,json,sys
+from pathlib import Path
+root=Path(__file__).resolve().parent/'governed-agent-fabric';sys.path.insert(0,str(root))
+import clause_evidence_term_scope_v1 as candidate
+import clause_evidence_composition as prior
+import clause_context_experiment_v9 as v9
+import clause_broader_development_v11 as v11
+import clause_requirements as requirements
+from workload_pipeline import digest
+out=root/'evidence/clause-term-scope-v1';assert not (out/'replay-results.json').exists()
+(out/'replay-invocation.py.txt').write_bytes(Path(__file__).read_bytes())
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+refs=v9.clause.load_references()['cohorts'];registry={}
+for c in requirements.load_authored()+refs['qualification40']+refs['confirmation40']+v11.cases()+v9.cases():
+    if c['id'] in registry:assert registry[c['id']]['input']==c['input'] and registry[c['id']]['reference']==c['reference']
+    else:registry[c['id']]=c
+inputs=['evidence/clause-evidence-v7/replay-results.json','evidence/clause-observed-comparison-v10/results/trials.jsonl','evidence/clause-broader-development-v11/results/trials.jsonl','contracts/clause-single-fact-contrasts-v12.json']
+sources=['clause_evidence_term_scope_v1.py','tests/test_clause_term_scope_v1.py','docs/clause-term-scope-v1.md','evidence/clause-term-scope-v1/replay-invocation.py.txt']
+pins={**v11.source_hashes(),**{n:sha(root/n) for n in inputs+sources}}
+def spans(value,text):
+    if isinstance(value,dict):
+        if {'start','end','text'}<=set(value):assert 0<=value['start']<value['end']<=len(text) and text[value['start']:value['end']]==value['text']
+        for child in value.values():spans(child,text)
+    elif isinstance(value,list):
+        for child in value:spans(child,text)
+rows=[];groups={}
+for phase,filename,expected in [('v7_history',inputs[0],138),('v10_observed',inputs[1],36),('v11_broader',inputs[2],49)]:
+    source=json.loads((root/filename).read_text()) if phase=='v7_history' else [json.loads(s) for s in (root/filename).read_text().splitlines()]
+    assert len(source)==expected;counts=Counter(planned=expected,correct=0,previous_correct=0,answer_changes=0,regressions=0)
+    for index,entry in enumerate(source):
+        case=registry[entry['case_id']];raw=entry['result']['model_evidence'];before=prior.check(case['input'],raw)
+        if phase=='v7_history':assert before==entry['result'] and entry['input_sha256']==digest(case['input']) and entry['reference']==case['reference']
+        else:assert entry['outcome']=='completed' and all(entry['result'][k]==v for k,v in before.items())
+        actual=candidate.check(case['input'],raw);assert actual==candidate.check(case['input'],raw)
+        assert actual['model_evidence']==raw and actual['evidence_check']['prior_v7_check']==before['evidence_check'] and actual['authorizes_execution'] is False
+        spans(actual,case['input']['excerpt'])
+        correct=actual['answer']==case['reference'];previous_correct=before['answer']==case['reference']
+        counts.update(correct=int(correct),previous_correct=int(previous_correct),answer_changes=int(actual['answer']!=before['answer']),regressions=int(previous_correct and not correct))
+        rows.append({'phase':phase,'source_row':index,'case_id':case['id'],'input_sha256':digest(case['input']),'reference':case['reference'],'reference_sha256':digest(case['reference']),'prior_answer':before['answer'],'result':actual,'correct':correct})
+    groups[phase]=dict(counts)
+authored=json.loads((root/inputs[3]).read_text())['cases'];facts=[['thirty-five (35) days','eighty (80) days'],['twenty-seven days'],[None],[None],[None],[None],[None],['ninety (90) days']];fixtures=[]
+for case,choices in zip(authored,facts):
+    for fact in choices:
+        raw={'decision':case['reference']['decision'],'evidence':case['input']['excerpt'] if fact else None,'fact':fact}
+        actual=candidate.check(case['input'],raw);before=prior.check(case['input'],raw);spans(actual,case['input']['excerpt'])
+        fixtures.append({'case_id':case['id'],'input':case['input'],'reference':case['reference'],'raw_authored_fixture':raw,'prior_answer':before['answer'],'result':actual,'correct':actual['answer']==case['reference']})
+assert pins=={n:sha(root/n) for n in pins}
+assert len(rows)==223 and all(g['answer_changes']==0 and g['regressions']==0 for g in groups.values())
+assert len(fixtures)==9 and all(r['correct'] for r in fixtures)
+summary={'at':datetime.now(timezone.utc).isoformat(),'source_sha256':pins,'historical_response_instances':223,'distinct_historical_case_ids':len({r['case_id'] for r in rows}),'distinct_historical_inputs':len({r['input_sha256'] for r in rows}),'groups':groups,'historical_correct':sum(r['correct'] for r in rows),'historical_answer_changes':0,'new_historical_regressions':0,'historical_failures':[{'phase':r['phase'],'case_id':r['case_id'],'source_row':r['source_row']} for r in rows if not r['correct']],'authored_cases':8,'authored_response_fixtures':9,'authored_correct':9,'authored_previous_correct':sum(r['prior_answer']==r['reference'] for r in fixtures),'new_model_calls':0,'scope':'Offline exposed-response preservation and authored guard fixtures; no live combined-candidate or fresh qualification','eligible':False,'authorizes_execution':False,'rows_sha256':digest(rows),'authored_rows_sha256':digest(fixtures)}
+for name,value in [('replay-results.json',rows),('authored-fixture-results.json',fixtures),('replay-summary.json',summary)]:
+    with (out/name).open('x') as stream:json.dump(value,stream,indent=2);stream.write('\n')
+print(json.dumps({k:v for k,v in summary.items() if k not in ('source_sha256','historical_failures','rows_sha256','authored_rows_sha256')},indent=2))

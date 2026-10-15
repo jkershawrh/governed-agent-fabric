@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-15T18:33:48.900359+00:00",
+  "scope": "Separate offline reconstruction of retained artifacts; no new inference or independent reference adjudication",
+  "source_bindings_verified": 77,
+  "old_v11_frozen_sources_unchanged": 71,
+  "historical_response_instances_reconstructed": 223,
+  "distinct_historical_inputs": 144,
+  "historical_correct": 219,
+  "answer_changes": 0,
+  "new_regressions": 0,
+  "historical_failures_preserved": 4,
+  "authored_fixtures_reconstructed": 9,
+  "authored_cases": 8,
+  "authored_correct": 9,
+  "old_authored_correct": 7,
+  "v12_feasibility_counterexamples_reproduced": 2,
+  "original_protocols_unchanged": true,
+  "proposed_development_case_union": 73,
+  "combined_live_candidate": "UNRUN",
+  "new_model_calls": 0,
+  "artifact_sha256": {
+    "replay-summary.json": "bddae3f8426bdbb80c67db27458d6b498531e7f91cfc7e1a4ee05b54e589a057",
+    "replay-results.json": "0d8da26a15b5decdfb570db68262629f27f691cc07c6736d0f068454dda03a3f",
+    "authored-fixture-results.json": "5511a2c08890d689e8a39a42b2d305bae992e79db4e3993e8b63182256088295"
+  },
+  "eligible": false,
+  "authorizes_execution": false
+}

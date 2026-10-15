@@ -1,0 +1,143 @@
+{
+  "schema_version": "fabric.single-fact-contrasts/v12",
+  "cases": [
+    {
+      "id": "FACT-V12-service-specific-periods",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_provenance": {
+        "kind": "authored-development-contrast",
+        "policy": "existing three-way v9 development semantics; no independent reference adoption",
+        "rationale": "Two notice alternatives govern explicit monthly continuation after an initial term."
+      }
+    },
+    {
+      "id": "FACT-V12-renewal-payment-distractor",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_provenance": {
+        "kind": "authored-development-contrast",
+        "policy": "existing three-way v9 development semantics; no independent reference adoption",
+        "rationale": "The twenty-seven-day renewal notice is distinct from the payment deadline."
+      }
+    },
+    {
+      "id": "FACT-V12-ordinary-indefinite-alternatives",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "This agreement begins on signature and remains in force indefinitely. Either party may terminate standard service on fourteen days written notice or premium service on forty-two days written notice."
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_provenance": {
+        "kind": "authored-development-contrast",
+        "policy": "existing three-way v9 development semantics; no independent reference adoption",
+        "rationale": "Alternative notice periods do not create a renewal provision in an ordinary indefinite agreement."
+      }
+    },
+    {
+      "id": "FACT-V12-cure-alternatives",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Either party may terminate for a material breach if it remains uncured for seventeen days after written notice, or five days after written notice of a payment default."
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "reference_sha256": "46a4d0eeadb1cc03e8ae2cdc6e2d6eda3cc0de9196ab90c4a5ea499c1967ab8b",
+      "reference_provenance": {
+        "kind": "authored-development-contrast",
+        "policy": "existing three-way v9 development semantics; no independent reference adoption",
+        "rationale": "The visible periods govern breach cure, not termination of renewal."
+      }
+    },
+    {
+      "id": "FACT-V12-missing-renewal-unit",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "This agreement renews automatically for annual terms unless a party gives written notice of non-renewal at least 64 before expiry. Invoices are due within eleven days."
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "kind": "authored-development-contrast",
+        "policy": "existing three-way v9 development semantics; no independent reference adoption",
+        "rationale": "The renewal notice amount has no unit; the invoice unit cannot supply it."
+      }
+    },
+    {
+      "id": "FACT-V12-ambiguous-renewal-timing",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "The agreement renews each year unless either party gives written notice of non-renewal within twenty-three days of the end of the current term. Invoices are due within six days."
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "kind": "authored-development-contrast",
+        "policy": "existing three-way v9 development semantics; no independent reference adoption",
+        "rationale": "Within a duration of the end does not specify before versus after under the retained timing policy."
+      }
+    },
+    {
+      "id": "FACT-V12-missing-continuation-antecedent",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "After that period, the agreement automatically continues until a party gives thirty-one days written notice for standard service or sixty-two days written notice for premium service."
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "reference_sha256": "db4384e1dd5666db1e9713ea2a2ea9c371d25ef2c6347088390de40be3271531",
+      "reference_provenance": {
+        "kind": "authored-development-contrast",
+        "policy": "existing three-way v9 development semantics; no independent reference adoption",
+        "rationale": "The excerpt omits the antecedent term and provides no independent explicit renewal provision."
+      }
+    },
+    {
+      "id": "FACT-V12-annual-service-alternatives",
+      "origin": "synthetic",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "reference_sha256": "27da707481f4e3410b1d4904f0b96dc0dae3374c73f3be28272d480090af15d5",
+      "reference_provenance": {
+        "kind": "authored-development-contrast",
+        "policy": "existing three-way v9 development semantics; no independent reference adoption",
+        "rationale": "Both literal periods are alternatives linked to annual non-renewal notice."
+      }
+    }
+  ],
+  "cases_sha256": "dd1fb85c192fc76a302e24f3e182f2e118f280ff94c72b1318711ce80ead3357",
+  "authorizes_execution": false
+}

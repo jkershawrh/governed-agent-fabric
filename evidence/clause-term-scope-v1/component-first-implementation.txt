@@ -1,0 +1,16 @@
+....F...........
+======================================================================
+FAIL: test_explicit_initial_term_and_monthly_notice_variants (test_clause_term_scope_v1.TermScopeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_term_scope_v1.py", line 32, in test_explicit_initial_term_and_monthly_notice_variants
+    r=check(text,fact);self.assertEqual({'decision':'relevant'},r['answer']);self.assertEqual('supported_explicit_monthly_scope',r['evidence_check']['status']);self.spans(r,text)
+AssertionError: 'supported_explicit_monthly_scope' != 'supported_source_relationship'
+- supported_explicit_monthly_scope
++ supported_source_relationship
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.097s
+
+FAILED (failures=1)

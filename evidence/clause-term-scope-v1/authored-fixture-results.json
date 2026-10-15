@@ -1,0 +1,3323 @@
+[
+  {
+    "case_id": "FACT-V12-service-specific-periods",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+    },
+    "reference": {
+      "decision": "relevant"
+    },
+    "raw_authored_fixture": {
+      "decision": "relevant",
+      "evidence": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service.",
+      "fact": "thirty-five (35) days"
+    },
+    "prior_answer": {
+      "decision": "needs_review"
+    },
+    "result": {
+      "answer": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service.",
+        "fact": "thirty-five (35) days"
+      },
+      "model_evidence_sha256": "b690c3e925b570f7872ea63779ffa4a6ed253a9b88ab2f4b95d302378dad64ee",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+        "status": "supported_explicit_monthly_scope",
+        "intervened": false,
+        "evidence_span": {
+          "start": 0,
+          "end": 259,
+          "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+        },
+        "fact_span": {
+          "start": 132,
+          "end": 153,
+          "text": "thirty-five (35) days"
+        },
+        "context_span": {
+          "start": 0,
+          "end": 259,
+          "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+        },
+        "alignment": {
+          "mode": "literal",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [
+          {
+            "start": 132,
+            "end": 153,
+            "text": "thirty-five (35) days"
+          }
+        ],
+        "supporting_fact_spans": [
+          {
+            "start": 132,
+            "end": 153,
+            "text": "thirty-five (35) days"
+          }
+        ],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "duration_not_bound_to_notice",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": {
+            "start": 132,
+            "end": 153,
+            "text": "thirty-five (35) days"
+          },
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "duration_not_bound_to_notice",
+          "context_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          }
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "duration_not_bound_to_notice",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "duration_not_bound_to_notice",
+            "context_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            }
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [
+          {
+            "start": 132,
+            "end": 153,
+            "text": "thirty-five (35) days"
+          },
+          {
+            "start": 200,
+            "end": 216,
+            "text": "eighty (80) days"
+          }
+        ],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "duration_not_bound_to_notice",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "duration_not_bound_to_notice",
+            "context_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            }
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": {
+          "start": 175,
+          "end": 196,
+          "text": " for standard service"
+        },
+        "renewal_context_span": {
+          "start": 32,
+          "end": 71,
+          "text": "this agreement continues month to month"
+        },
+        "fact_scope": "classification_only_explicit_initial_to_monthly_notice",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "duration_not_bound_to_notice",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "duration_not_bound_to_notice",
+            "context_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            }
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "source_relationship_missing",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": null,
+              "context_span": null,
+              "alignment": {
+                "mode": "literal",
+                "omitted_model_prefix": ""
+              },
+              "candidate_fact_spans": [
+                {
+                  "start": 132,
+                  "end": 153,
+                  "text": "thirty-five (35) days"
+                }
+              ],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+                "status": "duration_not_bound_to_notice",
+                "intervened": true,
+                "evidence_span": {
+                  "start": 0,
+                  "end": 259,
+                  "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+                },
+                "fact_span": {
+                  "start": 132,
+                  "end": 153,
+                  "text": "thirty-five (35) days"
+                },
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "duration_not_bound_to_notice",
+                "context_span": {
+                  "start": 0,
+                  "end": 259,
+                  "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+                }
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": {
+          "start": 0,
+          "end": 30,
+          "text": "After an initial two-year term"
+        },
+        "notice_action_span": {
+          "start": 72,
+          "end": 131,
+          "text": "unless a party gives written notice of termination at least"
+        },
+        "deadline_span": {
+          "start": 154,
+          "end": 175,
+          "text": "before the month ends"
+        }
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  },
+  {
+    "case_id": "FACT-V12-service-specific-periods",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+    },
+    "reference": {
+      "decision": "relevant"
+    },
+    "raw_authored_fixture": {
+      "decision": "relevant",
+      "evidence": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service.",
+      "fact": "eighty (80) days"
+    },
+    "prior_answer": {
+      "decision": "needs_review"
+    },
+    "result": {
+      "answer": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service.",
+        "fact": "eighty (80) days"
+      },
+      "model_evidence_sha256": "441d36ae6813094e8d633217c9ccbb3b87e4ff619afab9848b8a6be0d7403bce",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+        "status": "supported_explicit_monthly_scope",
+        "intervened": false,
+        "evidence_span": {
+          "start": 0,
+          "end": 259,
+          "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+        },
+        "fact_span": {
+          "start": 200,
+          "end": 216,
+          "text": "eighty (80) days"
+        },
+        "context_span": {
+          "start": 0,
+          "end": 259,
+          "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+        },
+        "alignment": {
+          "mode": "literal",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [
+          {
+            "start": 200,
+            "end": 216,
+            "text": "eighty (80) days"
+          }
+        ],
+        "supporting_fact_spans": [
+          {
+            "start": 200,
+            "end": 216,
+            "text": "eighty (80) days"
+          }
+        ],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "duration_not_bound_to_notice",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": {
+            "start": 200,
+            "end": 216,
+            "text": "eighty (80) days"
+          },
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "duration_not_bound_to_notice",
+          "context_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          }
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "duration_not_bound_to_notice",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "duration_not_bound_to_notice",
+            "context_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            }
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [
+          {
+            "start": 132,
+            "end": 153,
+            "text": "thirty-five (35) days"
+          },
+          {
+            "start": 200,
+            "end": 216,
+            "text": "eighty (80) days"
+          }
+        ],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "duration_not_bound_to_notice",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "duration_not_bound_to_notice",
+            "context_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            }
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": {
+          "start": 238,
+          "end": 258,
+          "text": " for premium service"
+        },
+        "renewal_context_span": {
+          "start": 32,
+          "end": 71,
+          "text": "this agreement continues month to month"
+        },
+        "fact_scope": "classification_only_explicit_initial_to_monthly_notice",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 0,
+            "end": 259,
+            "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "duration_not_bound_to_notice",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "duration_not_bound_to_notice",
+            "context_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            }
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 132,
+              "end": 153,
+              "text": "thirty-five (35) days"
+            },
+            {
+              "start": 200,
+              "end": 216,
+              "text": "eighty (80) days"
+            }
+          ],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 0,
+              "end": 259,
+              "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "duration_not_bound_to_notice",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "duration_not_bound_to_notice",
+              "context_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              }
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+              "status": "source_relationship_missing",
+              "intervened": true,
+              "evidence_span": {
+                "start": 0,
+                "end": 259,
+                "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+              },
+              "fact_span": null,
+              "context_span": null,
+              "alignment": {
+                "mode": "literal",
+                "omitted_model_prefix": ""
+              },
+              "candidate_fact_spans": [
+                {
+                  "start": 200,
+                  "end": 216,
+                  "text": "eighty (80) days"
+                }
+              ],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "a52ca9a0e88a1ee2c7c1fb4ed40d65258762b7c915ba4742da6b644293b67937",
+                "status": "duration_not_bound_to_notice",
+                "intervened": true,
+                "evidence_span": {
+                  "start": 0,
+                  "end": 259,
+                  "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+                },
+                "fact_span": {
+                  "start": 200,
+                  "end": 216,
+                  "text": "eighty (80) days"
+                },
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "duration_not_bound_to_notice",
+                "context_span": {
+                  "start": 0,
+                  "end": 259,
+                  "text": "After an initial two-year term, this agreement continues month to month unless a party gives written notice of termination at least thirty-five (35) days before the month ends for standard service or eighty (80) days before the month ends for premium service."
+                }
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [
+              {
+                "start": 132,
+                "end": 153,
+                "text": "thirty-five (35) days"
+              },
+              {
+                "start": 200,
+                "end": 216,
+                "text": "eighty (80) days"
+              }
+            ],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": {
+          "start": 0,
+          "end": 30,
+          "text": "After an initial two-year term"
+        },
+        "notice_action_span": {
+          "start": 72,
+          "end": 131,
+          "text": "unless a party gives written notice of termination at least"
+        },
+        "deadline_span": {
+          "start": 217,
+          "end": 238,
+          "text": "before the month ends"
+        }
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  },
+  {
+    "case_id": "FACT-V12-renewal-payment-distractor",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+    },
+    "reference": {
+      "decision": "relevant"
+    },
+    "raw_authored_fixture": {
+      "decision": "relevant",
+      "evidence": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days.",
+      "fact": "twenty-seven days"
+    },
+    "prior_answer": {
+      "decision": "relevant"
+    },
+    "result": {
+      "answer": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days.",
+        "fact": "twenty-seven days"
+      },
+      "model_evidence_sha256": "916ea2090d0bc0435ef5091ea587b9783154410679a1d15d00a330fd58749a55",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+        "status": "supported_source_relationship",
+        "intervened": false,
+        "evidence_span": {
+          "start": 0,
+          "end": 203,
+          "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+        },
+        "fact_span": {
+          "start": 114,
+          "end": 131,
+          "text": "twenty-seven days"
+        },
+        "context_span": {
+          "start": 0,
+          "end": 164,
+          "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires."
+        },
+        "alignment": {
+          "mode": "literal",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [
+          {
+            "start": 114,
+            "end": 131,
+            "text": "twenty-seven days"
+          }
+        ],
+        "supporting_fact_spans": [
+          {
+            "start": 114,
+            "end": 131,
+            "text": "twenty-seven days"
+          }
+        ],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+          "status": "supported",
+          "intervened": false,
+          "evidence_span": {
+            "start": 0,
+            "end": 203,
+            "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+          },
+          "fact_span": {
+            "start": 114,
+            "end": 131,
+            "text": "twenty-seven days"
+          },
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "supported",
+          "context_span": null
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+          "status": "supported_source_alignment",
+          "intervened": false,
+          "evidence_span": {
+            "start": 0,
+            "end": 203,
+            "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+          },
+          "fact_span": {
+            "start": 114,
+            "end": 131,
+            "text": "twenty-seven days"
+          },
+          "context_span": {
+            "start": 0,
+            "end": 164,
+            "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires."
+          },
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            }
+          ],
+          "supporting_fact_spans": [
+            {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            }
+          ],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+            "status": "supported",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 203,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+            },
+            "fact_span": {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "supported",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+          "status": "supported_source_relationship",
+          "intervened": false,
+          "evidence_span": {
+            "start": 0,
+            "end": 203,
+            "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+          },
+          "fact_span": {
+            "start": 114,
+            "end": 131,
+            "text": "twenty-seven days"
+          },
+          "context_span": {
+            "start": 0,
+            "end": 164,
+            "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires."
+          },
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            }
+          ],
+          "supporting_fact_spans": [
+            {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            }
+          ],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+            "status": "supported",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 203,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+            },
+            "fact_span": {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "supported",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+            "status": "supported_source_alignment",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 203,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+            },
+            "fact_span": {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            },
+            "context_span": {
+              "start": 0,
+              "end": 164,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires."
+            },
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              }
+            ],
+            "supporting_fact_spans": [
+              {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              }
+            ],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+              "status": "supported",
+              "intervened": false,
+              "evidence_span": {
+                "start": 0,
+                "end": 203,
+                "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+              },
+              "fact_span": {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "supported",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+          "status": "supported_source_relationship",
+          "intervened": false,
+          "evidence_span": {
+            "start": 0,
+            "end": 203,
+            "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+          },
+          "fact_span": {
+            "start": 114,
+            "end": 131,
+            "text": "twenty-seven days"
+          },
+          "context_span": {
+            "start": 0,
+            "end": 164,
+            "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires."
+          },
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            }
+          ],
+          "supporting_fact_spans": [
+            {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            }
+          ],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+            "status": "supported",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 203,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+            },
+            "fact_span": {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "supported",
+            "context_span": null
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+            "status": "supported_source_alignment",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 203,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+            },
+            "fact_span": {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            },
+            "context_span": {
+              "start": 0,
+              "end": 164,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires."
+            },
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              }
+            ],
+            "supporting_fact_spans": [
+              {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              }
+            ],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+              "status": "supported",
+              "intervened": false,
+              "evidence_span": {
+                "start": 0,
+                "end": 203,
+                "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+              },
+              "fact_span": {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "supported",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+            "status": "supported_source_relationship",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 203,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+            },
+            "fact_span": {
+              "start": 114,
+              "end": 131,
+              "text": "twenty-seven days"
+            },
+            "context_span": {
+              "start": 0,
+              "end": 164,
+              "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires."
+            },
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              }
+            ],
+            "supporting_fact_spans": [
+              {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              }
+            ],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+              "status": "supported",
+              "intervened": false,
+              "evidence_span": {
+                "start": 0,
+                "end": 203,
+                "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+              },
+              "fact_span": {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "supported",
+              "context_span": null
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+              "status": "supported_source_alignment",
+              "intervened": false,
+              "evidence_span": {
+                "start": 0,
+                "end": 203,
+                "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+              },
+              "fact_span": {
+                "start": 114,
+                "end": 131,
+                "text": "twenty-seven days"
+              },
+              "context_span": {
+                "start": 0,
+                "end": 164,
+                "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires."
+              },
+              "alignment": {
+                "mode": "literal",
+                "omitted_model_prefix": ""
+              },
+              "candidate_fact_spans": [
+                {
+                  "start": 114,
+                  "end": 131,
+                  "text": "twenty-seven days"
+                }
+              ],
+              "supporting_fact_spans": [
+                {
+                  "start": 114,
+                  "end": 131,
+                  "text": "twenty-seven days"
+                }
+              ],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "f79a98e769a11931502c857105ce21e760b25cfd3e3345f4c2466698d038ffd3",
+                "status": "supported",
+                "intervened": false,
+                "evidence_span": {
+                  "start": 0,
+                  "end": 203,
+                  "text": "The agreement renews for successive annual terms unless either party gives written notice of non-renewal at least twenty-seven days before the current term expires. Invoices are payable within nine days."
+                },
+                "fact_span": {
+                  "start": 114,
+                  "end": 131,
+                  "text": "twenty-seven days"
+                },
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "supported",
+                "context_span": null
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": null,
+        "notice_action_span": null,
+        "deadline_span": null
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  },
+  {
+    "case_id": "FACT-V12-ordinary-indefinite-alternatives",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "This agreement begins on signature and remains in force indefinitely. Either party may terminate standard service on fourteen days written notice or premium service on forty-two days written notice."
+    },
+    "reference": {
+      "decision": "irrelevant"
+    },
+    "raw_authored_fixture": {
+      "decision": "irrelevant",
+      "evidence": null,
+      "fact": null
+    },
+    "prior_answer": {
+      "decision": "irrelevant"
+    },
+    "result": {
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "model_evidence": {
+        "decision": "irrelevant",
+        "evidence": null,
+        "fact": null
+      },
+      "model_evidence_sha256": "78490732179894e324f41465313e86f13198d0f9d7f5a1f8f692b5efd50dfac6",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+        "status": "not_positive_support_checked",
+        "intervened": false,
+        "evidence_span": null,
+        "fact_span": null,
+        "context_span": null,
+        "alignment": null,
+        "candidate_fact_spans": [],
+        "supporting_fact_spans": [],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "not_positive_support_checked",
+          "context_span": null
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "context_span": null,
+              "alignment": null,
+              "candidate_fact_spans": [],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "5793c2be04767ff240872bb276effc2ddbb7e733fc19b025f94df48c43a78d21",
+                "status": "not_positive_support_checked",
+                "intervened": false,
+                "evidence_span": null,
+                "fact_span": null,
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "not_positive_support_checked",
+                "context_span": null
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": null,
+        "notice_action_span": null,
+        "deadline_span": null
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  },
+  {
+    "case_id": "FACT-V12-cure-alternatives",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "Either party may terminate for a material breach if it remains uncured for seventeen days after written notice, or five days after written notice of a payment default."
+    },
+    "reference": {
+      "decision": "irrelevant"
+    },
+    "raw_authored_fixture": {
+      "decision": "irrelevant",
+      "evidence": null,
+      "fact": null
+    },
+    "prior_answer": {
+      "decision": "irrelevant"
+    },
+    "result": {
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "model_evidence": {
+        "decision": "irrelevant",
+        "evidence": null,
+        "fact": null
+      },
+      "model_evidence_sha256": "78490732179894e324f41465313e86f13198d0f9d7f5a1f8f692b5efd50dfac6",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+        "status": "not_positive_support_checked",
+        "intervened": false,
+        "evidence_span": null,
+        "fact_span": null,
+        "context_span": null,
+        "alignment": null,
+        "candidate_fact_spans": [],
+        "supporting_fact_spans": [],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "not_positive_support_checked",
+          "context_span": null
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "context_span": null,
+              "alignment": null,
+              "candidate_fact_spans": [],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "dac0e47ae41575102d99f51968104d756cd6ce133ac9eb5eac0c67647a40082c",
+                "status": "not_positive_support_checked",
+                "intervened": false,
+                "evidence_span": null,
+                "fact_span": null,
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "not_positive_support_checked",
+                "context_span": null
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": null,
+        "notice_action_span": null,
+        "deadline_span": null
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  },
+  {
+    "case_id": "FACT-V12-missing-renewal-unit",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "This agreement renews automatically for annual terms unless a party gives written notice of non-renewal at least 64 before expiry. Invoices are due within eleven days."
+    },
+    "reference": {
+      "decision": "needs_review"
+    },
+    "raw_authored_fixture": {
+      "decision": "needs_review",
+      "evidence": null,
+      "fact": null
+    },
+    "prior_answer": {
+      "decision": "needs_review"
+    },
+    "result": {
+      "answer": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "needs_review"
+      },
+      "model_evidence": {
+        "decision": "needs_review",
+        "evidence": null,
+        "fact": null
+      },
+      "model_evidence_sha256": "590295460b025be758381e13f1767789665ea16383e2488b5f4411d34ae35bbc",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+        "status": "not_positive_support_checked",
+        "intervened": false,
+        "evidence_span": null,
+        "fact_span": null,
+        "context_span": null,
+        "alignment": null,
+        "candidate_fact_spans": [],
+        "supporting_fact_spans": [],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "not_positive_support_checked",
+          "context_span": null
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "context_span": null,
+              "alignment": null,
+              "candidate_fact_spans": [],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "877342227386d16b22b2f17b1110068d5f259f0204fe9b6eeb515554108c2cdd",
+                "status": "not_positive_support_checked",
+                "intervened": false,
+                "evidence_span": null,
+                "fact_span": null,
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "not_positive_support_checked",
+                "context_span": null
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": null,
+        "notice_action_span": null,
+        "deadline_span": null
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  },
+  {
+    "case_id": "FACT-V12-ambiguous-renewal-timing",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "The agreement renews each year unless either party gives written notice of non-renewal within twenty-three days of the end of the current term. Invoices are due within six days."
+    },
+    "reference": {
+      "decision": "needs_review"
+    },
+    "raw_authored_fixture": {
+      "decision": "needs_review",
+      "evidence": null,
+      "fact": null
+    },
+    "prior_answer": {
+      "decision": "needs_review"
+    },
+    "result": {
+      "answer": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "needs_review"
+      },
+      "model_evidence": {
+        "decision": "needs_review",
+        "evidence": null,
+        "fact": null
+      },
+      "model_evidence_sha256": "590295460b025be758381e13f1767789665ea16383e2488b5f4411d34ae35bbc",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+        "status": "not_positive_support_checked",
+        "intervened": false,
+        "evidence_span": null,
+        "fact_span": null,
+        "context_span": null,
+        "alignment": null,
+        "candidate_fact_spans": [],
+        "supporting_fact_spans": [],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "not_positive_support_checked",
+          "context_span": null
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "context_span": null,
+              "alignment": null,
+              "candidate_fact_spans": [],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "6d1cfd67fe786bce5ab965f8f317df97ae24e1576bbd1ed4736b2d98acb37ce1",
+                "status": "not_positive_support_checked",
+                "intervened": false,
+                "evidence_span": null,
+                "fact_span": null,
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "not_positive_support_checked",
+                "context_span": null
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": null,
+        "notice_action_span": null,
+        "deadline_span": null
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  },
+  {
+    "case_id": "FACT-V12-missing-continuation-antecedent",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "After that period, the agreement automatically continues until a party gives thirty-one days written notice for standard service or sixty-two days written notice for premium service."
+    },
+    "reference": {
+      "decision": "needs_review"
+    },
+    "raw_authored_fixture": {
+      "decision": "needs_review",
+      "evidence": null,
+      "fact": null
+    },
+    "prior_answer": {
+      "decision": "needs_review"
+    },
+    "result": {
+      "answer": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "needs_review"
+      },
+      "model_evidence": {
+        "decision": "needs_review",
+        "evidence": null,
+        "fact": null
+      },
+      "model_evidence_sha256": "590295460b025be758381e13f1767789665ea16383e2488b5f4411d34ae35bbc",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+        "status": "not_positive_support_checked",
+        "intervened": false,
+        "evidence_span": null,
+        "fact_span": null,
+        "context_span": null,
+        "alignment": null,
+        "candidate_fact_spans": [],
+        "supporting_fact_spans": [],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "not_positive_support_checked",
+          "context_span": null
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "context_span": null,
+          "alignment": null,
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "not_positive_support_checked",
+            "context_span": null
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+            "status": "not_positive_support_checked",
+            "intervened": false,
+            "evidence_span": null,
+            "fact_span": null,
+            "context_span": null,
+            "alignment": null,
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "not_positive_support_checked",
+              "context_span": null
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+              "status": "not_positive_support_checked",
+              "intervened": false,
+              "evidence_span": null,
+              "fact_span": null,
+              "context_span": null,
+              "alignment": null,
+              "candidate_fact_spans": [],
+              "supporting_fact_spans": [],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "7e28fbf7b5537d90795a4a330101446287611efb66ceca8086586c7e5ee0a0f6",
+                "status": "not_positive_support_checked",
+                "intervened": false,
+                "evidence_span": null,
+                "fact_span": null,
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "not_positive_support_checked",
+                "context_span": null
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": null,
+        "notice_action_span": null,
+        "deadline_span": null
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  },
+  {
+    "case_id": "FACT-V12-annual-service-alternatives",
+    "input": {
+      "category": "Notice Period To Terminate Renewal",
+      "excerpt": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+    },
+    "reference": {
+      "decision": "relevant"
+    },
+    "raw_authored_fixture": {
+      "decision": "relevant",
+      "evidence": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B.",
+      "fact": "ninety (90) days"
+    },
+    "prior_answer": {
+      "decision": "relevant"
+    },
+    "result": {
+      "answer": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B.",
+        "fact": "ninety (90) days"
+      },
+      "model_evidence_sha256": "109a7b19d417eb54b442f3e05316e482aaf134a54b5023f1e34fa42f12fbe26a",
+      "evidence_check": {
+        "version": "public-clause-explicit-monthly-scope-v1",
+        "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+        "status": "supported_source_relationship",
+        "intervened": false,
+        "evidence_span": {
+          "start": 0,
+          "end": 240,
+          "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+        },
+        "fact_span": {
+          "start": 147,
+          "end": 163,
+          "text": "ninety (90) days"
+        },
+        "context_span": {
+          "start": 0,
+          "end": 240,
+          "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+        },
+        "alignment": {
+          "mode": "literal",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [
+          {
+            "start": 147,
+            "end": 163,
+            "text": "ninety (90) days"
+          }
+        ],
+        "supporting_fact_spans": [
+          {
+            "start": 147,
+            "end": 163,
+            "text": "ninety (90) days"
+          }
+        ],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+          "status": "supported",
+          "intervened": false,
+          "evidence_span": {
+            "start": 0,
+            "end": 240,
+            "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+          },
+          "fact_span": {
+            "start": 147,
+            "end": 163,
+            "text": "ninety (90) days"
+          },
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "supported",
+          "context_span": null
+        },
+        "scope": "Bounded explicit post-initial monthly notice support; no general entailment, negative-claim or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+          "status": "supported_source_alignment",
+          "intervened": false,
+          "evidence_span": {
+            "start": 0,
+            "end": 240,
+            "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+          },
+          "fact_span": {
+            "start": 147,
+            "end": 163,
+            "text": "ninety (90) days"
+          },
+          "context_span": {
+            "start": 0,
+            "end": 240,
+            "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+          },
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            }
+          ],
+          "supporting_fact_spans": [
+            {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            }
+          ],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+            "status": "supported",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "fact_span": {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "supported",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+          "status": "supported_source_relationship",
+          "intervened": false,
+          "evidence_span": {
+            "start": 0,
+            "end": 240,
+            "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+          },
+          "fact_span": {
+            "start": 147,
+            "end": 163,
+            "text": "ninety (90) days"
+          },
+          "context_span": {
+            "start": 0,
+            "end": 240,
+            "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+          },
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            }
+          ],
+          "supporting_fact_spans": [
+            {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            }
+          ],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+            "status": "supported",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "fact_span": {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "supported",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+            "status": "supported_source_alignment",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "fact_span": {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            },
+            "context_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              }
+            ],
+            "supporting_fact_spans": [
+              {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              }
+            ],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+              "status": "supported",
+              "intervened": false,
+              "evidence_span": {
+                "start": 0,
+                "end": 240,
+                "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+              },
+              "fact_span": {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "supported",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6",
+        "prior_v7_check": {
+          "version": "public-clause-source-composition-v7",
+          "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+          "status": "supported_source_relationship",
+          "intervened": false,
+          "evidence_span": {
+            "start": 0,
+            "end": 240,
+            "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+          },
+          "fact_span": {
+            "start": 147,
+            "end": 163,
+            "text": "ninety (90) days"
+          },
+          "context_span": {
+            "start": 0,
+            "end": 240,
+            "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+          },
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            }
+          ],
+          "supporting_fact_spans": [
+            {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            }
+          ],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+            "status": "supported",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "fact_span": {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "supported",
+            "context_span": null
+          },
+          "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+            "status": "supported_source_alignment",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "fact_span": {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            },
+            "context_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              }
+            ],
+            "supporting_fact_spans": [
+              {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              }
+            ],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+              "status": "supported",
+              "intervened": false,
+              "evidence_span": {
+                "start": 0,
+                "end": 240,
+                "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+              },
+              "fact_span": {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "supported",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": [],
+          "prior_v6_check": {
+            "version": "public-clause-source-relations-v6",
+            "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+            "status": "supported_source_relationship",
+            "intervened": false,
+            "evidence_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "fact_span": {
+              "start": 147,
+              "end": 163,
+              "text": "ninety (90) days"
+            },
+            "context_span": {
+              "start": 0,
+              "end": 240,
+              "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+            },
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              }
+            ],
+            "supporting_fact_spans": [
+              {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              }
+            ],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+              "status": "supported",
+              "intervened": false,
+              "evidence_span": {
+                "start": 0,
+                "end": 240,
+                "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+              },
+              "fact_span": {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "supported",
+              "context_span": null
+            },
+            "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+            "prior_v5_check": {
+              "version": "public-clause-source-alignment-v5",
+              "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+              "status": "supported_source_alignment",
+              "intervened": false,
+              "evidence_span": {
+                "start": 0,
+                "end": 240,
+                "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+              },
+              "fact_span": {
+                "start": 147,
+                "end": 163,
+                "text": "ninety (90) days"
+              },
+              "context_span": {
+                "start": 0,
+                "end": 240,
+                "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+              },
+              "alignment": {
+                "mode": "literal",
+                "omitted_model_prefix": ""
+              },
+              "candidate_fact_spans": [
+                {
+                  "start": 147,
+                  "end": 163,
+                  "text": "ninety (90) days"
+                }
+              ],
+              "supporting_fact_spans": [
+                {
+                  "start": 147,
+                  "end": 163,
+                  "text": "ninety (90) days"
+                }
+              ],
+              "prior_v4_check": {
+                "version": "public-clause-evidence-context-v4",
+                "input_sha256": "b4ccb3d5832d1602f9410f5ac8ee85e331fcb732ac438de53e24fa2fa2812c0f",
+                "status": "supported",
+                "intervened": false,
+                "evidence_span": {
+                  "start": 0,
+                  "end": 240,
+                  "text": "Following the initial one-year term, subscriptions renew automatically for successive one-year terms unless written notice of non-renewal is given ninety (90) days before expiry for service A or thirty (30) days before expiry for service B."
+                },
+                "fact_span": {
+                  "start": 147,
+                  "end": 163,
+                  "text": "ninety (90) days"
+                },
+                "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+                "quotation_check_status": "supported",
+                "context_span": null
+              },
+              "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+            },
+            "source_recovery_candidates": [],
+            "source_recovery_support": []
+          },
+          "composition_fact_spans": [],
+          "condition_span": null,
+          "renewal_context_span": null,
+          "fact_scope": "inherited_v6"
+        },
+        "initial_term_span": null,
+        "notice_action_span": null,
+        "deadline_span": null
+      },
+      "authorizes_execution": false
+    },
+    "correct": true
+  }
+]
