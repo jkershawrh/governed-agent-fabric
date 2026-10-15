@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-15T01:35:50.853249+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_paced_development.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "scripts/run_qwen_development_v1.py": "24858a62a2a3cdb68c7437f5502c03493f49fea06d272a41c14bb51e3fdf33e9",
+    "tests/test_paced_development.py": "46f1c2c1213c8a82716135f08729fd026adeeee52e3955d668937e1811d10de7",
+    "docs/qwen-development-protocol-v1.md": "6e9bdcf5cc814ae6a11a3a6daa90de82c704f4ab008ef5d9c67314fb4501e67e"
+  }
+}

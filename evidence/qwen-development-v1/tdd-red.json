@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-15T01:33:57.981681+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_paced_development.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "baseline_revision": "eeacbb376c3797ffe1377497b856ff05e20bdd37",
+  "test_sha256": "46f1c2c1213c8a82716135f08729fd026adeeee52e3955d668937e1811d10de7",
+  "interpretation": "Initial import failure: paced runner implementation absent."
+}

@@ -1,0 +1,11 @@
+test_duplicate_or_empty_case_set_is_refused (test_paced_development.PacedDevelopmentTests) ... ok
+test_frozen_plan_preserves_all_cases_and_both_comparators (test_paced_development.PacedDevelopmentTests) ... ok
+test_identity_stop_retains_partial_journal_without_new_dispatch (test_paced_development.PacedDevelopmentTests) ... ok
+test_mechanical_failure_stops_without_retry_and_retains_remaining_cases (test_paced_development.PacedDevelopmentTests) ... ok
+test_output_collision_and_changed_source_refuse_before_calls (test_paced_development.PacedDevelopmentTests) ... ok
+test_waits_31_seconds_after_completion_and_keeps_quality_failures (test_paced_development.PacedDevelopmentTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.058s
+
+OK
