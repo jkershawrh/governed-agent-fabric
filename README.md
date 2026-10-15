@@ -16,7 +16,7 @@ Implemented experiments include operational evidence classification, synthetic i
 
 The [current status and next gate](docs/status.md) is the maintained source for progress, test evidence and remaining gaps. The [documentation index](docs/index.md) separates current guides from frozen protocols and historical results.
 
-A separate [verifier repair](docs/clause-evidence-results-v7.md) reaches 39/40 on exposed replay. A later [paired prompt experiment](docs/clause-decision-results-v8.md) corrected that public-case error but passed only 13/14 development cases, below its fixed threshold. Neither result replaces the failed fresh evaluation or qualifies a capability for deployment.
+Development has repaired known checker errors, but the latest [visible-context comparison](docs/clause-context-results-v9.md) stopped after twelve of thirty-six planned calls. Its quality result is incomplete. These development observations do not replace the failed fresh evaluation or qualify a capability for deployment.
 
 ## Two separate responsibilities
 

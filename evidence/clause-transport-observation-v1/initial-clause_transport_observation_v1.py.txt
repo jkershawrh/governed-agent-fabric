@@ -1,0 +1,15 @@
+"""Legacy worker behavior scaffold for prospective observation tests."""
+import clause_context_experiment_v9 as candidate
+
+
+def observe(data, profile, arm, emit):
+    try:
+        emit({'event': 'result', 'result': candidate.complete(data, profile, arm)})
+        return 0
+    except Exception as error:
+        emit({'error_type': type(error).__name__})
+        return 2
+
+
+def run_worker(data, profile, arm):
+    return candidate.execute_one(data, profile, arm)

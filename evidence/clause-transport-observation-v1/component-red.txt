@@ -1,0 +1,204 @@
+test_catalog_timeout_is_distinct_from_a_completion_attempt (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_completion_timeout_preserves_indeterminate_delivery (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_http_status_is_allowlisted_without_exception_text (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_invalid_response_retains_received_state_without_body (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_parent_deadline_never_asserts_no_dispatch_from_a_prefix (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_parent_rejects_malformed_or_inconsistent_receipts (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_parent_retains_safe_diagnostics_for_nonzero_worker_exit (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_parent_success_is_revalidated_and_excludes_worker_stderr (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_references_and_disabled_access_fail_before_network (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_success_uses_unchanged_prompt_and_verifier (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+test_worker_launch_error_and_untrusted_output_do_not_leak (test_clause_transport_observation_v1.TransportObservationTests) ... FAIL
+
+======================================================================
+FAIL: test_catalog_timeout_is_distinct_from_a_completion_attempt (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 59, in test_catalog_timeout_is_distinct_from_a_completion_attempt
+    self.assertEqual(phases(2)+[failure('catalog')],events)
+AssertionError: Lists differ: [{'event': 'phase', 'phase': 'preflight'}, {'[175 chars]d'}}] != [{'error_type': 'TimeoutError'}]
+
+First differing element 0:
+{'event': 'phase', 'phase': 'preflight'}
+{'error_type': 'TimeoutError'}
+
+First list contains 2 additional elements.
+First extra element 1:
+{'event': 'phase', 'phase': 'catalog'}
+
++ [{'error_type': 'TimeoutError'}]
+- [{'event': 'phase', 'phase': 'preflight'},
+-  {'event': 'phase', 'phase': 'catalog'},
+-  {'diagnostics': {'category': 'timeout',
+-                   'completion_delivery': 'not_attempted',
+-                   'http_status': None,
+-                   'phase': 'catalog'},
+-   'event': 'failure'}]
+
+======================================================================
+FAIL: test_completion_timeout_preserves_indeterminate_delivery (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 65, in test_completion_timeout_preserves_indeterminate_delivery
+    self.assertEqual(phases(3)+[failure('completion')],events)
+AssertionError: Lists differ: [{'event': 'phase', 'phase': 'preflight'}, {'[221 chars]e'}}] != [{'error_type': 'TimeoutError'}]
+
+First differing element 0:
+{'event': 'phase', 'phase': 'preflight'}
+{'error_type': 'TimeoutError'}
+
+First list contains 3 additional elements.
+First extra element 1:
+{'event': 'phase', 'phase': 'catalog'}
+
++ [{'error_type': 'TimeoutError'}]
+- [{'event': 'phase', 'phase': 'preflight'},
+-  {'event': 'phase', 'phase': 'catalog'},
+-  {'event': 'phase', 'phase': 'completion'},
+-  {'diagnostics': {'category': 'timeout',
+-                   'completion_delivery': 'indeterminate',
+-                   'http_status': None,
+-                   'phase': 'completion'},
+-   'event': 'failure'}]
+
+======================================================================
+FAIL: test_http_status_is_allowlisted_without_exception_text (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 69, in test_http_status_is_allowlisted_without_exception_text
+    self.assertEqual(phases(2)+[failure('catalog','http_status',503)],events)
+AssertionError: Lists differ: [{'event': 'phase', 'phase': 'preflight'}, {'[178 chars]d'}}] != [{'error_type': 'ValueError'}]
+
+First differing element 0:
+{'event': 'phase', 'phase': 'preflight'}
+{'error_type': 'ValueError'}
+
+First list contains 2 additional elements.
+First extra element 1:
+{'event': 'phase', 'phase': 'catalog'}
+
++ [{'error_type': 'ValueError'}]
+- [{'event': 'phase', 'phase': 'preflight'},
+-  {'event': 'phase', 'phase': 'catalog'},
+-  {'diagnostics': {'category': 'http_status',
+-                   'completion_delivery': 'not_attempted',
+-                   'http_status': 503,
+-                   'phase': 'catalog'},
+-   'event': 'failure'}]
+
+======================================================================
+FAIL: test_invalid_response_retains_received_state_without_body (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 90, in test_invalid_response_retains_received_state_without_body
+    self.assertEqual(phases(4)+[failure('validation','response_validation')],events)
+AssertionError: Lists differ: [{'event': 'phase', 'phase': 'preflight'}, {'[280 chars]d'}}] != [{'error_type': 'JSONDecodeError'}]
+
+First differing element 0:
+{'event': 'phase', 'phase': 'preflight'}
+{'error_type': 'JSONDecodeError'}
+
+First list contains 4 additional elements.
+First extra element 1:
+{'event': 'phase', 'phase': 'catalog'}
+
++ [{'error_type': 'JSONDecodeError'}]
+- [{'event': 'phase', 'phase': 'preflight'},
+-  {'event': 'phase', 'phase': 'catalog'},
+-  {'event': 'phase', 'phase': 'completion'},
+-  {'event': 'phase', 'phase': 'validation'},
+-  {'diagnostics': {'category': 'response_validation',
+-                   'completion_delivery': 'response_received',
+-                   'http_status': None,
+-                   'phase': 'validation'},
+-   'event': 'failure'}]
+
+======================================================================
+FAIL: test_parent_deadline_never_asserts_no_dispatch_from_a_prefix (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 122, in test_parent_deadline_never_asserts_no_dispatch_from_a_prefix
+    self.assertEqual({'phase':PHASES[count-1] if count else 'unknown','category':'worker_deadline',
+AssertionError: {'phase': 'unknown', 'category': 'worker_[66 chars]ate'} != None
+
+======================================================================
+FAIL: test_parent_rejects_malformed_or_inconsistent_receipts (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 136, in test_parent_rejects_malformed_or_inconsistent_receipts
+    self.assertEqual({'phase':'unknown','category':'invalid_worker_protocol','http_status':None,
+AssertionError: {'phase': 'unknown', 'category': 'invalid[74 chars]ate'} != None
+
+======================================================================
+FAIL: test_parent_retains_safe_diagnostics_for_nonzero_worker_exit (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 102, in test_parent_retains_safe_diagnostics_for_nonzero_worker_exit
+    self.assertEqual(failure('completion')['diagnostics'],result.get('diagnostics'))
+AssertionError: {'phase': 'completion', 'category': 'time[61 chars]ate'} != None
+
+======================================================================
+FAIL: test_parent_success_is_revalidated_and_excludes_worker_stderr (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 111, in test_parent_success_is_revalidated_and_excludes_worker_stderr
+    self.assertEqual('completed',result['outcome'])
+AssertionError: 'completed' != 'adapter_failure'
+- completed
++ adapter_failure
+
+
+======================================================================
+FAIL: test_references_and_disabled_access_fail_before_network (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 97, in test_references_and_disabled_access_fail_before_network
+    self.assertEqual(phases(1)+[failure('preflight','worker_error')],events)
+AssertionError: Lists differ: [{'event': 'phase', 'phase': 'preflight'}, {'[142 chars]d'}}] != [{'error_type': 'ValueError'}]
+
+First differing element 0:
+{'event': 'phase', 'phase': 'preflight'}
+{'error_type': 'ValueError'}
+
+First list contains 1 additional elements.
+First extra element 1:
+{'event': 'failure', 'diagnostics': {'phase': 'preflight', 'category': 'worker_error', 'http_status': None, 'completion_delivery': 'not_attempted'}}
+
++ [{'error_type': 'ValueError'}]
+- [{'event': 'phase', 'phase': 'preflight'},
+-  {'diagnostics': {'category': 'worker_error',
+-                   'completion_delivery': 'not_attempted',
+-                   'http_status': None,
+-                   'phase': 'preflight'},
+-   'event': 'failure'}]
+
+======================================================================
+FAIL: test_success_uses_unchanged_prompt_and_verifier (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 78, in test_success_uses_unchanged_prompt_and_verifier
+    self.assertEqual(phases(4),events[:-1])
+AssertionError: Lists differ: [{'event': 'phase', 'phase': 'preflight'},[121 chars]on'}] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+{'event': 'phase', 'phase': 'preflight'}
+
++ []
+- [{'event': 'phase', 'phase': 'preflight'},
+-  {'event': 'phase', 'phase': 'catalog'},
+-  {'event': 'phase', 'phase': 'completion'},
+-  {'event': 'phase', 'phase': 'validation'}]
+
+======================================================================
+FAIL: test_worker_launch_error_and_untrusted_output_do_not_leak (test_clause_transport_observation_v1.TransportObservationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_observation_v1.py", line 144, in test_worker_launch_error_and_untrusted_output_do_not_leak
+    self.assertEqual('worker_launch_error',result.get('diagnostics',{}).get('category'))
+AssertionError: 'worker_launch_error' != None
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.006s
+
+FAILED (failures=11)

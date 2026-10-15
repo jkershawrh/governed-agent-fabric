@@ -23,6 +23,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Renewal decision policy v8: paired development experiment](clause-decision-experiment-v8.md)
 - [Renewal policy v8: conditional broader development, unrun](clause-decision-development-v8.md)
 - [Visible term context v9: paired development protocol](clause-context-experiment-v9.md)
+- [Bounded worker failure observation v1](clause-transport-observation-v1.md)
 - [Optional relationship-checker adapter v6](clause-live-adapter-v6.md)
 - [Frozen live integration probe v6](clause-live-probe-v6.md)
 - [New reference set v2: proposal and adoption boundary](clause-reference-v2.md)
@@ -45,6 +46,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Composition repair v7: 39/40 exposed replay, one task error remains](clause-evidence-results-v7.md)
 - [Paired decision experiment v8: improvement, but RED at 13/14](clause-decision-results-v8.md)
 - [Blinded renewal-boundary review: missing context remains unresolved](renewal-boundary-review-results-v1.md)
+- [Visible term context v9: mechanical stop, quality incomplete](clause-context-results-v9.md)
 
 - [Blinded reference review and Qwen readiness](blinded-reference-review-results-v1.md)
 - [Bounded read-only workload qualification](bounded-qualification.md)
@@ -86,6 +88,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Renewal decision v8: implementation and pre-run evidence](../evidence/clause-decision-v8/README.md)
 - [Complete blinded renewal-boundary review](../evidence/renewal-boundary-review-v1/README.md)
 - [Visible term context v9: implementation and freeze](../evidence/clause-context-v9/README.md)
+- [Bounded worker observation: test-first evidence](../evidence/clause-transport-observation-v1/README.md)
 - [Optional live adapter v6: engineering evidence](../evidence/clause-live-v6/README.md)
 - [Live relationship probe: implementation and freeze](../evidence/clause-probe-v6/README.md)
 - [New reference boundary: engineering and unadopted proposal](../evidence/clause-reference-v2/README.md)

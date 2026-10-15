@@ -11,3 +11,9 @@ The [protocol](../../docs/clause-context-experiment-v9.md) and [complete develop
 The control is the unchanged v8 treatment prompt; the treatment adds visible-term-context instructions and separate examples. Both use unchanged v7 source checking. The experiment implementation remains separate from the core pipeline and consumer. It reuses the prior prompt builder, pure bound helpers, proxy transport and checker while preserving old audit dependencies.
 
 Commit this freeze and require exact-commit CI before one claimed attempt. The fixed quality requirement is 18/18 treatment decisions with 36 model attempts and 18 deterministic baseline decisions complete, no control-correct regressions, no harmful treatment checker changes and two matching audits. A claim consumes the attempt even if no journal row survives. There is no retry or resume. Historical failures, unused confirmation and all consumer product gates retain their prior scope; no production authority follows.
+
+## Terminal attempt and audits — October 15, 2026
+
+The [completed attempt record](../../docs/clause-context-results-v9.md) retains a mechanical stop: twelve completed calls, one failed worker and twenty-three unrun slots. The claim is consumed and the stage did not pass. `results/` preserves the summary, rows and claim; `integrity-check.json` and `audit-invocation.py.txt` bind two identical audit reconstructions and the successful freeze-commit CI before dispatch. No reference, threshold or frozen source changed.
+
+`post-failure-catalog.json` is a separate later read-only observation with zero candidate completion calls. It cannot identify the prior failed request or prove completion readiness. The new optional failure-observation component is documented separately and is not retrofitted into this frozen attempt.

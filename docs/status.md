@@ -1,8 +1,14 @@
 # Current qualification status
 
-Updated October 15, 2026, after the complete paired v8 decision-policy experiment and two matching audits. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 15, 2026, after the v9 mechanical stop and two matching audits. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
-## Latest outcome: paired development is RED at 13/14
+## Latest outcome: v9 stopped mechanically; quality is incomplete
+
+The [v9 paired comparison](clause-context-results-v9.md) completed twelve of thirty-six planned model calls before an adapter failure in worker slot thirteen. Twenty-three slots remained unrun. Both audits matched exactly, all forty-four frozen sources remained unchanged, and the one-attempt claim is consumed. No retry or resumption is allowed. The mechanical gate is RED and the full prompt-quality hypothesis is unresolved; no broader stage is unlocked.
+
+Each arm completed six of eighteen planned cases. Control had five correct final decisions and treatment six, with four automatic completions in each arm. These partial observations are not a smaller replacement denominator or an established prompt advantage. The failed worker lasted 30.256 seconds, consistent with the HTTP timeout, but its retained `CalledProcessError` does not identify the request phase or cause. A later catalog-only check found the alias reachable; completion readiness and the earlier cause remain unverified.
+
+## Earlier paired development remains RED at 13/14
 
 The [v8 paired experiment](clause-decision-results-v8.md) corrected the known public generic-termination error and improved final correctness from 12/14 to 13/14, with no control-correct regressions. It produced nine accepted automatic completions and four correct reviews; the control produced eight and four. All 28 model attempts completed, with no retries or mechanical stop. The fixed 14/14 requirement failed because both prompts returned irrelevant on an authored automatic-continuation case whose expectation was relevant. That case prompted a separate semantic/reference review; its original label and failed score remain unchanged.
 
@@ -25,7 +31,9 @@ The stage required 40/40 final correctness. It failed. **Confirmation remains un
 
 ## Next work
 
-The [v9 development protocol](clause-context-experiment-v9.md) explicitly distinguishes visible post-expiry continuation, ordinary indefinite termination and missing context. Its new authored-development adjudication assigns needs_review to the omitted-antecedent case, preserves all original expectations and leaves both adopted public references unchanged. The original v8 result remains RED. The eighteen-case paired comparison is implemented and frozen, with nineteen component checks and 444 repository tests passing; [test-first evidence](../evidence/clause-context-v9/README.md) retains seven initial behavioral failures and the later claim-timing repair. Require the freeze commit's CI before the one permitted 36-call live attempt. Semantic prompt quality remains unrun, and the fixed requirement is 18/18 treatment decisions with no control-correct regressions or harmful treatment checker changes.
+Preserve the incomplete v9 attempt and establish better operational evidence before another comparison. The separately versioned [worker observation component](clause-transport-observation-v1.md) retains safe request-phase and delivery-state diagnostics, with fourteen component checks and 458 repository tests passing. Its [test-first record](../evidence/clause-transport-observation-v1/README.md) preserves eleven initial behavioral failures. It is optional, has made zero live inference calls, and does not change either frozen runner, the prompt, checker, timeouts or retry policy. The underlying service failure is not diagnosed by this software repair.
+
+Read-only cluster inspection still awaits employee sign-in. A future diagnostic or comparison needs a separately declared scope, source freeze, single-attempt boundary and exact-commit CI. Do not resume the failed study or infer readiness from catalog visibility. The v9 authored-development adjudication remains separate from the unchanged adopted public references and all historical scores.
 
 Any later candidate needs an explicitly declared development path and then a separately preregistered fresh evaluation. Neither failed prerequisite may be bypassed, and the reserved confirmation cohort must stay out of tuning. Keep raw decisions and source checks separate; absence of a positive regex match does not prove irrelevance.
 
@@ -41,4 +49,4 @@ Reported pilot identity and saved deployment/console observations do not establi
 
 Update this page with every reference decision, completed run and gate change. Keep the README focused on purpose, implemented capability and a short status pointer. Link to the consumer rather than duplicating its chronology and test counts. Check commands, local/cross-repository links and claims against code and evidence before committing; add new documents to the index.
 
-Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the paired-result publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-paired-v8-audit.json).
+Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the v9 result publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-v9-stop-audit.json).

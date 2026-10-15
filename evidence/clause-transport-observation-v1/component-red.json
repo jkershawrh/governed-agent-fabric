@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-10-15T16:05:30.839760+00:00",
+  "source_sha256": {
+    "clause_transport_observation_v1.py": "5d216e31a92a1b9b54a266ab540d14b96717d831a415daaa3c19f6f7c7da7dab",
+    "tests/test_clause_transport_observation_v1.py": "0af48ec27f82dedb765106647d863b76c4e9c61789f78f8272ec3cf23d4165ce",
+    "docs/clause-transport-observation-v1.md": "c8ad03510f79046dfd1cc7ba4f3d33a6621c7c7243be9bef306dacda43a945e1"
+  },
+  "baseline_commit": "667bfbc83968d09256f9ff7282da4142ca35833a",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_transport_observation_v1.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "finished_at": "2026-10-15T16:05:31.112053+00:00"
+}

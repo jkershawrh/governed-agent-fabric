@@ -1,0 +1,19 @@
+test_actual_worker_rejects_extra_input_without_network (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_catalog_timeout_is_distinct_from_a_completion_attempt (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_completion_timeout_preserves_indeterminate_delivery (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_http_status_is_allowlisted_without_exception_text (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_invalid_response_retains_received_state_without_body (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_parent_deadline_never_asserts_no_dispatch_from_a_prefix (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_parent_rejects_malformed_or_inconsistent_receipts (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_parent_retains_safe_diagnostics_for_nonzero_worker_exit (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_parent_success_is_revalidated_and_excludes_worker_stderr (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_references_and_disabled_access_fail_before_network (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_success_receipt_cannot_replace_identity_trace_or_usage (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_success_uses_unchanged_prompt_and_verifier (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_transport_and_malformed_json_categories_are_bounded (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+test_worker_launch_error_and_untrusted_output_do_not_leak (test_clause_transport_observation_v1.TransportObservationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.150s
+
+OK

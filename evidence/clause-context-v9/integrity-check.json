@@ -1,0 +1,76 @@
+{
+  "schema_version": "fabric.visible-term-audit-integrity/v9",
+  "at": "2026-10-15T15:58:21.948366+00:00",
+  "freeze_commit": "667bfbc83968d09256f9ff7282da4142ca35833a",
+  "freeze_sha256": "207c0e5eb5e1c3069f4ca789f7a1a16ca48b3ae41f47c8b4933a9a64ed84fa0b",
+  "pre_run_ci": {
+    "at": "2026-10-15T15:48:33.892454+00:00",
+    "run_id": 38763151907,
+    "head_sha": "667bfbc83968d09256f9ff7282da4142ca35833a",
+    "conclusion": "success",
+    "url": "https://github.com/jkershawrh/governed-agent-fabric/actions/runs/38763151907"
+  },
+  "source_unchanged": true,
+  "audit_outputs_byte_identical": true,
+  "artifact_sha256": {
+    "summary.json": "e3f369095f80d74799c708fccc97aa871f01bce257b8a8cb78278f6c30bfea4d",
+    "trials.jsonl": "edc15d0b92c6b9fa84c1c4c7df3a28190fa30938bcdd4dfec0abfb37d0b23eab",
+    "experiment-started.json": "10188fdfcc0d6d02cb174bdc6d1d479f08b98fe042794fb84fdd981467d97993"
+  },
+  "planned_cases": 18,
+  "planned_model_attempts": 36,
+  "recorded_rows": 13,
+  "unrun_model_calls": 23,
+  "all_rows_mechanically_complete": false,
+  "minimum_completion_gap_seconds": 31.035225,
+  "first_started_at": "2026-10-15T15:48:35.281485+00:00",
+  "last_finished_at": "2026-10-15T15:56:09.619149+00:00",
+  "additional_statistics": {
+    "control": {
+      "recorded_completed": 6,
+      "beneficial_checker_changes": 1,
+      "harmful_checker_changes": 0,
+      "failures": [
+        {
+          "case_id": "AUTHORED-V8-automatic-continuation",
+          "reference": {
+            "decision": "needs_review"
+          },
+          "raw": {
+            "decision": "irrelevant"
+          },
+          "final": {
+            "decision": "irrelevant"
+          },
+          "checker_status": "not_positive_support_checked"
+        }
+      ],
+      "row_elapsed_seconds": {
+        "median": 3.009918,
+        "p95_nearest_rank": 3.152865,
+        "maximum": 3.152865
+      }
+    },
+    "treatment": {
+      "recorded_completed": 6,
+      "beneficial_checker_changes": 1,
+      "harmful_checker_changes": 0,
+      "failures": [],
+      "row_elapsed_seconds": {
+        "median": 3.629882,
+        "p95_nearest_rank": 15.452349,
+        "maximum": 15.452349
+      }
+    }
+  },
+  "automatic_retries": 0,
+  "stage_passed": false,
+  "treatment_advantage_observed": false,
+  "confirmation_executed": false,
+  "authorizes_execution": false,
+  "limitations": [
+    "Exposed/authored development, not independent qualification.",
+    "Audit reproduction is not independent semantic adjudication.",
+    "Reported alias/fingerprint and row times do not establish hardware, capacity or business value."
+  ]
+}
