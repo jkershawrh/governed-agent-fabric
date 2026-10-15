@@ -18,8 +18,8 @@ The [control protocol and fixed invocation](control-protocol.md), [test-first ev
 
 The first and second slots require successful CI on the commit containing this freeze. Each slot has a permanent one-attempt claim; publication requires all four outputs to match.
 
-## Completed preparation and review; adoption pending
+## Completed preparation, review and owner adoption
 
 The [complete preparation result](../../docs/fresh-reference-preparation-results-v3.md) passed: eighty cases, eighty distinct sources, two matching sets of four artifacts and all 120 bound files unchanged. [CI](ci-before-preparation.json), [first claim](first-claim.json), [first receipt](first-receipt.json), [second claim](second-claim.json), [second receipt](second-receipt.json) and [integrity checks](integrity-check.json) are retained. Both slots are consumed; do not rerun them.
 
-The [review plan](review-plan.json) was recorded before the independent reviewer accessed the new packet. The [complete review and intake](../../docs/fresh-reference-review-results-v3.md) now preserve all eighty judgments, including two disagreements and five unresolved cases. Intake integrity is GREEN; owner adoption of the complete proposal is pending. No candidate inference was added, no references have been adopted, and all product gates remain AMBER. The [post-preparation matrix](post-preparation-matrix.json) retains the earlier preparation-time observation that review was still underway.
+The [review plan](review-plan.json) was recorded before the independent reviewer accessed the new packet. The [complete review and intake](../../docs/fresh-reference-review-results-v3.md) preserve all eighty judgments, including two disagreements and five unresolved cases. The owner subsequently [adopted the complete proposal](../../docs/reference-adoption-results-v3.md). Intake and adopted reference-policy integrity are GREEN. No candidate inference was added and all product gates remain AMBER. The [post-preparation matrix](post-preparation-matrix.json) retains the earlier preparation-time observation that review was still underway.

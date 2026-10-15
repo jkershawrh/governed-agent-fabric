@@ -1,6 +1,6 @@
 # Current qualification status
 
-Updated October 15, 2026, after completing independent review and preparing the explicit reference-adoption proposal. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 15, 2026, after the owner adopted the complete independently reviewed reference set. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
 ## Latest work: complete combined development gate GREEN
 
@@ -16,7 +16,9 @@ The [v3 reference protocol](fresh-reference-protocol-v3.md) declared its fixed s
 
 The new [preparation controls](../evidence/fresh-reference-v3/controls/README.md) pass ten synthetic component checks and **620 repository tests**. The test-first record preserves 23 initial failing assertions and two errors. The [preparation freeze](../evidence/fresh-reference-v3/preparation-freeze.json) binds 120 source files, the archive, six historical bundles, 244 excluded excerpt hashes and the exact invocation. The committed freeze passed exact-head CI before either slot. All bound sources remain unchanged. Source integrity is GREEN and reference integrity remains AMBER.
 
-The [independent review and complete intake](fresh-reference-review-results-v3.md) now cover all eighty cases: 73 agreements, two disagreements and five unresolved judgments. The complete proposal preserves every input and proposes 35 relevant, forty irrelevant and five needs-review references, including both disputed corrections explicitly. Owner adoption is pending. No candidate inference, capability export or promotion follows from intake; a new fresh runner and both quality stages remain required.
+The [independent review and complete intake](fresh-reference-review-results-v3.md) cover all eighty cases: 73 agreements, two disagreements and five unresolved judgments. The owner explicitly [adopted the complete set](reference-adoption-results-v3.md): 35 relevant, forty irrelevant and five needs-review references, including both disputed corrections. The new boundary pins the adopted file and owner decision and requires exact reconstruction from the original reviewed inputs. Reference-policy integrity is GREEN; no candidate inference, capability export or quality promotion follows from adoption. A new fresh runner and both quality stages remain required.
+
+The installed adoption boundary passes six synthetic component checks and **626 repository tests**, with all 228 bound files unchanged. Its retained matrix separates engineering and adopted-reference policy GREEN from the four AMBER product gates.
 
 ## Earlier broader development v11: complete quality RED
 
@@ -63,7 +65,7 @@ Preserve the incomplete v9 attempt. The separately versioned [worker observation
 
 The separate [one-request diagnostic passed](clause-transport-probe-results-v1.md): one authored input completed in 5.591 seconds with 1,482 reported total tokens and the expected sanity decision. It used the observer once, with unchanged request bounds and no retry. Its caller checks a permanent shared claim, source/freeze bytes and successful exact-head CI before access. Fifteen caller checks and 473 repository tests passed; two audit processes reproduced the retained result with all fifty frozen sources unchanged. This is one-request mechanics evidence, not reliability or quality qualification. It neither completes v9 nor explains that failure.
 
-The v13 attempt is complete, passed, audited and consumed. Preserve its entire result and the older v11, v12 and v9 failures. The [declared fresh-reference v3 protocol](fresh-reference-protocol-v3.md) has now produced two matching preparations and complete blinded review intake. Obtain explicit owner adoption of the concrete proposal before freezing either fresh inference stage. Preserve every disagreement and unresolved judgment; implement the new runner against the unchanged candidate without inspecting new cases for tuning. The v12 prompt-only protocol remains unchanged and unrun; no failed historical prerequisite is bypassed.
+The v13 attempt is complete, passed, audited and consumed. Preserve its entire result and the older v11, v12 and v9 failures. The [declared fresh-reference v3 protocol](fresh-reference-protocol-v3.md) has now produced two matching preparations, complete blinded review intake and explicit owner adoption. Implement and test the new runner against the unchanged candidate without inspecting new cases for tuning, then commit its stage freeze and pass exact-head CI before candidate access. The v12 prompt-only protocol remains unchanged and unrun; no failed historical prerequisite is bypassed.
 
 Read-only cluster inspection still awaits employee sign-in. The consumed broader stage retains its permanent attempt claim and original runtime bounds. Preserve the v9 authored-development adjudication separately from unchanged public references and historical scores. The observed worker's success does not diagnose the old failure or establish service reliability.
 

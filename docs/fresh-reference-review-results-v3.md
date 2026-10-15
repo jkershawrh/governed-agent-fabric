@@ -1,4 +1,4 @@
-# Fresh-reference v3 review: complete intake, adoption pending
+# Fresh-reference v3 review: complete intake and adoption proposal
 
 The independent-context reviewer completed all **80/80 inputs**, with 35 relevant, forty irrelevant and five unresolved judgments. The complete-input validator accepted every packet binding, input digest, row, status and supporting quote with its exact Unicode offsets. Raw judgments and normalized judgments match. Repeating the assessment produced the same report; this is a deterministic intake check, not a second semantic review.
 
@@ -17,3 +17,7 @@ The proposal file SHA-256 is `d5ff2c6497c1fb3ff6810df2c4bb38c314b656f9872b266963
 The requested decision is to adopt this complete reviewed policy, including both explicit disputed corrections and mapping all five unresolved cases to needs-review. The [preregistered protocol](fresh-reference-protocol-v3.md#independent-reference-review) requires explicit owner adoption. Automatic goal continuations do not supply that decision. Approval would establish references for the bounded experiment; it would not authorize production actions or prove model quality.
 
 After adoption, implement and freeze the new stage runner using the unchanged selected candidate and profile, then run qualification and conditional confirmation. Each stage still requires 40/40 correct final decisions with every model/baseline decision complete. Fresh quality, connected scale/recovery, measured business value and independent learning transfer remain AMBER.
+
+## Subsequent owner decision
+
+The owner subsequently replied “Adopt the complete reviewed set” to this exact proposal. The [adoption result](reference-adoption-results-v3.md) records the decision, trusted digests and reconstruction checks. The original proposal and its receipt remain unchanged as the pre-approval artifacts; their pending status describes that recorded stage. No candidate quality or production authority follows from adoption.

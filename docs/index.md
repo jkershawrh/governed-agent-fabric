@@ -53,6 +53,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 - [Fresh-reference preparation v3: eighty distinct sources](fresh-reference-preparation-results-v3.md)
 - [Fresh-reference review v3: complete intake and adoption proposal](fresh-reference-review-results-v3.md)
+- [Reviewed reference set v3: explicit owner adoption](reference-adoption-results-v3.md)
 - [Combined development v13: complete 73/73 gate GREEN](clause-combined-results-v13.md)
 - [Fresh qualification v2: 34/40, RED](fresh-clause-qualification-results-v2.md)
 - [Composition repair v7: 39/40 exposed replay, one task error remains](clause-evidence-results-v7.md)
@@ -130,3 +131,4 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Fresh public-clause qualification v2: preparation](../evidence/fresh-clause-qualification-v2/README.md)
 - [Fresh-reference v3 declaration and preparation controls](../evidence/fresh-reference-v3/README.md)
 - [Fresh-reference preparation controls: test-first evidence](../evidence/fresh-reference-v3/controls/README.md)
+- [Adopted-reference v3 boundary: test-first evidence](../evidence/clause-reference-v3/controls/README.md)

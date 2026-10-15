@@ -1,0 +1,13 @@
+# Reviewed reference set v3 adopted
+
+The owner explicitly replied **“Adopt the complete reviewed set”** to the concrete eighty-case proposal, including both documented disputed corrections and mapping five unresolved judgments to needs-review. The [decision](../evidence/clause-reference-v3/owner-decision.json) and [question-and-answer context](../evidence/clause-reference-v3/adoption-context.json) bind this direct human approval to the exact proposal. This is distinct from an automatic goal continuation.
+
+The [adopted reference file](../evidence/clause-reference-v3/adoption.json) contains **35 relevant, forty irrelevant and five needs-review references**. Every one of the eighty original inputs, case identities, cohort positions, source records and public-exposure labels is preserved. Both proposed corrections remain explicit with original labels and review lineage. All earlier references, reserved older cohorts and historical scores are unchanged.
+
+The adopted-file SHA-256 is `a1ab6587be2e371089ae56c472f8b3d6a93d188222014916d0d8c89059555d09`; the canonical owner-decision digest is `53f86f9ecb832212354f68dd0fba53cf4fee0b549356a4568c267b0681c248b7`. The new `clause_reference_v3.py` boundary pins both. Loading also reconstructs the entire approved proposal from the original pinned preparation and review inputs. Altering a file and updating only its file digest is insufficient.
+
+The [adoption check](../evidence/clause-reference-v3/adoption-check.json) confirms exact reconstruction in a fresh process, with all 120 preparation-bound sources and the frozen candidate's 97 files unchanged. The [test-first record](../evidence/clause-reference-v3/controls/README.md) passes six component tests and 626 repository tests, with all 228 bound files unchanged. It exercises complete preservation, explicit approval, trusted loading, altered bytes and typed verification with synthetic inputs. No existing pipeline registry, candidate procedure or transport was changed.
+
+Reference integrity GREEN means conformity with this owner-adopted model-review policy. It does not establish human legal truth, independent model quality, runtime capacity, business value, learning transfer or execution authority. No model requests were made by adoption.
+
+The next step is a separately implemented and committed fresh runner using the unchanged v13 candidate and profile under the [fixed protocol](fresh-reference-protocol-v3.md). Qualification requires 40/40 correct final decisions and all eighty model/baseline decisions complete. Only that complete audited pass permits separate confirmation under the same requirements. No fresh candidate request has occurred yet; all four product gates remain AMBER.

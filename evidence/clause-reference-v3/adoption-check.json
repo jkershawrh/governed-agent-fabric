@@ -1,0 +1,15 @@
+{
+  "schema_version": "fabric.reference-adoption-check/v3",
+  "at": "2026-10-15T20:27:11.766841+00:00",
+  "adopted_cases": 80,
+  "adoption_sha256": "a1ab6587be2e371089ae56c472f8b3d6a93d188222014916d0d8c89059555d09",
+  "approval_sha256": "53f86f9ecb832212354f68dd0fba53cf4fee0b549356a4568c267b0681c248b7",
+  "proposal_sha256": "4d42aed931a5f4728c96b9189cc00d0fd5963ae0565f7f1076fd4d16aff46566",
+  "exact_reconstruction_matches": true,
+  "preparation_bound_sources_unchanged": 120,
+  "candidate_sources_unchanged": 97,
+  "reference_integrity": "GREEN",
+  "scope": "Owner-adopted model-review reference policy only; no model quality, production eligibility or execution authority",
+  "candidate_calls": 0,
+  "authorizes_execution": false
+}

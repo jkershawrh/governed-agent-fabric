@@ -1,0 +1,59 @@
+test_approval_must_bind_full_proposal_policy_and_review (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ERROR
+test_changed_source_and_replacement_digests_do_not_pass_loading (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ERROR
+test_missing_adoption_or_unpinned_self_approval_never_loads (test_clause_reference_v3.AdoptedReferenceV3Tests) ... FAIL
+test_only_exact_typed_case_and_output_can_grade (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ERROR
+test_proposal_preserves_every_case_label_and_unresolved_judgment (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ERROR
+test_raw_review_json_types_cannot_be_silently_normalized (test_clause_reference_v3.AdoptedReferenceV3Tests) ... FAIL
+
+======================================================================
+ERROR: test_approval_must_bind_full_proposal_policy_and_review (test_clause_reference_v3.AdoptedReferenceV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_reference_v3.py", line 106, in test_approval_must_bind_full_proposal_policy_and_review
+    record=self.adoption();proposal=refs.propose();approval=record['approval']
+KeyError: 'approval'
+
+======================================================================
+ERROR: test_changed_source_and_replacement_digests_do_not_pass_loading (test_clause_reference_v3.AdoptedReferenceV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_reference_v3.py", line 121, in test_changed_source_and_replacement_digests_do_not_pass_loading
+    changed=copy.deepcopy(record);changed['cohorts']['qualification'][0]['reference']={'decision':'irrelevant'}
+KeyError: 'cohorts'
+
+======================================================================
+ERROR: test_only_exact_typed_case_and_output_can_grade (test_clause_reference_v3.AdoptedReferenceV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_reference_v3.py", line 130, in test_only_exact_typed_case_and_output_can_grade
+    record=self.adoption();case=record['cohorts']['qualification'][0]
+KeyError: 'cohorts'
+
+======================================================================
+ERROR: test_proposal_preserves_every_case_label_and_unresolved_judgment (test_clause_reference_v3.AdoptedReferenceV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_reference_v3.py", line 86, in test_proposal_preserves_every_case_label_and_unresolved_judgment
+    self.assertEqual('proposed',proposal['status']);self.assertIsNone(proposal['approval'])
+KeyError: 'status'
+
+======================================================================
+FAIL: test_missing_adoption_or_unpinned_self_approval_never_loads (test_clause_reference_v3.AdoptedReferenceV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_reference_v3.py", line 99, in test_missing_adoption_or_unpinned_self_approval_never_loads
+    with self.assertRaises(ValueError):refs.load_references()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_raw_review_json_types_cannot_be_silently_normalized (test_clause_reference_v3.AdoptedReferenceV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_reference_v3.py", line 151, in test_raw_review_json_types_cannot_be_silently_normalized
+    with self.assertRaises(ValueError):refs.propose()
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.053s
+
+FAILED (failures=2, errors=4)

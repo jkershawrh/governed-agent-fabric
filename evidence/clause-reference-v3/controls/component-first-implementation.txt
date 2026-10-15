@@ -1,0 +1,11 @@
+test_approval_must_bind_full_proposal_policy_and_review (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ok
+test_changed_source_and_replacement_digests_do_not_pass_loading (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ok
+test_missing_adoption_or_unpinned_self_approval_never_loads (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ok
+test_only_exact_typed_case_and_output_can_grade (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ok
+test_proposal_preserves_every_case_label_and_unresolved_judgment (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ok
+test_raw_review_json_types_cannot_be_silently_normalized (test_clause_reference_v3.AdoptedReferenceV3Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.289s
+
+OK
