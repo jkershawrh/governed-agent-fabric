@@ -1,0 +1,37 @@
+"""Initial greedy metadata allocator; retained as the test-first baseline."""
+from copy import deepcopy
+import hashlib
+import json
+
+COHORTS = ('qualification', 'confirmation')
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def select(rows, groups, *, per_group, seed, excluded_sources=(), excluded_hashes=()):
+    used = set()
+    cohorts = {}
+    for cohort in COHORTS:
+        chosen = []
+        for group in sorted(groups):
+            available = sorted((r for r in rows if r['group'] == group
+                                and r['source'] not in used
+                                and r['source'] not in excluded_sources
+                                and r['excerpt_sha256'] not in excluded_hashes),
+                               key=lambda r: r['identity'])
+            selected = []
+            for row in available:
+                if row['source'] not in used:
+                    used.add(row['source'])
+                    selected.append(deepcopy(row))
+                    if len(selected) == per_group:
+                        break
+            if len(selected) != per_group:
+                raise ValueError('Insufficient source capacity')
+            chosen.extend(selected)
+        cohorts[cohort] = chosen
+    return {'cohorts': cohorts, 'planned_cases': 2 * len(groups) * per_group,
+            'selection_sha256': digest(cohorts), 'model_calls': 0,
+            'authorizes_execution': False}

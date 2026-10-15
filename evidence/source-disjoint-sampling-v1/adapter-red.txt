@@ -1,0 +1,68 @@
+test_all_eight_sources_unique_and_all_original_source_checks_pass (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... FAIL
+test_bad_archive_history_and_exposure_metadata_refused (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... test_complete_test_history_and_exposed_excerpt_exclusions (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... FAIL
+test_duplicate_excerpt_capacity_cannot_be_hidden_by_many_documents (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... FAIL
+test_missing_history_excerpt_refused_even_if_bundle_digest_matches (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... FAIL
+test_packet_has_all_inputs_but_no_cohort_labels_or_annotations (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_repeatability_and_input_history_unchanged (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_source_audit_failure_prevents_review_packet (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+
+======================================================================
+FAIL: test_all_eight_sources_unique_and_all_original_source_checks_pass (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_public_review_cohorts_v2.py", line 65, in test_all_eight_sources_unique_and_all_original_source_checks_pass
+    self.assertEqual(8, len({c['reference_provenance']['source_document'] for c in cases}))
+AssertionError: 8 != 7
+
+======================================================================
+FAIL: test_bad_archive_history_and_exposure_metadata_refused (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) (values=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_public_review_cohorts_v2.py", line 104, in test_bad_archive_history_and_exposure_metadata_refused
+    self.prepare(exposed_excerpt_hashes=values)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_archive_history_and_exposure_metadata_refused (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) (values=['bad'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_public_review_cohorts_v2.py", line 104, in test_bad_archive_history_and_exposure_metadata_refused
+    self.prepare(exposed_excerpt_hashes=values)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bad_archive_history_and_exposure_metadata_refused (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) (values='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_public_review_cohorts_v2.py", line 104, in test_bad_archive_history_and_exposure_metadata_refused
+    self.prepare(exposed_excerpt_hashes=values)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_complete_test_history_and_exposed_excerpt_exclusions (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_public_review_cohorts_v2.py", line 81, in test_complete_test_history_and_exposed_excerpt_exclusions
+    self.assertNotIn(h(excerpt), {h(c['input']['excerpt']) for c in self.cases(report)})
+AssertionError: '1ac601fd0243d01bb83ccc921ec62a2e4d3fa2d813e2e461c5e4576926922768' unexpectedly found in {'7e8eeace500f9d52a1022c5daebc21e36919bbca9dcae11f291d3961d667124a', 'cbc2663894104f5d24bd00d775c67424807109ae9ac96d9b4bf6961db800c5d6', '2c12c5535e3bec8f0d211258ea28ab91891254a6636ba6400404aeef5b66944c', '40da7221e11c8b558b80413ba66094bace81e93e20c1c96198e937e79a2ebba3', 'bea704fdbd036f0e13e02b8a500bd06fa74cfe167b87c89df131c24d87e54241', '1ac601fd0243d01bb83ccc921ec62a2e4d3fa2d813e2e461c5e4576926922768', '546615df5e7f7090b65b061ef07ef21b85859cc48a928590172a5e17d29fbe52', '59e394bba49a09af83a7bfb201af350f5b23d8c9ced9d69a2cc53bdb56241f11'}
+
+======================================================================
+FAIL: test_duplicate_excerpt_capacity_cannot_be_hidden_by_many_documents (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_public_review_cohorts_v2.py", line 136, in test_duplicate_excerpt_capacity_cannot_be_hidden_by_many_documents
+    self.prepare()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_history_excerpt_refused_even_if_bundle_digest_matches (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_public_review_cohorts_v2.py", line 117, in test_missing_history_excerpt_refused_even_if_bundle_digest_matches
+    self.prepare()
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.038s
+
+FAILED (failures=7)

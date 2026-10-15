@@ -1,0 +1,18 @@
+test_all_two_group_four_source_graphs_match_independent_brute_force (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_duplicate_excerpt_has_one_global_source_owner (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_excluded_sources_and_hashes_removed_before_ownership (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_full_eighty_slots_balanced_with_global_source_and_hash_uniqueness (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_input_not_mutated_or_aliased (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_metadata_and_selection_bindings_are_complete (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_missing_group_refused_and_exclusion_types_checked (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_reassigns_common_sources_to_preserve_scarce_group (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_reordering_all_inputs_does_not_change_result (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_seed_changes_unconstrained_selection (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_union_shortage_refused_despite_individual_group_counts (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.048s
+
+OK

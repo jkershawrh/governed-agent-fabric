@@ -1,0 +1,209 @@
+test_all_two_group_four_source_graphs_match_independent_brute_force (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... FAIL
+test_duplicate_excerpt_has_one_global_source_owner (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... FAIL
+test_excluded_sources_and_hashes_removed_before_ownership (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_full_eighty_slots_balanced_with_global_source_and_hash_uniqueness (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_input_not_mutated_or_aliased (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_metadata_and_selection_bindings_are_complete (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ERROR
+test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... test_missing_group_refused_and_exclusion_types_checked (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... test_reassigns_common_sources_to_preserve_scarce_group (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ERROR
+test_reordering_all_inputs_does_not_change_result (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_seed_changes_unconstrained_selection (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... FAIL
+test_union_shortage_refused_despite_individual_group_counts (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+
+======================================================================
+ERROR: test_metadata_and_selection_bindings_are_complete (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 124, in test_metadata_and_selection_bindings_are_complete
+    self.assertNotEqual(one['input_sha256'], two['input_sha256'])
+KeyError: 'input_sha256'
+
+======================================================================
+ERROR: test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (values=[None])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 102, in test_metadata_contract_and_identity_collisions_refused
+    self.select(values, ('a',))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 26, in select
+    return sampling.select(rows, groups, **options)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/source_disjoint_sampling_v1.py", line 19, in select
+    available = sorted((r for r in rows if r['group'] == group
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/source_disjoint_sampling_v1.py", line 19, in <genexpr>
+    available = sorted((r for r in rows if r['group'] == group
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_reassigns_common_sources_to_preserve_scarce_group (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 44, in test_reassigns_common_sources_to_preserve_scarce_group
+    result = self.select(rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 26, in select
+    return sampling.select(rows, groups, **options)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/source_disjoint_sampling_v1.py", line 32, in select
+    raise ValueError('Insufficient source capacity')
+ValueError: Insufficient source capacity
+
+======================================================================
+FAIL: test_all_two_group_four_source_graphs_match_independent_brute_force (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 147, in test_all_two_group_four_source_graphs_match_independent_brute_force
+    self.assertEqual(possible, actual, 'graph mask %s' % mask)
+AssertionError: True != False : graph mask 61
+
+======================================================================
+FAIL: test_duplicate_excerpt_has_one_global_source_owner (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 57, in test_duplicate_excerpt_has_one_global_source_owner
+    self.select(rows, ('a',))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (values=[{'identity': '', 'group': 'a', 'source': 'a', 'excerpt_sha256': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'}, {'identity': 'a/b', 'group': 'a', 'source': 'b', 'excerpt_sha256': '3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d'}, {'identity': 'a/c', 'group': 'a', 'source': 'c', 'excerpt_sha256': '2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 102, in test_metadata_contract_and_identity_collisions_refused
+    self.select(values, ('a',))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (values=[{'identity': 'a/a', 'group': 'unknown', 'source': 'a', 'excerpt_sha256': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'}, {'identity': 'a/b', 'group': 'a', 'source': 'b', 'excerpt_sha256': '3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d'}, {'identity': 'a/c', 'group': 'a', 'source': 'c', 'excerpt_sha256': '2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 102, in test_metadata_contract_and_identity_collisions_refused
+    self.select(values, ('a',))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (values=[{'identity': 'a/a', 'group': 'a', 'source': 1, 'excerpt_sha256': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'}, {'identity': 'a/b', 'group': 'a', 'source': 'b', 'excerpt_sha256': '3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d'}, {'identity': 'a/c', 'group': 'a', 'source': 'c', 'excerpt_sha256': '2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 102, in test_metadata_contract_and_identity_collisions_refused
+    self.select(values, ('a',))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (values=[{'identity': 'a/a', 'group': 'a', 'source': 'a', 'excerpt_sha256': 'invalid'}, {'identity': 'a/b', 'group': 'a', 'source': 'b', 'excerpt_sha256': '3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d'}, {'identity': 'a/c', 'group': 'a', 'source': 'c', 'excerpt_sha256': '2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 102, in test_metadata_contract_and_identity_collisions_refused
+    self.select(values, ('a',))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (values=[{'identity': 'a/a', 'group': 'a', 'source': 'a', 'excerpt_sha256': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb', 'excerpt': 'text must not enter metadata'}, {'identity': 'a/b', 'group': 'a', 'source': 'b', 'excerpt_sha256': '3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d'}, {'identity': 'a/c', 'group': 'a', 'source': 'c', 'excerpt_sha256': '2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 102, in test_metadata_contract_and_identity_collisions_refused
+    self.select(values, ('a',))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (values=[{'identity': 'a/a', 'group': 'a', 'source': 'a', 'excerpt_sha256': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'}, {'identity': 'a/b', 'group': 'a', 'source': 'b', 'excerpt_sha256': '3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d'}, {'identity': 'a/c', 'group': 'a', 'source': 'c', 'excerpt_sha256': '2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6'}, {'identity': 'a/a', 'group': 'a', 'source': 'a', 'excerpt_sha256': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 102, in test_metadata_contract_and_identity_collisions_refused
+    self.select(values, ('a',))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_group_refused_and_exclusion_types_checked (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (options={'excluded_sources': 'abc'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 111, in test_missing_group_refused_and_exclusion_types_checked
+    self.select(rows, ('a',), **options)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_group_refused_and_exclusion_types_checked (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (options={'excluded_sources': (None,)})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 111, in test_missing_group_refused_and_exclusion_types_checked
+    self.select(rows, ('a',), **options)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_group_refused_and_exclusion_types_checked (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (options={'excluded_hashes': ('invalid',)})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 111, in test_missing_group_refused_and_exclusion_types_checked
+    self.select(rows, ('a',), **options)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_group_refused_and_exclusion_types_checked (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (options={'excluded_hashes': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 111, in test_missing_group_refused_and_exclusion_types_checked
+    self.select(rows, ('a',), **options)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (demand=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 82, in test_parameters_are_strict
+    self.select(rows, ('a',), per_group=value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (seed='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 85, in test_parameters_are_strict
+    self.select(rows, ('a',), seed=value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (seed='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 85, in test_parameters_are_strict
+    self.select(rows, ('a',), seed=value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (seed=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 85, in test_parameters_are_strict
+    self.select(rows, ('a',), seed=value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (seed=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 85, in test_parameters_are_strict
+    self.select(rows, ('a',), seed=value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (groups=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 88, in test_parameters_are_strict
+    self.select(rows, groups)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) (groups='a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 88, in test_parameters_are_strict
+    self.select(rows, groups)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_seed_changes_unconstrained_selection (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_source_disjoint_sampling_v1.py", line 117, in test_seed_changes_unconstrained_selection
+    self.assertNotEqual(one['cohorts'], two['cohorts'])
+AssertionError: {'qualification': [{'identity': 'a/source-000', 'group': 'a', 'source': 'source-000', 'excerpt_sha256': '2687b890d1c9cda9927f5cfa5cc011093326dbd986dfa8a14f6202948863ec0e'}], 'confirmation': [{'identity': 'a/source-001', 'group': 'a', 'source': 'source-001', 'excerpt_sha256': 'e349fffb441cab6ec3b17153a0460e706fddc73ac96c916190de940d1fbc837f'}]} == {'qualification': [{'identity': 'a/source-000', 'group': 'a', 'source': 'source-000', 'excerpt_sha256': '2687b890d1c9cda9927f5cfa5cc011093326dbd986dfa8a14f6202948863ec0e'}], 'confirmation': [{'identity': 'a/source-001', 'group': 'a', 'source': 'source-001', 'excerpt_sha256': 'e349fffb441cab6ec3b17153a0460e706fddc73ac96c916190de940d1fbc837f'}]}
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.004s
+
+FAILED (failures=20, errors=3)

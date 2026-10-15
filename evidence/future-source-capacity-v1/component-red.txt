@@ -1,0 +1,76 @@
+test_a_source_cannot_fill_two_group_slots (test_capacity.CapacityTests) ... FAIL
+test_all_nonempty_subsets_are_checked (test_capacity.CapacityTests) ... FAIL
+test_augmenting_paths_can_reassign_a_flexible_slot (test_capacity.CapacityTests) ... ok
+test_duplicate_hash_has_one_global_source_owner (test_capacity.CapacityTests) ... FAIL
+test_empty_group_prevents_complete_assignment (test_capacity.CapacityTests) ... FAIL
+test_individual_counts_can_hide_combined_shortage (test_capacity.CapacityTests) ... FAIL
+test_input_order_does_not_change_report (test_capacity.CapacityTests) ... ok
+test_one_owner_can_represent_multiple_groups_but_only_one_slot (test_capacity.CapacityTests) ... FAIL
+test_prior_excerpt_hash_is_excluded_in_every_group (test_capacity.CapacityTests) ... FAIL
+
+======================================================================
+FAIL: test_a_source_cannot_fill_two_group_slots (test_capacity.CapacityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/future-source-capacity-v1/test_capacity.py", line 8, in test_a_source_cannot_fill_two_group_slots
+    self.assertEqual(1,result['assigned']);self.assertEqual(2,result['required'])
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_all_nonempty_subsets_are_checked (test_capacity.CapacityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/future-source-capacity-v1/test_capacity.py", line 31, in test_all_nonempty_subsets_are_checked
+    self.assertEqual(15,len(result['subset_checks']));self.assertTrue(all(row['passed'] for row in result['subset_checks']))
+AssertionError: 15 != 0
+
+======================================================================
+FAIL: test_duplicate_hash_has_one_global_source_owner (test_capacity.CapacityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/future-source-capacity-v1/test_capacity.py", line 23, in test_duplicate_hash_has_one_global_source_owner
+    self.assertEqual({'a':{'s3'},'b':{'s1'}},pools_for(rows,set(),['a','b']))
+AssertionError: {'a': {'s3'}, 'b': {'s1'}} != {'a': {'s3', 's2'}, 'b': {'s1'}}
+- {'a': {'s3'}, 'b': {'s1'}}
++ {'a': {'s3', 's2'}, 'b': {'s1'}}
+?            ++++++
+
+
+======================================================================
+FAIL: test_empty_group_prevents_complete_assignment (test_capacity.CapacityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/future-source-capacity-v1/test_capacity.py", line 35, in test_empty_group_prevents_complete_assignment
+    self.assertEqual(1,result['assigned']);self.assertTrue(any(not row['passed'] for row in result['subset_checks']))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_individual_counts_can_hide_combined_shortage (test_capacity.CapacityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/future-source-capacity-v1/test_capacity.py", line 12, in test_individual_counts_can_hide_combined_shortage
+    self.assertEqual(2,result['assigned']);self.assertFalse(all(row['passed'] for row in result['subset_checks']))
+AssertionError: 2 != 3
+
+======================================================================
+FAIL: test_one_owner_can_represent_multiple_groups_but_only_one_slot (test_capacity.CapacityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/future-source-capacity-v1/test_capacity.py", line 27, in test_one_owner_can_represent_multiple_groups_but_only_one_slot
+    result=capacity(pools_for(rows,set(),['a','b']),1);self.assertEqual(1,result['assigned'])
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_prior_excerpt_hash_is_excluded_in_every_group (test_capacity.CapacityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/future-source-capacity-v1/test_capacity.py", line 19, in test_prior_excerpt_hash_is_excluded_in_every_group
+    self.assertEqual({'a':{'s3'},'b':set()},pools_for(rows,{'old'},['a','b']))
+AssertionError: {'a': {'s3'}, 'b': set()} != {'a': {'s3', 's1'}, 'b': {'s2'}}
+- {'a': {'s3'}, 'b': set()}
++ {'a': {'s3', 's1'}, 'b': {'s2'}}
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+FAILED (failures=7)

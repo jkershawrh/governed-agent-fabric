@@ -1,0 +1,14 @@
+test_matching_agrees_with_exhaustive_small_graph_assignments (test_capacity.CapacityTests) ... FAIL
+
+======================================================================
+FAIL: test_matching_agrees_with_exhaustive_small_graph_assignments (test_capacity.CapacityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/future-source-capacity-v1/test_capacity.py", line 52, in test_matching_agrees_with_exhaustive_small_graph_assignments
+    self.assertEqual(best,capacity(pools,demand)['assigned']);checked+=1
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

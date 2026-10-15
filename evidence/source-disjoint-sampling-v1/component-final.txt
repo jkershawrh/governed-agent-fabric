@@ -1,0 +1,33 @@
+test_all_two_group_four_source_graphs_match_independent_brute_force (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_duplicate_excerpt_has_one_global_source_owner (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_excluded_sources_and_hashes_removed_before_ownership (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_full_eighty_slots_balanced_with_global_source_and_hash_uniqueness (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_input_not_mutated_or_aliased (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_metadata_and_selection_bindings_are_complete (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_metadata_contract_and_identity_collisions_refused (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_missing_group_refused_and_exclusion_types_checked (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_parameters_are_strict (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_reassigns_common_sources_to_preserve_scarce_group (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_reordering_all_inputs_does_not_change_result (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_seed_changes_unconstrained_selection (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+test_union_shortage_refused_despite_individual_group_counts (test_source_disjoint_sampling_v1.SourceDisjointSamplingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.053s
+
+OK
+
+test_all_eight_sources_unique_and_all_original_source_checks_pass (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_bad_archive_history_and_exposure_metadata_refused (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_complete_test_history_and_exposed_excerpt_exclusions (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_duplicate_excerpt_capacity_cannot_be_hidden_by_many_documents (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_full_length_valid_seed_produces_valid_blind_packet (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_missing_history_excerpt_refused_even_if_bundle_digest_matches (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_packet_has_all_inputs_but_no_cohort_labels_or_annotations (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_repeatability_and_input_history_unchanged (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_source_audit_failure_prevents_review_packet (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.024s
+
+OK

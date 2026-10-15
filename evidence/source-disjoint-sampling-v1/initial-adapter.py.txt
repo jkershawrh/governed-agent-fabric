@@ -1,0 +1,8 @@
+"""Initial adapter baseline: old preparation without joint allocation."""
+from scripts import prepare_public_review_v1 as original
+
+SEED = 'public-review-cohorts-v2'
+
+
+def prepare(archive, histories, *, exposed_excerpt_hashes, per_label=10, seed=SEED):
+    return original.prepare(archive, histories, per_label=per_label, seed=seed)

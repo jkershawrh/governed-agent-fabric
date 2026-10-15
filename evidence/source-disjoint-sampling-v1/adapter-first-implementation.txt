@@ -1,0 +1,13 @@
+test_all_eight_sources_unique_and_all_original_source_checks_pass (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_bad_archive_history_and_exposure_metadata_refused (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_complete_test_history_and_exposed_excerpt_exclusions (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_duplicate_excerpt_capacity_cannot_be_hidden_by_many_documents (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_missing_history_excerpt_refused_even_if_bundle_digest_matches (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_packet_has_all_inputs_but_no_cohort_labels_or_annotations (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_repeatability_and_input_history_unchanged (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+test_source_audit_failure_prevents_review_packet (test_public_review_cohorts_v2.PublicReviewCohortsV2Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.032s
+
+OK

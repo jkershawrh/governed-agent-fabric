@@ -1,0 +1,15 @@
+test_a_source_cannot_fill_two_group_slots (test_capacity.CapacityTests) ... ok
+test_all_nonempty_subsets_are_checked (test_capacity.CapacityTests) ... ok
+test_augmenting_paths_can_reassign_a_flexible_slot (test_capacity.CapacityTests) ... ok
+test_duplicate_hash_has_one_global_source_owner (test_capacity.CapacityTests) ... ok
+test_empty_group_prevents_complete_assignment (test_capacity.CapacityTests) ... ok
+test_individual_counts_can_hide_combined_shortage (test_capacity.CapacityTests) ... ok
+test_input_order_does_not_change_report (test_capacity.CapacityTests) ... ok
+test_matching_agrees_with_exhaustive_small_graph_assignments (test_capacity.CapacityTests) ... ok
+test_one_owner_can_represent_multiple_groups_but_only_one_slot (test_capacity.CapacityTests) ... ok
+test_prior_excerpt_hash_is_excluded_in_every_group (test_capacity.CapacityTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.059s
+
+OK

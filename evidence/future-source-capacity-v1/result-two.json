@@ -1,0 +1,237 @@
+{
+  "all_excluded_excerpt_hashes": 244,
+  "allocation_retained": false,
+  "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+  "authorizes_execution": false,
+  "capacity": {
+    "assigned": 80,
+    "assigned_by_group": {
+      "Governing Law | provisional-negative": 20,
+      "Governing Law | provisional-positive": 20,
+      "Notice Period To Terminate Renewal | provisional-negative": 20,
+      "Notice Period To Terminate Renewal | provisional-positive": 20
+    },
+    "required": 80,
+    "subset_checks": [
+      {
+        "available_sources": 257,
+        "groups": [
+          "Governing Law | provisional-negative"
+        ],
+        "passed": true,
+        "required_sources": 20,
+        "slack": 237
+      },
+      {
+        "available_sources": 185,
+        "groups": [
+          "Governing Law | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 20,
+        "slack": 165
+      },
+      {
+        "available_sources": 258,
+        "groups": [
+          "Notice Period To Terminate Renewal | provisional-negative"
+        ],
+        "passed": true,
+        "required_sources": 20,
+        "slack": 238
+      },
+      {
+        "available_sources": 24,
+        "groups": [
+          "Notice Period To Terminate Renewal | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 20,
+        "slack": 4
+      },
+      {
+        "available_sources": 257,
+        "groups": [
+          "Governing Law | provisional-negative",
+          "Governing Law | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 40,
+        "slack": 217
+      },
+      {
+        "available_sources": 258,
+        "groups": [
+          "Governing Law | provisional-negative",
+          "Notice Period To Terminate Renewal | provisional-negative"
+        ],
+        "passed": true,
+        "required_sources": 40,
+        "slack": 218
+      },
+      {
+        "available_sources": 257,
+        "groups": [
+          "Governing Law | provisional-negative",
+          "Notice Period To Terminate Renewal | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 40,
+        "slack": 217
+      },
+      {
+        "available_sources": 258,
+        "groups": [
+          "Governing Law | provisional-positive",
+          "Notice Period To Terminate Renewal | provisional-negative"
+        ],
+        "passed": true,
+        "required_sources": 40,
+        "slack": 218
+      },
+      {
+        "available_sources": 188,
+        "groups": [
+          "Governing Law | provisional-positive",
+          "Notice Period To Terminate Renewal | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 40,
+        "slack": 148
+      },
+      {
+        "available_sources": 258,
+        "groups": [
+          "Notice Period To Terminate Renewal | provisional-negative",
+          "Notice Period To Terminate Renewal | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 40,
+        "slack": 218
+      },
+      {
+        "available_sources": 258,
+        "groups": [
+          "Governing Law | provisional-negative",
+          "Governing Law | provisional-positive",
+          "Notice Period To Terminate Renewal | provisional-negative"
+        ],
+        "passed": true,
+        "required_sources": 60,
+        "slack": 198
+      },
+      {
+        "available_sources": 257,
+        "groups": [
+          "Governing Law | provisional-negative",
+          "Governing Law | provisional-positive",
+          "Notice Period To Terminate Renewal | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 60,
+        "slack": 197
+      },
+      {
+        "available_sources": 258,
+        "groups": [
+          "Governing Law | provisional-negative",
+          "Notice Period To Terminate Renewal | provisional-negative",
+          "Notice Period To Terminate Renewal | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 60,
+        "slack": 198
+      },
+      {
+        "available_sources": 258,
+        "groups": [
+          "Governing Law | provisional-positive",
+          "Notice Period To Terminate Renewal | provisional-negative",
+          "Notice Period To Terminate Renewal | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 60,
+        "slack": 198
+      },
+      {
+        "available_sources": 258,
+        "groups": [
+          "Governing Law | provisional-negative",
+          "Governing Law | provisional-positive",
+          "Notice Period To Terminate Renewal | provisional-negative",
+          "Notice Period To Terminate Renewal | provisional-positive"
+        ],
+        "passed": true,
+        "required_sources": 80,
+        "slack": 178
+      }
+    ],
+    "temporary_assignment_sha256": "b558def4b966eab487d4420442f20ae5af03acde70d9aa621ab449ed234423af"
+  },
+  "case_preparation_performed": false,
+  "case_windows_selected": 0,
+  "cross_source_duplicate_excerpt_hashes": 7,
+  "distinct_metadata_rows": 12012,
+  "excluded_sources": 251,
+  "exposed_case_excerpt_hashes": 73,
+  "exposed_prompt_excerpt_hashes": 85,
+  "feasibility_color": "GREEN",
+  "feasibility_passed": true,
+  "historical_excerpt_hashes": 200,
+  "history_case_bindings": [
+    "52189740b51d74afb8882b7145fad45076bc3051e5043bad10828b5f50328dd7",
+    "f20e13a5f5cbe5194492dda4ab2bd648daa54b694bd156fea3bc73f4fc224842",
+    "1578a4052085cb4056f95423edb3d954ffeb9981bf8c4f0dd4c9c92c71ad9cee",
+    "bd2e0a06d0951197b75a93e7e6ae884c0e1c6d06d294384461578a8140cc0aeb",
+    "ae3cd9560fd0ae7b9194848f6fe8476f57fb5b6c11b4cfee3643931e5082b958",
+    "0d67ffbc0d1c4b660be429b841404973a8c8ed3dbc8814beb6b8b9a54f00deca"
+  ],
+  "history_sources": 184,
+  "limitations": [
+    "A sufficient ownership construction; failure would not prove the unrestricted pool infeasible.",
+    "Provisional annotation strata are not accepted semantic references.",
+    "No sampling seed, selected windows, cohorts or independent judgments are produced.",
+    "Public pretraining exposure and uses outside retained workspace history remain unknown."
+  ],
+  "metadata_rows_removed_by_single_owner": 14,
+  "metadata_rows_removed_for_prior_excerpt": 0,
+  "metadata_rows_sha256": "363643b1718cf036dbc6d42475b4925ca4abd23c8c965e73901ced7917033281",
+  "minimum_subset_slack": 4,
+  "new_model_calls": 0,
+  "original_test_sources": 102,
+  "partial_windows_excluded": 72,
+  "production_eligible": false,
+  "raw_metadata_rows": 12012,
+  "raw_stratum_counts": {
+    "Governing Law | provisional-negative": {
+      "source_documents": 258,
+      "windows": 5800
+    },
+    "Governing Law | provisional-positive": {
+      "source_documents": 186,
+      "windows": 190
+    },
+    "Notice Period To Terminate Renewal | provisional-negative": {
+      "source_documents": 259,
+      "windows": 5998
+    },
+    "Notice Period To Terminate Renewal | provisional-positive": {
+      "source_documents": 24,
+      "windows": 24
+    }
+  },
+  "reference_integrity": "AMBER",
+  "remaining_source_documents": 259,
+  "review_packets_created": 0,
+  "schema_version": "future-source-capacity/v1",
+  "scope": "Conservative metadata source/hash capacity only; no cohort preparation or semantic qualification",
+  "single_owner_stratum_source_counts": {
+    "Governing Law | provisional-negative": 257,
+    "Governing Law | provisional-positive": 185,
+    "Notice Period To Terminate Renewal | provisional-negative": 258,
+    "Notice Period To Terminate Renewal | provisional-positive": 24
+  },
+  "source_pools_sha256": "6818b88bc478b490e18bee4ff400adfb9a32e459374906e2143c43af991f8df3",
+  "study_freeze_sha256": "d4ce413923ec3f4f933d0c0b87863c31250be07bcc6d7cfb0532a056b96d9fc0",
+  "temporary_metadata_allocation_used": true
+}

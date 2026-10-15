@@ -1,0 +1,25 @@
+# Source-disjoint sampling component v1
+
+Declared before implementation or selection of new public cases. The ongoing combined development v13 attempt, its 97 source bindings, all prior labels and all historical results remain unchanged.
+
+## Problem and requirement
+
+The metadata-only capacity study found enough remaining sources for two balanced forty-case cohorts, with only four surplus sources in the scarce provisional renewal-positive stratum. Choosing strata independently can consume sources needed by a later stratum even when a complete allocation exists. Implement a deterministic joint allocator that returns the complete requested allocation or refuses preparation. It must never reduce a denominator or silently omit a stratum.
+
+The component accepts metadata only: unique candidate identity, group, source identity and exact excerpt SHA-256. It never accepts excerpt text, model responses or accepted semantic references. The caller supplies every expected group, a positive integer number per group per cohort, one fixed seed, excluded source identities and excluded excerpt hashes. Cohorts are qualification and confirmation. Source documents must be unique across the complete allocation, including across categories within a cohort. Exact excerpt hashes must also be unique across the complete allocation.
+
+First remove excluded sources and prior excerpt hashes. Assign each remaining excerpt hash to its lexicographically smallest source owner across all groups. This is the conservative construction already used in the capacity study; no alternate ownership search is allowed after observing a failure. Build all cohort/group slots together and find a complete source matching with augmenting paths. Order sources and slots by domain-separated SHA-256 ranks of the fixed seed and stable identities, with deterministic tie breaks. Within each assigned source/group, choose one eligible window by a separate seeded rank. Do not use archive iteration order. This is a reproducible, balanced, source-disjoint selection method, not a claim of uniform random sampling of windows or contracts.
+
+Return all selected metadata, declared denominators and bindings to the input metadata, exclusions and selected allocation. Validate exact field types, unique identities, complete group declarations and valid digests. An impossible ownership-constrained allocation must raise an explicit error without a partial result. The caller must retain that failure and must not search alternate seeds to obtain a preferred cohort.
+
+## Prospective component checks
+
+Retain the initial greedy implementation and failing synthetic tests before replacing the allocator. Cover eighty-slot balance and global uniqueness; scarcity requiring reassignment; shortages hidden by individual group counts; excluded sources and hashes; duplicates across source owners; stable output under input reordering; unchanged caller data; invalid metadata and parameters; and different declared seeds on an unconstrained fixture. Exhaustively compare complete-allocation feasibility against independent brute-force enumeration for every two-group/four-source graph. These are component checks on authored metadata, with no new public windows, reference packets or model calls.
+
+## Later preparation boundary
+
+This component does not itself prepare real cohorts, read the public archive, adopt labels, run inference or grant execution authority. Its public-data adapter will reuse the unchanged verified archive parser, annotation/window construction, source-history validation and source audit. The adapter requires explicit exposed-excerpt exclusions, adds every retained history excerpt hash, invokes the joint allocator, reconstructs the selected cases from their identities, checks every source, and creates an unchanged blinded-review packet. Its default seed is `public-review-cohorts-v2`; demand remains one through one hundred per group per cohort, with ten as the default. It has no live inference or reference adoption path. Test this adapter only on a synthetic pinned archive, including duplicate excerpt ownership, source/excerpt exclusions, altered archive/history, missing groups, source-audit failure and packet blinding.
+
+A later preregistered fresh-study protocol must bind the exact candidate, the complete exclusion inventory, source-generation rules, seed, quotas, reference review and adoption rules, acceptance criteria and one-attempt prerequisites. Actual fresh preparation waits for a complete audited development pass. Reserved v2 confirmation remains excluded. Passing this component cannot close fresh quality, scale/recovery, measured value or learning-transfer gates.
+
+The adapter's blind-order seed is a domain-separated digest of its version and declared seed. The retained seed-boundary test exposed an error when appending a suffix to a valid 128-character seed; the digest keeps the ordering seed within the unchanged packet contract. The initial adapter and failing boundary result are preserved.

@@ -1,0 +1,9 @@
+"""Initial count-only capacity approximation; synthetic baseline for tests."""
+def pools_for(rows, excluded_hashes, groups):
+    return {group: {source for current, source, excerpt_hash in rows if current == group}
+            for group in groups}
+
+
+def capacity(pools, per_group):
+    return {'assigned': sum(min(len(sources), per_group) for sources in pools.values()),
+            'required': len(pools) * per_group, 'subset_checks': []}
