@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fabric:public-clause-decision-proposal:v1",
+  "title": "Proposed public clause decision v1 \u2014 inactive",
+  "description": "Proposed output only; not registered with any current verifier and not an adopted evaluation protocol.",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "relevant",
+        "irrelevant",
+        "needs_review"
+      ]
+    }
+  },
+  "required": [
+    "decision"
+  ],
+  "additionalProperties": false
+}

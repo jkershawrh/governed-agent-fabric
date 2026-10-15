@@ -1,0 +1,30 @@
+{
+  "schema_version": "fabric.provider-handoff-observation/v1",
+  "provenance": "Owner deployment handoff artifact inspected locally; desired configuration, not a new live cluster observation",
+  "source_manifest_sha256": "7e07485bff02c7f21ad13f1f0deebcd3becd3537ff604917d45d233654aa6a9d",
+  "runtime_image": "ghcr.io/ggml-org/llama.cpp@sha256:09bf53de6c74c0d6600444375d257803269a4a182061c3e4a0db4f57218faf8a",
+  "model_alias": "qwen3-4b-instruct-2507-cpu",
+  "configured_total_context_tokens": 4096,
+  "configured_threads": 4,
+  "configured_batch_threads": 4,
+  "configured_parallel_slots": 1,
+  "configured_gpu_layers": 0,
+  "requested_resources": {
+    "cpu": "4",
+    "memory": "12Gi",
+    "ephemeral-storage": "16Gi"
+  },
+  "resource_limits": {
+    "cpu": "4",
+    "memory": "12Gi",
+    "ephemeral-storage": "16Gi"
+  },
+  "replicas": 1,
+  "current_hardware_independently_verified": false,
+  "resource_usage_measured": false,
+  "authorizes_execution": false,
+  "declared_model_artifact_sha256": "8cdb57cbb880d313736a9bc4e3d3d2485f145b5e19cf33783746e753e82641fc",
+  "declared_quantization": "Q4_K_M",
+  "declared_processor": "Intel Xeon 6767P",
+  "artifact_runtime_binding_independently_verified": false
+}

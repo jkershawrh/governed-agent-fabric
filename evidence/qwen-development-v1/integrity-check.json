@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-15T02:02:21.512833+00:00",
+  "summary_reproduction": "byte-identical",
+  "trial_journal_reproduction": "byte-identical",
+  "markdown_links": "passed",
+  "analysis_syntax": "passed",
+  "private_connection_details_excluded": true,
+  "secret_scan_exit_code": 0,
+  "fresh_case_bundles_unchanged": true,
+  "fresh_cases_in_current_run": 0,
+  "prior_baseline_outputs_preserved": 40,
+  "files_sha256": {
+    "contracts/public-clause-decision-proposal-v1.schema.json": "c94acfbc266a364d06cb0dd3418bd25722e71b6ee23eaa8cc282a0abc25ac8ad",
+    "docs/qwen-development-results-v1.md": "95b191e9f9355bb52581a628bbf2f4b8a080d2f303a6de2d23c363fe5a8ed0a8",
+    "docs/uncertainty-aware-clause-proposal-v1.md": "06a89c2c70b39656f4df54bdf66f9b74bfbd21712d6c437c680fc740d8add255",
+    "evidence/qwen-development-v1/README.md": "6261fe7de0647f465cd61c437a6db115c67b48aead731531ee2f7ce389f3dc97",
+    "evidence/qwen-development-v1/owner-configuration.json": "3ff5b1f32f3719eda31e5a44a9ee3fab627c3f665f192bee5dd3adf90ec0c05d",
+    "evidence/qwen-development-v1/results/summary.json": "c3bfb9cbc9de7bf34d4156711b1f3c39f97bbbb9ebb1905204348baabe2a7c20",
+    "evidence/qwen-development-v1/results/trials.jsonl": "a9a2475005cdc09814f3f09eb2d2d47e63b05ff398ae645a5df61482ae870cbf",
+    "evidence/qwen-development-v1/summarize.py": "63bd411c2cd51b35e929839dcc2382fb48003f9a2ea866d8b26dbd12f5aadce1",
+    "README.md": "e663667a6e5b64ac804b85bdf8790ce6d0798c5d6690dc77ee1129cbf1a20ce9"
+  },
+  "authorizes_execution": false
+}

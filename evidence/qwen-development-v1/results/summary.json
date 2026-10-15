@@ -1,0 +1,1553 @@
+{
+  "scope": "Original forty exposed development cases. No new reference adoption or historical regrading.",
+  "planned_model_calls": 40,
+  "planned_baseline_decisions": 40,
+  "recorded_decisions": 80,
+  "unrun_decisions": 0,
+  "stop_reason": null,
+  "automatic_retries": 0,
+  "reference_integrity": "AMBER",
+  "eligible": false,
+  "authorizes_execution": false,
+  "cohorts": {
+    "original24": {
+      "lexical-v1": {
+        "planned": 24,
+        "annotation_matches": 24,
+        "annotation_mismatches": 0,
+        "review_diagnostic": {
+          "resolved_match": 21,
+          "resolved_mismatch": 1,
+          "unresolved_reference": 2
+        },
+        "categories": {
+          "Governing Law": {
+            "planned": 12,
+            "annotation_matches": 12,
+            "review_diagnostic": {
+              "resolved_match": 10,
+              "resolved_mismatch": 1,
+              "unresolved_reference": 1
+            }
+          },
+          "Notice Period To Terminate Renewal": {
+            "planned": 12,
+            "annotation_matches": 12,
+            "review_diagnostic": {
+              "unresolved_reference": 1,
+              "resolved_match": 11
+            }
+          }
+        }
+      },
+      "qwen3-cpu-development-v1": {
+        "planned": 24,
+        "annotation_matches": 23,
+        "annotation_mismatches": 1,
+        "review_diagnostic": {
+          "resolved_match": 22,
+          "unresolved_reference": 2
+        },
+        "categories": {
+          "Governing Law": {
+            "planned": 12,
+            "annotation_matches": 11,
+            "review_diagnostic": {
+              "resolved_match": 11,
+              "unresolved_reference": 1
+            }
+          },
+          "Notice Period To Terminate Renewal": {
+            "planned": 12,
+            "annotation_matches": 12,
+            "review_diagnostic": {
+              "unresolved_reference": 1,
+              "resolved_match": 11
+            }
+          }
+        }
+      }
+    },
+    "additional16": {
+      "lexical-v1": {
+        "planned": 16,
+        "annotation_matches": 15,
+        "annotation_mismatches": 1,
+        "review_diagnostic": {
+          "resolved_match": 15,
+          "resolved_mismatch": 1
+        },
+        "categories": {
+          "Governing Law": {
+            "planned": 8,
+            "annotation_matches": 8,
+            "review_diagnostic": {
+              "resolved_match": 8
+            }
+          },
+          "Notice Period To Terminate Renewal": {
+            "planned": 8,
+            "annotation_matches": 7,
+            "review_diagnostic": {
+              "resolved_match": 7,
+              "resolved_mismatch": 1
+            }
+          }
+        }
+      },
+      "qwen3-cpu-development-v1": {
+        "planned": 16,
+        "annotation_matches": 16,
+        "annotation_mismatches": 0,
+        "review_diagnostic": {
+          "resolved_match": 16
+        },
+        "categories": {
+          "Governing Law": {
+            "planned": 8,
+            "annotation_matches": 8,
+            "review_diagnostic": {
+              "resolved_match": 8
+            }
+          },
+          "Notice Period To Terminate Renewal": {
+            "planned": 8,
+            "annotation_matches": 8,
+            "review_diagnostic": {
+              "resolved_match": 8
+            }
+          }
+        }
+      }
+    }
+  },
+  "case_diagnostics": [
+    {
+      "case_id": "CUAD-0212e26576cdfcf3",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0212e26576cdfcf3",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-07072a9d9c9a1d24",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-07072a9d9c9a1d24",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-09b2d741e5d3fffd",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_mismatch",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-09b2d741e5d3fffd",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": false
+    },
+    {
+      "case_id": "CUAD-0d5dfa7f836b413b",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "unresolved",
+      "review_relevant": null,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "unresolved_reference",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0d5dfa7f836b413b",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "unresolved",
+      "review_relevant": null,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "unresolved_reference",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0d6daa05eed4ac82",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0d6daa05eed4ac82",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0eedd0f20764b207",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0eedd0f20764b207",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-000a0797f05d489d",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-000a0797f05d489d",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-000cbee14fc8ca00",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-000cbee14fc8ca00",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0014649304cdadcf",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0014649304cdadcf",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-00318f4a5fb4e38e",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-00318f4a5fb4e38e",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-00506bca526f9981",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-00506bca526f9981",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-005bdf215f0f9ec7",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-005bdf215f0f9ec7",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0d216bdf603617ae",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "unresolved",
+      "review_relevant": null,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "unresolved_reference",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0d216bdf603617ae",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "unresolved",
+      "review_relevant": null,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "unresolved_reference",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0f234018c26cc984",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0f234018c26cc984",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-4a83b32b1b38a666",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-4a83b32b1b38a666",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-5e9a4c2fa543c0e2",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-5e9a4c2fa543c0e2",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-6c1daed934871b7a",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-6c1daed934871b7a",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-6c880c43563fe340",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-6c880c43563fe340",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-00080e9e882e232b",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-00080e9e882e232b",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0008dcfaf0f38775",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0008dcfaf0f38775",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-001234114502fc1a",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-001234114502fc1a",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0036b8477c43c87f",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0036b8477c43c87f",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-004aec2d29807c52",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-004aec2d29807c52",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-005d348ad242ad3d",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-005d348ad242ad3d",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "original24",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-01aee3191c66bdc2",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-01aee3191c66bdc2",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-02c18625a156e614",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-02c18625a156e614",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-02f18f7d96111797",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-02f18f7d96111797",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0a8a318e706f254c",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0a8a318e706f254c",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-002f4e3bf1ddfe6f",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-002f4e3bf1ddfe6f",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-004701f9df6a648b",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-004701f9df6a648b",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-01412763a9c0441b",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-01412763a9c0441b",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-01938dbb9448922e",
+      "candidate_id": "lexical-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-01938dbb9448922e",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Governing Law",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-8493b7e03bb94954",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-8493b7e03bb94954",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-99e756059c4acaab",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_mismatch",
+      "annotation_match": false
+    },
+    {
+      "case_id": "CUAD-99e756059c4acaab",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-a39935b22e5db70d",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-a39935b22e5db70d",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-dbc2e0f823035de0",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-dbc2e0f823035de0",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": true
+      },
+      "review_status": "resolved",
+      "review_relevant": true,
+      "output": {
+        "relevant": true
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0003db5d2f1a9665",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0003db5d2f1a9665",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0026aa559c7e7fd7",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0026aa559c7e7fd7",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0059df4c9ef49eb4",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0059df4c9ef49eb4",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0061dbfc7deea687",
+      "candidate_id": "lexical-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    },
+    {
+      "case_id": "CUAD-0061dbfc7deea687",
+      "candidate_id": "qwen3-cpu-development-v1",
+      "category": "Notice Period To Terminate Renewal",
+      "cohort": "additional16",
+      "provisional_reference": {
+        "relevant": false
+      },
+      "review_status": "resolved",
+      "review_relevant": false,
+      "output": {
+        "relevant": false
+      },
+      "outcome": "completed",
+      "review_diagnostic": "resolved_match",
+      "annotation_match": true
+    }
+  ],
+  "candidate_statistics": {
+    "lexical-v1": {
+      "planned_cases": 40,
+      "recorded_cases": 40,
+      "completed_cases": 40,
+      "annotation_matches": 39,
+      "review_diagnostic": {
+        "resolved_match": 36,
+        "resolved_mismatch": 2,
+        "unresolved_reference": 2
+      },
+      "model_attempts": 0,
+      "completed_model_calls": 0,
+      "completed_serial_worker_seconds": {
+        "total": 8.14661,
+        "median": 0.186923,
+        "p95_nearest_rank": 0.217894,
+        "maximum": 0.853622
+      },
+      "reported_prompt_tokens": 0,
+      "reported_completion_tokens": 0
+    },
+    "qwen3-cpu-development-v1": {
+      "planned_cases": 40,
+      "recorded_cases": 40,
+      "completed_cases": 40,
+      "annotation_matches": 39,
+      "review_diagnostic": {
+        "resolved_match": 38,
+        "unresolved_reference": 2
+      },
+      "model_attempts": 40,
+      "completed_model_calls": 40,
+      "completed_serial_worker_seconds": {
+        "total": 190.90358500000002,
+        "median": 4.5437449999999995,
+        "p95_nearest_rank": 6.573463,
+        "maximum": 7.477548
+      },
+      "reported_prompt_tokens": 30353,
+      "reported_completion_tokens": 240
+    }
+  },
+  "development_hypothesis": {
+    "supported": true,
+    "scope": "Forty mechanically completed requests and agreement with all 38 resolved model-review judgments; two references unresolved. Not fresh or all-case semantic qualification."
+  },
+  "reported_usage_boundary": {
+    "missing_total_usage_trials": 0,
+    "maximum_trial_total_tokens": 958,
+    "all_reported_totals_within_configured_context": true,
+    "scope": "These calls only; other clients and actual resource use unmeasured."
+  },
+  "observed_pacing": {
+    "model_trials": 40,
+    "minimum_gap_seconds": 31.179604,
+    "all_observed_gaps_at_least_31_seconds": true
+  },
+  "identity": {
+    "id": "rac-qwen3-4b-cpu-pilot-v1",
+    "model": "qwen3-4b-instruct-2507-cpu",
+    "system_fingerprint": "b11610-091b6a7fc",
+    "max_tokens": 64,
+    "timeout_seconds": 30
+  },
+  "freeze_sha256": "ae5e79cd8400aa0e29a7b2dc9a0ce5370f61136c0ab6a0640258581b25f94f02",
+  "retained_local_report_sha256": "981cdb86f43ab67d5e1e88be9ea8f73c110928dd06f3451be4f8eb0aa4dd4ab7"
+}
