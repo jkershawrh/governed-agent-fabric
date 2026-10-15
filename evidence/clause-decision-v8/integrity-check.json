@@ -1,0 +1,103 @@
+{
+  "schema_version": "fabric.paired-renewal-audit-integrity/v8",
+  "at": "2026-10-15T15:16:37.786982+00:00",
+  "freeze_commit": "79a8b7a6b9ea1f3819a376d82062fd63cd962cf7",
+  "freeze_sha256": "6c9807a99c6e04c4dafbba9cfe91d38e880b798c0896fb88d9f7822536ac9c86",
+  "pre_run_ci": {
+    "at": "2026-10-15T15:00:10.406666+00:00",
+    "run_id": 38756126647,
+    "head_sha": "79a8b7a6b9ea1f3819a376d82062fd63cd962cf7",
+    "conclusion": "success",
+    "url": "https://github.com/jkershawrh/governed-agent-fabric/actions/runs/38756126647"
+  },
+  "source_unchanged": true,
+  "audit_outputs_byte_identical": true,
+  "artifact_sha256": {
+    "summary.json": "542a91a40a34a6fcbe0e17444f090979dd0b6af85c48e74eee2145caf5dd41ed",
+    "trials.jsonl": "4d0f5315345ef927572afd9ab857985259b0b67584385a2d20ee5936be7dd1f0",
+    "experiment-started.json": "17248af15b6bc31ba3ecccb71f0e942d525c2b1817e0d32846c4e0d7cb1f0eb0"
+  },
+  "planned_cases": 14,
+  "planned_model_attempts": 28,
+  "recorded_rows": 28,
+  "unrun_model_calls": 0,
+  "all_rows_mechanically_complete": true,
+  "minimum_completion_gap_seconds": 31.017845,
+  "first_started_at": "2026-10-15T15:00:14.020845+00:00",
+  "last_finished_at": "2026-10-15T15:16:10.463645+00:00",
+  "additional_statistics": {
+    "control": {
+      "recorded_completed": 14,
+      "beneficial_checker_changes": 4,
+      "harmful_checker_changes": 0,
+      "failures": [
+        {
+          "case_id": "AUTHORED-V8-automatic-continuation",
+          "reference": {
+            "decision": "relevant"
+          },
+          "raw": {
+            "decision": "irrelevant"
+          },
+          "final": {
+            "decision": "irrelevant"
+          },
+          "checker_status": "not_positive_support_checked"
+        },
+        {
+          "case_id": "CUAD-230e6c3cbd2f58c1",
+          "reference": {
+            "decision": "irrelevant"
+          },
+          "raw": {
+            "decision": "relevant"
+          },
+          "final": {
+            "decision": "needs_review"
+          },
+          "checker_status": "source_relationship_missing"
+        }
+      ],
+      "row_elapsed_seconds": {
+        "median": 3.070554,
+        "p95_nearest_rank": 7.712351,
+        "maximum": 7.712351
+      }
+    },
+    "treatment": {
+      "recorded_completed": 14,
+      "beneficial_checker_changes": 3,
+      "harmful_checker_changes": 0,
+      "failures": [
+        {
+          "case_id": "AUTHORED-V8-automatic-continuation",
+          "reference": {
+            "decision": "relevant"
+          },
+          "raw": {
+            "decision": "irrelevant"
+          },
+          "final": {
+            "decision": "irrelevant"
+          },
+          "checker_status": "not_positive_support_checked"
+        }
+      ],
+      "row_elapsed_seconds": {
+        "median": 3.8971299999999998,
+        "p95_nearest_rank": 11.610288,
+        "maximum": 11.610288
+      }
+    }
+  },
+  "automatic_retries": 0,
+  "stage_passed": false,
+  "treatment_advantage_observed": true,
+  "confirmation_executed": false,
+  "authorizes_execution": false,
+  "limitations": [
+    "Exposed/authored development, not independent qualification.",
+    "Audit reproduction is not independent semantic adjudication.",
+    "Reported alias/fingerprint and row times do not establish hardware, capacity or business value."
+  ]
+}

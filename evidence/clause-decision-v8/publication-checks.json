@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-15T15:30:17.898273+00:00",
+  "scope": "Documentation and evidence publication; unchanged implementation and frozen experiment sources. No retrospective TDD claim.",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "exit_code": 0,
+  "tests": 425,
+  "elapsed_seconds": 102.06,
+  "test_log_sha256": "3d294dd055a42d02a783dfbabf0557fd1d29211fde75a2b0489260447c456310",
+  "frozen_source_files_checked": 29,
+  "frozen_source_unchanged": true,
+  "blinded_review_intake": "GREEN",
+  "reference_adoption": "not performed",
+  "historical_regrading": false,
+  "paired_task_quality": "RED",
+  "fresh_qualification": "RED",
+  "consumer_product_gates": "AMBER",
+  "secret_scan": {
+    "findings": 275,
+    "classified": {
+      "sha256": 273,
+      "known_base_commit": 2
+    },
+    "unclassified": [],
+    "consumer_findings": 0
+  },
+  "documentation": {
+    "markdown_files": 104,
+    "local_and_cross_repo_links": 392,
+    "broken_links": 0,
+    "external_links_unchecked": 9,
+    "semantic_claims_checked_against_retained_results": true
+  }
+}

@@ -1,8 +1,14 @@
 # Current qualification status
 
-Updated October 15, 2026, during preparation of the paired v8 decision-policy experiment. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 15, 2026, after the complete paired v8 decision-policy experiment and two matching audits. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
-## Latest outcome: fresh qualification is RED
+## Latest outcome: paired development is RED at 13/14
+
+The [v8 paired experiment](clause-decision-results-v8.md) corrected the known public generic-termination error and improved final correctness from 12/14 to 13/14, with no control-correct regressions. It produced nine accepted automatic completions and four correct reviews; the control produced eight and four. All 28 model attempts completed, with no retries or mechanical stop. The fixed 14/14 requirement failed because both prompts returned irrelevant on an authored automatic-continuation case whose expectation was relevant. That case prompted a separate semantic/reference review; its original label and failed score remain unchanged.
+
+The subsequent [blinded boundary review](renewal-boundary-review-results-v1.md) found the missing antecedent unresolved, agreeing with fifteen of sixteen original three-way expectations. It does not endorse either model's irrelevant answer, adopt a new reference or regrade the failed experiment. The conditional 49-case development stage is unrun because its prerequisite failed. No fresh evaluation or consumer capability follows from this improvement.
+
+## Fresh qualification remains RED
 
 The [new 40-case qualification](fresh-clause-qualification-results-v2.md) finished at **34/40 correct final decisions**, versus **38/40 raw model decisions** and **34/40 baseline decisions**. All 80 planned decisions completed, with no retries, unrun decisions or mechanical stop. There were 31 automatic completions, three correct reviews and six unnecessary reviews. The checker corrected one raw error but introduced five failed final decisions.
 
@@ -19,9 +25,9 @@ The stage required 40/40 final correctness. It failed. **Confirmation remains un
 
 ## Next work
 
-The [v8 paired experiment](clause-decision-experiment-v8.md) tests the remaining distinction between ordinary termination, renewal notice and ambiguous evidence. It compares two prompts with the same unchanged v7 checker, on twelve authored contrasts and two consumed public cases: 28 planned model attempts. Fourteen component checks and 425 repository tests pass; [pre-run evidence](../evidence/clause-decision-v8/README.md) retains the actual failing tests and later repairs. Live results are not yet established. The verifier does not infer an irrelevant answer merely because its positive patterns do not match.
+Use the completed blinded review to declare the next development contract: visible post-expiry continuation, ordinary indefinite termination and missing context must have distinct outcomes. Record the new reference adjudication explicitly before implementation or model access; the original 13/14 result remains unchanged. Then test an uncertainty-aware candidate against the entire reviewed set and both exposed public counterexamples, with prospective behavioral failures and contrast controls. Fourteen v8 component checks and 425 repository tests passed before the experiment; [retained evidence](../evidence/clause-decision-v8/README.md) separates those engineering checks from the failed live hypothesis.
 
-Preserve the useful review intervention, source attribution and all historical scores. A passing small experiment would next require broader exposed-development checks and a separately preregistered fresh-evaluation path; the current failed prerequisite cannot be bypassed and the reserved confirmation cohort must stay out of tuning.
+Any later candidate needs an explicitly declared development path and then a separately preregistered fresh evaluation. Neither failed prerequisite may be bypassed, and the reserved confirmation cohort must stay out of tuning. Keep raw decisions and source checks separate; absence of a positive regex match does not prove irrelevance.
 
 The public classification task remains a bounded adapter experiment. Its failure does not change the workload-neutral contracts, create a consumer capability or justify expanding the integration system. The [separate consumer's gap-closure plan](https://github.com/jkershawrh/sdavl-inference-pool/blob/main/docs/gap-closure.md) keeps fresh quality, connected scale/recovery, equal-capacity business value and independent learning transfer AMBER.
 
@@ -35,4 +41,4 @@ Reported pilot identity and saved deployment/console observations do not establi
 
 Update this page with every reference decision, completed run and gate change. Keep the README focused on purpose, implemented capability and a short status pointer. Link to the consumer rather than duplicating its chronology and test counts. Check commands, local/cross-repository links and claims against code and evidence before committing; add new documents to the index.
 
-Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the later result publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-qualification-audit.json).
+Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the paired-result publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-paired-v8-audit.json).

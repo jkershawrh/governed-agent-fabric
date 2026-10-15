@@ -1,0 +1,85 @@
+"""Validate a complete blinded submission without adopting any reference."""
+import hashlib
+import json
+import shutil
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE / 'governed-agent-fabric'
+SOURCE = HERE / 'blinded-renewal-boundary-v1'
+DEST = REPO / 'evidence/renewal-boundary-review-v1'
+sys.path.insert(0, str(REPO))
+import public_benchmark
+import reference_review
+
+def read(name):
+    return json.loads((SOURCE / name).read_text())
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def write(name, data):
+    (DEST / name).write_text(json.dumps(data, indent=2) + '\n')
+
+assert not DEST.exists(), 'Do not replace an earlier intake.'
+raw = (SOURCE / 'raw-review.json').read_bytes()
+review = json.loads(raw)
+review['raw_submission_sha256'] = hashlib.sha256(raw).hexdigest()
+packet, cases = read('review-packet.json'), read('provisional-cases.json')
+report = reference_review.assess(cases, [packet], review)
+original = read('private-reference-map.json')
+assert len(original) == len(cases) == 16
+assert len({row['case_id'] for row in original}) == 16
+by_id = {row['case_id']: row for row in original}
+comparison = []
+for row in review['cases']:
+    prior = by_id[row['case_id']]
+    assert row['input_sha256'] == prior['input_sha256']
+    suggestion = ('needs_review' if row['status'] == 'unresolved' else
+                  'relevant' if row['relevant'] else 'irrelevant')
+    comparison.append(dict(prior, reviewer_suggested_decision=suggestion,
+        agrees_with_original=suggestion == prior['original_expected_decision']))
+assert len(comparison) == 16
+counts = Counter(row['reviewer_suggested_decision'] for row in comparison)
+disagreements = [row for row in comparison if not row['agrees_with_original']]
+assert len(disagreements) == 1
+assert disagreements[0]['source_identity'] == 'AUTHORED-V8-automatic-continuation'
+DEST.mkdir()
+for name in ('raw-review.json', 'review-packet.json', 'provisional-cases.json', 'pre-review-record.json'):
+    shutil.copyfile(SOURCE / name, DEST / name)
+shutil.copyfile(SOURCE / 'private-reference-map.json', DEST / 'original-expectations.json')
+write('normalized-review.json', review)
+write('intake.json', report)
+write('three-way-comparison.json', {
+    'schema_version': 'fabric.renewal-boundary-comparison/v1',
+    'at': datetime.now(timezone.utc).isoformat(),
+    'planned_cases': 16, 'reviewed_cases': len(comparison),
+    'reviewer_suggested_counts': dict(counts),
+    'three_way_agreements': len(comparison) - len(disagreements),
+    'three_way_differences': len(disagreements),
+    'cases': comparison,
+    'reference_adopted': False, 'historical_regrading': False,
+    'candidate_model_calls': 0, 'authorizes_execution': False,
+    'scope': 'Interpretation of complete model-based blinded review, not reference adoption. '
+             'Three-way agreements differ from the legacy binary intake counts. '
+             'Unresolved maps to a proposed needs_review decision only.'})
+shutil.copyfile(__file__, DEST / 'intake-invocation.py.txt')
+write('integrity.json', {
+    'at': datetime.now(timezone.utc).isoformat(),
+    'artifact_sha256': {p.name: sha(p) for p in sorted(DEST.iterdir())},
+    'validator_source_sha256': {name: sha(REPO / name) for name in
+                               ('reference_review.py', 'reference_audit.py', 'public_benchmark.py')},
+    'intake_integrity': report['intake_integrity'],
+    'reference_integrity': report['reference_integrity'],
+    'raw_bytes_preserved': (DEST / 'raw-review.json').read_bytes() == raw,
+    'independence': 'Separate reviewer context and self-declared field blinding; not attested.',
+    'provisional_binary_mapping': 'Original needs_review maps to relevant=true for legacy intake only; '
+                                  'original-expectations.json preserves the three-way values.',
+    'reference_adopted': False, 'historical_regrading': False})
+print(json.dumps({'intake': report['intake_integrity'], 'reference': report['reference_integrity'],
+    'legacy_binary_counts': report['counts'], 'three_way_agreements': 15,
+    'three_way_differences': 1, 'review_counts': dict(counts),
+    'raw_sha256': review['raw_submission_sha256']}))

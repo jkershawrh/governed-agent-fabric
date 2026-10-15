@@ -1,0 +1,7 @@
+# Complete blinded renewal-boundary review
+
+This packet contains all twelve authored v8 cases and four additional authored contrasts. `pre-review-record.json` records preparation before reviewer completion. `review-packet.json` is the only packet provided to the separate reviewer; it excludes labels, candidate outputs and source identities. `raw-review.json` preserves the exact returned bytes. Normalization adds only its SHA-256 binding.
+
+`provisional-cases.json` supplies the existing validator's binary intake format. `original-expectations.json` separately preserves the original three-way expectations and identities, including the three needs-review cases represented as potentially relevant for binary intake only. Neither was provided to the reviewer. `intake.json` validates all sixteen inputs, identities, coverage and supporting quote offsets. Its twelve agreements and four unresolved judgments are binary-intake dispositions. `three-way-comparison.json` records fifteen agreements and one difference under the original three-way expectations.
+
+`integrity.json` binds source and artifact bytes; `intake-invocation.py.txt` retains the preparation-specific invocation. The [result and next boundary](../../docs/renewal-boundary-review-results-v1.md) explain the unresolved automatic-continuation case. Intake integrity is GREEN; reference adoption is not performed, reference integrity remains AMBER, no historical score changes, and no candidate model calls or workload authority follow. Reviewer declarations do not attest independent semantic truth.

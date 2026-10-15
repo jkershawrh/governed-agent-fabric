@@ -1,0 +1,85 @@
+"""Run only after the existing v8 process is authoritatively terminal; no inference."""
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+from pathlib import Path
+import statistics
+import subprocess
+import sys
+
+WORK = Path(__file__).resolve().parent
+ROOT = WORK/'governed-agent-fabric'
+LOCAL = WORK/'clause-decision-v8-local'
+FREEZE = ROOT/'evidence/clause-decision-v8/pre-run-freeze.json'
+OUTPUT = ROOT/'evidence/clause-decision-v8/results'
+REPRODUCTION = WORK/'clause-decision-v8-reproduced'
+sys.path.insert(0, str(ROOT))
+import clause_decision_experiment_v8 as experiment
+
+assert (LOCAL/'summary.json').is_file(), 'Completed process summary is required; do not restart a claimed run'
+assert not OUTPUT.exists() and not REPRODUCTION.exists(), 'Preserve completed audit outputs'
+for destination in (OUTPUT, REPRODUCTION):
+    command = [sys.executable, str(ROOT/'clause_decision_experiment_v8.py'), 'audit',
+               '--local-dir', str(LOCAL), '--freeze', str(FREEZE), '--output-dir', str(destination)]
+    subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+
+hashes = {}
+for name in ('summary.json', 'trials.jsonl', 'experiment-started.json'):
+    original, reproduced = (OUTPUT/name).read_bytes(), (REPRODUCTION/name).read_bytes()
+    assert original == reproduced, name
+    hashes[name] = hashlib.sha256(original).hexdigest()
+summary = json.loads((OUTPUT/'summary.json').read_text())
+assert summary == json.loads((LOCAL/'summary.json').read_text())
+freeze = json.loads(FREEZE.read_text())
+assert freeze['source_sha256'] == experiment.source_hashes()
+rows = [json.loads(s) for s in (OUTPUT/'trials.jsonl').read_text().splitlines()]
+cases = {c['id']: c for c in experiment.cases()}
+statistics_by_arm = {}
+for arm in experiment.PROCEDURES:
+    selected = [r for r in rows if r['arm'] == arm and r['outcome'] == 'completed']
+    elapsed = sorted((experiment.timestamp(r['finished_at'])-experiment.timestamp(r['started_at'])).total_seconds()
+                     for r in selected)
+    beneficial = harmful = 0
+    failures = []
+    for row in selected:
+        reference = cases[row['case_id']]['reference']
+        result = row['result']
+        raw_correct = result['raw_model_answer'] == reference
+        final_correct = result['answer'] == reference
+        beneficial += int(final_correct and not raw_correct)
+        harmful += int(raw_correct and not final_correct)
+        if not final_correct:
+            failures.append({'case_id': row['case_id'], 'reference': reference,
+                             'raw': result['raw_model_answer'], 'final': result['answer'],
+                             'checker_status': result['evidence_check']['status']})
+    statistics_by_arm[arm] = {'recorded_completed': len(selected), 'beneficial_checker_changes': beneficial,
+                             'harmful_checker_changes': harmful, 'failures': failures,
+                             'row_elapsed_seconds': {'median': statistics.median(elapsed) if elapsed else None,
+                                'p95_nearest_rank': elapsed[math.ceil(.95*len(elapsed))-1] if elapsed else None,
+                                'maximum': max(elapsed) if elapsed else None}}
+gaps = [(experiment.timestamp(b['started_at'])-experiment.timestamp(a['finished_at'])).total_seconds()
+        for a, b in zip(rows, rows[1:])]
+record = {'schema_version': 'fabric.paired-renewal-audit-integrity/v8',
+          'at': datetime.now(timezone.utc).isoformat(),
+          'freeze_commit': '79a8b7a6b9ea1f3819a376d82062fd63cd962cf7',
+          'freeze_sha256': hashlib.sha256(FREEZE.read_bytes()).hexdigest(),
+          'pre_run_ci': json.loads((WORK/'v8-ci-before-dispatch.json').read_text()),
+          'source_unchanged': True, 'audit_outputs_byte_identical': True,
+          'artifact_sha256': hashes, 'planned_cases': 14, 'planned_model_attempts': 28,
+          'recorded_rows': len(rows), 'unrun_model_calls': summary['unrun_model_calls'],
+          'all_rows_mechanically_complete': len(rows) == 28 and all(r['outcome'] == 'completed' for r in rows),
+          'minimum_completion_gap_seconds': min(gaps) if gaps else None,
+          'first_started_at': rows[0]['started_at'] if rows else None,
+          'last_finished_at': rows[-1]['finished_at'] if rows else None,
+          'additional_statistics': statistics_by_arm, 'automatic_retries': 0,
+          'stage_passed': summary['stage_passed'],
+          'treatment_advantage_observed': summary['treatment_advantage_observed'],
+          'confirmation_executed': False, 'authorizes_execution': False,
+          'limitations': ['Exposed/authored development, not independent qualification.',
+                         'Audit reproduction is not independent semantic adjudication.',
+                         'Reported alias/fingerprint and row times do not establish hardware, capacity or business value.']}
+(OUTPUT.parent/'integrity-check.json').write_text(json.dumps(record, indent=2)+'\n')
+(OUTPUT.parent/'audit-invocation.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps({'summary': summary, 'additional_statistics': statistics_by_arm,
+                  'artifact_sha256': hashes}, indent=2))

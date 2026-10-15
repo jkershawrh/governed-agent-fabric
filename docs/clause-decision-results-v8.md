@@ -1,0 +1,23 @@
+# Paired renewal decision experiment v8: improved, but RED at 13/14
+
+The revised prompt corrected the known public generic-termination error without losing any control-correct decision. It produced **13/14 correct final decisions**, versus **12/14** for the original prompt with the same v7 checker. The fixed requirement was 14/14, so the experiment **failed** and does not unlock broader development or fresh qualification.
+
+All twenty-eight planned model attempts and fourteen lexical baseline decisions completed. There were no retries, omitted model attempts or mechanical stops. The run used the unchanged CPU pilot, checker and budgets. The [pre-run freeze](../evidence/clause-decision-v8/pre-run-freeze.json) was committed at `79a8b7a6b9ea1f3819a376d82062fd63cd962cf7`; 425 local tests and that commit's CI passed before dispatch. The complete [summary](../evidence/clause-decision-v8/results/summary.json), [trial rows](../evidence/clause-decision-v8/results/trials.jsonl) and [audit integrity record](../evidence/clause-decision-v8/integrity-check.json) retain the result.
+
+## Decision outcomes
+
+The control produced eight accepted automatic completions and four correct review requests. Its raw model decisions were correct on 8/14 cases; the checker beneficially changed four decisions. The treatment produced nine accepted automatic completions and four correct review requests. Its raw decisions were correct on 10/14; the checker beneficially changed three. Neither arm had a harmful checker change against the unchanged references. The lexical baseline was correct on 8/14, all automatic completions.
+
+Treatment corrected `CUAD-230e6c3cbd2f58c1`: the source describes ordinary indefinite-term termination, and the revised prompt returned the adopted irrelevant decision. Both arms continued to require review on `CUAD-2953b446ce68501f`, preserving the useful intervention on ambiguous notice timing. The treatment's raw model answer for that second public case was still relevant; the checker, rather than the prompt alone, supplied the correct review outcome.
+
+Both arms failed `AUTHORED-V8-automatic-continuation`. The excerpt says that thereafter the agreement automatically continues in effect until a party gives thirty days prior written notice of termination. The authored expectation was relevant. Both models returned irrelevant, with null evidence and fact, and the positive-only checker preserved those decisions. This is a false negative against the frozen authored expectation, not an unnecessary review. Its final-state trace explicitly says that positive support was not checked.
+
+That result identifies a reference-boundary question as well as a possible model limitation: the short excerpt does not specify the antecedent to “thereafter” or a periodic renewal term. The subsequent [complete blinded review](renewal-boundary-review-results-v1.md) found that excerpt unresolved and agreed with fifteen of sixteen three-way expectations across the authored set and added contrasts. It received no model answers or expected labels. This does not change the original label or convert 13/14 into a pass: both candidates' irrelevant answers also differ from the reviewer's proposed needs-review outcome. Model agreement is not proof that the authored expectation is wrong, and a code test expecting relevance is not independent proof that it is right.
+
+## Reproduction and interpretation
+
+Two separate audit executions reproduced identical summary, row and claim bytes. The implementation, exact per-arm messages, profile, references, ordering, token accounting, raw/final traces and unchanged lexical baseline were checked. The observed completion-to-next-start gap was at least 31.018 seconds. The run lasted from 15:00:14 to 15:16:10 UTC on October 15, 2026.
+
+Median model-row elapsed time was 3.071 seconds for control and 3.897 seconds for treatment. Their observed maxima were 7.712 and 11.610 seconds. These fourteen observations per arm do not establish capacity, reliable tail latency, physical hardware, cost effectiveness or business value. The comparison contains twelve authored cases and two already exposed public cases; the improvement is a development observation, not independent generalization or learning transfer.
+
+The [conditional 49-case development protocol](clause-decision-development-v8.md) was declared before this run's final result. Its prerequisite failed, so it remains **unrun**. No reserved confirmation case was used. The historical fresh v2 qualification remains RED at 34/40, and all consumer product gates remain AMBER. Preserve the failed paired outcome, resolve the semantic/reference boundary, and declare any later candidate or evaluation path explicitly before proceeding.

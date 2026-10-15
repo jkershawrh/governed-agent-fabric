@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-15T15:25:50.480522+00:00",
+  "artifact_sha256": {
+    "intake-invocation.py.txt": "c8678d2fb49af0ff36e8f0d05a552ec5cff18fc86856f13043667de3cb6ca523",
+    "intake.json": "73617f5c11db34c95bdf079c7521d37565bdea9e883ac6db4e0744a98d46a069",
+    "normalized-review.json": "81f51594b47e0a997de8d1064c0fc86595799f2d54e91c97f42978f7b9dcf2c8",
+    "original-expectations.json": "7dbce78e58183e541ad025bb62d937e7a88ba66a1df64a5768aca46cbc2622ed",
+    "pre-review-record.json": "a20cb78a20ed38065ce7cca84e221eaf64fabe9475a399991868ade4c2e606ac",
+    "provisional-cases.json": "c3cc024d00e88aa9cdf4a711f614da558a8e470190571ce922f020c76cf68c97",
+    "raw-review.json": "b4e305c7f8b71f6a3dfc666a45c2d3c9dc0b1b492251e4584023b9612b817d99",
+    "review-packet.json": "936b8a2cbe7ba927798441bf655fff27230772b43da0b598a6839bd5621e8421",
+    "three-way-comparison.json": "b4553d19e735a7c88855963f1f23d4a594e6aefc5990b55e3ca344e441c990df"
+  },
+  "validator_source_sha256": {
+    "reference_review.py": "8bc99aa0ef7c971971bd0375b36ac7418750b57937750ee7c137fe56e3b46600",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0"
+  },
+  "intake_integrity": "GREEN",
+  "reference_integrity": "AMBER",
+  "raw_bytes_preserved": true,
+  "independence": "Separate reviewer context and self-declared field blinding; not attested.",
+  "provisional_binary_mapping": "Original needs_review maps to relevant=true for legacy intake only; original-expectations.json preserves the three-way values.",
+  "reference_adopted": false,
+  "historical_regrading": false
+}

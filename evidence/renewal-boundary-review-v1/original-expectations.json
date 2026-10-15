@@ -1,0 +1,98 @@
+[
+  {
+    "case_id": "RBR-091916a0d805fdce",
+    "source_identity": "AUTHORED-V8-automatic-continuation",
+    "original_expected_decision": "relevant",
+    "input_sha256": "6444d2f91d9103e936e9f21c5655b588b7d397b30679947812409898f0fd8e31"
+  },
+  {
+    "case_id": "RBR-7d194c2a924be080",
+    "source_identity": "CONTRAST-optional-extension",
+    "original_expected_decision": "irrelevant",
+    "input_sha256": "f11ec3bb85a4af7efd4ecc75651288f6ebaed6b65c0c7eac0e9277e44c5aeaac"
+  },
+  {
+    "case_id": "RBR-328eb9d0e2c17e20",
+    "source_identity": "AUTHORED-V8-ordinary-indefinite",
+    "original_expected_decision": "irrelevant",
+    "input_sha256": "87d643ed1c8035755b38c95bf36ac4457a9a8575354311d9d416bd3d538b3857"
+  },
+  {
+    "case_id": "RBR-db74b898d318c9b8",
+    "source_identity": "AUTHORED-V8-breach-cure",
+    "original_expected_decision": "irrelevant",
+    "input_sha256": "def264b5650f2c0b3a3a002f9f674e38e6770fcf40fc3351cb50861a1e0eaedd"
+  },
+  {
+    "case_id": "RBR-0470b84bdd4c0a4f",
+    "source_identity": "AUTHORED-V8-explicit-nonrenewal",
+    "original_expected_decision": "relevant",
+    "input_sha256": "87322420bf6a2b1cd0f873d1608f03ac909be6be83f71be56223cfa37067893b"
+  },
+  {
+    "case_id": "RBR-98939cb2cb6cdc82",
+    "source_identity": "AUTHORED-V8-missing-unit",
+    "original_expected_decision": "needs_review",
+    "input_sha256": "04f6047e1d251e43e21b07448e24960ed4007b903686765ae222d5ebee85fb9a"
+  },
+  {
+    "case_id": "RBR-3588df4dbec0c1fb",
+    "source_identity": "AUTHORED-V8-annual-renewal",
+    "original_expected_decision": "relevant",
+    "input_sha256": "b09fdfff182c314ed5886357846a194c2ea1f0b7ff8ec79dac0189b138e5b4ea"
+  },
+  {
+    "case_id": "RBR-faa5afe2145fa016",
+    "source_identity": "AUTHORED-V8-timing-around-conclusion",
+    "original_expected_decision": "needs_review",
+    "input_sha256": "d312d4d5f1d4facf315f31acfb519b6f3e78e326c47a74286d12637caba9f59e"
+  },
+  {
+    "case_id": "RBR-e1bf33828f2e2097",
+    "source_identity": "AUTHORED-V8-payment-beside-renewal",
+    "original_expected_decision": "irrelevant",
+    "input_sha256": "8775b37d9b517f943ad21c73ede43785bc136e20a2a3e2ea95b472e565b128bc"
+  },
+  {
+    "case_id": "RBR-855dca93c96ea126",
+    "source_identity": "CONTRAST-indefinite-automatic",
+    "original_expected_decision": "irrelevant",
+    "input_sha256": "818f2284d70600065e90c5a3600b346377ee1625ef0f8a6322c49f1eec5fe51a"
+  },
+  {
+    "case_id": "RBR-3072a855a3120747",
+    "source_identity": "AUTHORED-V8-payment-cannot-supply-unit",
+    "original_expected_decision": "needs_review",
+    "input_sha256": "e9eccf2c596b3b80fd505bbc787d5cbd158ebfe767c182ba1635c9d553fcf71d"
+  },
+  {
+    "case_id": "RBR-bcd4aa0b881f0742",
+    "source_identity": "AUTHORED-V8-no-renewal",
+    "original_expected_decision": "irrelevant",
+    "input_sha256": "0ad796c659ff9619313f99e3bb156a7f643138011d35847d9229c49af85f01fe"
+  },
+  {
+    "case_id": "RBR-6d2a62aa8b8db0a0",
+    "source_identity": "AUTHORED-V8-ordinary-and-renewal",
+    "original_expected_decision": "relevant",
+    "input_sha256": "85649b20f992dcbf9b07fc4b4c78d3d8e20a3cce1a7af21e3c1bbdac8d298d56"
+  },
+  {
+    "case_id": "RBR-a8b93dc7846bcd39",
+    "source_identity": "CONTRAST-initial-periodic",
+    "original_expected_decision": "relevant",
+    "input_sha256": "dc10d701d888d1e44b59a485a50cc8a87810a57e0c8bc9c59093a7ed19c781c7"
+  },
+  {
+    "case_id": "RBR-d18631cb8f954aa5",
+    "source_identity": "CONTRAST-initial-continuation",
+    "original_expected_decision": "relevant",
+    "input_sha256": "96e12048be39b7ee8cdeb801adc553bbbc914c8dd755928c57c121999d7a9f2e"
+  },
+  {
+    "case_id": "RBR-84afc270a287915b",
+    "source_identity": "AUTHORED-V8-fixed-expiry",
+    "original_expected_decision": "irrelevant",
+    "input_sha256": "d9e6e9c4a03bbb9edc4f3f35d8515a11860fdd795a5808986b069aca297ca9dc"
+  }
+]
