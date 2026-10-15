@@ -1,0 +1,9 @@
+# Observed comparison v10 evidence
+
+The [prospective protocol](../../docs/clause-observed-comparison-v10.md) declares one complete repeated development comparison over the unchanged eighteen inputs, thirty-six worker slots and eighteen deterministic baseline decisions. Prompt, checker, references, thresholds and runtime bounds remain unchanged. The new caller uses the existing bounded observation worker and a fixed-identity attempt claim. It does not resume or regrade v9.
+
+The retained initial caller delegated to the previous v9 implementation. The [initial eleven tests](component-red.txt) produced seven assertion failures, two row-contract errors and two passes. The row-contract errors are not counted as behavioral assertions. The initial caller, tests and declared protocol are retained byte for byte. An intermediate claim test exposed error-ordering behavior when a second directory lacked its plan; that failure is also retained. Sixteen final component tests cover observed dispatch, bounded errors, unchanged scoring, all-slot pacing, source rechecks, permanent claims, zero-journal interruption, and freeze/audit integrity.
+
+The pre-run freeze binds sixty sources, including the complete earlier source chain, unchanged reference artifact, successful single-request prerequisite and incomplete v9 history. Exact-head CI must pass before access. Public evidence excludes the destination and credential details. The private plan contains the exact profile; its digest and public fields are frozen. Later results belong in a separate report and do not alter this protocol.
+
+The initial wrapper and mocked component runs made no live requests. GREEN component tests do not establish model quality or service reliability. Any live mechanical stop ends this study; no retry or resumption follows. All four consumer product gates remain AMBER until their own required evidence is complete.

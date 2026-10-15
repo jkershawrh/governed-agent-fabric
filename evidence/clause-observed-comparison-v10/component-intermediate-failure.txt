@@ -1,0 +1,24 @@
+.......{"recorded_slots": 1, "planned_slots": 36, "arm": "control", "outcome": "adapter_failure", "diagnostics": {"phase": "completion", "category": "timeout", "http_status": null, "completion_delivery": "indeterminate"}}
+...E
+======================================================================
+ERROR: test_stable_claim_refuses_another_directory_or_refreeze (test_clause_observed_comparison_v10.ObservedComparisonTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_observed_comparison_v10.py", line 103, in test_stable_claim_refuses_another_directory_or_refreeze
+    with self.assertRaises(FileExistsError):study.claim(other,self.freeze,'a'*40)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 147, in claim
+    load(local, freeze)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 86, in load
+    raw = (Path(local)/'plan.json').read_bytes()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/tmpk7l2cnia/other/plan.json'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.626s
+
+FAILED (errors=1)

@@ -1,0 +1,33 @@
+"""Repeated development comparison using bounded worker observations."""
+from pathlib import Path
+import clause_context_experiment_v9 as candidate
+import clause_transport_observation_v1 as observer
+import clause_transport_probe_v1 as probe
+
+ROOT = Path(__file__).resolve().parent
+CLAIM_ROOT = ROOT.parent / '.clause-decision-experiment-claims'
+IDENTITY = 'clause-observed-comparison-v10'
+prepare = candidate.prepare
+load = candidate.load
+source_hashes = candidate.source_hashes
+require_ready = probe.require_ready
+
+
+def execute_one(data, profile, arm):
+    return candidate.execute_one(data, profile, arm)
+
+
+def summarize(plan, rows):
+    return candidate.summarize(plan, rows)
+
+
+def claim(local, freeze, head):
+    return candidate.claim(local, freeze)
+
+
+def run(local, freeze, ci):
+    return candidate.run(local, freeze)
+
+
+def audit(local, freeze):
+    return candidate.audit(local, freeze)
