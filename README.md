@@ -17,7 +17,7 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 
 - A [further independent review](docs/fresh-reference-review-results-v2.md) covers 80 new source-separated cases: 73 agreements with provisional references, one dispute and six unresolved judgments. Mechanical intake passes; references remain unadopted and AMBER. No candidate calls have used either new cohort.
 
-- A [separate relationship-checker repair](docs/clause-evidence-results-v6.md) passes **89/89 exposed response replays across 88 identities** with zero new model calls. Nine component tests include two retained behavioral RED/GREEN repairs. One case recovers the correct 30-day renewal evidence while preserving the model's incorrect 180-day termination quote. The optional live adapter and its frozen-probe gate are now implemented with twelve additional component checks. The original confirmation stays RED; no fresh quality is claimed.
+- A [separate relationship-checker repair](docs/clause-evidence-results-v6.md) passes **89/89 exposed response replays across 88 identities** with zero new model calls. Nine component tests include two retained behavioral RED/GREEN repairs. One case recovers the correct 30-day renewal evidence while preserving the model's incorrect 180-day termination quote. The optional live adapter subsequently [passed its frozen 9/9 diagnostic probe](docs/clause-live-probe-results-v6.md), with three automatic completions, six correct reviews and all eighteen model/baseline decisions completed. Its two audits reproduced byte for byte. All nine raw responses matched v5, which already passed these diagnostics. The original confirmation stays RED; no fresh quality is claimed.
 
 ## Quick start
 
@@ -45,6 +45,9 @@ A seeded generator now exercises fictional finance, manufacturing and logistics 
 The first live synthetic comparison completed six Granite calls: **1/6 correct**, versus **6/6** for the deterministic baseline. All token counts matched preflight and all keys were revoked; temporary resources were removed. These are six fictional clean/conflict cases, not industry qualification. See [live protocol and limitations](docs/industry-live-pilot.md).
 
 ## Read next
+
+- [Live v6 adapter probe: 9/9 exposed diagnostics, full audit](docs/clause-live-probe-results-v6.md)
+- [Next fresh-case evaluation: fixed requirements and pending reference adoption](docs/fresh-clause-evaluation-v2.md)
 
 - [Relationship repair v6: exposed replay and attributed source recovery](docs/clause-evidence-results-v6.md)
 - [Confirmation result: 34/40, six harmful decision changes and complete audit](docs/clause-confirmation-results-v1.md)

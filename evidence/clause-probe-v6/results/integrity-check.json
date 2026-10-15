@@ -1,0 +1,45 @@
+{
+  "schema_version": "fabric.relationship-live-probe-integrity/v6",
+  "at": "2026-10-15T06:01:18.034644+00:00",
+  "byte_identical_reproduction": {
+    "summary.json": "099d795df681d05c520e0cab8a3db8761364914aaf8f89b977f38baf48e0997e",
+    "trials.jsonl": "6e43590af2b77a5136cf5f876fa5890cbe1b9bc053c8c8b2a4504f6dcd961a34",
+    "diagnostic-started.json": "b7bf6ee0cb32a202ed161fdd794bd39b806ac254549b2104308b711971c01a5a"
+  },
+  "planned_decisions": 18,
+  "recorded_decisions": 18,
+  "unrun_decisions": 0,
+  "bindings_traces_journals_and_baseline_recomputed": true,
+  "shared_local_claim_match_and_precedes_every_trial": true,
+  "raw_responses_identical_to_v5": 9,
+  "raw_responses_compared": 9,
+  "beneficial_decision_changes": 5,
+  "harmful_decision_changes": 0,
+  "outcomes": {
+    "completed": 9
+  },
+  "model_worker_seconds": {
+    "median": 3.220807,
+    "p95_nearest_rank": 8.144104,
+    "maximum": 8.144104,
+    "total": 33.525449
+  },
+  "usage": {
+    "prompt_tokens": 5090,
+    "completion_tokens": 300,
+    "maximum_total_tokens": 975
+  },
+  "reported_models": [
+    "qwen3-4b-instruct-2507-cpu"
+  ],
+  "reported_fingerprints": [
+    "b11610-091b6a7fc"
+  ],
+  "minimum_completion_to_next_request_seconds": 31.171294,
+  "new_v2_candidate_calls": 0,
+  "probe_gate": "GREEN",
+  "fresh_quality_gate": "AMBER",
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Nine exposed/authored live adapter diagnostics only; no fresh quality, scale, value, learning or production pass."
+}
