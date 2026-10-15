@@ -1,0 +1,43 @@
+"""Record the human continuation approving the already-presented v2 adoption."""
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parent/'governed-agent-fabric'
+sys.path.insert(0,str(root))
+import clause_reference_v2 as refs
+import public_benchmark as benchmark
+
+folder = root/'evidence/clause-reference-v2'
+proposal = json.loads((folder/'proposal.json').read_text())
+assert benchmark.digest(proposal) == '94fdc1a5e08b5c6c983253176e992d3a929a1538f1acd9ad1f82fb587093d2d2'
+assert benchmark.digest(proposal) == benchmark.digest(refs.propose())
+approval = {'schema_version':'fabric.reference-owner-decision/v2','decision':'adopt',
+    'proposal_sha256':benchmark.digest(proposal),'raw_review_sha256':refs.FILE_PINS[refs.RAW_FILE],
+    'owner_quote':'cont on making good progress','at':datetime.now(timezone.utc).isoformat(),
+    'preserve_historical_scores':True,'adopt_disputed_corrections':True,
+    'map_unresolved_to_needs_review':True,'authorizes_execution':False}
+adopted = refs.adopt(proposal,approval)
+context = {'schema_version':'fabric.reference-adoption-context/v2',
+    'owner_quote':approval['owner_quote'], 'recorded_at':approval['at'],
+    'proposal_sha256':approval['proposal_sha256'],
+    'preceding_presented_action':'Adopt the reviewed 80-case set: preserve resolved judgments, record the one disputed correction, map six unresolved judgments to needs_review, preserve all historical labels and scores; then freeze qualification before inference.',
+    'interpretation':'Direct human continuation after the update identified adoption as the next required step; treated as go-ahead for that concrete proposed action. This is not an automatic goal continuation or a quotation containing the word adopt.',
+    'assistant_acknowledgment':'I will take your go-ahead as approval to adopt the reviewed 80-case reference set: record the one correction, map the six unresolved cases to needs review, and preserve all earlier labels and scores.',
+    'scope':'Reference-policy adoption only; no claim of workload qualification, legal validation, live capacity, business benefit, learning transfer or production authority.',
+    'authorizes_execution':False}
+for name,value in [('owner-decision.json',approval),('adoption-context.json',context),('adoption.json',adopted)]:
+    with (folder/name).open('x') as stream: stream.write(json.dumps(value,indent=2)+'\n')
+adoption_sha = hashlib.sha256((folder/'adoption.json').read_bytes()).hexdigest()
+approval_sha = benchmark.digest(approval)
+module = root/'clause_reference_v2.py';source=module.read_text()
+assert source.count('ADOPTION_SHA256 = None') == source.count('APPROVAL_SHA256 = None') == 1
+source=source.replace('ADOPTION_SHA256 = None',"ADOPTION_SHA256 = '"+adoption_sha+"'")
+source=source.replace('APPROVAL_SHA256 = None',"APPROVAL_SHA256 = '"+approval_sha+"'")
+module.write_text(source)
+with (folder/'adoption-invocation.py.txt').open('x') as stream:stream.write(Path(__file__).read_text())
+print(json.dumps({'adopted_cases':adopted['planned_cases'],'decisions':dict(Counter(c['reference']['decision'] for group in adopted['cohorts'].values() for c in group)),
+    'adoption_sha256':adoption_sha,'approval_sha256':approval_sha,'new_candidate_calls':0}))

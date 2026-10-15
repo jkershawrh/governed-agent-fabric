@@ -10,7 +10,7 @@ The product question is: **what has this capability demonstrated, under exactly 
 
 ## Responsibility
 
-Fabric freezes evaluation inputs and configurations, compares candidates with deterministic/operator baselines, binds results and grades to exact artifacts, preserves failed and inconclusive trials, and reports scoped qualification gates. Existing implementation and limitations remain documented in the README and qualification standards.
+Fabric freezes evaluation inputs and configurations, compares candidates with deterministic/operator baselines, binds results and grades to exact artifacts, preserves failed and inconclusive trials, and reports scoped qualification gates. The [current status](status.md) and qualification standards distinguish implemented behavior, retained evidence and remaining gaps.
 
 The next proposed output is a versioned capability record that preserves workload/rubric identity, configuration binding, source evidence, quality status, measured load conditions, observation time and expiry or revocation. Missing measurements remain unknown. Historical results never become current availability, a synthetic example never becomes a measured qualification, and a favorable grade never grants permission to execute.
 
@@ -24,7 +24,7 @@ The OCTO demo is one possible source of evaluation results, not a required depen
 
 ## Near-term validation
 
-1. Agree the record vocabulary using the separate synthetic document-workload experiment. Review whether each required field is actually supported by existing reports.
+1. Reconcile the consumer's existing [draft capability contract](https://github.com/jkershawrh/sdavl-inference-pool/blob/main/docs/capability-record-draft.md) and document/clause adapters with measured producer evidence. The synthetic vocabulary exists; a compatible measured handoff does not.
 2. Select one measured benchmark result whose task, rubric, model/runtime/hardware and load conditions match the intended consumer. Preserve the original report and producer identity. If no such result exists, record the gap and run an appropriately scoped evaluation.
 3. Export that one result with explicit limitations, without changing existing gates. Test stale/revoked records, configuration changes, missing load evidence, failed quality, and incompatible task/rubric revisions.
 4. Demonstrate that a consumer rejects unsuitable records and preserves unknowns. Keep a byte-level contract fixture and compatibility test in both repositories once the interface is agreed.

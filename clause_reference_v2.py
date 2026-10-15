@@ -30,8 +30,8 @@ FILE_PINS = {
 ADOPTION_PATH = ROOT/'evidence/clause-reference-v2/adoption.json'
 # Set only after explicit owner adoption. A proposal or self-approved file is
 # deliberately insufficient; these anchors are trusted local configuration.
-ADOPTION_SHA256 = None
-APPROVAL_SHA256 = None
+ADOPTION_SHA256 = '5b43d169c3b2152df8b6130871277350173f693e67835a6a774f4a80a71839ba'
+APPROVAL_SHA256 = 'e325177dc220002e7861a0c8ef55cf048dfc9078ef3cbc00afa5c4e35e9862a4'
 
 
 def require(condition, message):
