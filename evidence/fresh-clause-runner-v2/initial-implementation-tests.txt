@@ -1,0 +1,12 @@
+test_adoption_and_complete_ordered_plans_are_required_before_freeze (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+test_all_decisions_reconstructed_and_quality_failure_is_preserved (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+test_confirmation_requires_unchanged_complete_passing_qualification (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+test_serial_execution_continues_quality_errors_but_stops_bad_usage (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+test_shared_claim_consumes_whole_cohort_even_without_journals (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+test_trace_baseline_identity_usage_denominators_and_pacing_are_checked (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+test_uncommitted_freeze_or_substituted_connection_cannot_claim_or_dispatch (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 67.599s
+
+OK

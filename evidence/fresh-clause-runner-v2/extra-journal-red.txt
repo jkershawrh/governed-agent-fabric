@@ -1,0 +1,15 @@
+test_unreported_extra_worker_journal_cannot_disappear (tests.test_fresh_clause_runner_v2.FreshStageTests) ... FAIL
+test_valid_connection_dispatches_once_after_claim_with_no_resume (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+
+======================================================================
+FAIL: test_unreported_extra_worker_journal_cannot_disappear (tests.test_fresh_clause_runner_v2.FreshStageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v2.py", line 228, in test_unreported_extra_worker_journal_cannot_disappear
+    with self.assertRaises(ValueError): runner.audit(local,frozen,self.root/'probe')
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 14.139s
+
+FAILED (failures=1)

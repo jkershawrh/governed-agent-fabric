@@ -47,7 +47,7 @@ def validate_bundles(bundles):
 
 
 def execute(bundles,output,*,progress=False,validator=validate_bundles,
-            reference_scope='owner-adopted independent model review'):
+            reference_scope='owner-adopted independent model review',decision_validator=None):
     validator(bundles)
     output=Path(output);output.mkdir(mode=0o700,parents=True,exist_ok=False)
     report={'schema_version':'fabric.three-way-qualification-run/v1',
@@ -68,6 +68,8 @@ def execute(bundles,output,*,progress=False,validator=validate_bundles,
         try:
             result=pipeline.run(bundle,directory)
             report['trials'].extend(result['trials']);report['cells'].extend(result['cells'])
+            if decision_validator is not None and not decision_validator(result):
+                report['stop_reason']='mechanical-boundary-failure'
             if any(t['outcome']!='completed' for t in result['trials']):
                 report['stop_reason']='mechanical-failure'
             for row in result['trials']:

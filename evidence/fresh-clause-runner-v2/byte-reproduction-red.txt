@@ -1,0 +1,19 @@
+test_historical_probe_reproduction_preserves_original_writer_bytes (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ERROR
+test_commit_gate_checks_freeze_and_each_source_in_head (tests.test_fresh_clause_runner_v2.FreshStageTests) ... ok
+
+======================================================================
+ERROR: test_historical_probe_reproduction_preserves_original_writer_bytes (tests.test_fresh_clause_runner_v2.FreshStageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v2.py", line 203, in test_historical_probe_reproduction_preserves_original_writer_bytes
+    self.assertEqual(self.profile,self.real_verify(self.root/'unused')['profile'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/fresh_clause_runner_v2.py", line 112, in verify_probe
+    require(hashlib.sha256(raw).hexdigest() == PROBE_PINS['evidence/clause-probe-v6/results/'+name],
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/fresh_clause_runner_v2.py", line 42, in require
+    if not ok: raise ValueError(message)
+ValueError: Historical probe reconstruction differs from retained evidence
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.303s
+
+FAILED (errors=1)

@@ -1,0 +1,17 @@
+# Fresh-stage runner: engineering evidence, no fresh inference
+
+The new stage runner implements the existing preregistered qualification/confirmation protocol. Actual reference adoption remains pending, both trust pins are unset, and no actual v2 cohort plan or access claim has been created. Tests use eighty authored temporary reference records and simulated model responses. Old exposed diagnostic records are used only for historical reproduction checks.
+
+Seven initial tests and the protocol preceded implementation. `red-tests.txt` and `red-tests-seven.txt` show the absent module; `tests-before-implementation.py.txt` and `protocol-before-implementation.md` retain those inputs. `initial-implementation-tests.txt` records all seven passing. The optional result validator added to the existing serial executor stops incomplete token accounting and output-budget violations; ordinary quality errors still retain all forty cases.
+
+Two subsequent behavioral failures were reproduced before repair. `byte-reproduction-red.txt` shows that the new helper sorted historical journal keys, differing from the original writer. `runner-before-byte-repair.py.txt` retains that source. Preserving the original journal serialization repairs it; `byte-reproduction-green.txt` and `historical-probe-reaudit.json` retain the passing check and real exact-revision reconstruction. The historical source and result files were not changed, and no model call was made.
+
+`extra-journal-red.txt` shows an unreported forty-first worker journal was ignored by the first audit implementation. `runner-before-extra-journal-repair.py.txt` retains that implementation. Audit now refuses every worker journal outside the planned forty locations. A local-commit fixture and a valid-connection/no-resume fixture passed when introduced; they are additional coverage, not claimed RED repairs.
+
+The final eleven checks cover adoption, ordered complete plans, committed freeze/source checks, profile substitution, source/reference changes, shared claims surviving zero-journal crashes, full failure/unrun accounting, exact model traces and baseline recomputation, identity, integer usage and limits, pacing, unexpected journals, failed/active qualification refusal, unchanged-stage progression and byte-identical audit output. The real historical probe was reconstructed using committed revision `ede0448ef11937d13ba722825568d6a0e1a75611`, isolated from current code, with its retained private journals and original shared claim. Public result bytes match their existing fixed hashes.
+
+`source-change-interrupted-check.txt` retains one validation error caused by editing the bound protocol while that test run was in progress. The stage's source-binding check correctly refused it. This was a validation-process mistake, not another product repair; the subsequent full suite ran against fixed sources. Its eleven runner checks and complete regression output are retained in `full-green.txt`.
+
+Engineering GREEN is limited to these controls. Fresh task quality, reference adoption, live scale/recovery, equal-capacity value, independent memory transfer, producer/consumer integration and RHPDS entry are not promoted. The prior 34/40 confirmation remains RED.
+
+`full-green.txt` records **392 passing tests**, including all eleven stage checks. `validation.json` binds the final sources and logs. `unused-cohorts-check.json` records zero new case-ID occurrences and the actual unadopted freeze refusal; the detailed workspace inventory stays private.

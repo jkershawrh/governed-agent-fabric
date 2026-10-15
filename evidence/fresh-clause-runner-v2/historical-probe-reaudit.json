@@ -1,0 +1,15 @@
+{
+  "schema_version": "fabric.historical-probe-reaudit/v2",
+  "frozen_revision": "ede0448ef11937d13ba722825568d6a0e1a75611",
+  "exact_byte_bindings": {
+    "evidence/clause-probe-v6/pre-run-freeze.json": "8999fff110095c17dc3cc663980b51ecf56ce4a46bd3bad8701a2cd889605e22",
+    "evidence/clause-probe-v6/results/summary.json": "099d795df681d05c520e0cab8a3db8761364914aaf8f89b977f38baf48e0997e",
+    "evidence/clause-probe-v6/results/trials.jsonl": "6e43590af2b77a5136cf5f876fa5890cbe1b9bc053c8c8b2a4504f6dcd961a34",
+    "evidence/clause-probe-v6/results/diagnostic-started.json": "b7bf6ee0cb32a202ed161fdd794bd39b806ac254549b2104308b711971c01a5a"
+  },
+  "runtime_profile_sha256": "6dbc218328d648866ad9ee532501d41f9c2c6f492ff6bbc6ca21a326a9b70274",
+  "last_finished_at": "2026-10-15T06:01:06.443955+00:00",
+  "reconstruction_passed": true,
+  "new_candidate_calls": 0,
+  "authorizes_execution": false
+}
