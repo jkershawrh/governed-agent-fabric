@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-15T05:48:18.691633+00:00",
+  "command": "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python -m unittest discover -s tests -p test_clause_live_v6.py -v",
+  "source_sha256": {
+    "workload_pipeline.py": "301774cf428bf9c1ee16d8429fa77a84680eabc5d9856e8c322c1cb1c09ab1cf",
+    "tests/test_clause_live_v6.py": "057c253abb6bf948f8a1922647194c06f59a5f769254a29584b985432f0f39b1"
+  },
+  "failure_scope": "Directly changed candidate output budget accepted at freeze, bypassing wrapper checks. Earlier timeout assertion corrected to the existing deadline_exceeded contract; that was a test expectation error, not a product repair.",
+  "candidate_calls": 0
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-15T05:47:12.567827+00:00",
+  "baseline_commit": "d16d4d1235247271c597c0b976850118e4f370fd",
+  "command": "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python -m unittest discover -s tests -p test_clause_live_v6.py -v",
+  "source_sha256": {
+    "tests/test_clause_live_v6.py": "04950c80966ef1ffc983f172d7310010578c1343d288bc924fa79ad22c4aa3b5",
+    "docs/clause-live-adapter-v6.md": "0cdba3c8395fd1477e02d559091a0628fe134ffa42da15bc50779b499055fd00",
+    "clause_evidence_relations.py": "1686e5a3f28f9a0bf4e85ebb00c73483e888cf9de78479f86b0a1a10cfec2e26",
+    "workload_pipeline.py": "784f640983aae2255be1b27accf1809f1d78ffa246019b3db99db17a668c01dc",
+    "proxy_inference.py": "43a8a80754b0c51dcc0b72e6b9f54c4794ee49503dfb478113e203be07f6795a"
+  },
+  "failure_scope": "Missing wrapper module before implementation; no behavior exercised.",
+  "candidate_calls": 0
+}

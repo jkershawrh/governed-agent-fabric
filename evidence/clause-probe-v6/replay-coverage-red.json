@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-15T05:53:17.102147+00:00",
+  "command": "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python -m unittest discover -s tests -p test_clause_probe_v6.py -v",
+  "source_sha256": {
+    "clause_probe_v6.py": "f4f97cdb43649aa43a5e0a8c08a15846592a2867da833a9870d9e2c58c852a1c",
+    "tests/test_clause_probe_v6.py": "22106cfa91a704513a660f2710f6c29d9a3c8b6f33e6ea75adda624be350ee0f"
+  },
+  "failure_scope": "Duplicating a replay case and rehashing its summary bypassed complete-coverage validation.",
+  "candidate_calls": 0
+}

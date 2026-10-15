@@ -22,8 +22,8 @@ from typed_triage import decide
 ROOT=Path(__file__).resolve().parent
 VERSION='folsom.workload-pipeline/v1'
 LOCAL_ADAPTERS={'ollama-local','ollama-local-fewshot'}
-PROXY_ADAPTERS={'litellm-proxy','litellm-clause-three-way','litellm-clause-requirements','litellm-clause-evidence','litellm-clause-evidence-context','litellm-clause-source-alignment'}
-CLAUSE_ADAPTERS={'litellm-clause-three-way','clause-lexical-three-way','litellm-clause-requirements','litellm-clause-evidence','litellm-clause-evidence-context','litellm-clause-source-alignment'}
+PROXY_ADAPTERS={'litellm-proxy','litellm-clause-three-way','litellm-clause-requirements','litellm-clause-evidence','litellm-clause-evidence-context','litellm-clause-source-alignment','litellm-clause-source-relations'}
+CLAUSE_ADAPTERS={'litellm-clause-three-way','clause-lexical-three-way','litellm-clause-requirements','litellm-clause-evidence','litellm-clause-evidence-context','litellm-clause-source-alignment','litellm-clause-source-relations'}
 ADAPTERS={'typed-triage','replay','maas-live','litellm-proxy','industry-emulator','evidence-constraints','operational-constraints','cuad-lexical'} | LOCAL_ADAPTERS | CLAUSE_ADAPTERS
 
 
@@ -36,7 +36,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json','clause_requirements.py','contracts/clause-requirements-diagnostics-v1.json','clause_evidence.py','clause_evidence_context.py','clause_evidence_alignment.py']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json','clause_requirements.py','contracts/clause-requirements-diagnostics-v1.json','clause_evidence.py','clause_evidence_context.py','clause_evidence_alignment.py','clause_evidence_relations.py','clause_live_v6.py']}
 
 
 def freeze(plan):
@@ -63,11 +63,15 @@ def freeze(plan):
                 from clause_evidence_context import PROCEDURE as expected
             if w['adapter']=='litellm-clause-source-alignment':
                 from clause_evidence_alignment import PROCEDURE as expected
+            if w['adapter']=='litellm-clause-source-relations':
+                from clause_live_v6 import PROCEDURE as expected
             if (w['procedure_revision']!=expected or w.get('verifier') not in {VERIFIER,AUTHORED_VERIFIER}
                     or w.get('output_schema')!=SCHEMA):raise ValueError('three-way procedure binding mismatch')
         Draft202012Validator.check_schema(w['output_schema'])
         budgets=w.get('budgets',{})
         if set(budgets)!={'deadline_seconds','trials'} or type(budgets.get('trials')) is not int or not 1<=budgets['trials']<=100 or type(budgets.get('deadline_seconds')) not in (int,float) or not 0<budgets['deadline_seconds']<=3600:raise ValueError('invalid budget')
+        if w['adapter']=='litellm-clause-source-relations' and budgets!={'deadline_seconds':40,'trials':1}:
+            raise ValueError('Relationship adapter worker budget changed')
         for key in ('cases','candidates'):
             rows=w.get(key);names=[r.get('id') for r in rows] if isinstance(rows,list) else []
             if not names or any(not isinstance(n,str) or not n.strip() for n in names) or len(names)!=len(set(names)):raise ValueError('missing/duplicate '+key)
@@ -78,6 +82,8 @@ def freeze(plan):
             if w['adapter'] in PROXY_ADAPTERS:
                 from proxy_inference import validate_profile
                 validate_profile(c['profile'])
+                if w['adapter']=='litellm-clause-source-relations' and (c['profile']['max_tokens']!=128 or c['profile']['timeout_seconds']!=30):
+                    raise ValueError('Relationship adapter proxy budget changed')
             if w['adapter'] in LOCAL_ADAPTERS:
                 from local_inference import validate_profile
                 validate_profile(c['profile'])
@@ -111,6 +117,10 @@ def grade(case,candidate,output_sha,procedure_revision):
 
 
 def invoke(adapter,case,candidate):
+    if adapter=='litellm-clause-source-relations':
+        from proxy_inference import complete
+        from clause_live_v6 import PROCEDURE
+        return complete(case,candidate,procedure=PROCEDURE)
     if adapter=='litellm-clause-source-alignment':
         from proxy_inference import complete
         from clause_evidence_alignment import PROCEDURE

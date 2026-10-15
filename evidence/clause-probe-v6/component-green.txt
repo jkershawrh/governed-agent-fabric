@@ -1,0 +1,11 @@
+test_all_case_audit_recomputes_baseline_and_v6_trace (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_atomic_claim_consumes_freeze_across_zero_journal_directories (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_failed_or_changed_replay_prerequisite_refuses_preparation (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_freeze_roundtrip_refuses_modified_bundle_profile_and_source (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_replay_cannot_replace_one_case_with_a_duplicate_and_rehash (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_wrong_missing_late_and_stopped_outcomes_do_not_pass (test_clause_probe_v6.RelationshipProbeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.859s
+
+OK

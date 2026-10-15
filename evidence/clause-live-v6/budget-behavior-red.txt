@@ -1,0 +1,19 @@
+test_direct_plan_mutation_cannot_bypass_adapter_budgets (test_clause_live_v6.LiveRelationshipAdapterTests) ... FAIL
+test_identity_truncation_and_usage_fail_without_retry (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+test_source_procedure_budget_and_enablement_are_bound (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+test_transport_keeps_prompt_and_recovery_trace_without_references (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+test_unsupported_source_is_review_not_completion_or_fabricated_evidence (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+test_worker_timeout_is_retained_and_not_retried (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+
+======================================================================
+FAIL: test_direct_plan_mutation_cannot_bypass_adapter_budgets (test_clause_live_v6.LiveRelationshipAdapterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_live_v6.py", line 80, in test_direct_plan_mutation_cannot_bypass_adapter_budgets
+    with self.assertRaises(ValueError): pipeline.freeze(changed)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.037s
+
+FAILED (failures=1)

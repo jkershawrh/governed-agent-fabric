@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-15T05:51:05.605447+00:00",
+  "baseline_commit": "d16d4d1235247271c597c0b976850118e4f370fd",
+  "command": "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python -m unittest discover -s tests -p test_clause_probe_v6.py -v",
+  "source_sha256": {
+    "tests/test_clause_probe_v6.py": "a1612f7e490ef2c6a21bc656d2a28d3cb8ec7b738b0d26f1819f1a80d6171b2b",
+    "docs/clause-live-probe-v6.md": "24a0fa04bbd1193498447d6e35b3d783d65efd14f21b0f06f4180b81392e4aea"
+  },
+  "failure_scope": "Missing probe module only; no behavioral execution.",
+  "candidate_calls": 0
+}

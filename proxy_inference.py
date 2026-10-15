@@ -112,6 +112,11 @@ def complete(case, candidate, *, procedure="public-cuad-fewshot-proxy-v1"):
     elif procedure == 'public-clause-source-alignment-v5':
         from clause_evidence_alignment import build_messages as evidence_messages, SCHEMA
         messages = evidence_messages(case['input'])
+    elif procedure == 'public-clause-source-relations-v6':
+        from clause_evidence_relations import build_messages as evidence_messages, SCHEMA
+        if profile['max_tokens'] != 128 or profile['timeout_seconds'] != 30:
+            raise ValueError('Relationship adapter budget changed')
+        messages = evidence_messages(case['input'])
     else:
         raise ValueError('Unknown proxy procedure')
     inventory = request(profile, '/models')
@@ -145,12 +150,14 @@ def complete(case, candidate, *, procedure="public-cuad-fewshot-proxy-v1"):
         'reported_system_fingerprint': response['system_fingerprint'], 'usage': metrics,
         'http_elapsed_seconds': elapsed, 'authorizes_execution': False,
         'identity_scope': 'Reported alias and fingerprint only; weights and physical hardware unverified'}
-    if procedure in {'public-clause-evidence-v3','public-clause-evidence-context-v4','public-clause-source-alignment-v5'}:
+    if procedure in {'public-clause-evidence-v3','public-clause-evidence-context-v4','public-clause-source-alignment-v5','public-clause-source-relations-v6'}:
         from clause_evidence import check
         if procedure == 'public-clause-evidence-context-v4':
             from clause_evidence_context import check
         if procedure == 'public-clause-source-alignment-v5':
             from clause_evidence_alignment import check
+        if procedure == 'public-clause-source-relations-v6':
+            from clause_evidence_relations import check
         values=[metrics[k] for k in ('prompt_tokens','completion_tokens','total_tokens')]
         if (not all(type(v) is int and v>=0 for v in values)
                 or not 1<=values[2]<=4096 or values[0]+values[1]!=values[2]

@@ -1,0 +1,21 @@
+test_identity_truncation_and_usage_fail_without_retry (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+test_source_procedure_budget_and_enablement_are_bound (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+test_transport_keeps_prompt_and_recovery_trace_without_references (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+test_unsupported_source_is_review_not_completion_or_fabricated_evidence (test_clause_live_v6.LiveRelationshipAdapterTests) ... ok
+test_worker_timeout_is_retained_and_not_retried (test_clause_live_v6.LiveRelationshipAdapterTests) ... FAIL
+
+======================================================================
+FAIL: test_worker_timeout_is_retained_and_not_retried (test_clause_live_v6.LiveRelationshipAdapterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_live_v6.py", line 111, in test_worker_timeout_is_retained_and_not_retried
+    self.assertEqual('timeout', row['outcome'])
+AssertionError: 'timeout' != 'deadline_exceeded'
+- timeout
++ deadline_exceeded
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.030s
+
+FAILED (failures=1)

@@ -1,0 +1,19 @@
+test_all_case_audit_recomputes_baseline_and_v6_trace (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_atomic_claim_consumes_freeze_across_zero_journal_directories (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_failed_or_changed_replay_prerequisite_refuses_preparation (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_freeze_roundtrip_refuses_modified_bundle_profile_and_source (test_clause_probe_v6.RelationshipProbeTests) ... ok
+test_replay_cannot_replace_one_case_with_a_duplicate_and_rehash (test_clause_probe_v6.RelationshipProbeTests) ... FAIL
+test_wrong_missing_late_and_stopped_outcomes_do_not_pass (test_clause_probe_v6.RelationshipProbeTests) ... ok
+
+======================================================================
+FAIL: test_replay_cannot_replace_one_case_with_a_duplicate_and_rehash (test_clause_probe_v6.RelationshipProbeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_probe_v6.py", line 88, in test_replay_cannot_replace_one_case_with_a_duplicate_and_rehash
+    with self.assertRaises(ValueError):probe.verify_replay()
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.785s
+
+FAILED (failures=1)
