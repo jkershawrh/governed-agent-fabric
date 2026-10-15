@@ -1,0 +1,224 @@
+test_changed_reproduction_prevents_publication (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ERROR
+test_changed_snapshot_or_freeze_refused_before_sampler_and_claim (test_fresh_reference_preparation_v3.FreshPreparationControls) ... FAIL
+test_ci_failure_refused_before_sampler_and_claim (test_fresh_reference_preparation_v3.FreshPreparationControls) ... FAIL
+test_consumed_slot_cannot_be_retried_after_sampler_failure (test_fresh_reference_preparation_v3.FreshPreparationControls) ... FAIL
+test_freeze_is_exclusive_and_covers_complete_snapshot (test_fresh_reference_preparation_v3.FreshPreparationControls) ... FAIL
+test_full_eighty_case_reproduction_then_exclusive_publication (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ERROR
+test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) ... test_reference_packet_source_overlap_and_authority_corruption_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) ... test_unexpected_report_does_not_publish_a_partial_cohort (test_fresh_reference_preparation_v3.FreshPreparationControls) ... FAIL
+test_wrong_slot_and_second_without_first_are_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) ... 
+======================================================================
+ERROR: test_changed_reproduction_prevents_publication (test_fresh_reference_preparation_v3.FreshPreparationControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 125, in test_changed_reproduction_prevents_publication
+    path=prep.LOCAL_ROOT/'second/review-packet.json';path.write_text(path.read_text()+' ')
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/tmpeep4xyx8/local/second/review-packet.json'
+
+======================================================================
+ERROR: test_full_eighty_case_reproduction_then_exclusive_publication (test_fresh_reference_preparation_v3.FreshPreparationControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 88, in test_full_eighty_case_reproduction_then_exclusive_publication
+    self.assertEqual((prep.LOCAL_ROOT/'first'/name).read_bytes(),(prep.LOCAL_ROOT/'second'/name).read_bytes())
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/tmpysrxdx9h/local/first/qualification-candidates.json'
+
+======================================================================
+FAIL: test_changed_snapshot_or_freeze_refused_before_sampler_and_claim (test_fresh_reference_preparation_v3.FreshPreparationControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 65, in test_changed_snapshot_or_freeze_refused_before_sampler_and_claim
+    with self.assertRaises(ValueError):prep.run(self.archive,self.freeze,'first',self.ci)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_ci_failure_refused_before_sampler_and_claim (test_fresh_reference_preparation_v3.FreshPreparationControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 72, in test_ci_failure_refused_before_sampler_and_claim
+    with self.assertRaises(ValueError):prep.run(self.archive,self.freeze,'first',self.ci)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_consumed_slot_cannot_be_retried_after_sampler_failure (test_fresh_reference_preparation_v3.FreshPreparationControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 100, in test_consumed_slot_cannot_be_retried_after_sampler_failure
+    self.assertTrue((prep.CLAIM_ROOT/'first.json').exists())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_freeze_is_exclusive_and_covers_complete_snapshot (test_fresh_reference_preparation_v3.FreshPreparationControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 60, in test_freeze_is_exclusive_and_covers_complete_snapshot
+    with self.assertRaises(FileExistsError):self.frozen()
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='stage_passed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 52, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key), self.assertRaises(ValueError):prep.validate_development(bad,integrity)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='completed_model_calls')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 52, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key), self.assertRaises(ValueError):prep.validate_development(bad,integrity)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='final_correct')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 52, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key), self.assertRaises(ValueError):prep.validate_development(bad,integrity)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='unrun_model_calls')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 52, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key), self.assertRaises(ValueError):prep.validate_development(bad,integrity)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='harmful_checker_changes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 52, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key), self.assertRaises(ValueError):prep.validate_development(bad,integrity)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='prior_correct_regressions')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 52, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key), self.assertRaises(ValueError):prep.validate_development(bad,integrity)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='prior_history_correct')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 52, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key), self.assertRaises(ValueError):prep.validate_development(bad,integrity)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='baseline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 52, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key), self.assertRaises(ValueError):prep.validate_development(bad,integrity)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='audit_processes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 55, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key),self.assertRaises(ValueError):prep.validate_development(good,bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='all_three_artifacts_byte_identical')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 55, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key),self.assertRaises(ValueError):prep.validate_development(good,bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) (key='frozen_sources_unchanged')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 55, in test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development
+    with self.subTest(key=key),self.assertRaises(ValueError):prep.validate_development(good,bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reference_packet_source_overlap_and_authority_corruption_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) (kind='packet')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 121, in test_reference_packet_source_overlap_and_authority_corruption_refused
+    with self.subTest(kind=kind),self.assertRaises(ValueError):prep.validate_report(report,self.record)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reference_packet_source_overlap_and_authority_corruption_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) (kind='source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 121, in test_reference_packet_source_overlap_and_authority_corruption_refused
+    with self.subTest(kind=kind),self.assertRaises(ValueError):prep.validate_report(report,self.record)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reference_packet_source_overlap_and_authority_corruption_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) (kind='authority')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 121, in test_reference_packet_source_overlap_and_authority_corruption_refused
+    with self.subTest(kind=kind),self.assertRaises(ValueError):prep.validate_report(report,self.record)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reference_packet_source_overlap_and_authority_corruption_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) (kind='label')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 121, in test_reference_packet_source_overlap_and_authority_corruption_refused
+    with self.subTest(kind=kind),self.assertRaises(ValueError):prep.validate_report(report,self.record)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unexpected_report_does_not_publish_a_partial_cohort (test_fresh_reference_preparation_v3.FreshPreparationControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 109, in test_unexpected_report_does_not_publish_a_partial_cohort
+    with self.assertRaises(ValueError):prep.run(self.archive,self.freeze,'first',self.ci)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_slot_and_second_without_first_are_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) (slot='third')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 80, in test_wrong_slot_and_second_without_first_are_refused
+    with self.assertRaises(ValueError):prep.run(self.archive,self.freeze,slot,self.ci)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_slot_and_second_without_first_are_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) (slot='../first')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 80, in test_wrong_slot_and_second_without_first_are_refused
+    with self.assertRaises(ValueError):prep.run(self.archive,self.freeze,slot,self.ci)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_slot_and_second_without_first_are_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) (slot='second')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_reference_preparation_v3.py", line 80, in test_wrong_slot_and_second_without_first_are_refused
+    with self.assertRaises(ValueError):prep.run(self.archive,self.freeze,slot,self.ci)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.790s
+
+FAILED (failures=23, errors=2)

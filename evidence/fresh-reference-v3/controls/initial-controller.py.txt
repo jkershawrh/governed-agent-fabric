@@ -1,0 +1,50 @@
+"""Initial preparation-control baseline; replaced only after retained failing tests."""
+import json
+from pathlib import Path
+import clause_combined_development_v13 as development
+from scripts import prepare_public_review_v2 as sampler
+
+ROOT = Path(__file__).resolve().parent
+LOCAL_ROOT = ROOT.parent/'fresh-reference-v3-local'
+CLAIM_ROOT = ROOT.parent/'.fresh-reference-preparation-v3-claims'
+PUBLIC = ROOT/'evidence/fresh-reference-v3/prepared'
+require_ready = development.require_ready
+SEED = 'public-review-cohorts-v3'
+NAMES = ('qualification-candidates.json', 'confirmation-candidates.json', 'review-packet.json', 'preparation-report.json')
+
+
+def validate_development(summary, integrity):
+    if not summary.get('stage_passed'):
+        raise ValueError('Development prerequisite failed')
+
+
+def snapshot(archive):
+    raise NotImplementedError('Source-bound preparation snapshot')
+
+
+def freeze(archive, path):
+    record = snapshot(archive)
+    Path(path).write_text(json.dumps(record))
+    return record
+
+
+def load(archive, path):
+    return json.loads(Path(path).read_text())
+
+
+def validate_report(report, record):
+    return report
+
+
+def histories_for(record):
+    return [json.loads((ROOT/name).read_text()) for name in record['history_files']]
+
+
+def run(archive, path, slot, ci):
+    record = load(archive, path)
+    report = sampler.prepare(archive, histories_for(record), exposed_excerpt_hashes=record['exposed_hashes'], seed=SEED)
+    return report
+
+
+def publish(archive, path):
+    PUBLIC.mkdir(parents=True, exist_ok=True)

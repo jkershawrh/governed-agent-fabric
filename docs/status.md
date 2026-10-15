@@ -1,6 +1,6 @@
 # Current qualification status
 
-Updated October 15, 2026, after the complete audited combined development v13 result. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 15, 2026, after validating the fresh-reference preparation controls and freezing their inputs. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
 ## Latest work: complete combined development gate GREEN
 
@@ -10,9 +10,11 @@ The earlier [offline result](clause-term-scope-results-v1.md) preserves the comp
 
 Fabric remains an engineering prototype with a development-validated candidate for this bounded experiment. The next milestone is fresh independent qualification. No overall readiness percentage is defined: 73/73 is observed correctness on exposed development cases, including 57/73 automatic completions (78.1%) and sixteen correct reviews. It is not a fresh-quality or release-readiness percentage. The [post-run matrix](../evidence/clause-combined-development-v13/results/post-run-matrix.json) retains every missing product gate and historical failed stage.
 
-The [remaining-source metadata study](../evidence/future-source-capacity-v1/README.md) found capacity for two balanced forty-case cohorts using eighty distinct source documents. Two executions agreed; all fifteen subset checks passed. No new public case windows or reference packets were selected. A separate [joint sampling component](source-disjoint-sampling-v1.md) and public adapter pass twenty-two synthetic checks, including complete-allocation feasibility against all 256 two-group/four-source graphs. Actual preparation still needs a committed preparation freeze under the declared protocol, followed by independent review and reference adoption. Capacity and software correctness do not establish fresh model quality.
+The [remaining-source metadata study](../evidence/future-source-capacity-v1/README.md) found capacity for two balanced forty-case cohorts using eighty distinct source documents. Two executions agreed; all fifteen subset checks passed. No new public case windows or reference packets were selected. A separate [joint sampling component](source-disjoint-sampling-v1.md) and public adapter pass twenty-two synthetic checks, including complete-allocation feasibility against all 256 two-group/four-source graphs. Capacity and software correctness do not establish fresh model quality.
 
 The [v3 reference protocol](fresh-reference-protocol-v3.md) declared its fixed seed, all six history exclusions, candidate identity and unchanged forty-case qualification/confirmation gates before selection. Its complete audited development prerequisite is now satisfied. It is not an executed preparation or a fresh-run freeze. No new public cohort has been selected.
+
+The new [preparation controls](../evidence/fresh-reference-v3/controls/README.md) pass ten synthetic component checks and **620 repository tests**. The test-first record preserves 23 initial failing assertions and two errors. The [preparation freeze](../evidence/fresh-reference-v3/preparation-freeze.json) binds 120 source files, the archive, six historical bundles, 244 excluded excerpt hashes and the exact invocation. No candidate code changed. Actual preparation requires the committed freeze and successful CI for that exact commit, then two separate processes producing four byte-identical artifacts. Independent review, explicit adoption and a new fresh inference runner are still required.
 
 ## Earlier broader development v11: complete quality RED
 

@@ -1,0 +1,15 @@
+test_changed_reproduction_prevents_publication (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_changed_snapshot_or_freeze_refused_before_sampler_and_claim (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_ci_failure_refused_before_sampler_and_claim (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_consumed_slot_cannot_be_retried_after_sampler_failure (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_freeze_is_exclusive_and_covers_complete_snapshot (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_full_eighty_case_reproduction_then_exclusive_publication (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_pass_flag_cannot_hide_incomplete_failed_or_typed_wrong_development (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_reference_packet_source_overlap_and_authority_corruption_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_unexpected_report_does_not_publish_a_partial_cohort (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+test_wrong_slot_and_second_without_first_are_refused (test_fresh_reference_preparation_v3.FreshPreparationControls) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.329s
+
+OK

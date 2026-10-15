@@ -40,6 +40,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Previously unused public reference cohorts v1](fresh-reference-protocol-v1.md)
 - [Further public reference cohorts: preparation v2](fresh-reference-protocol-v2.md)
 - [Further public references v3: conditional preparation and fixed fresh gates](fresh-reference-protocol-v3.md)
+- [Fresh-reference preparation controls and exact invocation](../evidence/fresh-reference-v3/control-protocol.md)
 - [Local public-benchmark qualification protocol v1](local-benchmark-protocol-v1.md)
 - [Balanced-example procedure experiment v2](local-benchmark-protocol-v2.md)
 - [Existing MaaS proxy comparison v1](proxy-benchmark-protocol-v1.md)
@@ -125,4 +126,5 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 - [Documentation maintenance — October 15, 2026](../evidence/documentation-maintenance-v1/README.md)
 - [Fresh public-clause qualification v2: preparation](../evidence/fresh-clause-qualification-v2/README.md)
-- [Conditional fresh-reference v3 declaration: no preparation yet](../evidence/fresh-reference-v3/README.md)
+- [Fresh-reference v3 declaration and preparation controls](../evidence/fresh-reference-v3/README.md)
+- [Fresh-reference preparation controls: test-first evidence](../evidence/fresh-reference-v3/controls/README.md)
