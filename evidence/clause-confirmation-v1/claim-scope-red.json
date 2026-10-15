@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-15T04:52:50.216001+00:00",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_confirmation.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "source_sha256": {
+    "tests/test_clause_confirmation.py": "8fb21ab0aa0b70582c1703c84f282fda69b1fc3e86cb0682905d6d7090fd9ce2",
+    "clause_confirmation.py": "798572c40bee8727b262f46bb27ba0455456cb55c8d3ee135c4a0365bb506567"
+  },
+  "scope": "A claim without trial journals was not detected as consumed across run directories; all test claims are temporary and no confirmation inference occurred",
+  "confirmation_candidate_calls": 0
+}

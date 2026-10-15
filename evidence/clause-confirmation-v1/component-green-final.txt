@@ -1,0 +1,14 @@
+test_active_failed_or_source_changed_development_cannot_open_confirmation (test_clause_confirmation.ConfirmationTests) ... ok
+test_changed_deterministic_baseline_is_refused_even_with_consistent_grade_and_hash (test_clause_confirmation.ConfirmationTests) ... ok
+test_changed_trace_identity_reference_grade_duplicates_and_pacing_are_refused (test_clause_confirmation.ConfirmationTests) ... ok
+test_cli_preserves_selected_profile_and_claims_at_most_once_without_inference (test_clause_confirmation.ConfirmationTests) ... ok
+test_confirmation_metadata_and_plans_preserve_original_exposure_and_references (test_clause_confirmation.ConfirmationTests) ... ok
+test_confirmed_usage_or_duplicate_claim_prevents_fresh_reuse (test_clause_confirmation.ConfirmationTests) ... ok
+test_development_cannot_be_substituted_as_confirmation (test_clause_confirmation.ConfirmationTests) ... ok
+test_journal_mismatch_or_active_report_cannot_produce_a_public_audit (test_clause_confirmation.ConfirmationTests) ... ok
+test_wrong_missing_late_stopped_and_invalid_usage_preserve_failed_denominators (test_clause_confirmation.ConfirmationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.701s
+
+OK

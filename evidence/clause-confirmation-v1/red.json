@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-15T04:43:59.285737+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_confirmation.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "baseline_revision": "94d2fbcdc282443ca2cd67c2ba5381076b05f017",
+  "test_source_sha256": "a5a3eb1287ab7745034087093c21355a2f15622b2879cad05bb2f312f2c40c82",
+  "protocol_sha256": "fe4a4e24ed40f70ea3bfa4da865ef48250ce0718ec8e82042255e42e04c5ee56",
+  "scope": "Missing confirmation module before implementation; no candidate evaluation on confirmation inputs",
+  "confirmation_candidate_calls": 0
+}

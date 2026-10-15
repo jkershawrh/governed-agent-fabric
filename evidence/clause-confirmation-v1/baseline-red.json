@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-15T04:49:28.868136+00:00",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_confirmation.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "source_sha256": {
+    "tests/test_clause_confirmation.py": "549d166891cd80f8d08c36f6e121e8b22f8b43bb1b36c8c7603652765bb73f35",
+    "clause_confirmation.py": "069175445b8025e01adac8b97dcb92b9cf05989e29d60811668b4123a066be43"
+  },
+  "scope": "Consistently rehashed but changed deterministic baseline was not rejected before the audit repair",
+  "confirmation_candidate_calls": 0
+}
