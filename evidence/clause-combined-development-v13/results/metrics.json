@@ -1,0 +1,1277 @@
+{
+  "started_at": "2026-10-15T19:04:22.297121+00:00",
+  "finished_at": "2026-10-15T19:50:07.134869+00:00",
+  "wall_seconds": 2744.837748,
+  "worker_seconds_min": 3.052541,
+  "worker_seconds_max": 15.867819,
+  "minimum_completion_gap_seconds": 31.332659,
+  "reported_tokens": {
+    "prompt_tokens": 108276,
+    "completion_tokens": 2454,
+    "total_tokens": 110730
+  },
+  "baseline_correct": 50,
+  "baseline_decisions": 73,
+  "prior_final_changed_cases": [
+    {
+      "case_id": "CUAD-1e2ff3ce5cee6a26",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": false
+    }
+  ],
+  "harmful_checker_cases": [],
+  "beneficial_checker_cases": [
+    "AUTHORED-unit-omitted",
+    "AUTHORED-payment-unit-distractor",
+    "AUTHORED-cure-unit-distractor",
+    "AUTHORED-renewal-length-distractor",
+    "CUAD-1be1b6967cd0e20c",
+    "CUAD-2953b446ce68501f",
+    "AUTHORED-V8-missing-unit",
+    "AUTHORED-V8-timing-around-conclusion",
+    "AUTHORED-V8-payment-cannot-supply-unit",
+    "FACT-V12-missing-renewal-unit",
+    "FACT-V12-ambiguous-renewal-timing"
+  ],
+  "all_case_outcomes": [
+    {
+      "case_id": "AUTHORED-unit-omitted",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-unit-present",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-payment-unit-distractor",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-cure-unit-distractor",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-renewal-length-distractor",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-redacted-duration",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "needs_review"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-explicit-months",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-breach-only",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0098c496dd1f0fd5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "needs_review"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-00a1430d75965d08",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0110d84bc58b0b85",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-03898bccd2cee76e",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-04b7cdb3596245f9",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-051287b18ebaac14",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-06c55e90bb978b84",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-072ed624e8bba2e6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-085e2fc239c49c8c",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0a3bd169017bafe9",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-000b950b2f1e96c6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-000bd883b7894fcd",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0010ee1effcaff38",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-001d2a1a8d7eb90b",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0023437db7958fb0",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-003dab79f5a92b24",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-003ef681119f8ed7",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-00403d5d3fcc3551",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0055fb2527f59b29",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-005e2ca45f001120",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-16caac705b681c39",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "needs_review"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-1e2ff3ce5cee6a26",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": false
+    },
+    {
+      "case_id": "CUAD-230e6c3cbd2f58c1",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-281f040ef839970e",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-2953b446ce68501f",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-2e9009f40cb6a149",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-32244c55875d498c",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-35a0527f52fb79fc",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-3a1ea95a86985b5c",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-3b7cf8db1190e132",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-00040421ecbb5cfd",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0018ce07428102ce",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-001bed5186edcfcc",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-003538fede76cb44",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0035801898c1073d",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-00404a1d0e24d2a7",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-004db54205502359",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-005d2f92f371ecb1",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-0060f83f151a284e",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CUAD-006b0353e5c6c6ce",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-automatic-continuation",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "needs_review"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CONTRAST-optional-extension",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-ordinary-indefinite",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-breach-cure",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-explicit-nonrenewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-missing-unit",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-annual-renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-timing-around-conclusion",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-payment-beside-renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CONTRAST-indefinite-automatic",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-payment-cannot-supply-unit",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "needs_review"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-no-renewal",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-ordinary-and-renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CONTRAST-initial-periodic",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "CONTRAST-initial-continuation",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "relevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-fixed-expiry",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": {
+        "decision": "irrelevant"
+      },
+      "historical_correct": true
+    },
+    {
+      "case_id": "FACT-V12-service-specific-periods",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": null,
+      "historical_correct": null
+    },
+    {
+      "case_id": "FACT-V12-renewal-payment-distractor",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": null,
+      "historical_correct": null
+    },
+    {
+      "case_id": "FACT-V12-ordinary-indefinite-alternatives",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": null,
+      "historical_correct": null
+    },
+    {
+      "case_id": "FACT-V12-cure-alternatives",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "raw": {
+        "decision": "irrelevant"
+      },
+      "final": {
+        "decision": "irrelevant"
+      },
+      "correct": true,
+      "historical_final": null,
+      "historical_correct": null
+    },
+    {
+      "case_id": "FACT-V12-missing-renewal-unit",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": null,
+      "historical_correct": null
+    },
+    {
+      "case_id": "FACT-V12-ambiguous-renewal-timing",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": null,
+      "historical_correct": null
+    },
+    {
+      "case_id": "FACT-V12-missing-continuation-antecedent",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw": {
+        "decision": "needs_review"
+      },
+      "final": {
+        "decision": "needs_review"
+      },
+      "correct": true,
+      "historical_final": null,
+      "historical_correct": null
+    },
+    {
+      "case_id": "FACT-V12-annual-service-alternatives",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw": {
+        "decision": "relevant"
+      },
+      "final": {
+        "decision": "relevant"
+      },
+      "correct": true,
+      "historical_final": null,
+      "historical_correct": null
+    }
+  ],
+  "usage_scope": "Reported tokens from validated completed responses only; failed-slot usage is unknown",
+  "scope": "Descriptive retained outcomes; all planned cases remain in the denominator; historical comparison is not simultaneous or causal"
+}

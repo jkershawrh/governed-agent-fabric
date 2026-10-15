@@ -7,3 +7,7 @@ The [declaration](declaration.json) pins the protocol, selected candidate and sa
 A [read-only prerequisite observation](development-prerequisite-observation.json), made while the original evaluation was active, confirms that its audit refused a partial successful tail as incomplete. The exact check invocation is retained. This checks the existing audit boundary; it does not establish a final v13 result or implement a new dispatcher. No public windows were selected and no model calls were added by this observation.
 
 The original live attempt continues unchanged. No old reference, score, failed prerequisite, reserved confirmation cohort or product gate is promoted by this declaration.
+
+## Subsequent development result
+
+The original attempt later [passed its complete 73-case development gate](../../docs/clause-combined-results-v13.md), and both result reconstructions matched. The active-run refusal above remains the original observation, not a current failure or a final-result score. Preparation, independent review, reference adoption and fresh inference are still unrun; the declaration itself does not perform those steps.

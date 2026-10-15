@@ -50,6 +50,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 ## Historical results and provenance
 
+- [Combined development v13: complete 73/73 gate GREEN](clause-combined-results-v13.md)
 - [Fresh qualification v2: 34/40, RED](fresh-clause-qualification-results-v2.md)
 - [Composition repair v7: 39/40 exposed replay, one task error remains](clause-evidence-results-v7.md)
 - [Paired decision experiment v8: improvement, but RED at 13/14](clause-decision-results-v8.md)
