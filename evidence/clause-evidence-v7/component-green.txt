@@ -1,0 +1,24 @@
+test_adjacent_context_rejects_wrong_subject_intervening_text_and_other_durations (test_clause_evidence_v7.CompositionTests) ... ok
+test_adjacent_sentences_bind_same_agreement_with_exact_context (test_clause_evidence_v7.CompositionTests) ... ok
+test_automatic_extension_binds_enumerated_termination_condition (test_clause_evidence_v7.CompositionTests) ... ok
+test_automatic_extension_does_not_bind_breach_payment_or_another_subject (test_clause_evidence_v7.CompositionTests) ... ok
+test_both_coordinated_jurisdictions_are_source_bound (test_clause_evidence_v7.CompositionTests) ... ok
+test_composed_laws_require_this_contract_as_the_governed_subject (test_clause_evidence_v7.CompositionTests) ... ok
+test_composition_rejects_missing_negated_alternative_and_unrelated_members (test_clause_evidence_v7.CompositionTests) ... ok
+test_conditional_monthly_notice_retains_each_source_condition (test_clause_evidence_v7.CompositionTests) ... ok
+test_contract_missing_ambiguous_and_nonpositive_responses (test_clause_evidence_v7.CompositionTests) ... ok
+test_duration_equivalence_cannot_change_amount_unit_or_qualifier (test_clause_evidence_v7.CompositionTests) ... ok
+test_duration_parser_independently_rejects_malformed_values (test_clause_evidence_v7.CompositionTests) ... ok
+test_earlier_v6_controls_also_pass_against_candidate (test_clause_evidence_v7.CompositionTests) ... ok
+test_hyphenated_duration_still_needs_renewal_notice_support (test_clause_evidence_v7.CompositionTests) ... ok
+test_hyphenated_written_durations_preserve_source_text_and_qualifiers (test_clause_evidence_v7.CompositionTests) ... ok
+test_jurisdiction_names_with_conjunction_are_not_split_by_guess (test_clause_evidence_v7.CompositionTests) ... ok
+test_monthly_and_notice_words_cannot_bind_unrelated_or_negated_durations (test_clause_evidence_v7.CompositionTests) ... ok
+test_quote_cannot_hide_malformed_amount_prefix (test_clause_evidence_v7.CompositionTests) ... ok
+test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) ... ok
+test_unsupported_positive_does_not_become_a_negative_conclusion (test_clause_evidence_v7.CompositionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.199s
+
+OK

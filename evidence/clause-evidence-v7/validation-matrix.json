@@ -1,0 +1,63 @@
+{
+  "schema_version": "fabric.development-validation-matrix/v7",
+  "at": "2026-10-15T14:38:14.481520+00:00",
+  "procedure": "public-clause-source-composition-v7",
+  "base_revision": "46147bbad88709a9657d0fed2405e76c40ae2094",
+  "artifact_sha256": {
+    "component-red.json": "3f2f2be254025f45c92c1ace4c962292977270bc59a950502163138c149226a6",
+    "boundary-red.json": "6394c5d11c256202ee5d1c3ae1c405dc6d2810cc04cabde584b6fd2714a206bc",
+    "subject-red.json": "0d74b4a294b4a7c186f677c31761fa048ac3191ba0c5a2fcc5696892bedb9682",
+    "component-green.json": "1b9dc1f099e407a6450706bb1b620fc9de3e8ae58e3a6e208462758f1ab7aa7f",
+    "full-suite.json": "82245f599822dde38dddc766e36c1fd999fbd455d63a0386c857391f641fdee4",
+    "replay-summary.json": "1663c0a8b2f66f5f5f5cc387babcf373bf44611abddf22080a988cd80e6b7df4",
+    "preservation-check.json": "884d766751f6739d34808fad9e8a089e0095fe45ff7a1e76af8014e1bfd18526",
+    "initial-clause-evidence-protocol-v7.md.txt": "f848cb7975c4f61a0da270df9fef27e5cfb6c10f9a5eb00832c5f98390a78386"
+  },
+  "source_sha256": {
+    "clause_evidence.py": "b4ed7bc49c4f21c1eff1255b0634b8f5df089163162f4100c8ff9b5faf053550",
+    "clause_evidence_context.py": "0e6e014b977a572bc0e636a86cb7528a3efcf21efacebd72f3b52ec9f509a7b5",
+    "clause_evidence_alignment.py": "49f0935d484863fe48e9c9831160d29b2ffb27e1175acd6645c76f10355798ee",
+    "clause_evidence_relations.py": "1686e5a3f28f9a0bf4e85ebb00c73483e888cf9de78479f86b0a1a10cfec2e26",
+    "clause_evidence_composition.py": "8bb1660225afea5bf8fcb4ee01b0efe45a3627e6eada83660c31edd43d5be0fd",
+    "clause_decision.py": "17939d0ba4ed8406e62e0fe0931da3dbd6279125a0196e9c92eb45e921c9a244",
+    "clause_requirements.py": "bcccbdef7c7e6760fe09b19111026c053e39cbaf49131b2f0157a52d88ea25ee",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "tests/test_clause_evidence_v7.py": "1f28d60c1befad60008af1babb2a687df7d91e682acf0ae29d81bf70937b2568",
+    "docs/clause-evidence-protocol-v7.md": "f848cb7975c4f61a0da270df9fef27e5cfb6c10f9a5eb00832c5f98390a78386",
+    "evidence/clause-evidence-v7/replay-invocation.py.txt": "fc99d492f56c05db5712ebd8f5c9685d9b43219bc6be972d8d469340b0b2040d"
+  },
+  "methods": {
+    "TDD": {
+      "status": "GREEN",
+      "scope": "Prospective behavioral failures before repair; original, malformed-prefix and unrelated-subject RED records retained. Missing-trace errors are not behavioral proof."
+    },
+    "EDD": {
+      "status": "GREEN",
+      "scope": "Protocol before implementation; all 138 declared exposed responses across 128 unique identities; fixed 98/98 plus 39/40 development target met; one remaining task error preserved."
+    },
+    "CDD": {
+      "status": "GREEN",
+      "scope": "Standalone versioned checker; unchanged input/raw decision contract; malformed and reference-bearing inputs rejected; exact source spans and prior trace preserved; no live adapter."
+    },
+    "BDD": {
+      "status": "GREEN",
+      "scope": "Supported forms and paired negative scenarios mapped to component tests; generic termination remains review-required and task-incorrect."
+    },
+    "CBT": {
+      "status": "GREEN",
+      "scope": "19 component tests, including parser and binding boundaries, schema/provenance and nested nine-test v6 control suite against v7; 411 top-level repository tests pass."
+    }
+  },
+  "development_scope_aggregate": "GREEN",
+  "historical_fresh_qualification": "RED",
+  "remaining_exposed_task_failure": "RED",
+  "product_gates": {
+    "fresh_independent_quality_passed": "AMBER",
+    "live_scale_and_recovery_passed": "AMBER",
+    "measured_business_thresholds_met": "AMBER",
+    "independent_learning_transfer_passed": "AMBER"
+  },
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Dated local development snapshot, not a product qualification or a claim that all gates are GREEN."
+}

@@ -1,6 +1,6 @@
 # Current qualification status
 
-Updated October 15, 2026, after the complete fresh qualification v2 run and two matching audits. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 15, 2026, after the separate v7 verifier development repair. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
 ## Latest outcome: fresh qualification is RED
 
@@ -10,6 +10,7 @@ The stage required 40/40 final correctness. It failed. **Confirmation remains un
 
 ## Implemented and evidenced
 
+- The separate [v7 verifier repair](clause-evidence-results-v7.md) recovers all five checker-induced errors on exposed replay: 39/40 for consumed v2, with 36 automatic completions, three correct reviews and one task error remaining. It preserves all 98 earlier response instances, for 137/138 overall across 128 distinct identities. Nineteen component tests and **411 repository tests** pass, with prospective behavioral RED evidence and negative controls retained in the [test and matrix record](../evidence/clause-evidence-v7/README.md). There is no v7 live adapter or fresh-quality pass.
 - The local pipeline freezes contracts, source, profiles and inputs; retains planned outcomes; checks bounded adapters; and separates mechanics, task quality and operational eligibility.
 - The [adoption validation](../evidence/reference-adoption-v2-validation/validation.json) passed **392 tests** with the actual reference pins. Freeze commit `e4b5b0ae003d272bbcdf905be6dcd1130fe65f41` passed CI before the live attempt. These are engineering checks, not a workload-quality pass.
 - The [80-case reference set was adopted and pinned](reference-adoption-results-v2.md), preserving one explicit disputed correction and six needs-review mappings. Reference integrity means conformity with that model-review policy, not human legal truth.
@@ -18,7 +19,7 @@ The stage required 40/40 final correctness. It failed. **Confirmation remains un
 
 ## Next work
 
-Use the consumed qualification failures to distinguish missing source-binding/relationship support from raw model errors. Add prospective failing tests and negative controls before a candidate repair, preserving every historical score and threshold. A repair would need a separately preregistered fresh evaluation path; the current failed prerequisite cannot be bypassed and the reserved confirmation cohort must stay out of tuning.
+Test the remaining distinction between ordinary termination, renewal notice and ambiguous evidence with explicit contrast cases and a declared decision policy. The verifier must not infer an irrelevant answer merely because its positive patterns do not match. Preserve the useful review intervention, source attribution and all historical scores. A later candidate needs a separately preregistered fresh-evaluation path; the current failed prerequisite cannot be bypassed and the reserved confirmation cohort must stay out of tuning.
 
 The public classification task remains a bounded adapter experiment. Its failure does not change the workload-neutral contracts, create a consumer capability or justify expanding the integration system. The [separate consumer's gap-closure plan](https://github.com/jkershawrh/sdavl-inference-pool/blob/main/docs/gap-closure.md) keeps fresh quality, connected scale/recovery, equal-capacity business value and independent learning transfer AMBER.
 

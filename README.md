@@ -16,6 +16,8 @@ Implemented experiments include operational evidence classification, synthetic i
 
 The [current status and next gate](docs/status.md) is the maintained source for progress, test evidence and remaining gaps. The [documentation index](docs/index.md) separates current guides from frozen protocols and historical results.
 
+A separate [verifier repair](docs/clause-evidence-results-v7.md) now reaches 39/40 when replaying those exposed responses, preserving all earlier correct results. One task error remains. This is development evidence; it does not replace the failed fresh evaluation or qualify the candidate for deployment.
+
 ## Two separate responsibilities
 
 Fabric asks: **what has this capability demonstrated, under exactly which conditions?**

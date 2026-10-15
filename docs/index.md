@@ -19,6 +19,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Source context v4: freeze before live evaluation](clause-evidence-protocol-v4.md)
 - [Source alignment v5: declare before implementation and live evaluation](clause-evidence-protocol-v5.md)
 - [Relationship repair v6: development contract](clause-evidence-protocol-v6.md)
+- [Bounded composition repair v7: development protocol](clause-evidence-protocol-v7.md)
 - [Optional relationship-checker adapter v6](clause-live-adapter-v6.md)
 - [Frozen live integration probe v6](clause-live-probe-v6.md)
 - [New reference set v2: proposal and adoption boundary](clause-reference-v2.md)
@@ -38,6 +39,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 ## Historical results and provenance
 
 - [Fresh qualification v2: 34/40, RED](fresh-clause-qualification-results-v2.md)
+- [Composition repair v7: 39/40 exposed replay, one task error remains](clause-evidence-results-v7.md)
 
 - [Blinded reference review and Qwen readiness](blinded-reference-review-results-v1.md)
 - [Bounded read-only workload qualification](bounded-qualification.md)
@@ -75,6 +77,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Source context v4 evidence](../evidence/clause-evidence-v4/README.md)
 - [Source alignment v5 evidence](../evidence/clause-evidence-v5/README.md)
 - [Relationship repair evidence](../evidence/clause-evidence-v6/README.md)
+- [Source composition v7: prospective tests and complete exposed replay](../evidence/clause-evidence-v7/README.md)
 - [Optional live adapter v6: engineering evidence](../evidence/clause-live-v6/README.md)
 - [Live relationship probe: implementation and freeze](../evidence/clause-probe-v6/README.md)
 - [New reference boundary: engineering and unadopted proposal](../evidence/clause-reference-v2/README.md)

@@ -1,0 +1,126 @@
+"""Zero-inference replay of the 138 preregistered exposed response instances."""
+from collections import Counter
+from copy import deepcopy
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(ROOT))
+import clause_decision as clause
+import clause_requirements as requirements
+import clause_evidence_relations as v6
+import clause_evidence_composition as v7
+from public_benchmark import digest
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_spans(value, text):
+    if isinstance(value, dict):
+        if {'start', 'end', 'text'} <= set(value):
+            assert 0 <= value['start'] < value['end'] <= len(text)
+            assert text[value['start']:value['end']] == value['text']
+        for nested in value.values():
+            verify_spans(nested, text)
+    elif isinstance(value, list):
+        for nested in value:
+            verify_spans(nested, text)
+
+
+out = ROOT/'evidence/clause-evidence-v7'
+assert not (out/'replay-summary.json').exists(), 'Preserve each completed replay'
+(out/'replay-invocation.py.txt').write_bytes(Path(__file__).read_bytes())
+fixture = out/'consumed-qualification-inputs.json'
+assert sha(fixture) == '6f2ab4bac3770265c54b9102c58b7ec06ce52204f2c8e5dacd1e481f73564647'
+refs = clause.load_references()['cohorts']
+old = {c['id']: c for c in requirements.load_authored() + refs['qualification40'] + refs['confirmation40']}
+consumed = {c['id']: c for c in json.loads(fixture.read_text())['cases']}
+assert len(consumed) == 40 and not set(old) & set(consumed)
+inputs = [
+    ('v5_diagnostics', 'evidence/clause-evidence-v5/probe-results/trials.jsonl', 9, 'model-v5', old),
+    ('v5_development', 'evidence/clause-evidence-v5/qualification-results/trials.jsonl', 40, 'model-v5', old),
+    ('v5_consumed_confirmation', 'evidence/clause-confirmation-v1/results/trials.jsonl', 40, 'model-v5', old),
+    ('v6_diagnostics', 'evidence/clause-probe-v6/results/trials.jsonl', 9, 'model-v6', old),
+    ('v6_consumed_qualification', 'evidence/fresh-clause-qualification-v2/results/trials.jsonl', 40, 'model-v6', consumed)]
+source_files = ['clause_evidence.py', 'clause_evidence_context.py', 'clause_evidence_alignment.py',
+                'clause_evidence_relations.py', 'clause_evidence_composition.py', 'clause_decision.py',
+                'clause_requirements.py', 'public_benchmark.py', 'tests/test_clause_evidence_v7.py',
+                'docs/clause-evidence-protocol-v7.md', 'evidence/clause-evidence-v7/replay-invocation.py.txt']
+input_files = [item[1] for item in inputs] + [str(p.relative_to(ROOT)) for p in (
+    fixture, clause.REFERENCE_PATH, requirements.AUTHORED_PATH)]
+pins = {name: sha(ROOT/name) for name in source_files + input_files}
+rows, groups, total = [], {}, Counter()
+for phase, filename, expected, workload, cases in inputs:
+    original_rows = [json.loads(s) for s in (ROOT/filename).read_text().splitlines()]
+    trials = [r for r in original_rows if r['workload_id'] == workload]
+    assert len(trials) == expected and len({r['case_id'] for r in trials}) == expected
+    if phase == 'v6_consumed_qualification':
+        assert {r['case_id'] for r in trials} == set(consumed)
+    counts = Counter()
+    for trial in trials:
+        case = cases[trial['case_id']]
+        data, raw = deepcopy(case['input']), deepcopy(trial['model_evidence'])
+        prior = v6.check(data, raw)
+        got = v7.check(data, raw)
+        assert got == v7.check(data, raw)
+        assert got['model_evidence'] == raw == trial['model_evidence']
+        assert data == case['input'] and got['raw_model_answer'] == trial['raw_model_answer']
+        assert got['evidence_check']['prior_v6_check'] == prior['evidence_check']
+        assert not got['authorizes_execution']
+        assert v7.build_messages(data) == v6.build_messages(data)
+        verify_spans(got['evidence_check'], data['excerpt'])
+        correct = got['answer'] == case['reference']
+        raw_correct = got['raw_model_answer'] == case['reference']
+        prior_correct = prior['answer'] == case['reference']
+        original_correct = trial['output'] == case['reference']
+        counts.update(planned=1, final_correct=int(correct), raw_correct=int(raw_correct),
+                      unchanged_v6_correct=int(prior_correct), original_final_correct=int(original_correct),
+                      automatic_completions=int(correct and got['answer']['decision'] != 'needs_review'),
+                      correct_reviews=int(correct and got['answer']['decision'] == 'needs_review'),
+                      unnecessary_reviews=int(not correct and got['answer']['decision'] == 'needs_review'),
+                      beneficial_decision_changes=int(correct and not raw_correct),
+                      harmful_decision_changes=int(raw_correct and not correct),
+                      regressions_from_v6=int(prior_correct and not correct),
+                      regressions_from_original_final=int(original_correct and not correct),
+                      composition_repairs=int(got['evidence_check']['status'] == 'supported_source_composition'),
+                      attributed_source_recoveries=int(got['evidence_check']['status'] == 'supported_source_recovery'))
+        rows.append({'phase': phase, 'case_id': case['id'], 'input_sha256': digest(data),
+                     'reference': case['reference'], 'reference_sha256': digest(case['reference']),
+                     'original_final': trial['output'], 'unchanged_v6_final': prior['answer'],
+                     'result': got, 'correct': correct})
+    groups[phase] = dict(counts)
+    total.update(counts)
+    if phase == 'v6_consumed_qualification':
+        baseline_rows = [r for r in original_rows if r['workload_id'] == 'baseline-v6']
+        assert len(baseline_rows) == 40 and {r['case_id'] for r in baseline_rows} == set(consumed)
+        baseline = {'planned': 40, 'correct': sum(r['output'] == consumed[r['case_id']]['reference'] for r in baseline_rows),
+                    'scope': 'Original recorded lexical decisions; not rerun'}
+
+assert pins == {name: sha(ROOT/name) for name in pins}, 'Input or implementation changed during replay'
+assert len(rows) == 138 and len({r['case_id'] for r in rows}) == 128
+failures = [{'phase': r['phase'], 'case_id': r['case_id']} for r in rows if not r['correct']]
+accepted = (total['final_correct'] == 137 and total['harmful_decision_changes'] == 0
+            and total['regressions_from_v6'] == 0 and total['regressions_from_original_final'] == 0
+            and failures == [{'phase': 'v6_consumed_qualification', 'case_id': 'CUAD-230e6c3cbd2f58c1'}]
+            and next(r for r in rows if r['case_id'] == 'CUAD-230e6c3cbd2f58c1')['result']['answer'] == {'decision': 'needs_review'})
+summary = {'schema_version': 'fabric.source-composition-replay/v7', 'at': datetime.now(timezone.utc).isoformat(),
+           'procedure': v7.PROCEDURE, 'source_sha256': {n: pins[n] for n in source_files},
+           'input_file_sha256': {n: pins[n] for n in input_files}, 'rows_sha256': digest(rows),
+           'replay_instances': len(rows), 'unique_case_ids': len({r['case_id'] for r in rows}),
+           'phase_statistics': groups, 'totals': dict(total), 'remaining_task_failures': failures,
+           'consumed_qualification_baseline': baseline,
+           'source_spans_raw_evidence_references_and_prior_traces_verified': True,
+           'repeated_check_results_identical': True, 'candidate_inference_calls': 0,
+           'reserved_v2_confirmation_access': False, 'development_replay_gate': 'GREEN' if accepted else 'RED',
+           'historical_fresh_qualification': {'correct': 34, 'planned': 40, 'gate': 'RED', 'unchanged': True},
+           'fresh_quality_gate': 'AMBER', 'eligible': False, 'authorizes_execution': False,
+           'scope': 'Exposed deterministic development replay only; repeated diagnostics are not independent cases. No live adapter, fresh confirmation, capability export or learning promotion.'}
+for name, value in [('replay-results.json', rows), ('replay-summary.json', summary)]:
+    (out/name).write_text(json.dumps(value, indent=2)+'\n')
+print(json.dumps({k: summary[k] for k in ['replay_instances', 'unique_case_ids', 'totals', 'development_replay_gate', 'remaining_task_failures']}, indent=2))
+sys.exit(0 if accepted else 2)

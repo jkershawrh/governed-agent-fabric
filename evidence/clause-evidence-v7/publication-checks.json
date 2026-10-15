@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-15T14:40:09.361595+00:00",
+  "documentation": {
+    "documents": 98,
+    "links_checked": 366,
+    "broken_links": 0,
+    "external_links_unchecked": 9
+  },
+  "secret_scan": {
+    "tool": "gitleaks dir --redact",
+    "scope": "Fabric working directory",
+    "findings": 273,
+    "verified_sha256_literals": 273,
+    "unclassified_findings": 0,
+    "note": "All scanner matches were verified as source/artifact digest literals; no secret value is stored here."
+  },
+  "consumer_validation": {
+    "top_level_tests": 112,
+    "engineering": "GREEN",
+    "process": "GREEN",
+    "product": "AMBER",
+    "historical_tdd_exception_retained": true
+  },
+  "authorizes_execution": false
+}

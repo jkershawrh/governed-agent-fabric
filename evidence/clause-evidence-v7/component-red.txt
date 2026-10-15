@@ -1,0 +1,146 @@
+test_adjacent_context_rejects_wrong_subject_intervening_text_and_other_durations (test_clause_evidence_v7.CompositionTests) ... ok
+test_adjacent_sentences_bind_same_agreement_with_exact_context (test_clause_evidence_v7.CompositionTests) ... FAIL
+test_automatic_extension_binds_enumerated_termination_condition (test_clause_evidence_v7.CompositionTests) ... FAIL
+test_automatic_extension_does_not_bind_breach_payment_or_another_subject (test_clause_evidence_v7.CompositionTests) ... ok
+test_both_coordinated_jurisdictions_are_source_bound (test_clause_evidence_v7.CompositionTests) ... FAIL
+test_composition_rejects_missing_negated_alternative_and_unrelated_members (test_clause_evidence_v7.CompositionTests) ... ok
+test_conditional_monthly_notice_retains_each_source_condition (test_clause_evidence_v7.CompositionTests) ... FAIL
+test_contract_missing_ambiguous_and_nonpositive_responses (test_clause_evidence_v7.CompositionTests) ... ok
+test_duration_equivalence_cannot_change_amount_unit_or_qualifier (test_clause_evidence_v7.CompositionTests) ... ok
+test_earlier_v6_controls_also_pass_against_candidate (test_clause_evidence_v7.CompositionTests) ... ok
+test_hyphenated_duration_still_needs_renewal_notice_support (test_clause_evidence_v7.CompositionTests) ... ok
+test_hyphenated_written_durations_preserve_source_text_and_qualifiers (test_clause_evidence_v7.CompositionTests) ... FAIL
+test_jurisdiction_names_with_conjunction_are_not_split_by_guess (test_clause_evidence_v7.CompositionTests) ... ok
+test_monthly_and_notice_words_cannot_bind_unrelated_or_negated_durations (test_clause_evidence_v7.CompositionTests) ... ok
+test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) ... test_unsupported_positive_does_not_become_a_negative_conclusion (test_clause_evidence_v7.CompositionTests) ... ok
+
+======================================================================
+ERROR: test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) (case='CUAD-230e6c3cbd2f58c1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 202, in test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace
+    self.assertEqual(v6.check(data, raw)['evidence_check'], r['evidence_check']['prior_v6_check'])
+KeyError: 'prior_v6_check'
+
+======================================================================
+ERROR: test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) (case='CUAD-2953b446ce68501f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 202, in test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace
+    self.assertEqual(v6.check(data, raw)['evidence_check'], r['evidence_check']['prior_v6_check'])
+KeyError: 'prior_v6_check'
+
+======================================================================
+FAIL: test_adjacent_sentences_bind_same_agreement_with_exact_context (test_clause_evidence_v7.CompositionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 140, in test_adjacent_sentences_bind_same_agreement_with_exact_context
+    r = self.assert_decision('relevant', text, '3 months', quote=after)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 31, in assert_decision
+    self.assertEqual({'decision': expected}, result['answer'], (text, fact))
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'} : ('Thereafter, this Agreement shall automatically be renewed for successive one-year terms. Following the Initial Term, either Party may terminate this Agreement without cause upon written notice to the other Party of at least 3 months.', '3 months')
+
+======================================================================
+FAIL: test_automatic_extension_binds_enumerated_termination_condition (test_clause_evidence_v7.CompositionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 124, in test_automatic_extension_binds_enumerated_termination_condition
+    self.assert_decision('relevant', text, '30 days')
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 31, in assert_decision
+    self.assertEqual({'decision': expected}, result['answer'], (text, fact))
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'} : ("This agreement shall be subject to an automatic extension for consecutive one-year periods thereafter, unless terminated (i) in accordance with its terms or (ii) upon thirty (30) days' written notice by either party to the other party.", '30 days')
+
+======================================================================
+FAIL: test_both_coordinated_jurisdictions_are_source_bound (test_clause_evidence_v7.CompositionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 51, in test_both_coordinated_jurisdictions_are_source_bound
+    r = self.assert_decision('relevant', text, 'California and Hong Kong', 'Governing Law')
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 31, in assert_decision
+    self.assertEqual({'decision': expected}, result['answer'], (text, fact))
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'} : ('This agreement is governed by the laws of California and the laws of Hong Kong.', 'California and Hong Kong')
+
+======================================================================
+FAIL: test_conditional_monthly_notice_retains_each_source_condition (test_clause_evidence_v7.CompositionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 104, in test_conditional_monthly_notice_retains_each_source_condition
+    r = self.assert_decision('relevant', text, fact)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 31, in assert_decision
+    self.assertEqual({'decision': expected}, result['answer'], (text, fact))
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'} : ('Thereafter, this agreement shall be effective month to month, until terminated by either party upon the following written notice to the other specifying a termination date: sixty (60) days for interruptible service under Schedule ITS and 180 days for firm service under Schedule FTS.', '60 days')
+
+======================================================================
+FAIL: test_hyphenated_written_durations_preserve_source_text_and_qualifiers (test_clause_evidence_v7.CompositionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 78, in test_hyphenated_written_durations_preserve_source_text_and_qualifiers
+    r = self.assert_decision('relevant', text, fact)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 31, in assert_decision
+    self.assertEqual({'decision': expected}, result['answer'], (text, fact))
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'} : ('This agreement automatically renews unless either party provides a thirty-day notice of written termination.', '30 days')
+
+======================================================================
+FAIL: test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) (case='CUAD-051287b18ebaac14')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 197, in test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace
+    self.assertEqual(expected, r['answer'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) (case='CUAD-1e2ff3ce5cee6a26')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 197, in test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace
+    self.assertEqual(expected, r['answer'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) (case='CUAD-2e9009f40cb6a149')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 197, in test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace
+    self.assertEqual(expected, r['answer'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) (case='CUAD-35a0527f52fb79fc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 197, in test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace
+    self.assertEqual(expected, r['answer'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace (test_clause_evidence_v7.CompositionTests) (case='CUAD-3b7cf8db1190e132')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence_v7.py", line 197, in test_six_consumed_failures_and_beneficial_intervention_with_unchanged_trace
+    self.assertEqual(expected, r['answer'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.756s
+
+FAILED (failures=10, errors=2)
