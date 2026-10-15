@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-15T20:57:48.541599+00:00",
+  "scope": "Documentation-only update for running qualification; no implementation or product-gate change",
+  "validation_record_sha256": "a387d4184482c2cbf8276c3b4036b8f0a6c3eac1fa20f016ad94da8b77138f46",
+  "tests_previously_passed": 643,
+  "tests_rerun_for_documentation_only_change": false,
+  "source_files": 234,
+  "artifact_files": 0,
+  "all_bindings_unchanged": true,
+  "current_document_sha256": {
+    "docs/status.md": "72ec4d435ab4d8dd30af5183f4b7f7188f35e182b9e6429ed22b1475a7e26b83"
+  },
+  "links_checked": 536,
+  "broken_links": [],
+  "external_links_unchecked": 10,
+  "qualification_status": "running; complete result unavailable",
+  "confirmation_status": "unrun; prerequisite required",
+  "product_gates": "all four AMBER",
+  "compatible_measured_capability_imported": false
+}
