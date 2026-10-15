@@ -1,0 +1,34 @@
+test_actual_completion_uses_new_monthly_scope_rule (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_actual_request_changes_only_renewal_system_policy (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_governing_law_messages_are_unchanged (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_identity_schema_truncation_usage_and_elapsed_stay_guarded (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_input_metadata_is_refused_before_catalog (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_invalid_response_is_bounded_validation_failure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_json_type_changes_cannot_pass_as_exact_checker_trace (test_clause_combined_worker_v13.CombinedWorkerTests) ... FAIL
+test_malformed_or_reordered_events_are_uncertain (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_new_checker_trace_and_metadata_tampering_are_refused (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_old_prompt_or_relabelled_old_trace_is_refused (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_old_receipt_cannot_be_admitted_as_new_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_parent_refuses_old_procedure_even_with_valid_events (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_parent_starts_new_worker_with_only_input_and_profile (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_previous_module_behavior_is_not_mutated (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_real_worker_cli_refuses_disabled_access_without_network (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_recorded_paraphrase_stays_rejected_and_literal_controls_supported (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_result_round_trip_retains_new_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_safe_catalog_and_completion_failures_are_retained (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_successful_receipt_has_new_exact_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_timeout_retains_phase_and_does_not_retry (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_unchanged_single_fact_messages_are_actually_dispatched (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+
+======================================================================
+FAIL: test_json_type_changes_cannot_pass_as_exact_checker_trace (test_clause_combined_worker_v13.CombinedWorkerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v13.py", line 161, in test_json_type_changes_cannot_pass_as_exact_checker_trace
+    with self.assertRaises(ValueError):candidate.validate_result(DATA,PROFILE,bad)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.264s
+
+FAILED (failures=1)

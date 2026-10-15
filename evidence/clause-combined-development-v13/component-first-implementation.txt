@@ -1,0 +1,313 @@
+test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ok
+test_changed_plan_and_success_tail_truncation_are_rejected (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_changed_source_message_profile_and_budget_refused (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_complete_runner_dispatches_only_inputs_and_all_73_slots (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_exact_coverage_and_unchanged_reference_digest (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ok
+test_failed_ci_prevents_claim_and_worker (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_first_mechanical_stop_preserves_73_and_diagnostics (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_freeze_binds_broader_sources_and_plan (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_harmful_checker_change_is_recorded_and_vetoes_pass (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_only_complete_perfect_result_passes (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_permanent_claim_prevents_new_directory_and_refreeze (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_plan_has_single_treatment_slot_per_case (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_prior_replay_has_all_73_outcomes_and_retains_failure (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_runner_retains_failure_and_audit_rejects_tampering (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_runtime_equality_rejects_different_destination_or_identity (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ok
+test_semantic_failure_remains_in_denominator_and_vetoes_pass (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_source_recheck_stops_before_second_dispatch (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_zero_journal_interruption_consumes_attempt (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_actual_completion_uses_new_monthly_scope_rule (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_actual_request_changes_only_renewal_system_policy (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_governing_law_messages_are_unchanged (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_identity_schema_truncation_usage_and_elapsed_stay_guarded (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_input_metadata_is_refused_before_catalog (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_invalid_response_is_bounded_validation_failure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_malformed_or_reordered_events_are_uncertain (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_new_checker_trace_and_metadata_tampering_are_refused (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_old_prompt_or_relabelled_old_trace_is_refused (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_old_receipt_cannot_be_admitted_as_new_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_parent_refuses_old_procedure_even_with_valid_events (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_parent_starts_new_worker_with_only_input_and_profile (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_previous_module_behavior_is_not_mutated (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_real_worker_cli_refuses_disabled_access_without_network (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_recorded_paraphrase_stays_rejected_and_literal_controls_supported (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_result_round_trip_retains_new_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_safe_catalog_and_completion_failures_are_retained (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_successful_receipt_has_new_exact_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_timeout_retains_phase_and_does_not_retry (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_unchanged_single_fact_messages_are_actually_dispatched (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+
+======================================================================
+ERROR: test_changed_plan_and_success_tail_truncation_are_rejected (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 95, in test_changed_plan_and_success_tail_truncation_are_rejected
+    plan=stage.plan_for(PROFILE);rows=complete_rows(plan)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 137, in plan_for
+    return {'profile':profile,'cases':selected,'prior_history':prior_history(profile),
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 77, in prior_history
+    candidate.validate_result(case['input'],profile,'treatment',row['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_changed_source_message_profile_and_budget_refused (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 118, in test_changed_source_message_profile_and_budget_refused
+    stage.prepare(PROFILE,self.local,self.freeze)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 183, in prepare
+    verify_prerequisite(profile);plan=plan_for(profile);record=freeze_record(plan,now())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 93, in verify_prerequisite
+    reconstructed=history.summarize(history.plan_for(profile),rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_broader_development_v11.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_complete_runner_dispatches_only_inputs_and_all_73_slots (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 160, in test_complete_runner_dispatches_only_inputs_and_all_73_slots
+    stage.prepare(PROFILE,self.local,self.freeze);plan=stage.load(self.local,self.freeze)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 183, in prepare
+    verify_prerequisite(profile);plan=plan_for(profile);record=freeze_record(plan,now())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 93, in verify_prerequisite
+    reconstructed=history.summarize(history.plan_for(profile),rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_broader_development_v11.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_failed_ci_prevents_claim_and_worker (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 134, in test_failed_ci_prevents_claim_and_worker
+    stage.prepare(PROFILE,self.local,self.freeze)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 183, in prepare
+    verify_prerequisite(profile);plan=plan_for(profile);record=freeze_record(plan,now())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 93, in verify_prerequisite
+    reconstructed=history.summarize(history.plan_for(profile),rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_broader_development_v11.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_first_mechanical_stop_preserves_73_and_diagnostics (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 88, in test_first_mechanical_stop_preserves_73_and_diagnostics
+    plan=stage.plan_for(PROFILE);row=complete_rows(plan)[0]
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 137, in plan_for
+    return {'profile':profile,'cases':selected,'prior_history':prior_history(profile),
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 77, in prior_history
+    candidate.validate_result(case['input'],profile,'treatment',row['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_freeze_binds_broader_sources_and_plan (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 111, in test_freeze_binds_broader_sources_and_plan
+    stage.prepare(PROFILE,self.local,self.freeze);f=json.loads(self.freeze.read_text())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 183, in prepare
+    verify_prerequisite(profile);plan=plan_for(profile);record=freeze_record(plan,now())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 93, in verify_prerequisite
+    reconstructed=history.summarize(history.plan_for(profile),rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_broader_development_v11.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_harmful_checker_change_is_recorded_and_vetoes_pass (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 216, in test_harmful_checker_change_is_recorded_and_vetoes_pass
+    plan=stage.plan_for(PROFILE);rows=complete_rows(plan)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 137, in plan_for
+    return {'profile':profile,'cases':selected,'prior_history':prior_history(profile),
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 77, in prior_history
+    candidate.validate_result(case['input'],profile,'treatment',row['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_only_complete_perfect_result_passes (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 71, in test_only_complete_perfect_result_passes
+    plan=stage.plan_for(PROFILE);rows=complete_rows(plan);result=stage.summarize(plan,rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 137, in plan_for
+    return {'profile':profile,'cases':selected,'prior_history':prior_history(profile),
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 77, in prior_history
+    candidate.validate_result(case['input'],profile,'treatment',row['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_permanent_claim_prevents_new_directory_and_refreeze (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 128, in test_permanent_claim_prevents_new_directory_and_refreeze
+    stage.prepare(PROFILE,self.local,self.freeze);stage.claim(self.local,self.freeze,'a'*40)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 183, in prepare
+    verify_prerequisite(profile);plan=plan_for(profile);record=freeze_record(plan,now())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 93, in verify_prerequisite
+    reconstructed=history.summarize(history.plan_for(profile),rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_broader_development_v11.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_plan_has_single_treatment_slot_per_case (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 64, in test_plan_has_single_treatment_slot_per_case
+    plan=stage.plan_for(PROFILE)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 137, in plan_for
+    return {'profile':profile,'cases':selected,'prior_history':prior_history(profile),
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 77, in prior_history
+    candidate.validate_result(case['input'],profile,'treatment',row['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_prior_replay_has_all_73_outcomes_and_retains_failure (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 59, in test_prior_replay_has_all_73_outcomes_and_retains_failure
+    rows=stage.prior_history(PROFILE)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 77, in prior_history
+    candidate.validate_result(case['input'],profile,'treatment',row['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_runner_retains_failure_and_audit_rejects_tampering (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 201, in test_runner_retains_failure_and_audit_rejects_tampering
+    stage.prepare(PROFILE,self.local,self.freeze)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 183, in prepare
+    verify_prerequisite(profile);plan=plan_for(profile);record=freeze_record(plan,now())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 93, in verify_prerequisite
+    reconstructed=history.summarize(history.plan_for(profile),rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_broader_development_v11.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_semantic_failure_remains_in_denominator_and_vetoes_pass (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 79, in test_semantic_failure_remains_in_denominator_and_vetoes_pass
+    plan=stage.plan_for(PROFILE);rows=complete_rows(plan)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 137, in plan_for
+    return {'profile':profile,'cases':selected,'prior_history':prior_history(profile),
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 77, in prior_history
+    candidate.validate_result(case['input'],profile,'treatment',row['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_source_recheck_stops_before_second_dispatch (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 188, in test_source_recheck_stops_before_second_dispatch
+    stage.prepare(PROFILE,self.local,self.freeze);observation=good_observation(stage.cases()[0])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 183, in prepare
+    verify_prerequisite(profile);plan=plan_for(profile);record=freeze_record(plan,now())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 93, in verify_prerequisite
+    reconstructed=history.summarize(history.plan_for(profile),rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_broader_development_v11.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_zero_journal_interruption_consumes_attempt (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 178, in test_zero_journal_interruption_consumes_attempt
+    stage.prepare(PROFILE,self.local,self.freeze)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 183, in prepare
+    verify_prerequisite(profile);plan=plan_for(profile);record=freeze_record(plan,now())
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 93, in verify_prerequisite
+    reconstructed=history.summarize(history.plan_for(profile),rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_broader_development_v11.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+----------------------------------------------------------------------
+Ran 38 tests in 2.263s
+
+FAILED (errors=15)

@@ -1,0 +1,255 @@
+test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_changed_plan_and_success_tail_truncation_are_rejected (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ok
+test_changed_source_message_profile_and_budget_refused (test_clause_combined_development_v13.CombinedDevelopmentTests) ... FAIL
+test_complete_runner_dispatches_only_inputs_and_all_73_slots (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_exact_coverage_and_unchanged_reference_digest (test_clause_combined_development_v13.CombinedDevelopmentTests) ... FAIL
+test_failed_ci_prevents_claim_and_worker (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_first_mechanical_stop_preserves_73_and_diagnostics (test_clause_combined_development_v13.CombinedDevelopmentTests) ... FAIL
+test_freeze_binds_broader_sources_and_plan (test_clause_combined_development_v13.CombinedDevelopmentTests) ... FAIL
+test_harmful_checker_change_is_recorded_and_vetoes_pass (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_only_complete_perfect_result_passes (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_permanent_claim_prevents_new_directory_and_refreeze (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ok
+test_plan_has_single_treatment_slot_per_case (test_clause_combined_development_v13.CombinedDevelopmentTests) ... FAIL
+test_prior_replay_has_all_73_outcomes_and_retains_failure (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_runner_retains_failure_and_audit_rejects_tampering (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_runtime_equality_rejects_different_destination_or_identity (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ok
+test_semantic_failure_remains_in_denominator_and_vetoes_pass (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_source_recheck_stops_before_second_dispatch (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_zero_journal_interruption_consumes_attempt (test_clause_combined_development_v13.CombinedDevelopmentTests) ... ERROR
+test_actual_completion_uses_new_monthly_scope_rule (test_clause_combined_worker_v13.CombinedWorkerTests) ... FAIL
+test_actual_request_changes_only_renewal_system_policy (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_governing_law_messages_are_unchanged (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_identity_schema_truncation_usage_and_elapsed_stay_guarded (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_input_metadata_is_refused_before_catalog (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_invalid_response_is_bounded_validation_failure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_malformed_or_reordered_events_are_uncertain (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_new_checker_trace_and_metadata_tampering_are_refused (test_clause_combined_worker_v13.CombinedWorkerTests) ... FAIL
+test_old_prompt_or_relabelled_old_trace_is_refused (test_clause_combined_worker_v13.CombinedWorkerTests) ... FAIL
+test_old_receipt_cannot_be_admitted_as_new_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_parent_refuses_old_procedure_even_with_valid_events (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_parent_starts_new_worker_with_only_input_and_profile (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_previous_module_behavior_is_not_mutated (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_real_worker_cli_refuses_disabled_access_without_network (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_recorded_paraphrase_stays_rejected_and_literal_controls_supported (test_clause_combined_worker_v13.CombinedWorkerTests) ... FAIL
+test_result_round_trip_retains_new_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_safe_catalog_and_completion_failures_are_retained (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_successful_receipt_has_new_exact_procedure (test_clause_combined_worker_v13.CombinedWorkerTests) ... FAIL
+test_timeout_retains_phase_and_does_not_retry (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+test_unchanged_single_fact_messages_are_actually_dispatched (test_clause_combined_worker_v13.CombinedWorkerTests) ... ok
+
+======================================================================
+ERROR: test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 145, in test_changed_or_failed_prerequisite_and_reference_pins_refused
+    with self.assertRaises(ValueError):stage.verify_prerequisite(PROFILE)
+TypeError: verify_prerequisite() takes 0 positional arguments but 1 was given
+
+======================================================================
+ERROR: test_complete_runner_dispatches_only_inputs_and_all_73_slots (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 161, in test_complete_runner_dispatches_only_inputs_and_all_73_slots
+    prior={r['case_id']:r for r in plan['prior_history']};by_input={stage.canonical(c['input']):c for c in plan['cases']}
+KeyError: 'prior_history'
+
+======================================================================
+ERROR: test_failed_ci_prevents_claim_and_worker (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 135, in test_failed_ci_prevents_claim_and_worker
+    with patch.object(stage,'require_ready',side_effect=ValueError('CI failed')), \
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1405, in __enter__
+    original, local = self.get_original()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1378, in get_original
+    raise AttributeError(
+AttributeError: <module 'clause_combined_development_v13' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py'> does not have the attribute 'execute_one'
+
+======================================================================
+ERROR: test_harmful_checker_change_is_recorded_and_vetoes_pass (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 220, in test_harmful_checker_change_is_recorded_and_vetoes_pass
+    result=stage.summarize(plan,rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_only_complete_perfect_result_passes (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 71, in test_only_complete_perfect_result_passes
+    plan=stage.plan_for(PROFILE);rows=complete_rows(plan);result=stage.summarize(plan,rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_prior_replay_has_all_73_outcomes_and_retains_failure (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 59, in test_prior_replay_has_all_73_outcomes_and_retains_failure
+    rows=stage.prior_history(PROFILE)
+AttributeError: module 'clause_combined_development_v13' has no attribute 'prior_history'
+
+======================================================================
+ERROR: test_runner_retains_failure_and_audit_rejects_tampering (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 203, in test_runner_retains_failure_and_audit_rejects_tampering
+    with patch.object(stage,'require_ready',return_value='a'*40),patch.object(stage.candidate.proxy,'credentials',return_value='unused'), \
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1405, in __enter__
+    original, local = self.get_original()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1378, in get_original
+    raise AttributeError(
+AttributeError: <module 'clause_combined_development_v13' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py'> does not have the attribute 'execute_one'
+
+======================================================================
+ERROR: test_semantic_failure_remains_in_denominator_and_vetoes_pass (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 83, in test_semantic_failure_remains_in_denominator_and_vetoes_pass
+    summary=stage.summarize(plan,rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py", line 167, in summarize
+    observed.validated_observation(case['input'],plan['profile'],'treatment',
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_observed_comparison_v10.py", line 98, in validated_observation
+    candidate.validate_result(data, profile, arm, value['result'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_context_experiment_v9.py", line 71, in validate_result
+    require(type(result['model_calls']) is int and result['model_calls'] == 1
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 32, in require
+    raise ValueError(message)
+ValueError: Worker identity or procedure changed
+
+======================================================================
+ERROR: test_source_recheck_stops_before_second_dispatch (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 194, in test_source_recheck_stops_before_second_dispatch
+    with patch.object(stage,'load',side_effect=load),patch.object(stage,'require_ready',return_value='a'*40), \
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1405, in __enter__
+    original, local = self.get_original()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1378, in get_original
+    raise AttributeError(
+AttributeError: <module 'clause_combined_development_v13' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py'> does not have the attribute 'execute_one'
+
+======================================================================
+ERROR: test_zero_journal_interruption_consumes_attempt (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 179, in test_zero_journal_interruption_consumes_attempt
+    with patch.object(stage,'require_ready',return_value='a'*40),patch.object(stage.candidate.proxy,'credentials',return_value='unused'), \
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1405, in __enter__
+    original, local = self.get_original()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1378, in get_original
+    raise AttributeError(
+AttributeError: <module 'clause_combined_development_v13' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_development_v13.py'> does not have the attribute 'execute_one'
+
+======================================================================
+FAIL: test_changed_source_message_profile_and_budget_refused (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 122, in test_changed_source_message_profile_and_budget_refused
+    with self.assertRaises(ValueError):stage.load(self.local,self.freeze)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_exact_coverage_and_unchanged_reference_digest (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 53, in test_exact_coverage_and_unchanged_reference_digest
+    self.assertEqual(73,len(cases));self.assertEqual(73,len({c['id'] for c in cases}))
+AssertionError: 73 != 49
+
+======================================================================
+FAIL: test_first_mechanical_stop_preserves_73_and_diagnostics (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 91, in test_first_mechanical_stop_preserves_73_and_diagnostics
+    self.assertEqual((73,1,0,72),(result['planned_model_calls'],result['attempted_model_slots'],result['completed_model_calls'],result['unrun_model_calls']))
+AssertionError: Tuples differ: (73, 1, 0, 72) != (49, 1, 0, 48)
+
+First differing element 0:
+73
+49
+
+- (73, 1, 0, 72)
++ (49, 1, 0, 48)
+
+======================================================================
+FAIL: test_freeze_binds_broader_sources_and_plan (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 112, in test_freeze_binds_broader_sources_and_plan
+    self.assertEqual(73,f['planned_model_calls']);self.assertEqual(73,f['planned_baseline_decisions'])
+AssertionError: 73 != 49
+
+======================================================================
+FAIL: test_plan_has_single_treatment_slot_per_case (test_clause_combined_development_v13.CombinedDevelopmentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v13.py", line 65, in test_plan_has_single_treatment_slot_per_case
+    self.assertEqual(73,len(plan['slots']))
+AssertionError: 73 != 49
+
+======================================================================
+FAIL: test_actual_completion_uses_new_monthly_scope_rule (test_clause_combined_worker_v13.CombinedWorkerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v13.py", line 132, in test_actual_completion_uses_new_monthly_scope_rule
+    self.assertEqual('completed',actual['outcome']);self.assertEqual(case['reference'],actual['result']['answer'])
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_new_checker_trace_and_metadata_tampering_are_refused (test_clause_combined_worker_v13.CombinedWorkerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v13.py", line 147, in test_new_checker_trace_and_metadata_tampering_are_refused
+    with self.assertRaises(ValueError):candidate.validate_result(DATA,PROFILE,bad)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_old_prompt_or_relabelled_old_trace_is_refused (test_clause_combined_worker_v13.CombinedWorkerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v13.py", line 138, in test_old_prompt_or_relabelled_old_trace_is_refused
+    with self.assertRaises(ValueError):candidate.validate_result(DATA,PROFILE,value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_recorded_paraphrase_stays_rejected_and_literal_controls_supported (test_clause_combined_worker_v13.CombinedWorkerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v13.py", line 107, in test_recorded_paraphrase_stays_rejected_and_literal_controls_supported
+    self.assertIs(candidate.checker,new_checker)
+AssertionError: <module 'clause_evidence_composition' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_composition.py'> is not <module 'clause_evidence_term_scope_v1' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_term_scope_v1.py'>
+
+======================================================================
+FAIL: test_successful_receipt_has_new_exact_procedure (test_clause_combined_worker_v13.CombinedWorkerTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v13.py", line 52, in test_successful_receipt_has_new_exact_procedure
+    value=result();self.assertEqual('public-clause-single-fact-v13+explicit-monthly-scope-v1',value['procedure_revision']);candidate.validate_result(DATA,PROFILE,value)
+AssertionError: 'public-clause-single-fact-v13+explicit-monthly-scope-v1' != 'public-clause-single-literal-fact-v12+composition-v7'
+- public-clause-single-fact-v13+explicit-monthly-scope-v1
++ public-clause-single-literal-fact-v12+composition-v7
+
+
+----------------------------------------------------------------------
+Ran 38 tests in 3.993s
+
+FAILED (failures=10, errors=10)
