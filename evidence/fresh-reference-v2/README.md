@@ -1,0 +1,11 @@
+# Further public reference preparation v2
+
+The prior confirmation cohort is consumed and has recorded failures against its unchanged all-correct criterion. Its complete run and audit remain separate. This preparation creates no replacement score and makes no candidate calls.
+
+The [v2 protocol](../../docs/fresh-reference-protocol-v2.md), unchanged sampler/source-audit code, all four history bundles, archive, seed and parameters were bound in `preparation-freeze.json` before preparation. `preparation-invocation.py.txt` retains the orchestration that invokes the existing tested utility; the sampler and its source-audit behavior were not modified. `component-tests.txt` records its eight existing checks passing.
+
+`prepared/` contains forty qualification and forty confirmation candidates across 37 source contracts each, 74 in total. All 102 original test documents and 110 source documents in retained history were excluded; those exclusion sets overlap and must not be added as distinct counts. Both new cohorts are source-disjoint from one another and all excluded history/test sources. There is zero exact-excerpt overlap with prior cases or between new cohorts. Exact source reconstruction passed, and a second preparation reproduced candidate and blind-packet bytes. `integrity-check.json` retains counts and digests.
+
+The archive is the same pinned CUAD-v1 public dataset used earlier, from upstream revision `67faa0e6023b04fcaae6cc09497ab00e5d63a2a2`, with the existing CC BY 4.0 attribution and source provenance. Annotation-derived positive/negative strata remain provisional. Original `actual-exposed` labels are preserved; public model-training exposure is unknown.
+
+The review packet omits provisional labels, annotations, offsets and cohort membership. The approved independent-context reviewer is reviewing that packet separately. Semantic references remain unadopted and integrity AMBER. No new case text or individual review judgment has been inspected in the main candidate-implementation context. Final procedure selection and a separate inference freeze are still required before candidate access. Preparation does not establish quality, scale, value, learning transfer or authority.

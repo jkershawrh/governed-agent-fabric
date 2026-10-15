@@ -1,0 +1,34 @@
+{
+  "schema_version": "fabric.public-review-preparation-integrity/v2",
+  "at": "2026-10-15T05:21:28.593353+00:00",
+  "cohort_counts": {
+    "qualification": {
+      "case_count": 40,
+      "source_document_count": 37,
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "cases_sha256": "0d67ffbc0d1c4b660be429b841404973a8c8ed3dbc8814beb6b8b9a54f00deca"
+    },
+    "confirmation": {
+      "case_count": 40,
+      "source_document_count": 37,
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "cases_sha256": "ae3cd9560fd0ae7b9194848f6fe8476f57fb5b6c11b4cfee3643931e5082b958"
+    }
+  },
+  "excluded_test_documents": 102,
+  "excluded_history_documents": 110,
+  "byte_identical_reproduction": true,
+  "prior_exact_excerpt_overlap": 0,
+  "cross_cohort_exact_excerpt_overlap": 0,
+  "artifact_sha256": {
+    "review-packet.json": "73e84476659defd2009ca0223b578805c0b5951fcfb12bac42c1dd89751e260e",
+    "confirmation-candidates.json": "cf805124b18ac9a99fa549c2fddeea7262e9008cf1846a5e368310429ec9f4b7",
+    "qualification-candidates.json": "15acc1901221d8a3ed3f25ea16dffa959eaef312ba855dcf8e60d5b282c053cf",
+    "preparation-report.json": "c3587ed9a19f911d8cfbe69a6f97083e07a571d2536ff38042eddfb87eef167c"
+  },
+  "candidate_model_calls": 0,
+  "reference_review_completed": false,
+  "authorizes_execution": false
+}

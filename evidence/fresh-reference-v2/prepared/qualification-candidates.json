@@ -1,0 +1,1840 @@
+{
+  "schema_version": "fabric.public-review-cohorts/v1",
+  "cohort": "qualification",
+  "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+  "source_member": "CUADv1.json",
+  "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+  "test_member_sha256": "007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa89957494feed0765a1a073",
+  "case_count": 40,
+  "source_document_count": 37,
+  "cases": [
+    {
+      "id": "CUAD-0098c496dd1f0fd5",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "by personal delivery, registered or certified mail or overnight courier), sent by nationally-recognized overnight courier or sent by registered or certified mail, postage prepaid, return receipt requested, addressed as follows:   if to MacroGenics, to:\n\n\n\n1500 East Gude Drive Rockville, MD 20850 Attention: Chief Executive Officer Facsimile: ***\n\nwith copy to: (which shall not constitute notice)\n\n\n\nArnold & Porter, LLP 1600 Tysons Boulevard Suite 900 McLean, VA 22102 Attention: *** Facsimile: ***\n\n*** = Portions of this exhibit have been omitted pursuant to a request for confidential treatment. An unredacted version of this exhibit has been filed separately with the Commission.\n\n50\n\n\n\n\n\nif to Green Cross, to:\n\n\n\nGreen Cross Corporation 303 Bojeong-dong, Giheung-gu Yongin, 446-770, Korea Attn: President Facsimile: ***\n\nwith copy to:\n\n\n\nGreen Cross Corporation 303 Bojeong-dong, Giheung-gu Yongin, 446-770, Korea Attn: *** Facsimile: ***\n\nor to such other address as the Party to whom notice is to be given may have furnished to the other Party in writing in accordance herewith. Any such notice shall be deemed to have been given upon receipt.\n\n17.6 Applicable Law. All questions of inventorship will be determined in accordance with ***. In respect to all other Patent issues related to the enforceability or validity of a Patent, the laws of the jurisdiction in which the applicable Patent is filed or granted shall govern. Except as otherwise indicated, in all other respects, the right and obligations of the Parties under this Agreement shall be governed by and construed in accordance with the laws of the ***.\n\n17.7 Arbitration\n\n(a) All disputes arising out of or in connection with the Agreement shall be finally settled under the Rules of Arbitration of the *** by three (3) arbitr"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+        "source_start": 145800,
+        "source_end": 147600,
+        "question_id": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT__Governing Law",
+        "original_answers": [
+          {
+            "text": "Except as otherwise indicated, in all other respects, the right and obligations of the Parties under this Agreement shall be governed by and construed in accordance with the laws of the ***.",
+            "answer_start": 147236
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-00a1430d75965d08",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "erformed prior to the filing of such proceeding.\n\n12\n\nSource: LEGACY EDUCATION ALLIANCE, INC., 10-K, 3/30/2020\n\n\n\n\n\nCertain identified information has been excluded from this exhibit because it is both (i) not material and (ii) would be competitively harmful if publicly disclosed. 14.9 No Assignment. Neither party may assign this Agreement without the other party's prior written consent. Notwithstanding the foregoing, either party may assign this Agreement without the other party's prior written consent in the event of a merger, acquisition, reorganization, change in control, or sale of substantially all of the assets or business of such assigning party. Any assignment in conflict with this provision shall be void. 14.10 Governing Law. This Agreement will be governed by and construed in accordance with the laws of the State of New York without regard to its provisions concerning the applicability of the laws of other jurisdictions, and specifically excluding the United Nations Convention on the International Sale of Goods. 14.11. Force Majeure. To the extent any event beyond the control of either party (such as an act of God, action of the elements, man-made or natural disaster, industry or supplier strike or other labor disturbance, or civil or military disturbance) shall prevent such party from performing any of its duties or obligations hereunder by the date provided or to be provided, the time for such performance shall be deemed extended for a period of time equivalent to the duration of such event; provided, however, that the party so prevented from performing must give prompt written notice to the other party of the nature of such event, the date when such event shall have taken place, and the date when the duration of such event shall have terminated; and furthe"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+        "source_start": 37800,
+        "source_end": 39600,
+        "question_id": "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement__Governing Law",
+        "original_answers": [
+          {
+            "text": "This Agreement will be governed by and construed in accordance with the laws of the State of New York without regard to its provisions concerning the applicability of the laws of other jurisdictions, and specifically excluding the United Nations Convention on the International Sale of Goods.",
+            "answer_start": 38546
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-0110d84bc58b0b85",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "t, such amendment has been approved both by the vote of a majority of the Board of the Account, including a majority of the members of the Board who are not parties to this Agreement or interested persons of any such party (other than as members of the Board), cast in person at a meeting called for that purpose and, where required by Section 15(a)(2) of the 1940 Act, on behalf of the Account by a majority of the outstanding voting securities of such Account as defined in Section 2(a)(42) of the 1940 Act.\n\n7. Governing Law. This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Pennsylvania.\n\n8. Section Headings; Counterparts. The underlined Section headings in this Agreement are for convenience of reference only and shall not affect its construction or interpretation. This Agreement may be executed in one or more counterparts, each of which will be deemed to be an original copy of this Agreement and all of which, when taken together, will be deemed to constitute one and the same agreement.\n\nIN WITNESS WHEREOF, the parties hereto, through their duly authorized officers, have executed this Agreement as of the effective date first above written.\n\nFEDERATED INVESTMENT MANAGEMENT COMPANY\n\nBy: /s/ G. Andrew Bonnewell Name: G. Andrew Bonnewell Title: Vice President\n\nFEDERATED ADVISORY SERVICES COMPANY\n\nBy: /s/ Keith M. Schappert Name: Keith M. Schappert Title: President\n\n\n\n\n\nEXHIBIT A\n\nDESCRIPTION OF SERVICES\n\nThe following are the categories of Services to be provided by FASC to the Adviser pursuant to the Agreement:\n\nPerformance attribution. Performance attribution enables portfolio managers and senior management to identify the specific drivers behind each portfolio's performance. Performance attribution analysts are responsible"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT",
+        "source_start": 7200,
+        "source_end": 9000,
+        "question_id": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT__Governing Law",
+        "original_answers": [
+          {
+            "text": "This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Pennsylvania.",
+            "answer_start": 7729
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-03898bccd2cee76e",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "EXHIBIT B   MUTUAL TERMINATION AGREEMENT   THIS MUTUAL TERMINATION AGREEMENT (\"Termination Agreement\") is made and entered into this day of , 2009, by and between Beijing SINA Internet Information Service Co. (\"Beijing SINA\") and Shanghai SINA Leju Information Technology Co. Ltd. (\"SINA Leju\").   WITNESSETH:   WHEREAS, Beijing SINA and SINA Leju entered into that certain Domain Name License Agreement dated May 8, 2008 (the \"Original Agreement\"); and   WHEREAS, Beijing SINA and SINA Leju desire to mutually terminate the Original Agreement effective as of the date of this Termination Agreement.   NOW, THEREFORE, in consideration of the mutual covenants and conditions contained herein, and other good and valuable consideration, receipt of which is hereby acknowledged by each of the parties hereto, the parties agree as follows:   1. Beijing SINA and SINA Leju agree that, upon the date of execution of this Termination Agreement, the Agreement shall terminate and be of no further force or effect, and, for the avoidance of doubt, no provisions of the Original Agreement survive such termination.   2. This Termination Agreement represents the complete, integrated, and entire agreement between the parties, and may not be modified except in writing signed by the parties.   3. This Termination Agreement shall be governed by the laws of the PRC, without regard to conflicts of law principles.   4. This Termination Agreement may be executed in one or more counterparts, each of which shall be deemed an original but all of which together will constitute one and the same instrument.   5. This Termination Agreement shall be binding upon and inure to the benefit of the parties hereto and their respective successors and assigns.   [SIGNATURES ON NEXT PAGE]   18\n\nSource: LEJU HOLDINGS LTD, D"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement2",
+        "source_start": 0,
+        "source_end": 1800,
+        "question_id": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement2__Governing Law",
+        "original_answers": [
+          {
+            "text": "This Termination Agreement shall be governed by the laws of the PRC, without regard to conflicts of law principles.",
+            "answer_start": 1286
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-04b7cdb3596245f9",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "ubsequent breach of the same or any other provision of this Agreement. The failure of Affiliate or Network to enforce or seek enforcement of the terms of this Agreement following any breach shall not be construed as a waiver of a subsequent breach of the same or any other terms of this Agreement. All remedies, whether at law, in equity or pursuant to this Agreement shall be cumulative.   (c) Governing Law. The obligations of Affiliate and Network under this Agreement are subject to all applicable federal, state and local laws, rules and regulations, and this Agreement and all matters or issues collateral thereto shall be governed by the laws of the State of New York applicable to contracts to be entirely performed therein.   (d) Relationship. Neither party shall be, or hold itself out as, the agent of the other or as joint venturers under this Agreement. Nothing contained herein shall be deemed to create, and the parties do not intend to create, any partnership, association, joint venture, fiduciary or agency relationship between Affiliate and Network, and neither party is authorized to or shall act toward third parties or the public in any manner which would indicate any such relationship with the other.   (e) Force Majeure. Neither Affiliate nor Network shall have any rights against the other party hereto for the non-operation of facilities or the non-furnishing of the Service if such non-operation or non-furnishing is due to an act of God; inevitable accident; fire; weather; lockout; strike or other labor dispute; riot or civil commotion; action or inaction of government or governmental instrumentality (whether federal, state or local); failure of performance by a common or private carrier; material failure or unavailability in whole or in part of technical facilitie"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement",
+        "source_start": 50400,
+        "source_end": 52200,
+        "question_id": "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement__Governing Law",
+        "original_answers": [
+          {
+            "text": "The obligations of Affiliate and Network under this Agreement are subject to all applicable federal, state and local laws, rules and regulations, and this Agreement and all matters or issues collateral thereto shall be governed by the laws of the State of New York applicable to contracts to be entirely performed therein.",
+            "answer_start": 50810
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-051287b18ebaac14",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "d or unregistered, and any applications of the Event's logo, name, characters and likeness.  Video and audio excerpts of the Event must have ACM's approval in writing prior to such use.  The Sponsor shall retain all of its rights under copyright and trademark laws pertaining to any of its intellectual property.\n\n6)      Display materials from the Sponsor must be delivered to the Tian He Stadium at least two days prior to the event.\n\n7)      All covenants, promises and agreements by or on behalf of the parties contained in this Agreement shall be binding upon and shall inure to the benefit of the successors and assigns of the  parties; but nothing in this Agreement, expressed or implied is intended to confer on any party the right to assign its rights or  obligations hereunder.  Nothing in this Agreement, whether  expressed or implied, is intended to confer any rights or remedies  under or by reason of this Agreement on any persons other than the parties to it and their respective successors and assigns, nor is anything in this Agreement intended to relieve or discharge the obligation or liability of any third persons to any party to this Agreement, nor shall any provision give any third person any right of subrogation or action over or against any party to this  Agreement.\n\n8)      This Agreement shall be governed by, and construed and enforced in accordance with, the laws of the State of California and the laws of Hong Kong.  In the event of a dispute, the parties shall seek mediation at a third country mutually agreed upon.\n\n9)      This Agreement sets forth the entire agreement of the parties hereto with regard to the subject matter hereof and supersedes and replaces all prior agreements, understandings and representations, oral or written, with regard to such matter"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT",
+        "source_start": 1800,
+        "source_end": 3600,
+        "question_id": "PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT__Governing Law",
+        "original_answers": [
+          {
+            "text": "This Agreement shall be governed by, and construed and enforced in accordance with, the laws of the State of California and the laws of Hong Kong.",
+            "answer_start": 3103
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-06c55e90bb978b84",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "all payments made shall become immediately due and payable and this Agreement shall be automatically terminated. g. Governing Law and Forum. This Agreement will for all purposes be governed by and interpreted in accordance with the laws of the State of California without giving effect to any conflict of laws principles that require the application of the laws of a different state. Each of the parties hereto (i) irrevocably agrees that the federal and state courts in the Northern District of California shall have sole and exclusive jurisdiction over any suit or other proceeding arising out of or based upon this Agreement, (ii) submits to the venue and jurisdiction of such courts, and (iii) irrevocably consents to personal jurisdiction by such courts. h. Assignment. This Agreement shall bind and inure to the benefit of each party, its successors and assigns. Without the prior written consent of the other party, neither party shall assign or transfer any of its rights or obligations hereunder, in whole or in part, to any third party, and any purported assignment without such prior written consent shall be null and void and of no force and effect; except that notice, but no consent shall be required for such assignment or transfer in connection with an internal reorganization or sale of the transferring party, including by merger or other business combination, or a sale of substantially all of the assets of the transferring party. None of either party's rights hereunder shall devolve by operation of law or otherwise upon any receiver, liquidator, trustee or other party. i. Severability. In case any one or more of the terms contained in this Agreement shall be invalid, illegal or unenforceable in any respect, the validity, legality and enforceability of the remaining terms s"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement",
+        "source_start": 32400,
+        "source_end": 34200,
+        "question_id": "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement__Governing Law",
+        "original_answers": [
+          {
+            "text": "This Agreement will for all purposes be governed by and interpreted in accordance with the laws of the State of California without giving effect to any conflict of laws principles that require the application of the laws of a different state.",
+            "answer_start": 32541
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-072ed624e8bba2e6",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "es, FL 34108   Such notice shall be deemed to have been given or made when actually received or seventy-two (72) hours after being sent as specified above, whichever occurs first.   23. ASSIGNMENT   Subcontractor shall not assign any right or interest under this Agreement (excepting monies due, or to become due) or delegate or subcontract any Work or other obligation to be performed or owed under this Agreement without prior consent of EDGE. Notwithstanding, Subcontractor may delegate or assign Work under this Agreement to a subsidiary operating entity. All Work performed by Subcontractor's Lower- tier Subcontractors shall be deemed Work performed by Subcontractor.   24. BINDING EFFECT   This Agreement shall bind and inure to the benefit of the parties hereto and their respective heirs, legal representatives, successors and permitted assigns.\n\nSTRATEGIC ALLIANCE AGREEMENT \"EDGE-FTE\"  Page 10\n\n\n\n\n\n\n\n  25. CHOICE OF LAW/FORUM   The construction, interpretation, and performance of this Agreement and all transactions under it shall be governed by the laws of the State of Texas, irrespective of its conflict of law principles. Subcontractor and EDGE shall not be obligated to resolve by arbitration any claim or dispute related to the Agreement. It is mandatory that any controversy or claim arising out of or relating to the Agreement or the breach thereof shall be subject to the jurisdiction of the State of Texas and the venue shall be exclusively in Collin County, Texas for resolution.   26. TEXAS ALTERNATIVE DISPUTE RESOLUTION   All claims, disputes and other matters in question arising out of or relating to this subcontract with a breach thereof, except for claims which have been waived by the making or acceptance of final payment, shall be decided by mediation or non-bindin"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT",
+        "source_start": 27000,
+        "source_end": 28800,
+        "question_id": "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT__Governing Law",
+        "original_answers": [
+          {
+            "text": "The construction, interpretation, and performance of this Agreement and all transactions under it shall be governed by the laws of the State of Texas, irrespective of its conflict of law principles.",
+            "answer_start": 27940
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-085e2fc239c49c8c",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "xercise any right granted hereunder shall not impair nor be deemed a waiver of that Party's privilege of exercising that right at any subsequent time or times.\n\n8.4     Applicable Laws. This Agreement is subject to all valid present and future laws, regulations, rules, and orders of governmental authorities now or hereafter having jurisdiction over the Parties, this Agreement, any of the transactions contemplated hereby or the Rail Facility.\n\n8.5    Rules of Construction. In construing this Agreement, the following principles shall be followed:\n\n8.5.1     no consideration shall be given to the fact or presumption that one Party had a greater or lesser hand in drafting this Agreement;\n\n16 10.23\n\n\n\n\n\n8.5.2    examples shall not be construed to limit, expressly or by implication, the matter they illustrate;\n\n8.5.3     the word \"includes\" and its syntactical variants mean \"includes, but is not limited to\" and corresponding syntactical variant expressions; and\n\n8.5.4     the plural shall be deemed to include the singular and vice versa, as applicable.\n\n8.6    Governing Law. This Agreement shall be governed by, construed, and enforced in accordance with the laws of the State of Delaware, without regard to choice of law principles that would require the application of the laws of any other jurisdiction.\n\n8.7    Dispute Resolution.\n\n8.7.1    Negotiation. Prior to submitting any dispute for resolution by a court, a Party shall provide written notice to the other of the occurrence of such dispute. If the Parties have failed to resolve the dispute within 15 Business Days after such notice was given, the Parties shall seek to resolve the dispute by negotiation between senior management personnel of each Party. Such personnel shall endeavor to meet and attempt to amicably resolve th"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "VERTEXENERGYINC_08_14_2014-EX-10.24-OPERATION AND MAINTENANCE AGREEMENT",
+        "source_start": 50400,
+        "source_end": 52200,
+        "question_id": "VERTEXENERGYINC_08_14_2014-EX-10.24-OPERATION AND MAINTENANCE AGREEMENT__Governing Law",
+        "original_answers": [
+          {
+            "text": "This Agreement shall be governed by, construed, and enforced in accordance with the laws of the State of Delaware, without regard to choice of law principles that would require the application of the laws of any other jurisdiction.",
+            "answer_start": 51486
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-0a3bd169017bafe9",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "rties in the performance of its contractual obligations, that Party may proceed as follows: The party shall make a request for revision within a reasonable time from the moment it become aware of the event and of its effect on the economy of the present contract. The request shall indicate the grounds on which it is based. The Parties shall then consult one another with a view to revising the contract an equitable basis, in order to ensure that neither Party suffers excessive prejudice. The request for revision does not of itself suspend performance of the contract. If the Parties fail to agree on the revision of the contract within time limit of ninety (90) business days of the request, the contract remains in force in accordance with its original terms.\n\n18.3 Governing Law. This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles. The Parties hereby agree that the provisions of the United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and are strictly excluded.\n\n18.4 Waiver of Breach. The failure of either Party at any time or times to require performance of any provision hereof shall in no manner affect its rights at a later time to enforce the same. No waiver by either Party of any condition or term in any one or more instances shall be construed as a further or continuing waiver of such condition or term or of another condition or term.\n\n18.5 Modification. No amendment or modification of any provision of this Agreement shall be effective unless in writing signed by both Parties here"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT",
+        "source_start": 257400,
+        "source_end": 259200,
+        "question_id": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT__Governing Law",
+        "original_answers": [
+          {
+            "text": "This Agreement and all questions regarding its validity or interpretation, or the breach or performance of this Agreement, shall be governed by, and construed and enforced in accordance with, the laws of the State of New York, United States, without reference to conflict of law principles.",
+            "answer_start": 258187
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-000b950b2f1e96c6",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "e laws, rules or regulations; provided, however, that the receiving party first gives the disclosing party notice and a reasonable opportunity to secure confidential protection of such Confidential Information.\n\n7.3. TERMINATION. Subject to Section 10.11  [SURVIVAL], upon termination of this Agreement, all Confidential Information shall be returned to the disclosing party or, at the request of the disclosing party, destroyed unless otherwise specified or permitted elsewhere under this Agreement. Subject to Section 7.6  [USER DATA], the confidentiality obligations contained in this Article 7  [CONFIDENTIALITY] shall survive termination of this Agreement for a period of three years.\n\n7.4. INJUNCTION. Each party acknowledges and agrees that the provisions of this Article 7  [CONFIDENTIALITY] are reasonable and necessary to protect the other party's interests in its Confidential Information, that any breach of the provisions of this Article 7  [CONFIDENTIALITY] may result in irreparable harm to such other party, and that the remedy at law for such breach may be inadequate. Accordingly, in the event of any breach or threatened breach of the provisions of this Article 7  [CONFIDENTIALITY] by a party hereto, the other party, in addition to any other relief available to it at law, in equity or otherwise, shall be entitled to seek temporary and permanent injunctive relief restraining the breaching party from engaging in and/or continuing any conduct that would constitute a breach of this Article 7  [CONFIDENTIALITY], without posting a bond or other security.\n\n7.5. PUBLICITY. Neither party will originate any press release concerning the relationship between the parties or the transactions described in this Agreement without the prior written consent of the other party, which cons"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
+        "source_start": 27000,
+        "source_end": 28800,
+        "question_id": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-000bd883b7894fcd",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "es of such policies and procedures of the other Party in order to confirm compliance with the requirements of this Section; (vi) certifies that in connection with this Agreement, such Party's compensation system for its Representatives that perform any Marketing, Promotion, or sales activities related to the Product is designed to ensure that financial incentives do not inappropriately motivate such Representative to engage in improper or illegal Promotion, sales or Marketing of the Product (including off-label Promotion of the Product), and excludes from Incentive Compensation sales that may be attributable to the off-label use of the Product; and (vii) in connection with this Agreement, each Party's call planning system for its Sales Representatives that call upon health care professionals or health care institutions for any Promotional or sales activities related to the Product is designed to ensure that such Sales Representatives do not call upon health care professionals or health care institutions that are not likely to prescribe or use the Product for an on-label use. 5.5 Notice of Investigations. Each Party shall promptly notify the other Party in the event that it becomes subject to or aware of any FDA or other Governmental Authority inspection, investigation, or other inquiry or a FDA warning letter, untitled letter, or other material governmental notice or communication relating to the services or products covered by this Agreement promptly after the Party becomes aware of such inspection, investigation, inquiry, letter, notice, or communication, except to the extent that the disclosing Party's counsel reasonably believes that such disclosure to the other Party could violate Applicable Laws (including privacy laws) or have a significant adverse impact on the "
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement",
+        "source_start": 124200,
+        "source_end": 126000,
+        "question_id": "ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-0010ee1effcaff38",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "Note Practices and Governmental Rules. Initial instructions of the  Company to the Contractor are set forth in Exhibit B to this Agreement, which Company may, in its discretion, amend and supplement from time to  time. In the performance of its duties hereunder, the Contractor shall (i) act as the agent of the Company in connection with the Renewable Note  Program; (ii) promptly forward to the Company all Subscription Agreements, notices or other documents received by it in connection with the  Renewable Note Program for the sole and exclusive use and benefit of the Company; and (iii) make dispositions of the items in clause (ii) only in  accordance with this Agreement or at the written direction of the Company. Except as set forth in this Agreement with respect to the Renewable  Note Program, the Contractor shall have no authority, express or implied, to act in any manner or by any means for or on behalf of the Company.     Section 2.03 Compensation to the Contractor.     (a) The Contractor's Fees. In consideration of the agreement of the Contractor to provide its services as set forth in this  Agreement, the Company will pay the Contractor the following amounts:     (i) a monthly service fee of $7.50 per note based on the maximum number of notes outstanding during the  month, subject to a monthly minimum of $2,500;     (ii) a fee for media services further described in Exhibit A equal to the 15% gross/net differential or the fee  equivalent thereof;     (iii) a fulfillment fee of $2.00 per investment kit mailed;     (iv) a fulfillment fee of $1.00 per address for each bonus offer or marketing postcard mailed, subject to a $10,000  maximum per project.     5\n\n\n\n\n\n\n\n\n\n     (b) The Contractor's Expenses. Except as otherwise provided in this Agreement, each party shall be"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT",
+        "source_start": 14400,
+        "source_end": 16200,
+        "question_id": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-001d2a1a8d7eb90b",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "ty 1 technical issues only.\n\n3.      PRIORITY DEFINITION:\n\n     COMMERCE ONE RESPONSIBILITIES:\n\n             *       Priority 1: The software and/or the hosted physical                         infrastructure is not operational and no workaround                         exists. Customer's production/business is seriously                         affected.\n\n             *       Priority 2: Software and/or the hosted physical                         infrastructure functionality is impaired, does not work                         like proposed, but it is operational\n\n     CORIO RESPONSIBILITIES:\n\n             *       Priority 3: Minor software and/or the hosted physical                         infrastructure problems or functionality questions.\n\n             *       Priority 4: Enhancement request or cosmetic problems.\n\n4.      RESPONSE TIME: (Commitment to customers) Commence One will make every attempt to contact our customers within 30 minutes of the report of a critical incident, and to notify and work with any third party vendors providing ancillary services that may be affected by the incident. However, for providing specific action plans for resolutions, we are committed to the following schedule:\n\n             *       Priority 1 incidents: 2 hours\n\n             *       Priority 2 incidents: 4 hours\n\nFor resolution of incidents, we are committed to the following schedule:\n\n             *       Priority 1 incidents: we will respond as provided above                         and continue resolution efforts on a 24 x 7 basis until                         the incident has been resolved\n\n             *       Priority 2 incidents: we will respond as provided above                         and continue resolution efforts during business hours                         until the in"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT",
+        "source_start": 57600,
+        "source_end": 59400,
+        "question_id": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-0023437db7958fb0",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "t by the Subcontractor. If the Manufacturer does not pay its proportionate share, the Manufacturer will pay the Product Cost as if the cost reduction had not been made (i.e., the Product Cost prior to the cost reduction as if the cost reduction were not made). The Subcontractor will list the new Product Cost and a line item for engineering investment that accounts for the difference.\n\n3.5 Royalties. In addition to paying the Product Costs of Manufacturer's Products, Manufacturer shall also pay to Subcontractor the following royalty payments (each a \"Royalty\" and collectively the \"Royalties\") for each of Manufacturer's Product purchased under this Agreement. Royalties shall be paid 50% at time of shipping and the remaining balance of 50% due in 15-days after the Manufacturer's Products have shipped from the manufacturing facility. a) Non-Rechargeable Products. For Manufacturer's Products that are non-rechargeable, Manufacturer shall pay Subcontractor a Royalty equal to the higher of (i) eighty percent (80.0%) of the Product Cost; and (ii) $80 per unit. b) Rechargeable Products. For Manufacturer's Products that are rechargeable, Manufacturer shall pay Subcontractor a Royalty equal to the higher of (i) one hundred percent (100.0%) of the Product Cost; and (ii) $100 per unit. 3.6 Zounds' Products and Manufacturers Products Built to Manufacturer's Specifications. Subject to Section 7 below, Subcontractor agrees to manufacture Manufacturer's Products (i) that are identical to Zounds' Products allowing Manufacturer to utilize Subcontractor's existing product designs and features and/ or (ii) to specifications provided by Manufacturer from time to time with approval of such changes by Subcontractor. Any advice given by Subcontractor to Manufacturer before or after delivery of P"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
+        "source_start": 7200,
+        "source_end": 9000,
+        "question_id": "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-003dab79f5a92b24",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "ing Party (hereinafter called \"CBP\"), and          (v)    a Network Administrator (hereinafter called \"NA\").\n\n         These  bodies  shall  be  responsible  for  their  respective  areas of          interest as listed in the  respective  Annexes 2 to 6 of this Agreement          and any other tasks  designated  by the  Managing  Group,  The Managing          Group  may also  appoint  other  groups  or  Subcommittees  to  address          specific  questions which may arise during the period this Agreement is          in force.\n\n7.3      The  Managing  Group  shall act in the  interest  of the  TAT-14  Cable\n\n\n\n\n\n         Network.  All decisions made by the Managing  Group, in accordance with          its Terms of  Reference  contained  in Annex 1, shall be binding on all          the Parties. No decisions of the Managing Group or its Subcommittees or          any other group  established  by the Managing  Group shall override any          provision of this Agreement.\n\n7.4      The Subcommittees shall meet at least once annually after the Effective          Date of this Agreement and more frequently if necessary, until the RFCS          Date of TAT-14 and thereafter as may be  appropriate.  The  Chairperson          shall give reasonable  advance notice of each meeting,  together with a          copy of the draft agenda,  insofar as possible at least forty-five (45)          days prior to the date of the proposed meeting. The Chairperson of each          Subcommittee,  or a designated  representative,  may attend meetings of          the other Subcommittees in an advisory capacity as necessary.\n\n7.5      After the RFCS Date of  TAT-14,  the  Managing  Group  shall  determine          whether any of its  Subcommittees  or any other group should  remain in          existe"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "STARTECGLOBALCOMMUNICATIONSCORP_11_16_1998-EX-10.30-CONSTRUCTION AND MAINTENANCE AGREEMENT",
+        "source_start": 28800,
+        "source_end": 30600,
+        "question_id": "STARTECGLOBALCOMMUNICATIONSCORP_11_16_1998-EX-10.30-CONSTRUCTION AND MAINTENANCE AGREEMENT__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-003ef681119f8ed7",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "RTIOUS CONDUCT,       INCLUDING NEGLIGENCE, EVEN IF CHANGEPOINT HAS BEEN ADVISED OF THE       POSSIBILITY OF SUCH DAMAGES. IN ADDITION, CHANGEPOINT WILL NOT BE LIABLE       FOR ANY DAMAGES CAUSED BY DELAY IN DELIVERY OR FURNISHING THE SOFTWARE OR       SAID SERVICES. CHANGEPOINT'S, LIABILITY UNDER SUCH AGREEMENT FOR DIRECT,       INDIRECT, SPECIAL, INCIDENTAL AND/OR CONSEQUENTIAL DAMAGES OF ANY KIND,       INCLUDING, WITHOUT LIMITATION, RESTITUTION, WILL NOT, IN ANY EVENT, EXCEED       THE FEE PAID BY END USER TO CHANGEPOINT UNDER SUCH AGREEMENT.\n\n5.    SOFTWARE USER LIMITS. The Software may only be used by the number of       Software Users licensed under Customer agreements with Corio for the       Software as part of the Corio Services.\n\n6.    RESTRICTIONS ON END USE. Software Users shall not reverse engineer the       Software and shall maintain the Software in confidence.\n\n                                       24\n\n                              CONFIDENTIAL TREATMENT\n\n                                    EXHIBIT F\n\n                        SCHEDULE FOR WEB-ENABLED SOFTWARE\n\nLEGEND\n\n  [CLOCK]    Feature shall exist in v5.2 of the \"Software\" (shipping              approximately Dec 15, 1999)\n\n   Q1/Q2    Feature planned for Q1 or Q2 calendar year 2000\n\n- ------------------------------------------------------------------------------------ FEATURE DESCRIPTION                                               BROWSER CLIENT - -------------------                                               --------------                                                                 - ------------------------------------------------------------------------------------ MY FAVOURITES - ------------- - ------------------------------------------------------------------------------------ Home Pa"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT",
+        "source_start": 86400,
+        "source_end": 88200,
+        "question_id": "CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-00403d5d3fcc3551",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "d below); and\n\n                  (2) operates using the Pretzel Time System and the Marks; and\n\n                  (3) is either  operated by Pretzel Time or its  Affiliates  or          pursuant to a valid franchise from Pretzel Time.\n\n         Pretzel Time Units are of three types: stores, carts, and kiosks.\n\n         \"Principal Owner\"  - Each Owner which:\n\n\n\n\n\n                  (1)  is a general partner in Franchisee; or\n\n                  (2) has a direct or indirect equity interest:\n\n                           (a) in  Franchisee  of twenty  percent  (20%) or more                            (regardless of whether such Owner is entitled to vote                            thereon); or\n\n                           (b)  in any Pretzel Time unit; or\n\n                  (3) is  designated  as a Principal  Owner in Exhibit B of this Agreement.\n\n         \"Products\" - Products approved or required by Pretzel Time from time to time in its sole  discretion for sale at or from Pretzel Time Units,  including, without  limitation,  hand-rolled  soft pretzels of various  flavors  including, without limitation,  chocolate chip, raisin,  honey-wheat,  and cinnamon, frozen pretzels  and  other  pretzel-related  products  and  toppings,  frozen  yogurt, beverages, and other Pretzel Time-approved products, provided that the foregoing products are subject to  modification or  discontinuance  in Pretzel Time's sole discretion from time to time and may\n\ninclude additional or substitute products.\n\n         \"Site\" - The  location of the Pretzel  Time Unit as  described  in this Agreement. The term refers to the inside of the four walls of the Unit premises.\n\n         \"Special Distribution Agreement\" - A separate agreement whereby Pretzel Time  authorizes  a  Franchisee  of a  Pretzel  Time  Un"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+        "source_start": 27000,
+        "source_end": 28800,
+        "question_id": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-0055fb2527f59b29",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "ria Checker\" means a set of software routines (and any updates to them) provided to Distributor by Google, as part of a software library,  that check certain criteria (as determined by Google and modified by Google from time to time) to determine if the Chrome Browser or Google  Toolbar (as applicable) can be installed on an End User's operating system. Accordingly, \"Chrome Browser Criteria Checker\" means the Criteria  Checker provided by Google in respect of the Chrome Browser and \"Google Toolbar Criteria Checker\" means the Criteria Checker provided by  Google in respect of the Google Toolbar.     \"Distributor App(s)\" means the following application (and successor versions of such software): the trial version of the WhiteSmoke Writer  (currently called WhiteSmoke 2011) available on a worldwide basis, but for the avoidance of doubt shall not mean any other products of  Distributor, including without limitation the full paid version of Whitesmoke Writer or any version of Whitesmoke \"Translator\" software,  regardless of whether Whitesmoke Writer incorporates any translation functionality.     *Confidential treatment requested  Google Confidential\n\n1. DEFINITIONS\n\n1.1 In this Agreement unless expressly stated otherwise:\n\n  - 1 -\n\n\n\n\n\n   \"Distribution Products\" means:\n\n\n\n\n\n   \"End User\" means an end user customer of Distributor who is located in the Territory.     \"EULA\" means the end user license agreement applicable to a Product, which end user license agreement may be updated or modified by Google in  its sole discretion from time to time.     \"False\" means a \"false\" response (or equivalent negative response) given by the Criteria Checker.     \"Google Program Guidelines\" means the policy and implementation guidelines applicable to the Products as updated by Google and pr"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
+        "source_start": 1800,
+        "source_end": 3600,
+        "question_id": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-005e2ca45f001120",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Governing Law",
+        "excerpt": "n consent of Client.      Intuit may have its own counsel in attendance at all proceedings and      substantive negotiations relating to such claim, action or allegation, at      Intuit's cost and expense.\n\n16.4 By Intuit.  Intuit will defend and and/or settle any third party claim      ---------      brought against Client, its affiliates, officers, directors employees,      consultants and agents arising from (1) a breach of Intuit's      representations or warranties under Section 16.2; or (2) any claim arising      from the Intuit Sites other than content or services provided by Client,      and will pay resulting costs, damages and reasonable attorneys' fees      finally awarded, provided that Client promptly notifies Intuit in writing      of any and all such claims.  Intuit has sole control of the defense and all      related settlement negotiations, and Client reasonably cooperates with      Intuit with the defense and/or settlement thereof at Intuit's expense.      Notwithstanding the foregoing, Intuit shall not, without Client's prior      written consent (which consent shall not be unreasonably withheld or      delayed), make any such settlement that imposes any obligations, financial      or otherwise, upon Client.  Client may not settle or compromise such claim,      action or allegation, except with the prior written consent of Intuit.      Client may have its own counsel in attendance at all proceedings and      substantive negotiations relating to such claim, action or allegation, at      Client's costs and expense.\n\n16.5 DISCLAIMER. EXCEPT AS SPECIFIED IN THIS AGREEMENT, NEITHER PARTY MAKES ANY      ----------      WARRANTY IN CONNECTION WITH THE SUBJECT MATTER OF THIS AGREEMENT AND HEREBY      DISCLAIMS ANY AND ALL IMPLIED WARRANTIES AND CONDITIONS, IN"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+        "source_start": 32400,
+        "source_end": 34200,
+        "question_id": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT__Governing Law",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-16caac705b681c39",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "T WILL APPLY TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, EVEN IF ANY REMEDY FAILS ITS ESSENTIAL PURPOSE. 28\n\n\n\n\n\n24. Term.\n\n24.1 Term. The initial term of this Agreement commences on the Effective Date and will continue in effect until five (5) year(s) from such date (the \"Initial Term\") unless terminated earlier pursuant to Section 25.\n\n24.2 Renewal. Unless this Agreement is terminated pursuant to Section 25, this Agreement will automatically renew for additional successive [***] terms (each a \"Renewal Term\" and together with the Initial Term, the \"Term\") unless and until either Party provides written notice of non-renewal to the other Party at least [***] prior to the end of the then-current Term. 25. Termination.\n\n25.1 Termination for Convenience. [***].\n\n25.2 Termination for Cause. Either Party may terminate this Agreement, immediately upon written notice to the other Party, if the other Party materially breaches this Agreement and such breach (a) is incapable of cure or (b) being capable of cure, remains uncured [***] after the breaching Party receives written notice from the non-breaching Party thereof.\n\n25.3 Termination for Insolvency. Either Party may terminate this Agreement, immediately upon written notice to the other Party, if the other Party (a) becomes insolvent or admits inability to pay its debts generally as they become due; (b) becomes subject, voluntarily or involuntarily, to any proceeding under any domestic or foreign bankruptcy or insolvency Law, which is not fully stayed within [***] or is not dismissed or vacated within [***] after filing; (c) is dissolved or liquidated or takes any action for such purpose; (d) makes a general assignment for the benefit of creditors; or (e) has a receiver, trustee, custodian, or similar agent appointed by "
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+        "source_start": 100800,
+        "source_end": 102600,
+        "question_id": "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "Unless this Agreement is terminated pursuant to Section 25, this Agreement will automatically renew for additional successive [***] terms (each a \"Renewal Term\" and together with the Initial Term, the \"Term\") unless and until either Party provides written notice of non-renewal to the other Party at least [***] prior to the end of the then-current Term.",
+            "answer_start": 101161
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-1e2ff3ce5cee6a26",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "sportation under this Agreement shall be specified in Exhibit B to          this Agreement. Notwithstanding the MDDO at each Point of Delivery,          Shipper shall not nominate a total quantity of natural gas at all          Points of Delivery that exceeds the MDQ set forth in this Agreement.\n\n                                   ARTICLE V\n\n                               TERM OF AGREEMENT\n\n         5.1      Subject to the General Terms and Conditions of Transporter's                   FERC Gas Tariff and Rate Schedule FTS/ITS, this Agreement                   shall be effective as of the date of physical completion of                   and initial deliveries on Transporter's pipeline and shall                   continue for a primary term of ten years. Thereafter, this\n\n\n\n\n\n                  Agreement shall be effective month to month, until terminated                   by Transporter or Shipper upon the following written notice to                   the other specifying a termination date: sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS.\n\n         5.2      Any portions of this Agreement necessary to balance receipts                   and deliveries under this Agreement as required by the FTS/ITS                   Rate Schedule, shall survive the other parts of this Agreement                   until such time as such balancing has been accomplished.\n\n                                   ARTICLE VI\n\n                           RATE SCHEDULE AND CHARGES\n\n         6.1      Shipper shall pay Transporter for the service hereunder an                   amount determined in accordance with Transporter's FTS/ITS                   Rate Schedule, and the General "
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+        "source_start": 3600,
+        "source_end": 5400,
+        "question_id": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "Thereafter, this\n\n\n\n\n\n                  Agreement shall be effective month to month, until terminated                   by Transporter or Shipper upon the following written notice to                   the other specifying a termination date: sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS.",
+            "answer_start": 4364
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-230e6c3cbd2f58c1",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "Such tickets shall be jointly signed by representatives of Transporter and Shipper, and shall constitute full receipt for (a) the Crude Petroleum received and (b) the Crude Petroleum delivered. Where meter tickets are not available or in Transporter's opinion are unreliable, Transporter shall use the best available data to determine the quantity of Crude Petroleum received and delivered. For receipt locations where custody transfer measurement is by Lease Automatic Custody Transfer (\"LACT\") unit or by allocation process, a deduction of twenty-five hundredths of one percent (0.25%) will be made to cover evaporation, interface losses and normal losses during transportation.   7.3 Losses.   (a) All shipments of Crude Petroleum of 50 degrees A.P.I. gravity or above shall be subject to a deduction to cover the shrinkage resulting from the mixture thereof, in the facilities of Transporter, with Crude Petroleum of A.P.I. gravity of 49.9 degrees or less according to the following table:   A.P.I. Gravity  (Degrees)    Deduction  50 through 59.9    1% 60 through 74.9    2% 75 through 84.9    3% 85 through 94.9    4% 95 through 104.9    5% 105 through 120.9    6%   (b) The quantity of Crude Petroleum deliverable shall be the net standard volume less shrinkage, evaporation, or any other losses in transit or due to leaks or pipeline breaks. All such shrinkage, evaporation, and gains or losses shall be assigned by Transporter to Shipper on a just and reasonable basis.\n\n10\n\n\n\n\n\n\n\n  ARTICLE 8 TERM   8.1 Term. Subject to the other provisions of this Agreement, the term of this Agreement shall commence on the Effective Date and shall remain in effect until terminated by either Party upon thirty (30) days' prior written notice.   8.2 Remedies Cumulative. Each Party shall have any and all "
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT",
+        "source_start": 30600,
+        "source_end": 32400,
+        "question_id": "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "Subject to the other provisions of this Agreement, the term of this Agreement shall commence on the Effective Date and shall remain in effect until terminated by either Party upon thirty (30) days' prior written notice.",
+            "answer_start": 32119
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-281f040ef839970e",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "  Term and Termination\n\n3.1   Term\n\nThis Agreement will be effective beginning on 12:01 a.m., Eastern Time, on the day after the date of last signature to these Base Terms (\"Effective Date\") and ending on the expiration and/or termination of all Service Option Attachments, unless the Agreement is terminated earlier in accordance with the terms herein. The term of each Service Option Attachment is as specified on the applicable Order Form.\n\n3.2   Renewal\n\nEach Service Option Attachment will renew automatically for an additional term equal in duration to the previous term of the applicable Service Option Attachment unless either party notifies the other party in writing at least ninety (90) days prior to the end of the then-current term for the applicable Service Option Attachment that it has elected to terminate such Service Option Attachment.\n\n3.3   Termination for Cause\n\nCustomer or IBM may terminate this Agreement for material breach of this Agreement by the other upon written notice containing the specific nature and dates of the material breach. The breaching party will have thirty (30) days from receipt of notice to cure such breach, except for nonpayment by Customer, which must be cured within seven (7) business days from receipt of notice. If such breach has not been timely cured, then the non-breaching party may immediately terminate this Agreement upon written notice; provided, however, it is understood that in the event IBM has so breached this Agreement IBM shall not be entitled to recover the early termination charges described in Section 3.4(b) below.\n\n3.4   Termination for Convenience\n\nCustomer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that i"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+        "source_start": 5400,
+        "source_end": 7200,
+        "question_id": "BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "Each Service Option Attachment will renew automatically for an additional term equal in duration to the previous term of the applicable Service Option Attachment unless either party notifies the other party in writing at least ninety (90) days prior to the end of the then-current term for the applicable Service Option Attachment that it has elected to terminate such Service Option Attachment.",
+            "answer_start": 5859
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-2953b446ce68501f",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "he Securities Act of 1933 (the \"Shares\") shall be issued upon execution of this contract provided that the issuance of the Shares shall be subject to prior approval of the Board of Directors. The company shall cause its counsel to provide an opinion letter for removal of any legend when and if such legend may be removed in accordance with applicable law.\n\n\n\n\n\nA one time issuance of 50,000 Common Stock options priced at the Nasdaq Official Closing Price (\"NCOP\") on the date of approval of the Board of Directors of the company. All options shall vest monthly for six months.\n\nA total of 100,000 RSA's (\"Restricted Stock Awards\") that vest immediately, subject to prior approval of the Board of Directors.\n\nTERM & TERMINATION. This Agreement is for a term (the \"Term\") of 12 months from the Effective Date on June 1s t 2020 and expiring May 31st 2021.\n\n(a) In the case that the company would not like to extend the terms of agreement for an additional month. The company must notify the consultant within 5 days of the conclusion of the 12 month term. Without notification the contract will automatically extend for an additional month of service.\n\nUpon termination, Consultant agrees to perform the necessary information transfer required at the time.\n\nCONFIDENTIALITY. All knowledge and information of a proprietary and confidential nature relating to the Company which the Consultant obtains during the Consulting period, from the Company or the Company's employees, agents or Consultants shall be for all purposes regarded and treated as strictly confidential for so long as such information remains proprietary and confidential and shall be held in trust by the Consultant solely for the Company's benefit and use and shall not be directly or indirectly disclosed in any manner whatsoever by "
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT",
+        "source_start": 3600,
+        "source_end": 5400,
+        "question_id": "SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "In the case that the company would not like to extend the terms of agreement for an additional month. The company must notify the consultant within 5 days of the conclusion of the 12 month term.",
+            "answer_start": 4460
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-2e9009f40cb6a149",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "LITY OF LOSSES OR DAMAGES; (B) EVEN IF ANY REMEDY IN THIS AGREEMENT FAILS OF ITS ESSENTIAL PURPOSE; AND (C) REGARDLESS OF THE THEORY OR BASIS OF LIABILITY (INCLUDING, WITHOUT LIMITATION, BREACH OF CONTRACT, TORT, NEGLIGENCE OR STRICT LIABILITY). Indemnification. Reseller shall defend, indemnify and hold harmless Supplier and its employees, officers, directors, suppliers, and successors from and against any third-party claim, suit, proceeding, damages, losses and/or liability arising from or related to (i) Reseller's breach of any provision of this Agreement; and/or (ii) Reseller's interaction and/or relationship with any Customer and/or End User or other third party. Term and Termination This Agreement shall become effective on the Effective Date and shall remain in effect for an initial period of 1 year (\"Initial Term\"). Thereafter, this Agreement shall automatically be renewed for successive 1-year terms (each a \"Renewal Term\", and together with the Initial Term, the \"Term\"). Following the Initial Term, either Party may terminate this Agreement without cause upon written notice to the other Party of at least 3 months. Without derogating from any other remedies that any Party may have under the terms of this Agreement or at law, each Party shall have the right to terminate this Agreement forthwith upon the occurrence of any of the following: (i) the other Party is in material breach of its obligations hereunder and fails to remedy such breach within 30 days after being requested in writing to do so; or (ii) the other Party's bankruptcy, insolvency, liquidation, whether voluntarily or otherwise, or if it makes an assignment for the benefit of creditors. Upon any termination of this Agreement: (i) all rights granted by Supplier to Reseller under the Agreement revert to S"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement",
+        "source_start": 12600,
+        "source_end": 14400,
+        "question_id": "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "Following the Initial Term, either Party may terminate this Agreement without cause upon written notice to the other Party of at least 3 months.",
+            "answer_start": 13593
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-32244c55875d498c",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "isapprove, in its absolute discretion, Telnet's use of it and if Galaxy disapproves of Telnet's use of Trademarked Material, Telnet shall not use the Trademarked Material for such use. Telnet shall, at Galaxy's request, provide to Galaxy a copy of anything which Telnet is using or may use and which contains the Trademarked Material; Telnet must adhere to Galaxy's standards of use in respect to any of the Trademarked Material. Among other things, Telnet will be required to indicate explicitly Galaxy's ownership of the name or mark. 9.4 No Removal of Logos, Trademarks & Notices Unless Telnet first obtains express written consent from Galaxy, Telnet will not remove or alter any patent numbers, trade names, trademarks, copyright or other proprietary notices, serial numbers, labels, tags or other identifying marks, symbols or legends affixed to or included with any Product or portion thereof, whether on packaging, media, presentations or otherwise, or any related materials provided to Telnet by Galaxy.\n\n10. TERM AND TERMINATION 10.1 Term of the Agreement The initial term of this Agreement will be for two (2) year(s) commencing on the Effective Date. Thereafter, this agreement will renew automatically from year to year unless cancelled in writing by either Party giving the other written notice of such cancellation a minimum of 60 days before the end of the then current term. 10.2 Termination for Default Subject to section 13.2, either Party may terminate this Agreement, effective immediately, if the other commits a material breach of it, commits any material fraudulent act in performing any of its obligations or makes any material misrepresentation to the other or commits an act of malfeasance or misfeasance in the performance of its or his duties or is unable or unwilling to"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+        "source_start": 21600,
+        "source_end": 23400,
+        "question_id": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "Thereafter, this agreement will renew automatically from year to year unless cancelled in writing by either Party giving the other written notice of such cancellation a minimum of 60 days before the end of the then current term.",
+            "answer_start": 22763
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-35a0527f52fb79fc",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "s payable by Service Provider on the Services provided by  Service Provider hereunder.\n\n2.5 User has No Obligation to Pay. Owner and Service Provider each acknowledge that User shall have no obligation to pay any amounts  whatsoever under this Agreement.\n\nARTICLE 3.  TERM; TERMINATION\n\n3.1 Term.\n\n(a) The term of this Agreement shall commence on the Services Commencement Date and remain effective for ten (10) years (the \"Initial Term\")  unless terminated in accordance with its terms. This Agreement shall be subject to an automatic extension for consecutive one (1) year periods  thereafter (each, an \"Extension Term\" and together with the Initial Term, the \"Term\"), unless terminated (i) in accordance with its terms or (ii)  upon thirty (30) days' written notice by either Party to the other Party.\n\n(b) Notwithstanding the foregoing, either Party may terminate this Agreement at any time with immediate effect by written notice to the other Party,  if such other Party is in breach of its representations, warranties, obligations and covenants under the terms of this Agreement, which breach has  remained uncured for more than thirty (30) days after initial notice of such breach from the nonbreaching Party to the other Party.\n\n3.2 Obligations Following Termination. Within five (5) days after the termination or expiration of this Agreement, and upon Owner's payment in full  of the amounts due Service Provider under the Agreement, Service Provider shall deliver to Owner all of the SEF O&M Reports, SEF books,  records and property in its possession or under its control, and all materials, supplies, consumables, manuals and any other items furnished to  Service Provider by Owner.\n\nARTICLE 4.  INSURANCE\n\n4.1 Service Provider Insurance. Within thirty (30) days after the Effective Date,"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "SPIENERGYCO,LTD_03_09_2011-EX-99.5-OPERATIONS AND MAINTENANCE AGREEMENT",
+        "source_start": 12600,
+        "source_end": 14400,
+        "question_id": "SPIENERGYCO,LTD_03_09_2011-EX-99.5-OPERATIONS AND MAINTENANCE AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "This Agreement shall be subject to an automatic extension for consecutive one (1) year periods  thereafter (each, an \"Extension Term\" and together with the Initial Term, the \"Term\"), unless terminated (i) in accordance with its terms or (ii)  upon thirty (30) days' written notice by either Party to the other Party.",
+            "answer_start": 13088
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-3a1ea95a86985b5c",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "efforts to support Morpho by any means available. Such an undertaking is made in the knowledge that a telecommunications line between the site and XIMAGE may not be in existance.\n\nPROGRAM means ForceField PSS software developed by XIMAGE including the Sybase and Focus software and includes all software provided under the Maintenance Agreement.\n\nPROGRAM SPECIFICATIONS means the specifications published by XIMAGE for a particular version of the Program (if no such specification is available, then the relevant documentation for a particular version of the Program).\n\nEFFECTIVE DATE shall mean the Date of Installation of the PSS in Kuwait, i.e. December 10, 1993.\n\nERROR means any material failure to operate in accordance with the program specifications delivered from the specifications appended to the base agreement. Error includes malfunctions and defects.\n\n                                          Page 3\n\n2.   TERM OF AGREEMENT\n\nXIMAGE's obligations hereunder shall become effective upon the      \"Effective Date\" and, unless sooner terminated as provided herein, shall      remain in full force and effect for at least one year thereafter. This      Agreement shall automatically renew for consecutive one (1) year terms      at XIMAGE's then prevailing rates at the end of each one (1) year term      unless either party gives at least sixty (60) days prior written notice      of the non-renewal of this Agreement.\n\n3.   SOFTWARE MAINTENANCE SERVICES\n\nXIMAGE will provide to MORPHO during the term hereof \"Software      Maintenance Services\" which shall include remedial maintenance service      (i.e, error fixing and/or work arounds) for any significant error,      malfunction or defect (collectively in \"Error\") in the Software so that      the Software will operate in accordance w"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+        "source_start": 3600,
+        "source_end": 5400,
+        "question_id": "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "This      Agreement shall automatically renew for consecutive one (1) year terms      at XIMAGE's then prevailing rates at the end of each one (1) year term      unless either party gives at least sixty (60) days prior written notice      of the non-renewal of this Agreement.",
+            "answer_start": 4752
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-3b7cf8db1190e132",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "ENDORSEMENT AGREEMENT\n\nTHIS ENDORSEMENT AGREEMENT (the \"Agreement\") is dated as of this 14th day of November 2017 (\"Effective Date\"), by and between Eco Science Solutions, Inc. (\"ESSI\"), a Nevada corporation, and Stephen Marley (\"Talent\"), an individual.\n\nAGREEMENT\n\n1. Engagement. ESSI engages Talent and Talent hereby accepts the engagement to act as a Spokesperson for ESSI, and to provide his endorsement of all ESSI products and services, domestically and worldwide.\n\n2. Term of Agreement. The term of this Agreement shall be for one (1) year commencing on the Effective Date and automatically renewing annually thereafter, unless either party provides a thirty-day notice of written termination one to the other (\"Term\").\n\n3. Grant. During the Term and subject to the limitations set forth in Paragraphs 9 and 10, ESSI shall have the right to use the name, image, likeness, characterization, visual and audio representation of Talent (\"Talent Attributes\") in connection with the ESSI product suite, in the venue(s) as follows:\n\nA. Promotional Territories (\"Territories\") shall include various online, outdoor, radio and television promotional spots (specific promotional spots and content specifics to be mutually agreed upon) promoting the ESSI product suite (\"Commercial Placements\") aired in various venues as determined to best suit the needed promotion of ESSI products;\n\nB. On ESSI's downloaded apps (UseHerbo, Herbo Wallet, FitRx) and websites (www.useherbo.com; www.eccossi.com) (\"Websites\"), of which new ESSI owns and operates downloadable apps and websites may be added to this list at the will of ESSI; and\n\nC. ESSI Natural Supplementation Products.\n\nD. In ESSI product-related press releases (of which only ESSI may produce and publish).\n\nIn connection with any ESSI's usage of Tal"
+      },
+      "reference": {
+        "relevant": true
+      },
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "EcoScienceSolutionsInc_20171117_8-K_EX-10.1_10956472_EX-10.1_Endorsement Agreement",
+        "source_start": 0,
+        "source_end": 1800,
+        "question_id": "EcoScienceSolutionsInc_20171117_8-K_EX-10.1_10956472_EX-10.1_Endorsement Agreement__Notice Period To Terminate Renewal",
+        "original_answers": [
+          {
+            "text": "The term of this Agreement shall be for one (1) year commencing on the Effective Date and automatically renewing annually thereafter, unless either party provides a thirty-day notice of written termination one to the other (\"Term\").",
+            "answer_start": 495
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUAD-00040421ecbb5cfd",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": " basis based on the number of shares proposed to be sold by the Company and the number of Other Registrable Securities requested to be included by such Other Piggyback Holders, and (ii) if the requested registration is not pursuant to Section 6.1, the number of shares that may be included in the underwriting shall be allocated first to the Company for its own account (to the extent such registration was initiated by the Company) or to such Holder of Other Registrable Securities who demanded such registration pursuant to demand rights similar to those set forth in this Agreement, and second to the Company (to the extent such registration was not initiated by the Company), the Farids Group and the Other Piggyback Holders who have duly requested shares to be included therein on a pro rata basis based on the number of shares proposed to be sold by the Company (to the extent such registration was not initiated by the Company), the number of Registrable Securities requested to be included by the Farids Group and the number of Other Registrable Securities requested to be included by all such Other Piggyback Holders. For any Other Piggyback Holder which is a partnership, limited liability company or corporation, the partners, members or shareholders, as applicable, of such Other Piggyback Holder and the estates and Family Members of any such partners, members and shareholders and any trusts for the benefit of any of the foregoing Person(s) shall be deemed to be a single \"Other Piggyback Holder,\" and any pro rata reduction with respect to such \"Other Piggyback Holder\" pursuant to this Section 6.3 shall be based upon the aggregate amount of shares carrying registration rights owned by all Persons deemed to constitute such \"Other Piggyback Holder\" (as defined in this sentence). Se"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+        "source_start": 59400,
+        "source_end": 61200,
+        "question_id": "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-0018ce07428102ce",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": ", damages, liabilities, costs and expenses, including reasonable attorneys' fees and expenses, arising out of or relating to (i) any acts or omissions of VIP pertaining to the EDP Services, including without limitation any breach of this Agreement by VIP , or (ii) any information provided by or on behalf of, or any instruction, approval or decision by, VIP pertaining to the EDP Services relied upon by BNL.   D. The provisions of this paragraph 8 shall survive the termination of this Agreement.   9. VIP REPRESENTATIONS AND WARRANTIES: DISCLAIMER: LIMITATIONS.  In  addition to the other obligations of VIP under this Agreement VIP represents, warrants and covenants to BNL both at the execution of this Agreement and at all times during the term of this Agreement that:   A. VIP is and will remain duly organized and validly existing as an Oklahoma corporation (or another state) authorized to engage in the business of providing EDP Services to its customers;\n\nE - 10\n\n\n\n\n\n\n\nB. VIP is not a party to or otherwise subject to any note, debenture, shareholder agreement or other contractual arrangement, Order, Judgment Decree or Adjudication which prohibits any act or conduct of VIP contemplated by this Agreement or which would cause VIP to be in violation of or default respect thereto;   C. VIP owns all necessary rights and interests in and to the VIP System and related programs to fulfill its obligations under this Agreement. The VIP System does not infringe on any United States patent or any trade secret, copyright, trademark, service mark, trade name or similar third party proprietary right; and   D. VIP warrants that all EDP Services shall be performed in a prompt and workmanlike manner. Furthermore, the VIP System contains no programming condition which will limit the VIP Syste"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
+        "source_start": 16200,
+        "source_end": 18000,
+        "question_id": "BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-001bed5186edcfcc",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "red to be valid and enforceable.\n\n         23.F.  INJUNCTIVE RELIEF.\n\n         Franchisee  recognizes and  acknowledges the unique value and secondary meaning  attached to the Pretzel Time system,  its  trademarks,  service  marks, standards of operation and Pretzel Time's property.  Franchisee acknowledges and agrees that any noncompliance with the restrictive  covenants  contained herein, including  without  limitation  those provisions  pertaining to  noncompetition, confidentiality  and the improper or  unauthorized  use of Pretzel  Time's Marks will cause  irreparable  damage to Pretzel Time and its franchisees.  Franchisee therefore agrees that should it violate any restrictive covenant, or threaten to breach the  restrictive  covenants,  then Pretzel Time shall be entitled to both permanent  and temporary  injunctive  relief,  without  bond,  from any court of competent  jurisdiction  in addition to any other remedies to which Pretzel Time may be entitled,  at law or in equity,  under this agreement or otherwise  under applicable law.\n\n         23.G.    APPLICABLE LAW.\n\n         Except to the extent governed by the U.S. Trademark Act of 1946 (Lanham Act, 15 U.S.C.  \"1051 et seq.),  this Agreement,  the other agreements  referred herein,  and the offer and the sale of the  franchise  shall be  governed in all respects  and  aspects  by the  laws of the  Commonwealth  of  Pennsylvania  and expressly  excluding  the laws  pertaining  to the choice of law and conflict of laws.\n\n         23.H.    ENTIRE STATUS OF AGREEMENT.\n\n         This Agreement  contains the entire  agreement of the parties and there are no other oral or written  understandings or agreements  between Pretzel Time and Franchisee  relating to the subject matter of this agreement,  except as set fort"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+        "source_start": 226800,
+        "source_end": 228600,
+        "question_id": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-003538fede76cb44",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "continue distributing the Product beyond the first anniversary of the date on which such notice of termination was given, then, the royalties owed by Ono under Section 6.3 above with respect to sales of Product occurring during the remainder of the Wind-down Period shall be reduced by [ * ] of the otherwise applicable royalty rate, provided further that in no event shall such royalties be reduced to less than the royalty due to [ * ] pursuant to that certain agreement dated [ * ]. Within thirty (30) days of expiration of the Wind- down Period, Ono shall notify Array of any quantity of the Product remaining in Ono's inventory and Array shall have the option, upon notice to Ono, to purchase any such quantities of unlabeled and unpackaged Product from Ono at the price equal to the price paid by Ono for such quantities of unlabeled and unpackaged Product manufactured by a Third Party manufacturer or, to the extent Ono manufactured such quantities of unlabeled and unpackaged Products itself, the cost of direct materials and direct labor for such unlabeled and unpackaged Products.\n\n(iii) Assignment of Regulatory Filings and Marketing Approvals. Ono shall assign (or cause to be assigned) to Array or its designee, at Array's cost, except in case of termination by Array pursuant to Section 13.3 or 13.4 or by Ono pursuant to Section 13.2, in which case the expenses will be borne by Ono, (or to the extent not so assignable, Ono shall take all reasonable actions to make available to Array or its designee the benefits of) all Regulatory Filings for the Product in the Ono Territory, including any such Regulatory Filings made or owned by its Affiliates and/or Sublicensees. In each case, unless otherwise required by any applicable Law or regulation or requested by Array, the foregoing "
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT",
+        "source_start": 210600,
+        "source_end": 212400,
+        "question_id": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-0035801898c1073d",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "s; (d) the Services, as set forth in the terms of this Agreement, will be performed in accordance with applicable industry standards; (e) Licensed Software\u2014Warranty is not based on time, but is based on support and maintenance of the prior 2 versions (defined by update) and the current version. (For clarity, if the current version is 1.7. we would also warrant 1.6 and 1.5.); (f) Configuration and Customization Services \u2014 Licensee has a 15 business day period directly after the production release to report any defects related to the customization services; these defects are covered under the warrant and are corrected at \"no cost\" to the customer; and (g) Licensee's use of any VOTOCAST Materials provided on the Mobile Apps does not and v. ill not, to VOTOCAST'S knowledge, contain any content, materials, advertising or services that are materially inaccurate or that infringe on or violate any applicable law, regulation or right of a third party. including, without limitation, or any proprietary, contract, moral, or privacy right or any other third party right, and that VOTOCAST owns the content or otherwise has the right to place the content on the Mobile Apps. The sole remedy for any breach of Section 6.2 (e) shall be the provisions in Section 7.2.   6.3 Disclaimer of Warranty. EXCEPT FOR THE LIMITED WARRANTY SET FORTH IN SECTION 6.2 VOTOCAST MAKES NO WARRANTIES HEREUNDER, AND VOTOCAST EXPRESSLY DISCLAIMS ALL OTHER WARRANTIES, EXPRESS OR IMPLIED. INCLUDING, WITHOUT LIMITATION, ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON- INFRINGEMENT.   7. INDEMNIFICATION   7.1 Indemnification by Licensee. Licensee agrees to defend any action brought against VOTOCAST with respect to any claim, demand, cause of action, debt or liability, including rea"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "VitalibisInc_20180316_8-K_EX-10.2_11100168_EX-10.2_Hosting Agreement",
+        "source_start": 18000,
+        "source_end": 19800,
+        "question_id": "VitalibisInc_20180316_8-K_EX-10.2_11100168_EX-10.2_Hosting Agreement__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-00404a1d0e24d2a7",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "EXHIBIT 10.6\n\n                              DISTRIBUTOR AGREEMENT\n\n         THIS  DISTRIBUTOR  AGREEMENT (the  \"Agreement\")  is made by and between Electric City Corp.,  a Delaware  corporation  (\"Company\")  and Electric City of Illinois LLC (\"Distributor\") this 7th day of September, 1999.\n\n                                    RECITALS\n\n         A. The  Company's  Business.  The Company is  presently  engaged in the business  of selling an energy  efficiency  device,  which is  referred to as an \"Energy  Saver\"  which may be improved  or  otherwise  changed  from its present composition (the \"Products\").  The Company may engage in the business of selling other  products  or  other  devices  other  than  the  Products,  which  will be considered  Products if Distributor  exercises its options pursuant to Section 7 hereof.\n\n         B. Representations.  As an inducement to the Company to enter into this Agreement,  the  Distributor  has  represented  that  it has or  will  have  the facilities,  personnel,  and financial capability to promote the sale and use of Products.  As an  inducement  to  Distributor  to enter into this  Agreement the Company has  represented  that it has the  facilities,  personnel  and financial capability to have the Products  produced and supplied as needed pursuant to the terms hereof.\n\n         C. The Distributor's  Objectives.  The Distributor  desires to become a distributor  for the Company and to develop  demand for and sell and  distribute Products  solely  for the use within the State of  Illinois,  including  but not limited to public  and  private  entities,  institutions,  corporations,  public schools, park districts,  corrections facilities,  airports,  government housing authorities and other government agencies and facilities (the"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+        "source_start": 0,
+        "source_end": 1800,
+        "question_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-004db54205502359",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": " in the Excite@Home Shopping content area,           or its subsequent replacement, or an equivalent area as determined by           Excite@Home, that directs end users to the Co-Branded Application.           The phrasing of the link shall be mutually agreed upon by the parties.\n\n                                    32    33 *****Confidential Treatment has been requested for portions of this agreement. The copy file herewith omits information subject to the confidentiality request. Omissions are designated as [*****]. A complete version of this agreement has been filed separately with the Securities and Exchange Commission.\n\n                                EXHIBIT C\n\n               LOOK AND FEEL OF THE CO-BRANDED APPLICATION\n\n  The screen shot(s) that follow are examples, solely for purposes of illustration, of the intended look and feel for the Co-Branded Application, as described in Exhibit B, Section 3.e:\n\n                                    33    34 *****Confidential Treatment has been requested for portions of this agreement. The copy file herewith omits information subject to the confidentiality request. Omissions are designated as [*****]. A complete version of this agreement has been filed separately with the Securities and Exchange Commission.\n\n                                EXHIBIT D\n\n                        OUTBOUND CUSTOMER CONTACTS\n\n1.   EMAIL OF ACCOUNT STATUS TO MEMBERS ACQUIRED THROUGH EXCITE@HOME:\n\n  a)   Excite@Home shall control the look and feel of such emails,           which shall be developed in cooperation with e-centives.\n\n2.   WELCOME E-MAILS\n\nSource: INVENDA CORP, S-1/A, 8/28/2000\n\n\n\n\n\n  a)   A Welcome email will be sent to all Qualified Program Members           when they first access the Co-Branded Application, provided           that Quali"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement",
+        "source_start": 93600,
+        "source_end": 95400,
+        "question_id": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-005d2f92f371ecb1",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "e to Corio, via         electronic means of delivery, as soon as practicable, one (1)         machine-readable copy of the Software, along with one (1) copy of the         on-line Documentation. Commerce One will provide Corio with one written         copy of the Documentation at no cost, and any additional written copies         at Commerce One's standard charges. Corio acknowledges that no copy of         the source code of the Software will be provided to\n\n                                     4\n\n5         Corio. Within thirty (30) days of delivery of the Software, but in no         event later than December 1, 1999, Corio shall test the Software for         conformance with the Documentation (\"Acceptance Test\"). If the Software         performs in substantial accordance with the Documentation, then Corio         shall notify Commerce One in writing of its acceptance of the Software.         In the event Corio finds material errors or defects with the Software,         Corio shall notify Commerce One in writing of such errors or defects and         provide adequate detail to facilitate Commerce One replicating the error         or defect. Upon receipt of written notice, Commerce One shall have         fifteen (15) days to correct the defect, reinstall the Software at the\n\n\n\n\n\n     Corio site and re-perform the Acceptance Test. If Corio does not accept         the Software after the second Acceptance Test, a third Acceptance Test         will be performed. Notwithstanding the foregoing, all Acceptance Testing         shall be complete by December 30, 1999, and Corio shall notify Commerce         One in writing of it's acceptance or rejection of the Software no later         than December 31, 1999. If after the third Acceptance Test Corio does         not accept the Sof"
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT",
+        "source_start": 14400,
+        "source_end": 16200,
+        "question_id": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-0060f83f151a284e",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": " source code, nor disclose it to any third party except   agents retained by TELKOM to assist in maintaining the SOFTWARE, provided   that no such agent is in the business of marketing or developing SOFTWARE   competitive with the SOFTWARE.   14     GENERAL PROVISIONS   14. 1   AGREEMENT Binding - This AGREEMENT shall be binding upon and accrue for   the benefit of the parties hereto and their respective successors and permitted   assigns.   14. 2   Entire AGREEMENT - This AGREEMENT and each annexure hereto constitute   the complete and exclusive statement of the AGREEMENT between SAP AFRICA   and TELKOM as to its subject matter and all previous representations, discussions   and writings are superseded by this AGREEMENT. No variation of, or addition to,   this AGREEMENT shall be of any force or effect unless reduced to writing and   signed by both parties.   14. 3   Severability - It is the intent of the parties that in case any one or more of the   provisions contained in this AGREEMENT shall be held to be invalid or   unenforceable in any respect, such invalidity or unenforceability shall not affect the   other provisions of this AGREEMENT and this AGREEMENT shall be construed   as if such invalid or unenforceable provisions had not been contained herein.\n\n\n\n- 36 -  TELKOM CONTRACT No. 076C/01   14. 4   No Waiver - If either party should waive any breach of any provisions of this   AGREEMENT, it shall not thereby be deemed to have waived any preceding or   succeeding breach of the same or any other provision hereof.   14. 5   Publicity -Neither party shall use the name of the other in publicity, advertising, or   similar activity, without the specific prior written consent of the other as to the   content, appearance, layout and other features thereof, provided that "
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+        "source_start": 55800,
+        "source_end": 57600,
+        "question_id": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    },
+    {
+      "id": "CUAD-006b0353e5c6c6ce",
+      "origin": "actual-exposed",
+      "input": {
+        "category": "Notice Period To Terminate Renewal",
+        "excerpt": "ment or as otherwise provided by applicable law. THIS AGREEMENT SHALL BE GOVERNED IN ALL RESPECTS, INCLUDING WITHOUT LIMITATION VALIDITY, INTERPRETATION AND EFFECT, BY THE LAWS OF THE STATE OF DELAWARE APPLICABLE TO CONTRACTS EXECUTED AND TO BE PERFORMED WHOLLY WITHIN SUCH STATE WITHOUT GIVING EFFECT TO THE CHOICE OF LAW PRINCIPLES OF SUCH STATE.\n\n10. Expenses. All attorneys' fees, costs and expenses incurred in connection with this Agreement and all matters related hereto will be paid by the party incurring such fees, costs or expenses.\n\n11. Entire Agreement; Amendment. This Agreement and the Confidentiality Agreement contain the entire agreement and understanding of the parties with respect to the subject matter hereof and supersede any and all prior and contemporaneous agreements, memoranda, arrangements and understandings, both written and oral, between the parties, or any of them, with respect to the subject matter hereof. This Agreement may be amended only by an agreement in writing executed by the parties hereto, and no waiver of compliance with any provision or condition of this Agreement and no consent provided for in this Agreement shall be effective unless evidenced by a written instrument executed by the party against whom such waiver or consent is to be effective. No failure or delay by a party in exercising any right, power or privilege hereunder shall operate as a waiver thereof, nor shall any single or partial exercise thereof preclude any other or further exercise thereof or the exercise of any right, power or privilege hereunder.\n\n12. Notices. All notices, consents, requests, instructions, approvals and other communications provided for herein and all legal process in regard hereto shall be in writing and shall be deemed validly given, made or served, "
+      },
+      "reference": {
+        "relevant": false
+      },
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "reference_provenance": {
+        "dataset": "CUAD-v1",
+        "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+        "source_member": "CUADv1.json",
+        "source_member_sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+        "source_document": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT",
+        "source_start": 25200,
+        "source_end": 27000,
+        "question_id": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT__Notice Period To Terminate Renewal",
+        "original_answers": []
+      }
+    }
+  ],
+  "cases_sha256": "0d67ffbc0d1c4b660be429b841404973a8c8ed3dbc8814beb6b8b9a54f00deca",
+  "candidate_counts": {
+    "Governing Law": {
+      "True": {
+        "windows": 249,
+        "documents": 243
+      },
+      "False": {
+        "windows": 8225,
+        "documents": 322
+      }
+    },
+    "Notice Period To Terminate Renewal": {
+      "True": {
+        "windows": 52,
+        "documents": 52
+      },
+      "False": {
+        "windows": 8631,
+        "documents": 323
+      }
+    }
+  },
+  "excluded_documents": [
+    "ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT",
+    "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+    "AFSALABANCORPINC_08_01_1996-EX-1.1-AGENCY AGREEMENT",
+    "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement",
+    "ALAMOGORDOFINANCIALCORP_12_16_1999-EX-1-AGENCY AGREEMENT",
+    "ALCOSTORESINC_12_14_2005-EX-10.26-AGENCY AGREEMENT",
+    "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+    "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
+    "AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+    "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+    "AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance Agreement",
+    "AudibleInc_20001113_10-Q_EX-10.32_2599586_EX-10.32_Co-Branding Agreement_ Marketing Agreement_ Investment Distribution Agreement",
+    "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+    "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.",
+    "BANUESTRAFINANCIALCORP_09_08_2006-EX-10.16-AGENCY AGREEMENT",
+    "BELLICUMPHARMACEUTICALS,INC_05_07_2019-EX-10.1-Supply Agreement",
+    "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT",
+    "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT",
+    "BLACKSTONEGSOLONG-SHORTCREDITINCOMEFUND_05_11_2020-EX-99.(K)(1)-SERVICE AGREEMENT",
+    "BLUEHILLSBANCORP,INC_05_20_2014-EX-1.1-AGENCY AGREEMENT",
+    "BOLIVARMININGCORP_05_23_2003-EX-2.1-VISP WEB SITE BUILDING AND HOSTING AGREEMENT",
+    "BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT",
+    "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement1",
+    "BerkshireHillsBancorpInc_20120809_10-Q_EX-10.16_7708169_EX-10.16_Endorsement Agreement",
+    "BizzingoInc_20120322_8-K_EX-10.17_7504499_EX-10.17_Endorsement Agreement",
+    "CCAINDUSTRIESINC_04_14_2014-EX-10.1-OUTSOURCING AGREEMENT",
+    "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+    "CERES,INC_01_25_2012-EX-10.20-Collaboration Agreement",
+    "CHAPARRALRESOURCESINC_03_30_2000-EX-10.66-TRANSPORTATION CONTRACT",
+    "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+    "CHERRYHILLMORTGAGEINVESTMENTCORP_09_26_2013-EX-10.1-Strategic Alliance Agreement",
+    "CHIPMOSTECHNOLOGIESBERMUDALTD_04_18_2016-EX-4.72-Strategic Alliance Agreement",
+    "CURAEGISTECHNOLOGIES,INC_05_26_2010-EX-1-CORPORATE SPONSORSHIP AGREEMENT",
+    "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT",
+    "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement3",
+    "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10.4_Intellectual Property Agreement",
+    "CoherusBiosciencesInc_20200227_10-K_EX-10.29_12021376_EX-10.29_Development Agreement",
+    "Columbia Laboratories, (Bermuda) Ltd. - AMEND NO. 2 TO MANUFACTURING AND SUPPLY AGREEMENT",
+    "DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT",
+    "DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+    "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+    "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement",
+    "EMERALDHEALTHTHERAPEUTICSINC_06_10_2020-EX-4.5-CONSULTING AGREEMENT - DR. GAETANO MORELLO N.D. INC.",
+    "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT",
+    "EbixInc_20010515_10-Q_EX-10.3_4049767_EX-10.3_Co-Branding Agreement",
+    "EcoScienceSolutionsInc_20180406_8-K_EX-10.1_11135398_EX-10.1_Sponsorship Agreement",
+    "ElPolloLocoHoldingsInc_20200306_10-K_EX-10.16_12041700_EX-10.16_Development Agreement",
+    "EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
+    "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT",
+    "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_POWEROF",
+    "FIBROGENINC_10_01_2014-EX-10.11-COLLABORATION AGREEMENT",
+    "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
+    "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
+    "GALERATHERAPEUTICS,INC_02_14_2020-EX-99.A-JOINT FILING AGREEMENT",
+    "GOLDRESOURCECORP_12_11_2008-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+    "GOOSEHEADINSURANCE,INC_04_02_2018-EX-10.6-Franchise Agreement",
+    "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+    "GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.",
+    "GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814_EX1A-6 MAT CTRCT_Distributor Agreement",
+    "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement1",
+    "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+    "GridironBionutrientsInc_20171206_8-K_EX-10.1_10972555_EX-10.1_Endorsement Agreement",
+    "GridironBionutrientsInc_20171206_8-K_EX-10.2_10972556_EX-10.2_Endorsement Agreement",
+    "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+    "HC2HOLDINGS,INC_05_14_2020-EX-10.1-COOPERATION AGREEMENT",
+    "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+    "HEMISPHERX - Sales, Marketing, Distribution, and Supply Agreement",
+    "HERTZGLOBALHOLDINGS,INC_07_07_2016-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT",
+    "HPILHOLDING_01_07_2015-EX-99.1-COOPERATION AGREEMENT",
+    "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
+    "HealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding Agreement",
+    "HfEnterprisesInc_20191223_S-1_EX-10.22_11931299_EX-10.22_Development Agreement",
+    "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement",
+    "IGENEBIOTECHNOLOGYINC_05_13_2003-EX-1-JOINT VENTURE AGREEMENT",
+    "IMPCOTECHNOLOGIESINC_04_15_2003-EX-10.65-JOINT VENTURE AGREEMENT",
+    "INGEVITYCORP_05_16_2016-EX-10.5-INTELLECTUAL PROPERTY AGREEMENT",
+    "IPAYMENT,INC_05_14_2007-EX-10.1-SPONSORSHIP AGREEMENT",
+    "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+    "IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement",
+    "IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement",
+    "IpassInc_20181203_8-K_EX-99.1_11445874_EX-99.1_Reseller Agreement",
+    "KENTUCKYUTILITIESCO_03_25_2003-EX-10.65-TRANSPORTATION AGREEMENT",
+    "KIROMICBIOPHARMA,INC_04_08_2020-EX-10.28-JOINT VENTURE AGREEMENT",
+    "KIROMICBIOPHARMA,INC_05_11_2020-EX-10.23-CONSULTING AGREEMENT",
+    "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+    "LOOKSMARTLTD_07_20_2012-EX-99.(D)(I)-SPONSORSHIP AGREEMENT",
+    "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
+    "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+    "LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement",
+    "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10.16_Supply Agreement",
+    "MANUFACTURERSSERVICESLTD_06_05_2000-EX-10.14-OUTSOURCING AGREEMENT",
+    "MEDIWOUNDLTD_01_15_2014-EX-10.6-SUPPLY AGREEMENT",
+    "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
+    "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+    "MSCIINC_02_28_2008-EX-10.10-",
+    "Microgenics Corporation - Collaborative Development and Commercialization Agreement",
+    "MidwestEnergyEmissionsCorp_20080604_8-K_EX-10.2_3093976_EX-10.2_Content License Agreement",
+    "Monsanto Company - SECOND A_R EXCLUSIVE AGENCY AND MARKETING AGREEMENT ",
+    "MphaseTechnologiesInc_20030911_10-K_EX-10.15_1560667_EX-10.15_Co-Branding Agreement",
+    "MusclepharmCorp_20170208_10-KA_EX-10.38_9893581_EX-10.38_Co-Branding Agreement",
+    "N2KINC_10_16_1997-EX-10.16-SPONSORSHIP AGREEMENT",
+    "NANOPHASETECHNOLOGIESCORP_11_01_2005-EX-99.1-DISTRIBUTOR AGREEMENT",
+    "NATIONALPROCESSINGINC_07_18_1996-EX-10.4-SPONSORSHIP AGREEMENT",
+    "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_Amendment",
+    "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New",
+    "NOVOINTEGRATEDSCIENCES,INC_12_23_2019-EX-10.1-JOINT VENTURE AGREEMENT",
+    "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+    "NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development Agreement",
+    "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+    "ONEMAINHOLDINGS,INC_02_20_2020-EX-99.D-JOINT FILING AGREEMENT",
+    "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+    "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+    "PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+    "PHLVARIABLEINSURANCECOCT_08_17_2009-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+    "PLAYAHOTELS_RESORTSNV_03_14_2017-EX-10.22-STRATEGIC ALLIANCE AGREEMENT (Hyatt Ziva Cancun)",
+    "PRECIGEN,INC_01_22_2020-EX-99.1-JOINT FILING AGREEMENT",
+    "PRIMEENERGYRESOURCESCORP_04_02_2007-EX-10.28-COMPLETION AND LIQUIDITY MAINTENANCE AGREEMENT",
+    "PROFOUNDMEDICALCORP_08_29_2019-EX-4.5-SUPPLY AGREEMENT",
+    "PaperexchangeComInc_20000322_S-1A_EX-10.4_5202103_EX-10.4_Co-Branding Agreement",
+    "PareteumCorp_20081001_8-K_EX-99.1_2654808_EX-99.1_Hosting Agreement",
+    "PcquoteComInc_19990721_S-1A_EX-10.11_6377149_EX-10.11_Co-Branding Agreement1",
+    "PcquoteComInc_19990721_S-1A_EX-10.11_6377149_EX-10.11_Co-Branding Agreement2",
+    "PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement",
+    "PhotronicsInc_20171219_10-QA_EX-10.28_10982650_EX-10.28_Outsourcing Agreement",
+    "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement",
+    "QIWI_06_16_2017-EX-99.(D)(2)-COOPERATION AGREEMENT",
+    "Quaker Chemical Corporation - NON COMPETITION AND NON SOLICITATION AGREEMENT",
+    "REWALKROBOTICSLTD_07_10_2014-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "RMRGROUPINC_01_22_2020-EX-99.1-JOINT FILING AGREEMENT",
+    "Reinsurance Group of America, Incorporated - A_R REMARKETING  AGREEMENT",
+    "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+    "RitterPharmaceuticalsInc_20200313_S-4A_EX-10.54_12055220_EX-10.54_Development Agreement",
+    "SEASPINEHOLDINGSCORP_10_10_2018-EX-10.1-SUPPLY AGREEMENT",
+    "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
+    "SPIENERGYCO,LTD_07_10_2014-EX-10-Cooperation Agreement of 50MWp Photovoltaic Grid-connected Power Generation Project in Yangqiao of~1",
+    "SPOKHOLDINGS,INC_06_19_2020-EX-10.1-COOPERATION AGREEMENT",
+    "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
+    "STWRESOURCESHOLDINGCORP_08_06_2014-EX-10.1-COOPERATION AGREEMENT",
+    "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "ScansourceInc_20190509_10-Q_EX-10.2_11661422_EX-10.2_Distributor Agreement",
+    "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
+    "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+    "SigaTechnologiesInc_20190603_8-K_EX-10.1_11695818_EX-10.1_Promotion Agreement",
+    "SmartRxSystemsInc_20180914_1-A_EX1A-6 MAT CTRCT_11351705_EX1A-6 MAT CTRCT_Distributor Agreement",
+    "Sonos, Inc. - Manufacturing Agreement ",
+    "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement1",
+    "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement4",
+    "StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement",
+    "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
+    "TEARDROPGOLFCO_10_23_1996-EX-10.12-ENDORSEMENT AGREEMENT",
+    "TRANSPHORM,INC_02_14_2020-EX-10.12(1)-JOINT VENTURE AGREEMENT",
+    "TRICITYBANKSHARESCORP_05_15_1998-EX-10-OUTSOURCING AGREEMENT",
+    "TRIZETTOGROUPINC_08_18_1999-EX-10.17-TECHNICAL INFRASTRUCTURE MAINTENANCE AGREEMENT",
+    "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT",
+    "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99.D(IV)_Endorsement Agreement",
+    "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+    "UAGHINC_04_14_2004-EX-10.18-MAINTENANCE AGREEMENT",
+    "ULTRAGENYXPHARMACEUTICALINC_12_23_2013-EX-10.9-SUPPLY AGREEMENT",
+    "USASYNTHETICFUELCORP_10_21_2010-EX-10.10-STRATEGIC ALLIANCE AGREEMENT",
+    "UpjohnInc_20200121_10-12G_EX-2.6_11948692_EX-2.6_Manufacturing Agreement_ Supply Agreement",
+    "VALENCETECHNOLOGYINC_02_14_2003-EX-10-JOINT VENTURE CONTRACT",
+    "VAPOTHERM, INC. - Manufacturing and Supply Agreement",
+    "VAXCYTE,INC_05_22_2020-EX-10.19-SUPPLY AGREEMENT",
+    "VIRTUALSCOPICS,INC_11_12_2010-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+    "VIVINT SOLAR, INC. - NON-COMPETITION AGREEMENT",
+    "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+    "VertexEnergyInc_20200113_8-K_EX-10.1_11943624_EX-10.1_Marketing Agreement",
+    "WARNERCHILCOTTPLC_12_31_2003-EX-4.36-DEVELOPMENT AGREEMENT",
+    "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+    "WESTERN COPPER - NON-COMPETITION AGREEMENT",
+    "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT",
+    "WPPPLC_04_30_2020-EX-4.28-SERVICE AGREEMENT",
+    "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+    "WestPharmaceuticalServicesInc_20200116_8-K_EX-10.1_11947529_EX-10.1_Supply Agreement",
+    "XACCT Technologies, Inc.SUPPORT AND MAINTENANCE AGREEMENT",
+    "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement"
+  ],
+  "source_alignment": "GREEN",
+  "reference_integrity": "AMBER",
+  "audit_rows": [
+    {
+      "case_id": "CUAD-0098c496dd1f0fd5",
+      "input_sha256": "fbcf5ddf62cd0491da4f2dd152ed537b326288652779819836b1e0d04ffa7874",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+      "source_start": 145800,
+      "source_end": 147600,
+      "question_id": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-00a1430d75965d08",
+      "input_sha256": "775df2ba719ea0a2721a3531b7ce1b7b4676d17b6db02e73be80aa2b9ff2d738",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+      "source_start": 37800,
+      "source_end": 39600,
+      "question_id": "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-0110d84bc58b0b85",
+      "input_sha256": "ab9b5dfc63dce86cb88b30f13e2aaa5ff51bf076bdd48db77e138977e4bd09c3",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT",
+      "source_start": 7200,
+      "source_end": 9000,
+      "question_id": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-03898bccd2cee76e",
+      "input_sha256": "fcb498abc0cb79efffff90726553fc769f2b0d8f6cabf471487be59fd39f7b5e",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement2",
+      "source_start": 0,
+      "source_end": 1800,
+      "question_id": "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement2__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-04b7cdb3596245f9",
+      "input_sha256": "0c4a346f6d1984cd73899586e4239e746c1c795243c4b48f0a5fc834159c63aa",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement",
+      "source_start": 50400,
+      "source_end": 52200,
+      "question_id": "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-051287b18ebaac14",
+      "input_sha256": "1dcd4c012b6061bad4383fe9ee28986c15400893eaf9242103e4582a9dcdfa74",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT",
+      "source_start": 1800,
+      "source_end": 3600,
+      "question_id": "PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-06c55e90bb978b84",
+      "input_sha256": "4edb0d22d72b70f4c02ac004c948e8402f318dfab153bbc00bdb51896d9aca43",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement",
+      "source_start": 32400,
+      "source_end": 34200,
+      "question_id": "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-072ed624e8bba2e6",
+      "input_sha256": "363cca6c3db9ccc2aa3a0bbe4f08ad0dc0e67fa024f717e30e14873647de9696",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT",
+      "source_start": 27000,
+      "source_end": 28800,
+      "question_id": "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-085e2fc239c49c8c",
+      "input_sha256": "0a0d9c30a293983b9da44456f0369a18a0b4a0aca1b9dd7f79bed959aaae9463",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "VERTEXENERGYINC_08_14_2014-EX-10.24-OPERATION AND MAINTENANCE AGREEMENT",
+      "source_start": 50400,
+      "source_end": 52200,
+      "question_id": "VERTEXENERGYINC_08_14_2014-EX-10.24-OPERATION AND MAINTENANCE AGREEMENT__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-0a3bd169017bafe9",
+      "input_sha256": "ea68a2ae46529d755e2fcc48253fb8938c62bf316b2070c628d2beb38cebc8c8",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT",
+      "source_start": 257400,
+      "source_end": 259200,
+      "question_id": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT__Governing Law",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-000b950b2f1e96c6",
+      "input_sha256": "7db38e615a91dc156a0b0b72e3ad9eb4c605a4ff0b05abfd8808348bb435d830",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
+      "source_start": 27000,
+      "source_end": 28800,
+      "question_id": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-000bd883b7894fcd",
+      "input_sha256": "e2850f6d3372c0d6d5f7b061c0276b8f5a1943097706f561492018481a38eb4d",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement",
+      "source_start": 124200,
+      "source_end": 126000,
+      "question_id": "ExactSciencesCorp_20180822_8-K_EX-10.1_11331629_EX-10.1_Promotion Agreement__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-0010ee1effcaff38",
+      "input_sha256": "16d6312773cce09e46093c0072c5cb4751e81f8bd8872b1a43a7099226231537",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT",
+      "source_start": 14400,
+      "source_end": 16200,
+      "question_id": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-001d2a1a8d7eb90b",
+      "input_sha256": "1c57dd5ddacda3779addfce1ecdf8b2d29cc4ea62afa2d1f717b102323ba0fc6",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT",
+      "source_start": 57600,
+      "source_end": 59400,
+      "question_id": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-0023437db7958fb0",
+      "input_sha256": "0f1d2852970b6d4f2bd96b27ed81a6cccbb1c6b7274fac085cf4d6e19eadf3b6",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
+      "source_start": 7200,
+      "source_end": 9000,
+      "question_id": "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-003dab79f5a92b24",
+      "input_sha256": "c3eee80bcd97e8dc87dd83733f81976d7eed7390d761716e25431f5ee7e2d074",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "STARTECGLOBALCOMMUNICATIONSCORP_11_16_1998-EX-10.30-CONSTRUCTION AND MAINTENANCE AGREEMENT",
+      "source_start": 28800,
+      "source_end": 30600,
+      "question_id": "STARTECGLOBALCOMMUNICATIONSCORP_11_16_1998-EX-10.30-CONSTRUCTION AND MAINTENANCE AGREEMENT__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-003ef681119f8ed7",
+      "input_sha256": "50b0041401a77e6ba7acc1f83d648552096775b1786608e8bffaffb81cc0336c",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT",
+      "source_start": 86400,
+      "source_end": 88200,
+      "question_id": "CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-00403d5d3fcc3551",
+      "input_sha256": "f19a8f8b74eb85f5571fba846ceda1a351ddab4f7ee6ae3ba5ec9a79e489ed20",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+      "source_start": 27000,
+      "source_end": 28800,
+      "question_id": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-0055fb2527f59b29",
+      "input_sha256": "cd74b2fe9ea89b2c701ba706b0c11133d5837470a8e499571604aee12ddc191c",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
+      "source_start": 1800,
+      "source_end": 3600,
+      "question_id": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-005e2ca45f001120",
+      "input_sha256": "e87ec3ace655b080bce5b0f560738c6fc395e2759dc6714b5440cb2dcb5ee077",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT",
+      "source_start": 32400,
+      "source_end": 34200,
+      "question_id": "STAMPSCOMINC_06_24_1999-EX-10.18-SPONSORSHIP AGREEMENT__Governing Law",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-16caac705b681c39",
+      "input_sha256": "b5a5334d0ebd31c3de25c5ae4f4b4f29b46f2d7a2b0c2a75bf351639c3f9be99",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT",
+      "source_start": 100800,
+      "source_end": 102600,
+      "question_id": "PHREESIA,INC_05_28_2019-EX-10.18-STRATEGIC ALLIANCE AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-1e2ff3ce5cee6a26",
+      "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+      "source_start": 3600,
+      "source_end": 5400,
+      "question_id": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-230e6c3cbd2f58c1",
+      "input_sha256": "e91918033d4c4463a6cbe5a8711f87d4f6b8c03d35e3c461aa8fe674f115d0e0",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT",
+      "source_start": 30600,
+      "source_end": 32400,
+      "question_id": "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-281f040ef839970e",
+      "input_sha256": "179edc2523f8a8d5802e349428920e54f777fc5af9bb92c96950d0c4b8015728",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+      "source_start": 5400,
+      "source_end": 7200,
+      "question_id": "BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-2953b446ce68501f",
+      "input_sha256": "c8effa4097ffae34a04d3d537a8fd0a1aa684b4cf812a733a33e4dc358152ea8",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT",
+      "source_start": 3600,
+      "source_end": 5400,
+      "question_id": "SPHERE3DCORP_06_24_2020-EX-10.12-CONSULTING AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-2e9009f40cb6a149",
+      "input_sha256": "e8f35405f033c49a770eeb64d0739a048d990ad4ec12fba0f5478b1c4088c1a0",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement",
+      "source_start": 12600,
+      "source_end": 14400,
+      "question_id": "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-32244c55875d498c",
+      "input_sha256": "bc68b3b7e892ad699b0733c528133baf938214dc6500aed7a8212ffe39560083",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+      "source_start": 21600,
+      "source_end": 23400,
+      "question_id": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-35a0527f52fb79fc",
+      "input_sha256": "d0005a4774b620467ef35ef3666c02f5b012eaea0671668b96529a3cd20679d5",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "SPIENERGYCO,LTD_03_09_2011-EX-99.5-OPERATIONS AND MAINTENANCE AGREEMENT",
+      "source_start": 12600,
+      "source_end": 14400,
+      "question_id": "SPIENERGYCO,LTD_03_09_2011-EX-99.5-OPERATIONS AND MAINTENANCE AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-3a1ea95a86985b5c",
+      "input_sha256": "f9b108d6d27aac5d0024c5037902f13e43bcbaab205cc732edf5fdca3741d51a",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+      "source_start": 3600,
+      "source_end": 5400,
+      "question_id": "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-3b7cf8db1190e132",
+      "input_sha256": "5afd43a5318476261aa7dc2a4ee5a31f4fb9075592dc4b1418b10dae552ec951",
+      "reference_sha256": "0acc6d2dad4b2fa0623f35b8e9a0603c60254ad4fa791ae8a330187798d7830f",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "EcoScienceSolutionsInc_20171117_8-K_EX-10.1_10956472_EX-10.1_Endorsement Agreement",
+      "source_start": 0,
+      "source_end": 1800,
+      "question_id": "EcoScienceSolutionsInc_20171117_8-K_EX-10.1_10956472_EX-10.1_Endorsement Agreement__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 1
+    },
+    {
+      "case_id": "CUAD-00040421ecbb5cfd",
+      "input_sha256": "a015e9d433cec1350e0a81f33fd70f19aebd7fbfbf52bc28d8dba7cc1810769b",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+      "source_start": 59400,
+      "source_end": 61200,
+      "question_id": "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-0018ce07428102ce",
+      "input_sha256": "c8e1b549c8beedd0c010deddb041e39ba74c83de6d90632c750abc9a4e28ad08",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
+      "source_start": 16200,
+      "source_end": 18000,
+      "question_id": "BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-001bed5186edcfcc",
+      "input_sha256": "336fe5d5306bab88020d9385100fc627d7f9ceea756faea9ba57d625c826f34c",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+      "source_start": 226800,
+      "source_end": 228600,
+      "question_id": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-003538fede76cb44",
+      "input_sha256": "b6c26e03f7b5b7b5a0ed3c21d83350c5b8b461a484193d2245392f4ddf51596b",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT",
+      "source_start": 210600,
+      "source_end": 212400,
+      "question_id": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-0035801898c1073d",
+      "input_sha256": "4d4dadf1292903b4e9832c19bbfc72f3f9a18fe58cffdd40423ea1e146a48e7a",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "VitalibisInc_20180316_8-K_EX-10.2_11100168_EX-10.2_Hosting Agreement",
+      "source_start": 18000,
+      "source_end": 19800,
+      "question_id": "VitalibisInc_20180316_8-K_EX-10.2_11100168_EX-10.2_Hosting Agreement__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-00404a1d0e24d2a7",
+      "input_sha256": "b9e300030d48130eda85a33aefad8ededb10a21cb3541dfeb6c1680aa43eb40c",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+      "source_start": 0,
+      "source_end": 1800,
+      "question_id": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-004db54205502359",
+      "input_sha256": "25c08334ffa8ed003b86f346028f913f0ef5c5c8f4a84b11e44648d11d6520d0",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement",
+      "source_start": 93600,
+      "source_end": 95400,
+      "question_id": "InvendaCorp_20000828_S-1A_EX-10.2_2588206_EX-10.2_Co-Branding Agreement__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-005d2f92f371ecb1",
+      "input_sha256": "11aa0d8fb7bbc66910e6f5dd382ff410643c557cd164c3d96804cf53ffdf3dfb",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT",
+      "source_start": 14400,
+      "source_end": 16200,
+      "question_id": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-0060f83f151a284e",
+      "input_sha256": "82680e94791f915ec5f02c8f0a786a0259c3bebaf2d1b1951a074b1f094c3076",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+      "source_start": 55800,
+      "source_end": 57600,
+      "question_id": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    },
+    {
+      "case_id": "CUAD-006b0353e5c6c6ce",
+      "input_sha256": "ba761d2764696b73271363607cd1730d74139efb586d9ed8b4acaa71031668c8",
+      "reference_sha256": "96af8e66a17393c73d229795e3cc1052a2d5645222860dd55da3c26a94c1b8ba",
+      "source_alignment": "GREEN",
+      "reference_integrity": "AMBER",
+      "review_flags": [],
+      "issues": [],
+      "authorizes_execution": false,
+      "source_document": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT",
+      "source_start": 25200,
+      "source_end": 27000,
+      "question_id": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT__Notice Period To Terminate Renewal",
+      "contained_annotation_count": 0
+    }
+  ],
+  "authorizes_execution": false,
+  "reference_status": "Provisional annotation-derived strata; independent semantic review pending."
+}

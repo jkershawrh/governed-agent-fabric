@@ -1,0 +1,61 @@
+"""Invoke unchanged preparation with predeclared exclusions; zero inference."""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT=Path('/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric')
+sys.path.insert(0,str(ROOT))
+from scripts.prepare_public_review_v1 import prepare
+import public_benchmark as benchmark
+
+ARCHIVE=ROOT.parent/'qualification-data/cuad-67faa0e-data.zip'
+HISTORY=['contracts/local-cuad-cases-v1.json','contracts/local-cuad-cases-v2.json',
+'evidence/fresh-reference-v1/prepared/qualification-candidates.json',
+'evidence/fresh-reference-v1/prepared/confirmation-candidates.json']
+OUT=ROOT/'evidence/fresh-reference-v2'
+SOURCES=['docs/fresh-reference-protocol-v2.md','scripts/prepare_public_review_v1.py',
+'public_benchmark.py','reference_audit.py','tests/test_public_review_cohorts.py']+HISTORY
+
+if OUT.exists():raise FileExistsError('Never overwrite preparation evidence')
+OUT.mkdir()
+freeze={'schema_version':'fabric.public-review-preparation-freeze/v2','at':datetime.now(timezone.utc).isoformat(),
+'seed':'public-review-cohorts-v2','per_label':10,'planned_cases':80,'planned_model_calls':0,
+'archive_sha256':hashlib.sha256(ARCHIVE.read_bytes()).hexdigest(),
+'source_sha256':{n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in SOURCES},
+'orchestration_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+'history':HISTORY,'output':'evidence/fresh-reference-v2/prepared','authorizes_execution':False}
+(OUT/'preparation-freeze.json').write_text(json.dumps(freeze,indent=2)+'\n')
+(OUT/'preparation-invocation.py.txt').write_text(Path(__file__).read_text())
+histories=[json.loads((ROOT/n).read_text()) for n in HISTORY]
+report=prepare(ARCHIVE,histories,per_label=10,seed='public-review-cohorts-v2')
+repeat=prepare(ARCHIVE,histories,per_label=10,seed='public-review-cohorts-v2')
+assert report==repeat,'Preparation not deterministic'
+assert all(hashlib.sha256((ROOT/n).read_bytes()).hexdigest()==h for n,h in freeze['source_sha256'].items())
+old={hashlib.sha256(c['input']['excerpt'].encode()).hexdigest() for h in histories for c in h['cases']}
+new={name:{hashlib.sha256(c['input']['excerpt'].encode()).hexdigest() for c in cohort['cases']} for name,cohort in report['cohorts'].items()}
+assert all(len(values)==40 and not values&old for values in new.values())
+assert not new['qualification']&new['confirmation']
+prepared=OUT/'prepared';prepared.mkdir()
+contents={name+'-candidates.json':cohort for name,cohort in report['cohorts'].items()}
+contents['review-packet.json']=report['review_packet']
+summary={key:value for key,value in report.items() if key not in ('cohorts','review_packet')}
+summary['cohorts']={name:{key:value for key,value in cohort.items() if key not in ('cases','audit_rows')} for name,cohort in report['cohorts'].items()}
+summary['review_packet_sha256']=report['review_packet']['packet_sha256']
+contents['preparation-report.json']=summary
+for name,value in contents.items():
+ raw=(json.dumps(value,indent=2)+'\n').encode()
+ (prepared/name).write_bytes(raw)
+ if name.endswith('-candidates.json'):
+  key=name.split('-')[0];assert raw==(json.dumps(repeat['cohorts'][key],indent=2)+'\n').encode()
+ if name=='review-packet.json':assert raw==(json.dumps(repeat['review_packet'],indent=2)+'\n').encode()
+receipt={'schema_version':'fabric.public-review-preparation-integrity/v2','at':datetime.now(timezone.utc).isoformat(),
+'cohort_counts':{n:{k:c[k] for k in ('case_count','source_document_count','source_alignment','reference_integrity','cases_sha256')} for n,c in report['cohorts'].items()},
+'excluded_test_documents':len(report['excluded_test_documents']),
+'excluded_history_documents':len(report['excluded_history_documents']),
+'byte_identical_reproduction':True,'prior_exact_excerpt_overlap':0,'cross_cohort_exact_excerpt_overlap':0,
+'artifact_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in prepared.iterdir()},
+'candidate_model_calls':0,'reference_review_completed':False,'authorizes_execution':False}
+(OUT/'integrity-check.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps(receipt,indent=2))

@@ -1,0 +1,29 @@
+{
+  "schema_version": "fabric.public-review-preparation-freeze/v2",
+  "at": "2026-10-15T05:21:27.878825+00:00",
+  "seed": "public-review-cohorts-v2",
+  "per_label": 10,
+  "planned_cases": 80,
+  "planned_model_calls": 0,
+  "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+  "source_sha256": {
+    "docs/fresh-reference-protocol-v2.md": "4f3d78a55fa47c214b0b5dd44acaf90b01268baefe9b6868b7e9a6364b7f09bc",
+    "scripts/prepare_public_review_v1.py": "d59dcc952c2aa467541922c457b05bf2fd20fedca1110dc2c48895bc6e76d07f",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "tests/test_public_review_cohorts.py": "6c104896ff6510de0b1ca6825e4e2db629c02a8667927db1c16bac6fd84346b0",
+    "contracts/local-cuad-cases-v1.json": "7abc412c8d2cce82deabd9897785ff9b97dca36fac32aa41fd65eef364375045",
+    "contracts/local-cuad-cases-v2.json": "649cd86fc9d0436b4d9a4b69b8a92069ebf588195dfcb5156d8380096543d145",
+    "evidence/fresh-reference-v1/prepared/qualification-candidates.json": "3b35152cf1135d79872106a76458987ba5e7d0f0285cad6ab977ff37e8a7b43c",
+    "evidence/fresh-reference-v1/prepared/confirmation-candidates.json": "2d0a4a569b3a3ab462db660c30306ae755d1aad945f93f4358b3c05a9d354f1b"
+  },
+  "orchestration_sha256": "630559d1d186eec464deffb5729ece496de7128da50c13546c2611464d49b0d7",
+  "history": [
+    "contracts/local-cuad-cases-v1.json",
+    "contracts/local-cuad-cases-v2.json",
+    "evidence/fresh-reference-v1/prepared/qualification-candidates.json",
+    "evidence/fresh-reference-v1/prepared/confirmation-candidates.json"
+  ],
+  "output": "evidence/fresh-reference-v2/prepared",
+  "authorizes_execution": false
+}
