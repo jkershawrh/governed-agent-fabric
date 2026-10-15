@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-15T02:32:50.111032+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_clause_decision.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "baseline": "b40e34663a1707d5c90998bee9f01c244854e5ed",
+  "test_sha256": "1c6a2a40c3ce544d0e94fc9e09dbd8b4f50dfa62d14821196f3650f695280552",
+  "failure_kind": "Missing clause_decision module before implementation"
+}

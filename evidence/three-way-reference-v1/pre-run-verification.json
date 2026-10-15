@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-15T02:37:32.656108+00:00",
+  "full_test_count": 297,
+  "component_test_count": 15,
+  "all_tests_passed": true,
+  "freeze_bindings_verified": true,
+  "adoption_reproduced_exactly": true,
+  "candidate_calls": 0,
+  "source_sha256": {
+    "workload_pipeline.py": "8f2acef148dfe78c3d9122ace5f4596058b9657d3798360dad2131b6ee9c989f",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "local_inference.py": "70673be0ff0d3b47c66aa1853ea7362bdecdbbfd6f6010e48eede5519d99148a",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "proxy_inference.py": "8be1a0de4e573f9f1d0d5cb4a445b843912a6720c447ed6ea829b5c1ae7a2b47",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "clause_decision.py": "17939d0ba4ed8406e62e0fe0931da3dbd6279125a0196e9c92eb45e921c9a244",
+    "evidence/three-way-reference-v1/adoption.json": "e5ad7faa5fcf7f4f091763299490b93fd4d664de9176d650cea725f3e0f3cd7f"
+  },
+  "test_sha256": {
+    "tests/test_clause_decision.py": "1c6a2a40c3ce544d0e94fc9e09dbd8b4f50dfa62d14821196f3650f695280552",
+    "tests/test_three_way_runner.py": "b760248554804399d4dc71b25a3f42bde4a52bfc215507ead02acf5831f59a27"
+  }
+}

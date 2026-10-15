@@ -1,6 +1,6 @@
 # Proposed handling of insufficient clause evidence
 
-Status: **proposal, not active**. The original boolean contracts, reviews, references, scores and gates remain unchanged. This makes the pending policy choice concrete before any fresh candidate calls. It does not adopt the proposal or treat an unanswered question as approval.
+Status: **approved by the owner** on 2026-10-14 (America/Chicago), with “yes let's do both”. The [active qualification protocol](three-way-qualification-protocol-v1.md) implements this decision in a new version. The original boolean contracts, reviews, references, scores and gates remain unchanged. The proposal schema below is retained as historical design context; the [active output schema](../contracts/public-clause-decision-v1.schema.json) is separate.
 
 ## Business behavior
 

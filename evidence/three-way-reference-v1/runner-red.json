@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-15T02:34:53.355454+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_three_way_runner.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "test_sha256": "b760248554804399d4dc71b25a3f42bde4a52bfc215507ead02acf5831f59a27",
+  "failure_kind": "Missing new qualification runner before implementation"
+}

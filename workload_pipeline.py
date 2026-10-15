@@ -22,7 +22,9 @@ from typed_triage import decide
 ROOT=Path(__file__).resolve().parent
 VERSION='folsom.workload-pipeline/v1'
 LOCAL_ADAPTERS={'ollama-local','ollama-local-fewshot'}
-ADAPTERS={'typed-triage','replay','maas-live','litellm-proxy','industry-emulator','evidence-constraints','operational-constraints','cuad-lexical'} | LOCAL_ADAPTERS
+PROXY_ADAPTERS={'litellm-proxy','litellm-clause-three-way'}
+CLAUSE_ADAPTERS={'litellm-clause-three-way','clause-lexical-three-way'}
+ADAPTERS={'typed-triage','replay','maas-live','litellm-proxy','industry-emulator','evidence-constraints','operational-constraints','cuad-lexical'} | LOCAL_ADAPTERS | CLAUSE_ADAPTERS
 
 
 def digest(value):
@@ -34,7 +36,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json']}
 
 
 def freeze(plan):
@@ -51,6 +53,10 @@ def freeze(plan):
             procedure='public-cuad-fewshot-proxy-v1' if w['adapter']=='litellm-proxy' else 'local-cuad-fewshot-v2'
             if (w['procedure_revision']!=procedure or w.get('verifier')!='public-cuad-relevance-v1'
                     or w.get('output_schema')!=SCHEMA):raise ValueError('local procedure binding mismatch')
+        if w['adapter'] in CLAUSE_ADAPTERS:
+            from clause_decision import SCHEMA, PROCEDURE, VERIFIER
+            if (w['procedure_revision']!=PROCEDURE or w.get('verifier')!=VERIFIER
+                    or w.get('output_schema')!=SCHEMA):raise ValueError('three-way procedure binding mismatch')
         Draft202012Validator.check_schema(w['output_schema'])
         budgets=w.get('budgets',{})
         if set(budgets)!={'deadline_seconds','trials'} or type(budgets.get('trials')) is not int or not 1<=budgets['trials']<=100 or type(budgets.get('deadline_seconds')) not in (int,float) or not 0<budgets['deadline_seconds']<=3600:raise ValueError('invalid budget')
@@ -60,8 +66,8 @@ def freeze(plan):
         for c in w['candidates']:
             if not c.get('profile') or c.get('kind') not in ('deterministic','recorded-model','live-model'):raise ValueError('candidate profile missing')
             if (w['adapter']=='replay')!=(c['kind']=='recorded-model'):raise ValueError('candidate adapter mismatch')
-            if (w['adapter'] in ({'maas-live','litellm-proxy'} | LOCAL_ADAPTERS))!=(c['kind']=='live-model'):raise ValueError('live adapter mismatch')
-            if w['adapter']=='litellm-proxy':
+            if (w['adapter'] in ({'maas-live'} | PROXY_ADAPTERS | LOCAL_ADAPTERS))!=(c['kind']=='live-model'):raise ValueError('live adapter mismatch')
+            if w['adapter'] in PROXY_ADAPTERS:
                 from proxy_inference import validate_profile
                 validate_profile(c['profile'])
             if w['adapter'] in LOCAL_ADAPTERS:
@@ -77,6 +83,9 @@ def freeze(plan):
                 if w['verifier']=='public-cuad-relevance-v1':
                     from public_benchmark import valid_reference
                     if not valid_reference(c):raise ValueError('invalid public reference provenance')
+                elif w['verifier']=='public-clause-adopted-review-v1':
+                    from clause_decision import valid_reference
+                    if not valid_reference(c):raise ValueError('invalid adopted clause reference')
                 elif w['verifier']=='constructed-industry-ground-truth-v1':
                     from industry_emulator import digest as reference_digest
                     if c.get('origin')!='synthetic' or reference_digest(c.get('reference'))!=c.get('reference_sha256'):raise ValueError('invalid synthetic ground truth')
@@ -91,6 +100,13 @@ def grade(case,candidate,output_sha,procedure_revision):
 
 
 def invoke(adapter,case,candidate):
+    if adapter=='litellm-clause-three-way':
+        from proxy_inference import complete
+        from clause_decision import PROCEDURE
+        return complete(case,candidate,procedure=PROCEDURE)
+    if adapter=='clause-lexical-three-way':
+        from clause_decision import baseline
+        return {'answer':baseline(case['input'])}
     if adapter=='litellm-proxy':
         from proxy_inference import complete
         return complete(case,candidate)
@@ -130,7 +146,7 @@ def run(bundle, output_dir=None):
     freeze(bundle['plan'])
     if any(w['adapter']=='maas-live' for w in bundle['plan']['workloads']) and os.environ.get('FOLSOM_LIVE_ENABLED')!='1':raise ValueError('live adapter requires explicit enablement')
     if any(w['adapter'] in LOCAL_ADAPTERS for w in bundle['plan']['workloads']) and os.environ.get('FOLSOM_LOCAL_INFERENCE_ENABLED')!='1':raise ValueError('local inference requires explicit enablement')
-    if any(w['adapter']=='litellm-proxy' for w in bundle['plan']['workloads']) and os.environ.get('FOLSOM_PROXY_INFERENCE_ENABLED')!='1':raise ValueError('proxy inference requires explicit enablement')
+    if any(w['adapter'] in PROXY_ADAPTERS for w in bundle['plan']['workloads']) and os.environ.get('FOLSOM_PROXY_INFERENCE_ENABLED')!='1':raise ValueError('proxy inference requires explicit enablement')
     out=Path(output_dir) if output_dir else None
     if out:out.mkdir(parents=True,exist_ok=False)
     started=datetime.now(timezone.utc).isoformat();trials=[];cells=[];feedback=[];last_live={}
@@ -143,7 +159,7 @@ def run(bundle, output_dir=None):
                     if w['adapter']=='maas-live':time.sleep(max(0,65-(time.monotonic()-last_live.get(candidate['id'],-1000))))
                     t={'workload_id':w['id'],'candidate_id':candidate['id'],'case_id':case['id'],'trial':repeat+1,'binding_sha256':digest(binding),'execution_mode':'replay' if w['adapter']=='replay' else 'live-maas' if w['adapter']=='maas-live' else 'local-deterministic','started_at':datetime.now(timezone.utc).isoformat(),'automatic_retries':0}
                     if w['adapter'] in LOCAL_ADAPTERS:t.update(execution_mode='live-local',model_calls_attempted=1)
-                    if w['adapter']=='litellm-proxy':t.update(execution_mode='live-proxy',model_calls_attempted=1)
+                    if w['adapter'] in PROXY_ADAPTERS:t.update(execution_mode='live-proxy',model_calls_attempted=1)
                     clock=time.monotonic()
                     lease=None;key_dir=None;worker_env=None
                     try:
@@ -164,6 +180,9 @@ def run(bundle, output_dir=None):
                         if valid and w.get('verifier')=='public-cuad-relevance-v1':
                             from public_benchmark import verify
                             t['quality']=verify(case,answer);t['quality_basis']='Agreement with frozen derived CUAD references; semantic reference review unverified'
+                        if valid and w.get('verifier')=='public-clause-adopted-review-v1':
+                            from clause_decision import verify
+                            t['quality']=verify(case,answer);t['quality_basis']='Owner-adopted independent-context model review; no human legal validation'
                     except subprocess.TimeoutExpired:
                         t['outcome']='deadline_exceeded';t['error_type']='TimeoutExpired';t['quality']='AMBER'
                     except subprocess.CalledProcessError as error:
@@ -184,8 +203,8 @@ def run(bundle, output_dir=None):
                         with (out/'trials.jsonl').open('a') as f:f.write(json.dumps(t,sort_keys=True)+'\n')
                     if os.environ.get('FOLSOM_TRIAL_STDOUT')=='1':print('FOLSOM_TRIAL='+json.dumps(t,sort_keys=True),flush=True)
                     if ((w['adapter'] in LOCAL_ADAPTERS and t.get('adapter_error_type')=='LocalIdentityChanged')
-                            or (w['adapter']=='litellm-proxy' and t.get('adapter_error_type')=='ProxyIdentityChanged')):
-                        reason=('proxy' if w['adapter']=='litellm-proxy' else 'local')+' execution identity changed'
+                            or (w['adapter'] in PROXY_ADAPTERS and t.get('adapter_error_type')=='ProxyIdentityChanged')):
+                        reason=('proxy' if w['adapter'] in PROXY_ADAPTERS else 'local')+' execution identity changed'
                         planned=sum(len(item['cases'])*len(item['candidates'])*item['budgets']['trials'] for item in bundle['plan']['workloads'])
                         if out:
                             (out/'frozen-bundle.json').write_text(json.dumps(bundle,indent=2)+'\n')
@@ -200,7 +219,10 @@ def run(bundle, output_dir=None):
             gates={'contract':mechanical,'quality':aggregate([t['quality'] for t in cell_trials]),'local_repeatability':'GREEN' if w['adapter']!='replay' and w['budgets']['trials']>=2 and mechanical=='GREEN' else 'AMBER',
                    'generalization':'AMBER','operational_safety':'AMBER','performance_load':'AMBER','reliability':'AMBER','source_origin':'AMBER','platform_support':'AMBER','value':'AMBER'}
             if w.get('verifier')=='public-cuad-relevance-v1':gates['reference_integrity']='AMBER'
+            if w.get('verifier')=='public-clause-adopted-review-v1':gates['reference_integrity']='GREEN'
             cells.append({'workload_id':w['id'],'candidate_id':candidate['id'],'binding':binding,'binding_sha256':digest(binding),'gates':gates,'color':aggregate(list(gates.values())),'eligible':False,'development_screen_passed':mechanical=='GREEN' and gates['quality']=='GREEN' and gates.get('reference_integrity','GREEN')=='GREEN','case_count':len(w['cases']),'trial_count':len(cell_trials),'scope':'constructed synthetic fixture evaluation; not independent operational labels' if w.get('verifier') else 'local, replay or pilot execution with imported exact-output grades; operational requirements remain unmeasured'})
+            if w.get('verifier')=='public-clause-adopted-review-v1':
+                cells[-1].update(scope='Agreement with owner-adopted model-review three-way references; no human legal validation, load or production claim')
             if w.get('verifier')=='public-cuad-relevance-v1':
                 cells[-1].update(scope='Agreement with frozen derived CUAD references; semantic validity and training exposure unknown; no operational generalization claim',reference_agreement_screen_passed=mechanical=='GREEN' and gates['quality']=='GREEN')
     report={'schema_version':VERSION,'started_at':started,'finished_at':datetime.now(timezone.utc).isoformat(),'plan_id':bundle['plan']['id'],'plan_sha256':bundle['plan_sha256'],'source_sha256_by_file':bundle['source_sha256_by_file'],'split':bundle['plan']['split'],'trials':trials,'cells':cells,'feedback_quarantine':feedback,'color':aggregate([c['color'] for c in cells]),'new_model_calls':sum(t.get('model_calls',0) for t in trials),'model_calls_attempted':sum(t.get('model_calls_attempted',0) for t in trials),'automatic_retries':0,'authorizes_execution':False,'boundary':'Bounded local or explicitly enabled pilot MaaS execution; not automatic placement, authenticated evidence issuance, operational certification or training. Replay cannot prove current availability, repeated execution or load. Imported grades and data origins are not authenticated here.'}

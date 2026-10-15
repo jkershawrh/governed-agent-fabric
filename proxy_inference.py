@@ -89,12 +89,18 @@ def request(profile, path, body=None):
     return result
 
 
-def complete(case, candidate):
+def complete(case, candidate, *, procedure="public-cuad-fewshot-proxy-v1"):
     from local_inference import build_messages
     from public_benchmark import SCHEMA
     profile = candidate['profile']
     validate_profile(profile)
-    messages = build_messages(case['input'], 'fewshot-v2')
+    if procedure == 'public-cuad-fewshot-proxy-v1':
+        messages = build_messages(case['input'], 'fewshot-v2')
+    elif procedure == 'public-clause-three-way-v1':
+        from clause_decision import build_messages as three_way_messages, SCHEMA
+        messages = three_way_messages(case['input'])
+    else:
+        raise ValueError('Unknown proxy procedure')
     inventory = request(profile, '/models')
     rows = inventory.get('data')
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
