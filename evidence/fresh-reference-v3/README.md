@@ -18,8 +18,8 @@ The [control protocol and fixed invocation](control-protocol.md), [test-first ev
 
 The first and second slots require successful CI on the commit containing this freeze. Each slot has a permanent one-attempt claim; publication requires all four outputs to match.
 
-## Completed preparation and pending review
+## Completed preparation and review; adoption pending
 
 The [complete preparation result](../../docs/fresh-reference-preparation-results-v3.md) passed: eighty cases, eighty distinct sources, two matching sets of four artifacts and all 120 bound files unchanged. [CI](ci-before-preparation.json), [first claim](first-claim.json), [first receipt](first-receipt.json), [second claim](second-claim.json), [second receipt](second-receipt.json) and [integrity checks](integrity-check.json) are retained. Both slots are consumed; do not rerun them.
 
-The [review plan](review-plan.json) was recorded before the independent reviewer accessed the new packet. Review is underway. No model inference was added by preparation, no references have been adopted, and all product gates remain AMBER in the [post-preparation matrix](post-preparation-matrix.json).
+The [review plan](review-plan.json) was recorded before the independent reviewer accessed the new packet. The [complete review and intake](../../docs/fresh-reference-review-results-v3.md) now preserve all eighty judgments, including two disagreements and five unresolved cases. Intake integrity is GREEN; owner adoption of the complete proposal is pending. No candidate inference was added, no references have been adopted, and all product gates remain AMBER. The [post-preparation matrix](post-preparation-matrix.json) retains the earlier preparation-time observation that review was still underway.

@@ -1,0 +1,43 @@
+{
+  "schema_version": "fabric.reference-proposal-receipt/v3",
+  "at": "2026-10-15T20:23:11.154987+00:00",
+  "proposal_file_sha256": "d5ff2c6497c1fb3ff6810df2c4bb38c314b656f9872b26696339ee652b81266e",
+  "proposal_sha256": "4d42aed931a5f4728c96b9189cc00d0fd5963ae0565f7f1076fd4d16aff46566",
+  "raw_review_sha256": "fbe8ace34637dc107c8070eaa4babbcba59c8de80349894c906d1383472157de",
+  "planned_cases": 80,
+  "reference_counts": {
+    "irrelevant": 40,
+    "relevant": 35,
+    "needs_review": 5
+  },
+  "review_counts": {
+    "agreement": 73,
+    "disputed": 2,
+    "unresolved": 5
+  },
+  "case_ids_inputs_sources_and_order_preserved": true,
+  "public_exposure_provenance_preserved": true,
+  "historical_references_and_scores_unchanged": true,
+  "reference_integrity": "AMBER",
+  "reference_adopted": false,
+  "owner_decision": "pending",
+  "candidate_calls": 0,
+  "authorizes_execution": false,
+  "source_input_sha256": {
+    "evidence/fresh-reference-v3/prepared/qualification-candidates.json": "925c2a19fff0b0d5678ed1a4b95a061d22c0182e6503f426f7ae0273ea926208",
+    "evidence/fresh-reference-v3/prepared/confirmation-candidates.json": "cf9a06230b147d8a6f954127b266599974bcbaa206f8615e181b551b852ffb5e",
+    "evidence/fresh-reference-v3/prepared/review-packet.json": "c61a25be34bb4e6c3a6330ccb4d4ecb8a38612f65bdcab6c2a6f0f316cdfa3b5",
+    "evidence/fresh-reference-v3/prepared/preparation-report.json": "08f56949a0ece1e1779cac1e176bcfe5121c7c0f2c8bcd1d502e00197d6087ba",
+    "evidence/fresh-reference-v3/review-intake/raw-review.json": "fbe8ace34637dc107c8070eaa4babbcba59c8de80349894c906d1383472157de",
+    "evidence/fresh-reference-v3/review-intake/normalized-review.json": "1f5ccf0634acbc45bfe16f36231a6398baf7df7ee6a333d68e6393066d226ec3",
+    "evidence/fresh-reference-v3/review-intake/summary.json": "7fcd2c7c59ca860efb6ac64dd19101a72e4b2fae237c5dcd511a6ddbb70d8762",
+    "evidence/fresh-reference-v3/review-intake/intake-report.json": "c95510938af0ac5231abfeef5b61d0c793f052a6c9ba36c766443922d634dc2e",
+    "evidence/fresh-reference-v3/review-plan.json": "69af6ab2ae06b9a9eb8e268c1d23661a81d47fa2592e852225f0bca51aaf9cb1"
+  },
+  "source_sha256": {
+    "reference_review.py": "8bc99aa0ef7c971971bd0375b36ac7418750b57937750ee7c137fe56e3b46600",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0"
+  },
+  "orchestration_sha256": "4c0abe33e411346f89604ed4d4c8ded2f856d867fe30719f1769f18c78e0d329"
+}

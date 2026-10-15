@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "tests": 7,
+  "source_sha256": {
+    "reference_review.py": "8bc99aa0ef7c971971bd0375b36ac7418750b57937750ee7c137fe56e3b46600",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "tests/test_reference_review.py": "f44f787d8fa2bc622df72aa1ae0c0dd0b407b5c2c0d02964d35f8d4a26d53cf1"
+  },
+  "sources_unchanged": true,
+  "scope": "Existing complete-input validator controls; no semantic accuracy or adoption claim",
+  "output_sha256": "0a91ab66189430eb60964b9ce4ca71c4c172d60d744040c9fc980267e1c5a720"
+}

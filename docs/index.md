@@ -51,7 +51,8 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 ## Historical results and provenance
 
-- [Fresh-reference preparation v3: eighty distinct sources, review pending](fresh-reference-preparation-results-v3.md)
+- [Fresh-reference preparation v3: eighty distinct sources](fresh-reference-preparation-results-v3.md)
+- [Fresh-reference review v3: complete intake and adoption proposal](fresh-reference-review-results-v3.md)
 - [Combined development v13: complete 73/73 gate GREEN](clause-combined-results-v13.md)
 - [Fresh qualification v2: 34/40, RED](fresh-clause-qualification-results-v2.md)
 - [Composition repair v7: 39/40 exposed replay, one task error remains](clause-evidence-results-v7.md)

@@ -1,0 +1,60 @@
+{
+  "schema_version": "fabric.public-reference-review-intake-receipt/v3",
+  "at": "2026-10-15T20:22:34.206735+00:00",
+  "raw_submission_sha256": "fbe8ace34637dc107c8070eaa4babbcba59c8de80349894c906d1383472157de",
+  "report_sha256": "448afb3054717eacc446fa28dbf335c41447b89b8dc4a08bc18ce4827aa5361c",
+  "input_file_sha256": {
+    "evidence/fresh-reference-v3/prepared/review-packet.json": "c61a25be34bb4e6c3a6330ccb4d4ecb8a38612f65bdcab6c2a6f0f316cdfa3b5",
+    "evidence/fresh-reference-v3/review-plan.json": "69af6ab2ae06b9a9eb8e268c1d23661a81d47fa2592e852225f0bca51aaf9cb1",
+    "evidence/fresh-reference-v3/prepared/qualification-candidates.json": "925c2a19fff0b0d5678ed1a4b95a061d22c0182e6503f426f7ae0273ea926208",
+    "evidence/fresh-reference-v3/prepared/confirmation-candidates.json": "cf9a06230b147d8a6f954127b266599974bcbaa206f8615e181b551b852ffb5e"
+  },
+  "planned_cases": 80,
+  "counts": {
+    "agreement": 73,
+    "disputed": 2,
+    "unresolved": 5
+  },
+  "judgments": {
+    "irrelevant": 40,
+    "unresolved": 5,
+    "relevant": 35
+  },
+  "cohorts": {
+    "qualification": {
+      "planned_cases": 40,
+      "counts": {
+        "agreement": 36,
+        "disputed": 1,
+        "unresolved": 3
+      },
+      "candidate_calls": 0
+    },
+    "confirmation": {
+      "planned_cases": 40,
+      "counts": {
+        "agreement": 37,
+        "disputed": 1,
+        "unresolved": 2
+      },
+      "candidate_calls": 0
+    }
+  },
+  "normalization_preserved_all_decisions": true,
+  "repeat_assessment_identical": true,
+  "exact_packet_case_quote_and_offset_checks_passed": true,
+  "review_plan_recorded_before_access": true,
+  "intake_integrity": "GREEN",
+  "reference_integrity": "AMBER",
+  "reference_adopted": false,
+  "new_candidate_inference_calls": 0,
+  "authorizes_execution": false,
+  "source_sha256": {
+    "reference_review.py": "8bc99aa0ef7c971971bd0375b36ac7418750b57937750ee7c137fe56e3b46600",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "tests/test_reference_review.py": "f44f787d8fa2bc622df72aa1ae0c0dd0b407b5c2c0d02964d35f8d4a26d53cf1"
+  },
+  "orchestration_sha256": "92d286caebd4186d22399b87cd26680831b929d33b1c7dd972ddd947f6f92b10",
+  "scope": "Mechanical complete-input intake only. Reused independent-context model reviewer with prior disjoint review and policy context; not human legal review, double blind or attested isolation. All disagreements and unresolved judgments retained; individual contents and judgments not displayed to the candidate implementer."
+}

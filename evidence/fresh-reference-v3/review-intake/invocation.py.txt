@@ -1,0 +1,56 @@
+"""Complete frozen-packet intake; preserve judgments and print aggregates only."""
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+ROOT=Path(__file__).resolve().parent
+REPO=ROOT/'governed-agent-fabric'
+sys.path.insert(0,str(REPO))
+import public_benchmark as benchmark
+import reference_review
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+folder=REPO/'evidence/fresh-reference-v3'
+raw_path=ROOT/'blinded-reference-v3/raw-review.json'
+assert sha(raw_path)=='fbe8ace34637dc107c8070eaa4babbcba59c8de80349894c906d1383472157de'
+raw_bytes=raw_path.read_bytes();raw=json.loads(raw_bytes)
+plan=json.loads((folder/'review-plan.json').read_text())
+for field in plan['declarations_required']:assert raw['declarations'][field] is True
+provenance=raw['reviewer_provenance']
+assert provenance['reviewer_id']==plan['reviewer_id'] and provenance['method']=='model-based' and provenance['context']=='independent-context'
+assert provenance['prior_context_limits']==plan['context_limits']
+assert datetime.fromisoformat(plan['recorded_at']) <= datetime.fromisoformat(provenance['review_started_at_utc']) <= datetime.fromisoformat(provenance['review_completed_at_utc'])
+packet_path=folder/'prepared/review-packet.json';packet=json.loads(packet_path.read_bytes())
+assert sha(packet_path)==plan['packet_file_sha256'] and packet['packet_sha256']==plan['packet_sha256']
+assert len(raw['input_packets'])==1 and raw['input_packets'][0]['raw_file_sha256']==sha(packet_path) and raw['input_packets'][0]['packet_sha256']==packet['packet_sha256']
+source_names=['reference_review.py','reference_audit.py','public_benchmark.py','tests/test_reference_review.py']
+pins={name:sha(REPO/name) for name in source_names}
+groups={};inputs={str(packet_path.relative_to(REPO)):sha(packet_path),'evidence/fresh-reference-v3/review-plan.json':sha(folder/'review-plan.json')}
+for name in ('qualification','confirmation'):
+    path=folder/'prepared'/(name+'-candidates.json');bundle=json.loads(path.read_bytes())
+    assert bundle['cases_sha256']==benchmark.digest(bundle['cases']) and len(bundle['cases'])==40
+    groups[name]=bundle['cases'];inputs[str(path.relative_to(REPO))]=sha(path)
+normalized={'schema_version':reference_review.REVIEW_VERSION,'raw_submission_sha256':sha(raw_path),'completed_at':provenance['review_completed_at_utc'],
+            'reviewer':{'id':plan['reviewer_id'],'method':'model-based','context':'independent-context','prior_labels_accessed':False,'candidate_results_accessed':False},
+            'packet_sha256':[packet['packet_sha256']],'cases':raw['cases']}
+cases=[c for group in groups.values() for c in group]
+report=reference_review.assess(cases,[packet],normalized)
+assert report==reference_review.assess(cases,[packet],normalized) and normalized['cases']==raw['cases']
+judgments=Counter('unresolved' if r['relevant'] is None else 'relevant' if r['relevant'] else 'irrelevant' for r in raw['cases'])
+assert judgments=={'relevant':35,'irrelevant':40,'unresolved':5}
+by_id={r['case_id']:r for r in report['cases']}
+cohorts={name:{'planned_cases':len(group),'counts':dict(Counter(by_id[c['id']]['disposition'] for c in group)),'candidate_calls':0} for name,group in groups.items()}
+assert pins=={name:sha(REPO/name) for name in source_names}
+summary={'schema_version':'fabric.public-reference-review-intake-receipt/v3','at':datetime.now(timezone.utc).isoformat(),'raw_submission_sha256':sha(raw_path),
+         'report_sha256':benchmark.digest(report),'input_file_sha256':inputs,'planned_cases':len(cases),'counts':report['counts'],'judgments':dict(judgments),'cohorts':cohorts,
+         'normalization_preserved_all_decisions':True,'repeat_assessment_identical':True,'exact_packet_case_quote_and_offset_checks_passed':True,
+         'review_plan_recorded_before_access':True,'intake_integrity':'GREEN','reference_integrity':'AMBER','reference_adopted':False,'new_candidate_inference_calls':0,
+         'authorizes_execution':False,'source_sha256':pins,'orchestration_sha256':sha(Path(__file__)),
+         'scope':'Mechanical complete-input intake only. Reused independent-context model reviewer with prior disjoint review and policy context; not human legal review, double blind or attested isolation. All disagreements and unresolved judgments retained; individual contents and judgments not displayed to the candidate implementer.'}
+out=folder/'review-intake';out.mkdir(exist_ok=False)
+with (out/'raw-review.json').open('xb') as stream:stream.write(raw_bytes)
+for name,value in [('normalized-review.json',normalized),('intake-report.json',report),('summary.json',summary)]:
+    with (out/name).open('x') as stream:json.dump(value,stream,indent=2);stream.write('\n')
+with (out/'invocation.py.txt').open('xb') as stream:stream.write(Path(__file__).read_bytes())
+print(json.dumps({k:summary[k] for k in ['planned_cases','counts','judgments','cohorts','intake_integrity','reference_integrity','reference_adopted','new_candidate_inference_calls']},indent=2))

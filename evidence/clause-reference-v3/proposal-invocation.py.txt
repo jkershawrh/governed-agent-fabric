@@ -1,0 +1,44 @@
+"""Build the complete unadopted policy proposal; no candidate inference or tuning."""
+from collections import Counter
+from copy import deepcopy
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+ROOT=Path(__file__).resolve().parent;REPO=ROOT/'governed-agent-fabric';sys.path.insert(0,str(REPO))
+import public_benchmark as benchmark
+import reference_review
+sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
+folder=REPO/'evidence/fresh-reference-v3'
+paths=[folder/'prepared/qualification-candidates.json',folder/'prepared/confirmation-candidates.json',folder/'prepared/review-packet.json',folder/'prepared/preparation-report.json',folder/'review-intake/raw-review.json',folder/'review-intake/normalized-review.json',folder/'review-intake/summary.json',folder/'review-intake/intake-report.json',folder/'review-plan.json']
+pins={str(path.relative_to(REPO)):sha(path) for path in paths}
+groups={name:json.loads((folder/'prepared'/(name+'-candidates.json')).read_text())['cases'] for name in ('qualification','confirmation')}
+raw=json.loads((folder/'review-intake/raw-review.json').read_text());review=json.loads((folder/'review-intake/normalized-review.json').read_text());packet=json.loads((folder/'prepared/review-packet.json').read_text())
+assert benchmark.digest(raw['cases'])==benchmark.digest(review['cases'])
+report=reference_review.assess([c for cases in groups.values() for c in cases],[packet],review)
+assert report==json.loads((folder/'review-intake/intake-report.json').read_text())
+rows={row['case_id']:row for row in report['cases']};converted={};raw_sha=sha(folder/'review-intake/raw-review.json')
+for group,cases in groups.items():
+    converted[group]=[]
+    for case in cases:
+        row=rows[case['id']];judgment=row['review'];result=deepcopy(case)
+        decision='needs_review' if judgment['status']=='unresolved' else 'relevant' if judgment['relevant'] else 'irrelevant'
+        result['reference']={'decision':decision};result['reference_sha256']=benchmark.digest(result['reference'])
+        result['reference_adoption']={'policy':'public-clause-decision/v1','reference_set_version':'v3','original_reference':deepcopy(case['reference']),'original_reference_sha256':case['reference_sha256'],'review_status':judgment['status'],'review_row_sha256':benchmark.digest(judgment),'raw_review_sha256':raw_sha,'disposition':row['disposition']}
+        assert result['input']==case['input'] and result['origin']==case['origin']=='actual-exposed' and result['reference_provenance']==case['reference_provenance']
+        converted[group].append(result)
+assert [c['id'] for cases in converted.values() for c in cases]==[c['id'] for cases in groups.values() for c in cases]
+counts=Counter(c['reference']['decision'] for cases in converted.values() for c in cases)
+assert counts=={'relevant':35,'irrelevant':40,'needs_review':5}
+proposal={'schema_version':'fabric.proposed-clause-references/v3','status':'proposed','approval':None,'source_input_sha256':pins,'raw_review_sha256':raw_sha,'normalized_review_sha256':benchmark.digest(review),'reviewer':deepcopy(review['reviewer']),'counts':deepcopy(report['counts']),'planned_cases':80,'cohorts':converted,
+'adjudications':[{'case_id':row['case_id'],'original_reference':row['provisional_reference'],'proposed_reference':{'decision':'relevant' if row['review']['relevant'] else 'irrelevant'},'rationale':row['review']['rationale'],'review_row_sha256':benchmark.digest(row['review'])} for row in report['cases'] if row['disposition']=='disputed'],
+'reference_integrity':'AMBER','authorizes_execution':False,'scope':'Complete proposed model-review reference policy only; not adopted, human legal validation, independent quality or authority. All 80 original cases, both explicit proposed corrections and five needs-review mappings retained; historical references and scores unchanged.'}
+assert len(proposal['adjudications'])==2
+assert pins=={str(path.relative_to(REPO)):sha(path) for path in paths}
+out=REPO/'evidence/clause-reference-v3';out.mkdir(exist_ok=False)
+with (out/'proposal.json').open('x') as stream:json.dump(proposal,stream,indent=2);stream.write('\n')
+receipt={'schema_version':'fabric.reference-proposal-receipt/v3','at':datetime.now(timezone.utc).isoformat(),'proposal_file_sha256':sha(out/'proposal.json'),'proposal_sha256':benchmark.digest(proposal),'raw_review_sha256':raw_sha,'planned_cases':80,'reference_counts':dict(counts),'review_counts':report['counts'],'case_ids_inputs_sources_and_order_preserved':True,'public_exposure_provenance_preserved':True,'historical_references_and_scores_unchanged':True,'reference_integrity':'AMBER','reference_adopted':False,'owner_decision':'pending','candidate_calls':0,'authorizes_execution':False,'source_input_sha256':pins,'source_sha256':{name:sha(REPO/name) for name in ['reference_review.py','reference_audit.py','public_benchmark.py']},'orchestration_sha256':sha(Path(__file__))}
+with (out/'proposal-receipt.json').open('x') as stream:json.dump(receipt,stream,indent=2);stream.write('\n')
+with (out/'proposal-invocation.py.txt').open('xb') as stream:stream.write(Path(__file__).read_bytes())
+print(json.dumps({k:receipt[k] for k in ['proposal_file_sha256','proposal_sha256','planned_cases','reference_counts','review_counts','reference_integrity','owner_decision']},indent=2))
