@@ -1,0 +1,34 @@
+{
+  "schema_version": "fabric.clause-evidence-integrity/v3",
+  "at": "2026-10-15T03:42:18.305745+00:00",
+  "frozen_revision": "22178d6358d2c953df1abc3af7be739e3d50bf61",
+  "all_bindings_and_traces_reconstructed": true,
+  "journal_aggregate_match": true,
+  "byte_identical_reproduction": {
+    "summary.json": "7d7b0d9c1c534db16ff7b7c8d412962795403cab9a0889139a411d0f7bb8aaf6",
+    "trials.jsonl": "57962f196ec28679a08b0d930949125393dccbe7904cb55cf202afa176ec2731"
+  },
+  "recorded_decisions": 18,
+  "model_calls": 9,
+  "guard_corrections_of_wrong_raw_answers": 5,
+  "guard_regressions_of_correct_raw_answers": 2,
+  "runtime_statistics": {
+    "worker_seconds_median": 3.274367,
+    "worker_seconds_maximum": 7.931789,
+    "worker_seconds_total": 36.47701300000001,
+    "prompt_tokens": 5090,
+    "completion_tokens": 300,
+    "maximum_total_tokens": 975,
+    "reported_models": [
+      "qwen3-4b-instruct-2507-cpu"
+    ],
+    "reported_fingerprints": [
+      "b11610-091b6a7fc"
+    ]
+  },
+  "qualification_candidate_calls": 0,
+  "confirmation_candidate_calls": 0,
+  "minimum_model_gap_seconds": 31.186661,
+  "gate": "RED",
+  "authorizes_execution": false
+}
