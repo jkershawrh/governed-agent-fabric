@@ -1,0 +1,74 @@
+"""Replay all exposed v5 responses; never reads the new v2 cohorts."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import sys
+from datetime import datetime, timezone
+
+ROOT = Path('/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric')
+sys.path.insert(0, str(ROOT))
+import clause_decision as clause
+import clause_requirements as requirements
+import clause_evidence_alignment as v5
+import clause_evidence_relations as v6
+from public_benchmark import digest
+
+refs = clause.load_references()['cohorts']
+cases = {c['id']: c for c in requirements.load_authored() + refs['qualification40'] + refs['confirmation40']}
+inputs = {'probe': 'evidence/clause-evidence-v5/probe-results/trials.jsonl',
+          'development': 'evidence/clause-evidence-v5/qualification-results/trials.jsonl',
+          'consumed_confirmation': 'evidence/clause-confirmation-v1/results/trials.jsonl'}
+rows, groups = [], {}
+for phase, name in inputs.items():
+    trials = [json.loads(s) for s in (ROOT/name).read_text().splitlines()]
+    trials = [r for r in trials if r['workload_id'] == 'model-v5']
+    assert len(trials) == (9 if phase == 'probe' else 40)
+    counts = Counter()
+    for trial in trials:
+        case = cases[trial['case_id']]
+        raw = trial['model_evidence']
+        got = v6.check(case['input'], raw)
+        assert got == v6.check(case['input'], raw)
+        assert got['model_evidence'] == raw and got['raw_model_answer'] == trial['raw_model_answer']
+        assert got['evidence_check']['prior_v5_check'] == v5.check(case['input'], raw)['evidence_check']
+        trace = got['evidence_check']
+        for key in ('fact_span', 'context_span', 'evidence_span'):
+            span = trace[key]
+            if span is not None:
+                assert span['text'] == case['input']['excerpt'][span['start']:span['end']]
+        for support in trace['source_recovery_support']:
+            for span in support.values():
+                assert span['text'] == case['input']['excerpt'][span['start']:span['end']]
+        correct = got['answer'] == case['reference']
+        raw_correct = got['raw_model_answer'] == case['reference']
+        counts.update(planned=1, final_correct=int(correct), raw_correct=int(raw_correct),
+                      automatic_completions=int(correct and got['answer']['decision'] != 'needs_review'),
+                      correct_reviews=int(correct and got['answer']['decision'] == 'needs_review'),
+                      beneficial_decision_changes=int(correct and not raw_correct),
+                      harmful_decision_changes=int(raw_correct and not correct),
+                      deterministic_source_recoveries=int(trace['status'] == 'supported_source_recovery'))
+        rows.append({'phase': phase, 'case_id': case['id'], 'input_sha256': digest(case['input']),
+                     'reference': case['reference'], 'reference_sha256': digest(case['reference']),
+                     'prior_final': trial['output'], 'result': got, 'correct': correct})
+    groups[phase] = dict(counts)
+assert len(rows) == 89 and all(r['correct'] for r in rows)
+out = ROOT/'evidence/clause-evidence-v6'
+record = {'schema_version': 'fabric.source-relationship-replay/v6',
+          'at': datetime.now(timezone.utc).isoformat(), 'procedure': v6.PROCEDURE,
+          'source_sha256': {n: hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in
+              ('clause_evidence_relations.py', 'clause_evidence_alignment.py',
+               'tests/test_clause_evidence_v6.py', 'docs/clause-evidence-protocol-v6.md')},
+          'input_file_sha256': {n: hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in inputs.values()},
+          'replay_instances': 89, 'unique_case_ids': len({r['case_id'] for r in rows}),
+          'phase_statistics': groups, 'rows_sha256': digest(rows),
+          'source_spans_raw_evidence_and_prior_traces_verified': True,
+          'repeated_check_results_identical': True, 'candidate_inference_calls': 0,
+          'new_v2_cohort_access': False, 'replay_gate': 'GREEN',
+          'fresh_quality_gate': 'AMBER', 'eligible': False, 'authorizes_execution': False,
+          'scope': 'Exposed development replay; old confirmation remains RED. No live adapter or fresh evaluation. Diagnostic and development phases share one case identity.'}
+for name, value in [('replay-summary.json', record), ('replay-results.json', rows)]:
+    with (out/name).open('x') as f:
+        json.dump(value, f, indent=2); f.write('\n')
+(out/'replay-invocation.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps(record, indent=2))

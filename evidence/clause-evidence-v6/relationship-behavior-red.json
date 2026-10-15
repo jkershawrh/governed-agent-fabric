@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-15T05:40:46.477567+00:00",
+  "command": "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python -m unittest discover -s tests -p test_clause_evidence_v6.py -v",
+  "source_sha256": {
+    "clause_evidence_relations.py": "51c416764daffa325c7068368f693d82d0f4ede76647d7f6f8b58c7252772507",
+    "tests/test_clause_evidence_v6.py": "bcb705a3a2f166f1604d7ccba823b43b7a3f8c55e407bedaaec9b3de0e23bdef"
+  },
+  "failure_scope": "Two behavior failures before repair: negated automatic extension accepted and unrelated governing-law object accepted.",
+  "candidate_calls": 0
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "fabric.source-relationship-replay/v6",
+  "at": "2026-10-15T05:42:07.842224+00:00",
+  "procedure": "public-clause-source-relations-v6",
+  "source_sha256": {
+    "clause_evidence_relations.py": "1686e5a3f28f9a0bf4e85ebb00c73483e888cf9de78479f86b0a1a10cfec2e26",
+    "clause_evidence_alignment.py": "49f0935d484863fe48e9c9831160d29b2ffb27e1175acd6645c76f10355798ee",
+    "tests/test_clause_evidence_v6.py": "bcb705a3a2f166f1604d7ccba823b43b7a3f8c55e407bedaaec9b3de0e23bdef",
+    "docs/clause-evidence-protocol-v6.md": "4f705f369fe439c4ea7797c07624fc8a1e271a1f8facae13f020c5b3a79af1d5"
+  },
+  "input_file_sha256": {
+    "evidence/clause-evidence-v5/probe-results/trials.jsonl": "b128a336f05df74200378748eadf3e64893bacd11699005c93a4feccb54441ad",
+    "evidence/clause-evidence-v5/qualification-results/trials.jsonl": "a62b590683dd79f72cd54619e034ef2f8c7ac8b8efefda9dc33671ce5b5e3cc0",
+    "evidence/clause-confirmation-v1/results/trials.jsonl": "58332029712143e04b388ed90bb980d5fe9c2a78ea879566d7a4448cd1e3be49"
+  },
+  "replay_instances": 89,
+  "unique_case_ids": 88,
+  "phase_statistics": {
+    "probe": {
+      "planned": 9,
+      "final_correct": 9,
+      "raw_correct": 4,
+      "automatic_completions": 3,
+      "correct_reviews": 6,
+      "beneficial_decision_changes": 5,
+      "harmful_decision_changes": 0,
+      "deterministic_source_recoveries": 0
+    },
+    "development": {
+      "planned": 40,
+      "final_correct": 40,
+      "raw_correct": 39,
+      "automatic_completions": 39,
+      "correct_reviews": 1,
+      "beneficial_decision_changes": 1,
+      "harmful_decision_changes": 0,
+      "deterministic_source_recoveries": 0
+    },
+    "consumed_confirmation": {
+      "planned": 40,
+      "final_correct": 40,
+      "raw_correct": 39,
+      "automatic_completions": 39,
+      "correct_reviews": 1,
+      "beneficial_decision_changes": 1,
+      "harmful_decision_changes": 0,
+      "deterministic_source_recoveries": 1
+    }
+  },
+  "rows_sha256": "f3087f2e0b813f5542dd62f3bb21605709688af54bda2885051ea1ea1376370b",
+  "source_spans_raw_evidence_and_prior_traces_verified": true,
+  "repeated_check_results_identical": true,
+  "candidate_inference_calls": 0,
+  "new_v2_cohort_access": false,
+  "replay_gate": "GREEN",
+  "fresh_quality_gate": "AMBER",
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Exposed development replay; old confirmation remains RED. No live adapter or fresh evaluation. Diagnostic and development phases share one case identity."
+}

@@ -1,0 +1,9 @@
+# Relationship repair evidence
+
+`initial-tests.py.txt`, `initial-red.json` and `initial-red.txt` retain the seven initial tests, protocol/source hashes, baseline commit and missing-module failure before implementation. This proves absence only. `implementation-check-1.txt` records the first seven-test pass.
+
+`relationship-tests.py.txt`, `relationship-pre-repair.py.txt` and `relationship-behavior-red.*` retain the subsequent two behavioral counterexamples before their repair. One accepted an unrelated governing-law object; the other accepted negated automatic extension through the new active-notification branch. `component-green.txt` records all nine checks passing after repair. `full-green.txt` records the full 360-test suite passing.
+
+`replay-invocation.py.txt` retains the exact zero-inference orchestration using only the old v5 diagnostic, development and consumed confirmation artifacts. `replay-summary.json` binds the current checker, test, protocol and input digests. `replay-results.json` retains all 89 response instances across 88 identities, including raw model evidence, unchanged references, original final answers, exact source spans and the prior-v5 trace. The repeated checker results were identical. There are 81 automatic completions, eight correct reviews, seven beneficial changes and zero harmful changes. One recovery substitutes separately attributed source support, while retaining the model's wrong 180-day termination evidence.
+
+This exposed replay is GREEN only within the [development protocol](../../docs/clause-evidence-protocol-v6.md). The original confirmation stays RED; the new checker has no live adapter or inference freeze yet. No new v2 case content or individual judgment was inspected, no inference request was made, and no reference or threshold changed. General legal entailment, negative-claim verification, fresh quality, compatibility, scale, value, learning and execution authority are not established.

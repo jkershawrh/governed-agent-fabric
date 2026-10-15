@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-15T05:39:23.049326+00:00",
+  "baseline_commit": "4a66c0198e8bf3302c8057311f05f0ecc35de06b",
+  "command": "python -m unittest discover -s tests -p test_clause_evidence_v6.py -v",
+  "actual_python": "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+  "source_sha256": {
+    "tests/test_clause_evidence_v6.py": "d4cecb8381a40ccd90974b127a0f4ed1ce1d9f12d5a0d9504d2ca28fb8fdbcb4",
+    "docs/clause-evidence-protocol-v6.md": "4f705f369fe439c4ea7797c07624fc8a1e271a1f8facae13f020c5b3a79af1d5",
+    "clause_evidence_alignment.py": "49f0935d484863fe48e9c9831160d29b2ffb27e1175acd6645c76f10355798ee"
+  },
+  "failure_scope": "Missing module only; no implementation behavior ran.",
+  "candidate_calls": 0
+}
