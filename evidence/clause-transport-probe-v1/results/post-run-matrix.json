@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-15T16:29:43.498908+00:00",
+  "scope": "One authored transport request; no full quality or reliability claim",
+  "engineering": {
+    "color": "GREEN",
+    "caller_tests": 15,
+    "repository_tests": 473
+  },
+  "one_slot_mechanics": {
+    "color": "GREEN",
+    "planned": 1,
+    "completed": 1,
+    "retries": 0
+  },
+  "retained_result_reconstruction": {
+    "color": "GREEN",
+    "matching_audit_processes": 2,
+    "frozen_source_files_unchanged": 50
+  },
+  "live_failure_category_coverage": {
+    "color": "AMBER",
+    "reason": "No failure occurred in the live probe; failure behavior has offline component evidence only"
+  },
+  "historical_v9_mechanics": {
+    "color": "RED",
+    "completed": 12,
+    "planned": 36,
+    "unrun": 23,
+    "failed_worker_slots": 1
+  },
+  "historical_v9_full_quality": {
+    "color": "AMBER",
+    "reason": "Incomplete comparison remains incomplete"
+  },
+  "consumer_product_gates": {
+    "fresh_independent_quality": "AMBER",
+    "connected_scale_recovery": "AMBER",
+    "measured_business_value": "AMBER",
+    "independent_learning_transfer": "AMBER"
+  },
+  "historical_v9_root_cause": "unresolved",
+  "publication_secret_scan": "No findings in changed publication files",
+  "authorizes_execution": false
+}

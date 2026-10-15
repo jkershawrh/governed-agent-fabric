@@ -48,6 +48,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Paired decision experiment v8: improvement, but RED at 13/14](clause-decision-results-v8.md)
 - [Blinded renewal-boundary review: missing context remains unresolved](renewal-boundary-review-results-v1.md)
 - [Visible term context v9: mechanical stop, quality incomplete](clause-context-results-v9.md)
+- [One-request transport diagnostic: mechanics pass, broader gates unchanged](clause-transport-probe-results-v1.md)
 
 - [Blinded reference review and Qwen readiness](blinded-reference-review-results-v1.md)
 - [Bounded read-only workload qualification](bounded-qualification.md)

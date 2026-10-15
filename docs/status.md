@@ -1,8 +1,8 @@
 # Current qualification status
 
-Updated October 15, 2026, after the v9 mechanical stop and two matching audits. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 15, 2026, after the separate one-request transport diagnostic. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
-## Latest outcome: v9 stopped mechanically; quality is incomplete
+## Paired v9 comparison: mechanical stop; quality is incomplete
 
 The [v9 paired comparison](clause-context-results-v9.md) completed twelve of thirty-six planned model calls before an adapter failure in worker slot thirteen. Twenty-three slots remained unrun. Both audits matched exactly, all forty-four frozen sources remained unchanged, and the one-attempt claim is consumed. No retry or resumption is allowed. The mechanical gate is RED and the full prompt-quality hypothesis is unresolved; no broader stage is unlocked.
 
@@ -31,9 +31,9 @@ The stage required 40/40 final correctness. It failed. **Confirmation remains un
 
 ## Next work
 
-Preserve the incomplete v9 attempt and establish better operational evidence before another comparison. The separately versioned [worker observation component](clause-transport-observation-v1.md) retains safe request-phase and delivery-state diagnostics, with fourteen component checks and 458 repository tests passing. Its [test-first record](../evidence/clause-transport-observation-v1/README.md) preserves eleven initial behavioral failures. It is optional, has made zero live inference calls, and does not change either frozen runner, the prompt, checker, timeouts or retry policy. The underlying service failure is not diagnosed by this software repair.
+Preserve the incomplete v9 attempt. The separately versioned [worker observation component](clause-transport-observation-v1.md) retains safe request-phase and delivery-state diagnostics, with fourteen component checks and 458 repository tests passing at its original offline validation. Its [test-first record](../evidence/clause-transport-observation-v1/README.md) preserves eleven initial behavioral failures. It remains optional and does not change either frozen runner, the prompt, checker, timeouts or retry policy. The underlying service failure is not diagnosed by this software repair.
 
-The next [one-request diagnostic](clause-transport-probe-v1.md) is declared separately: one new authored input, one observer invocation, unchanged request bounds and no retry. Its caller adds a permanent shared attempt claim and checks source/freeze bytes and successful exact-head CI before access. It is unrun at this declaration; engineering validation and the freeze are recorded in its [evidence directory](../evidence/clause-transport-probe-v1/README.md). It cannot complete v9 or unlock quality.
+The separate [one-request diagnostic passed](clause-transport-probe-results-v1.md): one authored input completed in 5.591 seconds with 1,482 reported total tokens and the expected sanity decision. It used the observer once, with unchanged request bounds and no retry. Its caller checks a permanent shared claim, source/freeze bytes and successful exact-head CI before access. Fifteen caller checks and 473 repository tests passed; two audit processes reproduced the retained result with all fifty frozen sources unchanged. This is one-request mechanics evidence, not reliability or quality qualification. It neither completes v9 nor explains that failure.
 
 Read-only cluster inspection still awaits employee sign-in. A later comparison needs a separately declared scope, source freeze, single-attempt boundary and exact-commit CI. Do not resume the failed study or infer readiness from catalog visibility. The v9 authored-development adjudication remains separate from the unchanged adopted public references and all historical scores.
 
@@ -51,4 +51,4 @@ Reported pilot identity and saved deployment/console observations do not establi
 
 Update this page with every reference decision, completed run and gate change. Keep the README focused on purpose, implemented capability and a short status pointer. Link to the consumer rather than duplicating its chronology and test counts. Check commands, local/cross-repository links and claims against code and evidence before committing; add new documents to the index.
 
-Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the v9 result publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-v9-stop-audit.json).
+Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the latest diagnostic publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-transport-probe-audit.json).

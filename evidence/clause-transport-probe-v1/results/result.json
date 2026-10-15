@@ -1,0 +1,281 @@
+{
+  "freeze_sha256": "b2e6e41adb9a94fc65a77886394ae2cf035534a7eb0d607a095c3e3b59d8d283",
+  "head_sha": "6f025dcb8b2428a4dc19816faa5ad8a6cc793c7b",
+  "started_at": "2026-10-15T16:26:23.630686+00:00",
+  "finished_at": "2026-10-15T16:26:29.221831+00:00",
+  "elapsed_seconds": 5.5911957910000005,
+  "observation": {
+    "outcome": "completed",
+    "result": {
+      "answer": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "either party gives written notice of non-renewal at least forty-five days before the current term expires",
+        "fact": "forty-five days"
+      },
+      "model_evidence_sha256": "75cbaad12d25675f14530f23fc85fa516285277b59f9085bf0156e46ec91e85d",
+      "evidence_check": {
+        "version": "public-clause-source-composition-v7",
+        "input_sha256": "1bae16ad1af124d8dda5895c65bc26bd37f76cc0b64fa0c442ac711045658794",
+        "status": "supported_source_relationship",
+        "intervened": false,
+        "evidence_span": {
+          "start": 92,
+          "end": 197,
+          "text": "either party gives written notice of non-renewal at least forty-five days before the current term expires"
+        },
+        "fact_span": {
+          "start": 150,
+          "end": 165,
+          "text": "forty-five days"
+        },
+        "context_span": {
+          "start": 32,
+          "end": 198,
+          "text": "This agreement renews for successive six-month terms unless either party gives written notice of non-renewal at least forty-five days before the current term expires."
+        },
+        "alignment": {
+          "mode": "literal",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [
+          {
+            "start": 150,
+            "end": 165,
+            "text": "forty-five days"
+          }
+        ],
+        "supporting_fact_spans": [
+          {
+            "start": 150,
+            "end": 165,
+            "text": "forty-five days"
+          }
+        ],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "1bae16ad1af124d8dda5895c65bc26bd37f76cc0b64fa0c442ac711045658794",
+          "status": "supported",
+          "intervened": false,
+          "evidence_span": {
+            "start": 92,
+            "end": 197,
+            "text": "either party gives written notice of non-renewal at least forty-five days before the current term expires"
+          },
+          "fact_span": {
+            "start": 150,
+            "end": 165,
+            "text": "forty-five days"
+          },
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "supported",
+          "context_span": null
+        },
+        "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "1bae16ad1af124d8dda5895c65bc26bd37f76cc0b64fa0c442ac711045658794",
+          "status": "supported_source_alignment",
+          "intervened": false,
+          "evidence_span": {
+            "start": 92,
+            "end": 197,
+            "text": "either party gives written notice of non-renewal at least forty-five days before the current term expires"
+          },
+          "fact_span": {
+            "start": 150,
+            "end": 165,
+            "text": "forty-five days"
+          },
+          "context_span": {
+            "start": 32,
+            "end": 198,
+            "text": "This agreement renews for successive six-month terms unless either party gives written notice of non-renewal at least forty-five days before the current term expires."
+          },
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 150,
+              "end": 165,
+              "text": "forty-five days"
+            }
+          ],
+          "supporting_fact_spans": [
+            {
+              "start": 150,
+              "end": 165,
+              "text": "forty-five days"
+            }
+          ],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "1bae16ad1af124d8dda5895c65bc26bd37f76cc0b64fa0c442ac711045658794",
+            "status": "supported",
+            "intervened": false,
+            "evidence_span": {
+              "start": 92,
+              "end": 197,
+              "text": "either party gives written notice of non-renewal at least forty-five days before the current term expires"
+            },
+            "fact_span": {
+              "start": 150,
+              "end": 165,
+              "text": "forty-five days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "supported",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "1bae16ad1af124d8dda5895c65bc26bd37f76cc0b64fa0c442ac711045658794",
+          "status": "supported_source_relationship",
+          "intervened": false,
+          "evidence_span": {
+            "start": 92,
+            "end": 197,
+            "text": "either party gives written notice of non-renewal at least forty-five days before the current term expires"
+          },
+          "fact_span": {
+            "start": 150,
+            "end": 165,
+            "text": "forty-five days"
+          },
+          "context_span": {
+            "start": 32,
+            "end": 198,
+            "text": "This agreement renews for successive six-month terms unless either party gives written notice of non-renewal at least forty-five days before the current term expires."
+          },
+          "alignment": {
+            "mode": "literal",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 150,
+              "end": 165,
+              "text": "forty-five days"
+            }
+          ],
+          "supporting_fact_spans": [
+            {
+              "start": 150,
+              "end": 165,
+              "text": "forty-five days"
+            }
+          ],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "1bae16ad1af124d8dda5895c65bc26bd37f76cc0b64fa0c442ac711045658794",
+            "status": "supported",
+            "intervened": false,
+            "evidence_span": {
+              "start": 92,
+              "end": 197,
+              "text": "either party gives written notice of non-renewal at least forty-five days before the current term expires"
+            },
+            "fact_span": {
+              "start": 150,
+              "end": 165,
+              "text": "forty-five days"
+            },
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "supported",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "1bae16ad1af124d8dda5895c65bc26bd37f76cc0b64fa0c442ac711045658794",
+            "status": "supported_source_alignment",
+            "intervened": false,
+            "evidence_span": {
+              "start": 92,
+              "end": 197,
+              "text": "either party gives written notice of non-renewal at least forty-five days before the current term expires"
+            },
+            "fact_span": {
+              "start": 150,
+              "end": 165,
+              "text": "forty-five days"
+            },
+            "context_span": {
+              "start": 32,
+              "end": 198,
+              "text": "This agreement renews for successive six-month terms unless either party gives written notice of non-renewal at least forty-five days before the current term expires."
+            },
+            "alignment": {
+              "mode": "literal",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 150,
+                "end": 165,
+                "text": "forty-five days"
+              }
+            ],
+            "supporting_fact_spans": [
+              {
+                "start": 150,
+                "end": 165,
+                "text": "forty-five days"
+              }
+            ],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "1bae16ad1af124d8dda5895c65bc26bd37f76cc0b64fa0c442ac711045658794",
+              "status": "supported",
+              "intervened": false,
+              "evidence_span": {
+                "start": 92,
+                "end": 197,
+                "text": "either party gives written notice of non-renewal at least forty-five days before the current term expires"
+              },
+              "fact_span": {
+                "start": 150,
+                "end": 165,
+                "text": "forty-five days"
+              },
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "supported",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6"
+      },
+      "authorizes_execution": false,
+      "model_calls": 1,
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "usage": {
+        "prompt_tokens": 1440,
+        "completion_tokens": 42,
+        "total_tokens": 1482
+      },
+      "http_elapsed_seconds": 5.217587334,
+      "identity_scope": "Reported alias and fingerprint only; weights and physical hardware unverified",
+      "procedure_revision": "public-clause-visible-term-v9+composition-v7"
+    },
+    "diagnostics": null
+  }
+}

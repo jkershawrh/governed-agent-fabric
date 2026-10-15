@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-15T16:26:38.538494+00:00",
+  "audit_processes": 2,
+  "matching_summary_bytes": true,
+  "frozen_source_files": 50,
+  "frozen_sources_unchanged": true,
+  "inference_calls_during_audit": 0,
+  "artifact_sha256": {
+    "claim.json": "39278db5859d59d61d852e1e74d84b81ab09987192bfd96859e396cee7f70c49",
+    "result.json": "06b78811a5064c8b4d20b10365c4347e6df6ad24afcdf89756532d1c59bbed72",
+    "summary.json": "b7a9eb8c65a6e9f45c334441c899d4f26c611f337eee6727bffe6d407b6c74be"
+  },
+  "audit_summary_sha256": [
+    "b7a9eb8c65a6e9f45c334441c899d4f26c611f337eee6727bffe6d407b6c74be",
+    "b7a9eb8c65a6e9f45c334441c899d4f26c611f337eee6727bffe6d407b6c74be"
+  ],
+  "scope": "Separate local processes reconstructing one retained slot; not independent execution attestation or semantic reference review",
+  "command_redacted_private_paths": "python clause_transport_probe_v1.py audit --connection <private-connection> --freeze evidence/clause-transport-probe-v1/pre-run-freeze.json --local-dir <private-attempt-directory>"
+}
