@@ -1,0 +1,57 @@
+{
+  "schema_version": "fabric.clause-requirements-integrity/v1",
+  "audited_at": "2026-10-15T03:27:41.641940+00:00",
+  "frozen_commit": "9a23d00c01140ff9ce031a80003fdba2973fb9a0",
+  "recorded_decisions": 36,
+  "all_source_profile_plan_reference_output_and_journal_bindings_checked": true,
+  "byte_identical_reproduction": {
+    "summary.json": "66c0c4723c488e242fd226b6de746cb5e81d362a4de51d9724e80fbf38e9397b",
+    "trials.jsonl": "5b096b4f6e15de61b2b821348a93ea3ceb616831d1d63a8c1406585ff0321b06"
+  },
+  "runtime_statistics": {
+    "model-v1": {
+      "calls": 9,
+      "worker_seconds_median": 1.651116,
+      "worker_seconds_maximum": 5.026627,
+      "worker_seconds_total": 17.053783000000003,
+      "prompt_tokens": 5360,
+      "completion_tokens": 65,
+      "maximum_total_tokens": 963,
+      "reported_models": [
+        "qwen3-4b-instruct-2507-cpu"
+      ],
+      "reported_fingerprints": [
+        "b11610-091b6a7fc"
+      ]
+    },
+    "model-v2": {
+      "calls": 9,
+      "worker_seconds_median": 2.276927,
+      "worker_seconds_maximum": 7.5569,
+      "worker_seconds_total": 27.124564,
+      "prompt_tokens": 7844,
+      "completion_tokens": 69,
+      "maximum_total_tokens": 1239,
+      "reported_models": [
+        "qwen3-4b-instruct-2507-cpu"
+      ],
+      "reported_fingerprints": [
+        "b11610-091b6a7fc"
+      ]
+    }
+  },
+  "automatic_retries": 0,
+  "minimum_model_gap_seconds": 31.186128,
+  "diagnostic_stage_passed": false,
+  "qualification_directory_exists": false,
+  "qualification_candidate_calls": 0,
+  "confirmation_candidate_calls": 0,
+  "gate_color": "RED",
+  "execution_authority": false,
+  "limitations": [
+    "Source/digest verification does not attest producer identity or truth.",
+    "Eight authored cases and one known counterexample; not independent quality or learning transfer.",
+    "Correct review requests are not accepted automatic completions.",
+    "Serial timing on this configuration does not establish scale or equal-capacity value."
+  ]
+}

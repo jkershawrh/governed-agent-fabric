@@ -1,0 +1,43 @@
+{
+  "schema_version": "fabric.runtime-ui-observation/v1",
+  "observed_at": "2026-10-15T03:26:47.625715+00:00",
+  "method": "Fresh external Chrome OpenShift console reload, deployment Details, YAML download",
+  "download_modified_at": "2026-10-15T03:25:22.358707+00:00",
+  "raw_download_sha256": "c5c5788eebe6ca52f53d5880f4d0d27a37de985039fc900c52a56f8bf834f667",
+  "observed_generation": 1,
+  "replicas": {
+    "replicas": 1,
+    "updatedReplicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1
+  },
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:09bf53de6c74c0d6600444375d257803269a4a182061c3e4a0db4f57218faf8a",
+  "resources": {
+    "limits": {
+      "cpu": "4",
+      "ephemeral-storage": "16Gi",
+      "memory": "12Gi"
+    },
+    "requests": {
+      "cpu": "4",
+      "ephemeral-storage": "16Gi",
+      "memory": "12Gi"
+    }
+  },
+  "runtime_flags": {
+    "--alias": "qwen3-4b-instruct-2507-cpu",
+    "--ctx-size": "4096",
+    "--threads": "4",
+    "--threads-batch": "4",
+    "--parallel": "1",
+    "--n-gpu-layers": "0"
+  },
+  "gpu_resource_requested": false,
+  "scope": "Fresh observed deployment configuration and controller availability; not per-request physical hardware attestation, runtime process inspection, actual usage, scale/recovery or equal-capacity measurement. CLI login remains Unauthorized.",
+  "raw_deployment_retained_outside_git": true,
+  "cluster_mutations": 0,
+  "authorizes_execution": false,
+  "source_url_sha256": "3d4ef52e11e5c73dbfd7e41d35609c92e0d360a0448f217c863d65166b75a583",
+  "deployment_identity_sha256": "61280f92b3b7f6ef14bea13109f54294759b045b487e06fcfd279ed8ba11c794",
+  "node_selector_sha256": "ba3cdda1d8d0becfafda6c4003067c37c78607c0228d83127a5f00bde3867850"
+}

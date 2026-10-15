@@ -1,0 +1,500 @@
+{
+  "schema_version": "fabric.clause-requirements-development/v2",
+  "phase": "probe",
+  "unique_cases": 9,
+  "authored_cases": 8,
+  "known_exposed_counterexamples": 1,
+  "planned_case_procedure_slots": 18,
+  "planned_decisions": 36,
+  "recorded_decisions": 36,
+  "unrun_decisions": 0,
+  "stop_reason": null,
+  "candidate_statistics": {
+    "baseline-v1/lexical-v1": {
+      "planned": 9,
+      "decision_correct": 2,
+      "accepted_completions": 2,
+      "correct_review_requests": 0,
+      "outcomes": {
+        "unsupported_decision": 7,
+        "accepted_completion": 2
+      },
+      "decision_quality_passed": false
+    },
+    "model-v1/rac-qwen3-4b-cpu-pilot-v1-v1": {
+      "planned": 9,
+      "decision_correct": 4,
+      "accepted_completions": 3,
+      "correct_review_requests": 1,
+      "outcomes": {
+        "unsupported_decision": 5,
+        "accepted_completion": 3,
+        "correct_review_request": 1
+      },
+      "decision_quality_passed": false
+    },
+    "baseline-v2/lexical-v1": {
+      "planned": 9,
+      "decision_correct": 2,
+      "accepted_completions": 2,
+      "correct_review_requests": 0,
+      "outcomes": {
+        "unsupported_decision": 7,
+        "accepted_completion": 2
+      },
+      "decision_quality_passed": false
+    },
+    "model-v2/rac-qwen3-4b-cpu-pilot-v1-v2": {
+      "planned": 9,
+      "decision_correct": 8,
+      "accepted_completions": 3,
+      "correct_review_requests": 5,
+      "outcomes": {
+        "correct_review_request": 5,
+        "accepted_completion": 3,
+        "unsupported_decision": 1
+      },
+      "decision_quality_passed": false
+    }
+  },
+  "case_diagnostics": [
+    {
+      "case_id": "AUTHORED-unit-omitted",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-unit-omitted",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-unit-omitted",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-unit-omitted",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-unit-present",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-unit-present",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-unit-present",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-unit-present",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-payment-unit-distractor",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-payment-unit-distractor",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-payment-unit-distractor",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-payment-unit-distractor",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-cure-unit-distractor",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-cure-unit-distractor",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-cure-unit-distractor",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-cure-unit-distractor",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-renewal-length-distractor",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-renewal-length-distractor",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-renewal-length-distractor",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-renewal-length-distractor",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-redacted-duration",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-redacted-duration",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-redacted-duration",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-redacted-duration",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-explicit-months",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-explicit-months",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-explicit-months",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-explicit-months",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-breach-only",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-breach-only",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-breach-only",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-breach-only",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "workload_id": "baseline-v1",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "workload_id": "model-v1",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "workload_id": "baseline-v2",
+      "candidate_id": "lexical-v1",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "workload_id": "model-v2",
+      "candidate_id": "rac-qwen3-4b-cpu-pilot-v1-v2",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "disposition": "unsupported_decision"
+    }
+  ],
+  "diagnostic_stage_passed": false,
+  "minimum_gap_seconds": 31.186128,
+  "confirmation_candidate_calls": 0,
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Eight authored diagnostics and one known exposed counterexample; no fresh qualification claim"
+}
