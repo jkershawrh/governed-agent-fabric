@@ -1,0 +1,13 @@
+from pathlib import Path
+import json
+import clause_combined_development_v13 as candidate
+local=Path('../clause-combined-v13-local')
+freeze=Path('evidence/clause-combined-development-v13/pre-run-freeze.json')
+assert not (local/'summary.json').exists(), 'Completed result appeared; inspect before any preparation'
+try:
+    candidate.audit(local,freeze)
+except ValueError as error:
+    assert str(error)=='Successful-tail outcomes missing', 'Unexpected audit refusal: '+str(error)
+    print(json.dumps({'complete_audit_available':False,'refusal':str(error),'new_public_cases_selected':0,'new_model_calls':0}))
+else:
+    raise AssertionError('Active successful-tail audit must not be a complete prerequisite')

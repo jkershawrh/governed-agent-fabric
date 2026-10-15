@@ -1,0 +1,9 @@
+# Conditional fresh-reference declaration v3
+
+The [protocol](../../docs/fresh-reference-protocol-v3.md) declares the next cohort selection and fresh-stage requirements before any new public cases are selected. It binds the existing v13 candidate, a fixed new seed, eighty globally distinct sources, every retained history bundle and exposed excerpt inventory, independent reference review/adoption, and the unchanged forty-case qualification and confirmation requirements.
+
+The [declaration](declaration.json) pins the protocol, selected candidate and sampling sources, historical exclusions and prior engineering evidence. It is **not** a preparation freeze, executable fresh runner, adopted reference set or inference authorization. Actual preparation still requires the complete audited v13 development pass and a committed preparation freeze. Public preparation and all subsequent fresh stages remain unrun.
+
+A [read-only prerequisite observation](development-prerequisite-observation.json), made while the original evaluation was active, confirms that its audit refused a partial successful tail as incomplete. The exact check invocation is retained. This checks the existing audit boundary; it does not establish a final v13 result or implement a new dispatcher. No public windows were selected and no model calls were added by this observation.
+
+The original live attempt continues unchanged. No old reference, score, failed prerequisite, reserved confirmation cohort or product gate is promoted by this declaration.
