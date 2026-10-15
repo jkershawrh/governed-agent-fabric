@@ -1,0 +1,37 @@
+E........E.
+======================================================================
+ERROR: test_audit_rejects_changed_result_and_missing_claim (test_clause_transport_probe_v1.TransportProbeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_probe_v1.py", line 99, in test_audit_rejects_changed_result_and_missing_claim
+    self.run_probe()
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_probe_v1.py", line 31, in run_probe
+    result = probe.run(PROFILE, self.freeze, self.local, {})
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_probe_v1.py", line 132, in run
+    result = audit(profile, freeze, local)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_probe_v1.py", line 153, in audit
+    return summary(row['observation'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_probe_v1.py", line 112, in summary
+    'authored_sanity_decision_matches': result['decision'] == 'relevant' if complete else None,
+KeyError: 'decision'
+
+======================================================================
+ERROR: test_success_is_single_input_only_invocation_and_not_quality_pass (test_clause_transport_probe_v1.TransportProbeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_probe_v1.py", line 73, in test_success_is_single_input_only_invocation_and_not_quality_pass
+    result, worker = self.run_probe()
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_transport_probe_v1.py", line 31, in run_probe
+    result = probe.run(PROFILE, self.freeze, self.local, {})
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_probe_v1.py", line 132, in run
+    result = audit(profile, freeze, local)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_probe_v1.py", line 153, in audit
+    return summary(row['observation'])
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_probe_v1.py", line 112, in summary
+    'authored_sanity_decision_matches': result['decision'] == 'relevant' if complete else None,
+KeyError: 'decision'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.098s
+
+FAILED (errors=2)

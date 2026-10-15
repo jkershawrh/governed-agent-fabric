@@ -1,0 +1,33 @@
+"""One authored mechanics diagnostic; no retry and no quality promotion."""
+import json
+from pathlib import Path
+import clause_transport_observation_v1 as observer
+
+ROOT = Path(__file__).resolve().parent
+CLAIM_ROOT = ROOT.parent / '.clause-decision-experiment-claims'
+IDENTITY = 'clause-transport-probe-v1'
+DATA = {'category': 'Notice Period To Terminate Renewal',
+        'excerpt': 'The initial term is six months. This agreement renews for successive six-month terms unless either party gives written notice of non-renewal at least forty-five days before the current term expires.'}
+
+
+def prepare(profile, freeze):
+    Path(freeze).write_text(json.dumps({'profile': profile, 'input': DATA}))
+
+
+def load(profile, freeze):
+    return json.loads(Path(freeze).read_text())
+
+
+def require_ready(freeze, ci):
+    return ci.get('headSha')
+
+
+def run(profile, freeze, local, ci):
+    result = observer.run_worker(DATA, profile, 'treatment')
+    Path(local).mkdir(parents=True, exist_ok=True)
+    (Path(local) / 'result.json').write_text(json.dumps(result))
+    return result
+
+
+def audit(profile, freeze, local):
+    return json.loads((Path(local) / 'result.json').read_text())
