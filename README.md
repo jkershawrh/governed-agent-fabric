@@ -16,7 +16,7 @@ Implemented experiments include operational evidence classification, synthetic i
 
 The [current status and next gate](docs/status.md) is the maintained source for progress, test evidence and remaining gaps. The [documentation index](docs/index.md) separates current guides from frozen protocols and historical results.
 
-Development has repaired known checker errors, but the latest [visible-context comparison](docs/clause-context-results-v9.md) stopped after twelve of thirty-six planned calls. Its quality result is incomplete. These development observations do not replace the failed fresh evaluation or qualify a capability for deployment.
+The latest [complete development comparison](docs/clause-observed-results-v10.md) passed at 18/18 final treatment decisions, versus 16/18 for control and 11/18 for the lexical baseline. All 36 requests completed and two audits matched. This exposed development pass preserves the earlier interrupted study and failed fresh evaluation; it does not qualify a capability for deployment.
 
 ## Two separate responsibilities
 

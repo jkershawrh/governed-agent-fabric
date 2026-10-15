@@ -1,0 +1,225 @@
+{
+  "schema_version": "clause-observed-comparison-v10-summary",
+  "planned_cases": 18,
+  "planned_model_calls": 36,
+  "attempted_model_slots": 36,
+  "completed_model_calls": 36,
+  "unrun_model_calls": 0,
+  "automatic_retries": 0,
+  "failed_worker_completion_call_count": "unknown, at most one per failed worker",
+  "arm_statistics": {
+    "control": {
+      "planned": 18,
+      "completed": 18,
+      "raw_correct": 13,
+      "final_correct": 16,
+      "automatic_completions": 12,
+      "correct_reviews": 4,
+      "unnecessary_reviews": 0,
+      "beneficial_checker_changes": 3,
+      "harmful_checker_changes": 0
+    },
+    "treatment": {
+      "planned": 18,
+      "completed": 18,
+      "raw_correct": 14,
+      "final_correct": 18,
+      "automatic_completions": 13,
+      "correct_reviews": 5,
+      "unnecessary_reviews": 0,
+      "beneficial_checker_changes": 4,
+      "harmful_checker_changes": 0
+    }
+  },
+  "treatment_regressions": [],
+  "baseline": [
+    {
+      "case_id": "AUTHORED-V8-automatic-continuation",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "CONTRAST-optional-extension",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-ordinary-indefinite",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-breach-cure",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-explicit-nonrenewal",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-missing-unit",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "AUTHORED-V8-annual-renewal",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-timing-around-conclusion",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "AUTHORED-V8-payment-beside-renewal",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CONTRAST-indefinite-automatic",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-V8-payment-cannot-supply-unit",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "AUTHORED-V8-no-renewal",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "AUTHORED-V8-ordinary-and-renewal",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CONTRAST-initial-periodic",
+      "answer": {
+        "decision": "relevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CONTRAST-initial-continuation",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "relevant"
+      },
+      "correct": false
+    },
+    {
+      "case_id": "AUTHORED-V8-fixed-expiry",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-230e6c3cbd2f58c1",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-2953b446ce68501f",
+      "answer": {
+        "decision": "irrelevant"
+      },
+      "reference": {
+        "decision": "needs_review"
+      },
+      "correct": false
+    }
+  ],
+  "stage_passed": true,
+  "treatment_advantage_observed": true,
+  "rows_sha256": "b3accf3b872f83046884a8b53688d94651e8b42d9e687f3e84fb39b7e600d64c",
+  "fresh_quality_gate": "AMBER",
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Repeated paired exposed development with observed worker; not fresh qualification, reliability, scale, value or learning transfer",
+  "failure_observation": null
+}

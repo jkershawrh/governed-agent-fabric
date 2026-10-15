@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-15T16:47:20.594420+00:00",
+  "status": "conditional_inventory_only",
+  "requires": "Complete v10 pass and two matching audits before any broader-stage implementation/freeze/access",
+  "cases_sha256": "ce76c83c529df31589dfe9038ce87f2ef6c11fc88a236b655aaff27e9f3a47d0",
+  "prior_v7_replay_correct": 48,
+  "prior_v7_replay_planned": 49,
+  "source_sha256": {
+    "contracts/clause-requirements-diagnostics-v1.json": "9ab4d70347a948d1fca4df983492b1fea4d12e16afabf42637dc890fb7beea92",
+    "evidence/three-way-reference-v1/adoption.json": "e5ad7faa5fcf7f4f091763299490b93fd4d664de9176d650cea725f3e0f3cd7f",
+    "evidence/clause-evidence-v7/consumed-qualification-inputs.json": "6f2ab4bac3770265c54b9102c58b7ec06ce52204f2c8e5dacd1e481f73564647",
+    "evidence/clause-evidence-v7/replay-results.json": "fddd3604ff8c72326c3a72a6aaeadecf56e326747a48aef8eaa5b3e8cae1a8a2",
+    "evidence/clause-evidence-v7/replay-summary.json": "1663c0a8b2f66f5f5f5cc387babcf373bf44611abddf22080a988cd80e6b7df4"
+  },
+  "inference_calls": 0,
+  "reserved_v2_confirmation_access": false,
+  "authorizes_execution": false,
+  "scope": "Already exposed development inputs only; no new reference adoption or fresh evidence",
+  "case_count": 49,
+  "distinct_inputs": 49,
+  "overlap_with_current_comparison": 2,
+  "categories": {
+    "Notice Period To Terminate Renewal": 29,
+    "Governing Law": 20
+  }
+}

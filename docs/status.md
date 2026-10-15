@@ -1,6 +1,12 @@
 # Current qualification status
 
-Updated October 15, 2026, after the separate one-request transport diagnostic. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 15, 2026, after the complete observed comparison v10. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+
+## Latest outcome: complete development comparison GREEN
+
+The [observed paired comparison v10](clause-observed-results-v10.md) passed at **18/18 final treatment decisions**, versus **16/18 control** and **11/18 lexical baseline**. All 36 model slots and 18 baseline decisions completed, with no retries, unrun slots, harmful treatment checker changes or final control-correct regressions. Treatment produced thirteen automatic completions and five correct reviews; control produced twelve and four. Two audit processes matched byte for byte, all sixty frozen source files remained unchanged, and the permanent claim is consumed.
+
+Raw treatment correctness was 14/18, with four checker corrections. One raw prompt regression on ambiguous timing was repaired by the checker and remains visible in the result. This is a pass for the combined procedure on exposed development inputs, not a raw-model 18/18 or independent quality claim. Sixteen caller tests and 489 repository tests passed before exact-head CI and live access.
 
 ## Paired v9 comparison: mechanical stop; quality is incomplete
 
@@ -35,9 +41,9 @@ Preserve the incomplete v9 attempt. The separately versioned [worker observation
 
 The separate [one-request diagnostic passed](clause-transport-probe-results-v1.md): one authored input completed in 5.591 seconds with 1,482 reported total tokens and the expected sanity decision. It used the observer once, with unchanged request bounds and no retry. Its caller checks a permanent shared claim, source/freeze bytes and successful exact-head CI before access. Fifteen caller checks and 473 repository tests passed; two audit processes reproduced the retained result with all fifty frozen sources unchanged. This is one-request mechanics evidence, not reliability or quality qualification. It neither completes v9 nor explains that failure.
 
-Read-only cluster inspection still awaits employee sign-in. A later comparison needs a separately declared scope, source freeze, single-attempt boundary and exact-commit CI. Do not resume the failed study or infer readiness from catalog visibility. The v9 authored-development adjudication remains separate from the unchanged adopted public references and all historical scores.
+The complete v10 pass now permits declaring a new broader development stage with its own v10 prerequisite. The conditional inventory has forty-nine distinct, already exposed inputs: the original nine diagnostics and forty consumed qualification cases. Its prior-v7 replay remains 48/49. Two inputs overlap the completed v10 comparison. No broader-stage model calls have occurred; neither the old v8 nor the incomplete v9 conditional path is resumed or unlocked.
 
-The next [observed comparison v10](clause-observed-comparison-v10.md) is now declared and implemented, with sixteen caller tests passing. It repeats the same exposed eighteen cases, paired prompts and fixed thresholds, while preserving the earlier interrupted attempt. The observed worker changes failure reporting only. The [pre-run evidence](../evidence/clause-observed-comparison-v10/README.md) records the source freeze and engineering checks; live access requires successful exact-head CI. A further mechanical stop ends this study and requires diagnosis before proposing another repeated comparison. This declaration unlocks no product gate.
+Read-only cluster inspection still awaits employee sign-in. The broader stage needs a separate protocol, source freeze, permanent attempt claim and exact-head CI. Preserve the v9 authored-development adjudication separately from unchanged public references and historical scores. The observed worker's success does not diagnose the old failure or establish service reliability.
 
 Any later candidate needs an explicitly declared development path and then a separately preregistered fresh evaluation. Neither failed prerequisite may be bypassed, and the reserved confirmation cohort must stay out of tuning. Keep raw decisions and source checks separate; absence of a positive regex match does not prove irrelevance.
 
@@ -53,4 +59,4 @@ Reported pilot identity and saved deployment/console observations do not establi
 
 Update this page with every reference decision, completed run and gate change. Keep the README focused on purpose, implemented capability and a short status pointer. Link to the consumer rather than duplicating its chronology and test counts. Check commands, local/cross-repository links and claims against code and evidence before committing; add new documents to the index.
 
-Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the latest diagnostic publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-transport-probe-audit.json).
+Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the v10 publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-observed-v10-audit.json).
