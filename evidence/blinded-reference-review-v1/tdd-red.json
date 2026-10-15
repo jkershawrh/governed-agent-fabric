@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-15T00:46:16.890180+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_reference_review.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "baseline_revision": "98d2013febe3ba320dfb6ec307cd27084d733f94",
+  "test_sha256": "f44f787d8fa2bc622df72aa1ae0c0dd0b407b5c2c0d02964d35f8d4a26d53cf1",
+  "protocol_sha256": "fe16d73aa2e43514b686e3ab5f38bcb3a2bc77431229abad8ca0a95fed3c58a6",
+  "interpretation": "Missing module: implementation absent; not evidence of any specific implemented defect."
+}

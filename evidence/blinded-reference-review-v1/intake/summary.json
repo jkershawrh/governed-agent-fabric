@@ -1,0 +1,82 @@
+{
+  "at": "2026-10-15T00:47:37.049359+00:00",
+  "raw_submission_sha256": "475784d266ee73a6da35a8f0648ccbedd12c9666791bf7cf6184781f3affd457",
+  "report_sha256": "27ffd8acfdb1c7f4571eaf3d97e6b4a965f663b48b5604491dff9cf724f29eb0",
+  "input_file_sha256": {
+    "evidence/reference-audit-v1/audit/review-packet.json": "b21edf6a534895f967a86396caf969c32a5909ec6587ac0f8d298c109acccb51",
+    "evidence/fresh-reference-v1/prepared/review-packet.json": "eeae5a84bf4f83db91ad008706beaaea532366220d71b14710a3023751f8ba4f",
+    "contracts/local-cuad-cases-v1.json": "7abc412c8d2cce82deabd9897785ff9b97dca36fac32aa41fd65eef364375045",
+    "contracts/local-cuad-cases-v2.json": "649cd86fc9d0436b4d9a4b69b8a92069ebf588195dfcb5156d8380096543d145",
+    "evidence/fresh-reference-v1/prepared/qualification-candidates.json": "3b35152cf1135d79872106a76458987ba5e7d0f0285cad6ab977ff37e8a7b43c",
+    "evidence/fresh-reference-v1/prepared/confirmation-candidates.json": "2d0a4a569b3a3ab462db660c30306ae755d1aad945f93f4358b3c05a9d354f1b"
+  },
+  "source_sha256": {
+    "reference_review.py": "8bc99aa0ef7c971971bd0375b36ac7418750b57937750ee7c137fe56e3b46600",
+    "scripts/intake_blinded_review_v1.py": "da97579e6039f367cde896e2808e8df7f9b744bd3a860c48d8b118fd86041dbb",
+    "docs/reference-review-intake-v1.md": "fe16d73aa2e43514b686e3ab5f38bcb3a2bc77431229abad8ca0a95fed3c58a6"
+  },
+  "planned_cases": 120,
+  "counts": {
+    "agreement": 115,
+    "disputed": 1,
+    "unresolved": 4
+  },
+  "cohorts": {
+    "legacy24": {
+      "planned_cases": 24,
+      "counts": {
+        "agreement": 21,
+        "disputed": 1,
+        "unresolved": 2
+      },
+      "needs_adjudication": [
+        "CUAD-09b2d741e5d3fffd",
+        "CUAD-0d5dfa7f836b413b",
+        "CUAD-0d216bdf603617ae"
+      ],
+      "reference_integrity": "AMBER",
+      "candidate_calls": 0
+    },
+    "legacy16": {
+      "planned_cases": 16,
+      "counts": {
+        "agreement": 16,
+        "disputed": 0,
+        "unresolved": 0
+      },
+      "needs_adjudication": [],
+      "reference_integrity": "AMBER",
+      "candidate_calls": 0
+    },
+    "qualification40": {
+      "planned_cases": 40,
+      "counts": {
+        "agreement": 39,
+        "disputed": 0,
+        "unresolved": 1
+      },
+      "needs_adjudication": [
+        "CUAD-1be1b6967cd0e20c"
+      ],
+      "reference_integrity": "AMBER",
+      "candidate_calls": 0
+    },
+    "confirmation40": {
+      "planned_cases": 40,
+      "counts": {
+        "agreement": 39,
+        "disputed": 0,
+        "unresolved": 1
+      },
+      "needs_adjudication": [
+        "CUAD-07933b54ca13f912"
+      ],
+      "reference_integrity": "AMBER",
+      "candidate_calls": 0
+    }
+  },
+  "normalization_preserved_all_decisions": true,
+  "new_candidate_inference_calls": 0,
+  "reference_integrity": "AMBER",
+  "authorizes_execution": false
+}

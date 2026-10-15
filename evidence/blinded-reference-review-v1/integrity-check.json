@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-15T00:49:20.530244+00:00",
+  "local_markdown_links": "passed",
+  "raw_review_sha256": "475784d266ee73a6da35a8f0648ccbedd12c9666791bf7cf6184781f3affd457",
+  "normalization_changes_to_decisions": 0,
+  "secret_scan_exit_code": 0,
+  "files_sha256": {
+    "README.md": "c52c257c5a093aeef2a6ea311031c76d7cd6aa3cf3527cbfb916fbf3d2a6256c",
+    "docs/blinded-reference-review-results-v1.md": "81ed52cd3b5509d5ad84eaf9d97ba99ca16ef008d451335894d850d9e8b15418",
+    "docs/reference-review-intake-v1.md": "fe16d73aa2e43514b686e3ab5f38bcb3a2bc77431229abad8ca0a95fed3c58a6",
+    "reference_review.py": "8bc99aa0ef7c971971bd0375b36ac7418750b57937750ee7c137fe56e3b46600",
+    "tests/test_reference_review.py": "f44f787d8fa2bc622df72aa1ae0c0dd0b407b5c2c0d02964d35f8d4a26d53cf1",
+    "scripts/intake_blinded_review_v1.py": "da97579e6039f367cde896e2808e8df7f9b744bd3a860c48d8b118fd86041dbb",
+    "evidence/blinded-reference-review-v1/full-green.json": "e6ecda23ac446dfa15db6fa6afab85773b3e993c831a8cc9d87f916b372e90da",
+    "evidence/blinded-reference-review-v1/tdd-red.json": "25a90aeaae03de3fd2287873db183d9a4adbf9edb15e4d08b5e2e649866a28a6",
+    "evidence/blinded-reference-review-v1/component-green.txt": "2668dfbd44a04c647e492b63c2019158f5df5dbc532f0ddf825692b714a2cf62",
+    "evidence/blinded-reference-review-v1/component-green.json": "ed3752fcc24575aaa5b08581f9f0ae91f2d19ed90a80af3755bec09ee654a355",
+    "evidence/blinded-reference-review-v1/README.md": "e75e4e861e0ac12ebee52fd295d825d1960c661bf2d9bd5ecee1ec9c9bea2ea5",
+    "evidence/blinded-reference-review-v1/tdd-red.txt": "0ce71b4e96235cf5e3b567126e3b9009a7f7fa7654e8590665de99fe8d274a52",
+    "evidence/blinded-reference-review-v1/qwen-preflight.json": "7476e4cdf24790a4be47c32604f962a58a7c95a033afff7c98fc71d51b8f115a",
+    "evidence/blinded-reference-review-v1/full-green.txt": "b260d6c2189b723ab22e1115d2fea3a6be402ec825d15e4d0956513e4d6c3b44",
+    "evidence/blinded-reference-review-v1/intake/intake-report.json": "503e04abeccaf150ced519cf65aef42d03a0e67440b257f9b864f01511d592fa",
+    "evidence/blinded-reference-review-v1/intake/summary.json": "893d0bbbcaf53ee4518e1e555186772dfcfa47124d06d4160ab461bce3fe68b6",
+    "evidence/blinded-reference-review-v1/intake/raw-review.json": "475784d266ee73a6da35a8f0648ccbedd12c9666791bf7cf6184781f3affd457",
+    "evidence/blinded-reference-review-v1/intake/normalized-review.json": "0096cdff66182ba0419855d837ba9b7e26600c11cd1e9069530e12b023c9ab8f"
+  },
+  "production_eligibility": false
+}

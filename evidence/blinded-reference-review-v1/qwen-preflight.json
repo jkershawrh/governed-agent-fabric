@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-15T00:44:34.486778+00:00",
+  "profile": {
+    "id": "rac-qwen3-4b-cpu-pilot-v1",
+    "model": "qwen3-4b-instruct-2507-cpu",
+    "system_fingerprint": "b11610-091b6a7fc",
+    "max_tokens": 64,
+    "timeout_seconds": 30
+  },
+  "purpose": "One authored transport/identity preflight, outside all public evaluation cases",
+  "planned_inference_calls": 1,
+  "actual_inference_attempts": 1,
+  "authorizes_execution": false,
+  "catalog_ids": [
+    "qwen3-4b-instruct-2507-cpu"
+  ],
+  "authored_input": {
+    "category": "Governing Law",
+    "excerpt": "This agreement shall be governed by the laws of California."
+  },
+  "result": {
+    "answer": {
+      "relevant": true
+    },
+    "model_calls": 1,
+    "reported_model": "qwen3-4b-instruct-2507-cpu",
+    "reported_system_fingerprint": "b11610-091b6a7fc",
+    "usage": {
+      "prompt_tokens": 342,
+      "completion_tokens": 6,
+      "total_tokens": 348
+    },
+    "http_elapsed_seconds": 3.15633175,
+    "authorizes_execution": false,
+    "identity_scope": "Reported alias and fingerprint only; weights and physical hardware unverified"
+  },
+  "status": "passed",
+  "finished_at": "2026-10-15T00:44:37.947608+00:00",
+  "destination": "Separate RAC gateway from the locally supplied pilot connection profile; hostname retained outside Git.",
+  "local_source_record_sha256": "38432260081d0c938fe24224642c9d6aafcfe500868862dca512b39be226eb86",
+  "pilot_limits": {
+    "concurrency": 1,
+    "requests_per_minute": 10,
+    "tokens_per_minute": 12000,
+    "total_context_tokens": 4096
+  },
+  "hardware_evidence": "Deployment handoff reports a four-core llama.cpp CPU pilot with Q4_K_M; this preflight verifies only reported model/runtime identity and an authored response.",
+  "public_case_inference_calls": 0
+}
