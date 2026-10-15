@@ -132,3 +132,6 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Fresh-reference v3 declaration and preparation controls](../evidence/fresh-reference-v3/README.md)
 - [Fresh-reference preparation controls: test-first evidence](../evidence/fresh-reference-v3/controls/README.md)
 - [Adopted-reference v3 boundary: test-first evidence](../evidence/clause-reference-v3/controls/README.md)
+
+- [Fresh runner v3: unchanged candidate and qualification controls](fresh-clause-runner-v3.md)
+- [Fresh runner v3: complete test-first and fixture-correction record](../evidence/fresh-clause-runner-v3/README.md)

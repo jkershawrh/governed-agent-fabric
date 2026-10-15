@@ -1,0 +1,22 @@
+test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_complete_plan_binds_cohort_messages_and_fixed_denominators (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_confirmation_preserves_interval_after_qualification_completion (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_confirmation_refuses_same_audit_directory_and_changed_original (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_confirmation_requires_complete_unchanged_two_audit_qualification (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_failed_ci_prevents_claim_credentials_and_worker (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_failed_qualification_never_allows_confirmation (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_mechanical_stop_keeps_baselines_and_all_unrun_slots (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_missing_adoption_changed_profile_and_invalid_prior_refuse_before_preparation (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_reconstruction_is_exclusive_and_rejects_tampered_claim (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_runner_dispatches_only_inputs_and_continues_all_quality_errors (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_source_change_after_first_request_refuses_second_dispatch (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 11.930s
+
+OK

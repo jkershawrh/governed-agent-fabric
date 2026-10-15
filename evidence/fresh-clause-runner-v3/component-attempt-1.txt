@@ -1,0 +1,122 @@
+test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_complete_plan_binds_cohort_messages_and_fixed_denominators (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_confirmation_preserves_interval_after_qualification_completion (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_confirmation_requires_complete_unchanged_two_audit_qualification (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_failed_ci_prevents_claim_credentials_and_worker (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_failed_qualification_never_allows_confirmation (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_mechanical_stop_keeps_baselines_and_all_unrun_slots (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_missing_adoption_changed_profile_and_invalid_prior_refuse_before_preparation (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_reconstruction_is_exclusive_and_rejects_tampered_claim (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+test_runner_dispatches_only_inputs_and_continues_all_quality_errors (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ok
+
+======================================================================
+ERROR: test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 118, in test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions
+    rows[0].update(observation(plan['cases'][0],False));bad=stage.summarize(plan,rows)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 23, in observation
+    result=stage.development.worker.validate_response(response,case['input'],PROFILE,1)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_worker_v13.py", line 45, in validate_response
+    old=previous.validate_response(response,data,profile,elapsed)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_single_fact_v12.py", line 47, in validate_response
+    result=observer.validate_response(response,data,profile,'treatment',elapsed)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_observation_v1.py", line 56, in validate_response
+    result = candidate.checker.check(data, json.loads(message['content']))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_composition.py", line 153, in check
+    result = v6.check(data, raw)  # Schema, alignment and all prior behavior remain versioned.
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_relations.py", line 87, in check
+    result = v5.check(data, raw)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_alignment.py", line 164, in check
+    result = v4.check(data, raw)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_context.py", line 21, in check
+    result=v3.check(data,raw);trace=result['evidence_check'];status=trace['status']
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence.py", line 61, in check
+    if not Draft202012Validator(SCHEMA).is_valid(raw):raise ValueError('Invalid internal evidence response')
+ValueError: Invalid internal evidence response
+
+======================================================================
+ERROR: test_failed_qualification_never_allows_confirmation (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 197, in test_failed_qualification_never_allows_confirmation
+    local,frozen=self.prepared();self.execute(local,frozen,wrong_first=True)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 70, in execute
+    result=stage.run(local,freeze,{})
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/fresh_clause_runner_v3.py", line 269, in run
+    value = execute_one(case['input'], plan['profile'])
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 64, in invoke
+    return copy.deepcopy(failure) if failure is not None else observation(by_input[stage.benchmark.digest(data)],not(wrong_first and count[0]==1))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 23, in observation
+    result=stage.development.worker.validate_response(response,case['input'],PROFILE,1)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_worker_v13.py", line 45, in validate_response
+    old=previous.validate_response(response,data,profile,elapsed)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_single_fact_v12.py", line 47, in validate_response
+    result=observer.validate_response(response,data,profile,'treatment',elapsed)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_observation_v1.py", line 56, in validate_response
+    result = candidate.checker.check(data, json.loads(message['content']))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_composition.py", line 153, in check
+    result = v6.check(data, raw)  # Schema, alignment and all prior behavior remain versioned.
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_relations.py", line 87, in check
+    result = v5.check(data, raw)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_alignment.py", line 164, in check
+    result = v4.check(data, raw)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_context.py", line 21, in check
+    result=v3.check(data,raw);trace=result['evidence_check'];status=trace['status']
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence.py", line 61, in check
+    if not Draft202012Validator(SCHEMA).is_valid(raw):raise ValueError('Invalid internal evidence response')
+ValueError: Invalid internal evidence response
+
+======================================================================
+ERROR: test_runner_dispatches_only_inputs_and_continues_all_quality_errors (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 155, in test_runner_dispatches_only_inputs_and_continues_all_quality_errors
+    local,frozen=self.prepared();result,count,sleeps=self.execute(local,frozen,wrong_first=True)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 70, in execute
+    result=stage.run(local,freeze,{})
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/fresh_clause_runner_v3.py", line 269, in run
+    value = execute_one(case['input'], plan['profile'])
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 64, in invoke
+    return copy.deepcopy(failure) if failure is not None else observation(by_input[stage.benchmark.digest(data)],not(wrong_first and count[0]==1))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 23, in observation
+    result=stage.development.worker.validate_response(response,case['input'],PROFILE,1)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_combined_worker_v13.py", line 45, in validate_response
+    old=previous.validate_response(response,data,profile,elapsed)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_single_fact_v12.py", line 47, in validate_response
+    result=observer.validate_response(response,data,profile,'treatment',elapsed)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_transport_observation_v1.py", line 56, in validate_response
+    result = candidate.checker.check(data, json.loads(message['content']))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_composition.py", line 153, in check
+    result = v6.check(data, raw)  # Schema, alignment and all prior behavior remain versioned.
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_relations.py", line 87, in check
+    result = v5.check(data, raw)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_alignment.py", line 164, in check
+    result = v4.check(data, raw)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_context.py", line 21, in check
+    result=v3.check(data,raw);trace=result['evidence_check'];status=trace['status']
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence.py", line 61, in check
+    if not Draft202012Validator(SCHEMA).is_valid(raw):raise ValueError('Invalid internal evidence response')
+ValueError: Invalid internal evidence response
+
+----------------------------------------------------------------------
+Ran 15 tests in 6.990s
+
+FAILED (errors=3)

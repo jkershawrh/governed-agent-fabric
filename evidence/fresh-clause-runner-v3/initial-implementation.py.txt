@@ -1,0 +1,32 @@
+"""Separate fresh stages for the unchanged v13 candidate; initial test boundary."""
+from pathlib import Path
+import json
+import time
+import clause_combined_development_v13 as development
+import clause_reference_v3 as references
+import fresh_reference_preparation_v3 as preparation
+import public_benchmark as benchmark
+
+ROOT=Path(__file__).resolve().parent
+CLAIM_ROOT=ROOT.parent/'.clause-confirmation-claims'
+require_ready=development.require_ready
+execute_one=development.execute_one
+credentials=development.candidate.proxy.credentials
+now=development.now
+sha=development.sha
+encoded=development.encoded
+
+def foundation(profile): return {}
+def plan_for(stage,profile,prior=None): return {'stage':stage,'profile':profile,'cases':foundation(profile)['cohorts'][stage],'slots':[],'baseline':[],'prior':prior}
+def prepare(stage,profile,local,freeze,prior=None):
+    local=Path(local);local.mkdir(parents=True,exist_ok=True)
+    plan=plan_for(stage,profile,prior)
+    (local/'plan.json').write_bytes(encoded(plan));Path(freeze).write_text('{}')
+    return {}
+def load(local,freeze): return json.loads((Path(local)/'plan.json').read_text())
+def cohort_key(plan): return benchmark.digest([c['id'] for c in plan['cases']])
+def claim(local,freeze,head): return {}
+def summarize(plan,rows): return {'stage_passed':True,'completed_model_calls':len(rows),'final_correct':len(rows),'baseline':[]}
+def audit(local,freeze): return {},[],{}
+def write_audit(local,freeze,output): return {}
+def run(local,freeze,ci): return {}

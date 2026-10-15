@@ -1,0 +1,244 @@
+test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) ... FAIL
+test_complete_plan_binds_cohort_messages_and_fixed_denominators (test_fresh_clause_runner_v3.FreshStageV3Tests) ... FAIL
+test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_confirmation_preserves_interval_after_qualification_completion (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_confirmation_requires_complete_unchanged_two_audit_qualification (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_failed_ci_prevents_claim_credentials_and_worker (test_fresh_clause_runner_v3.FreshStageV3Tests) ... FAIL
+test_failed_qualification_never_allows_confirmation (test_fresh_clause_runner_v3.FreshStageV3Tests) ... FAIL
+test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume (test_fresh_clause_runner_v3.FreshStageV3Tests) ... FAIL
+test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) ... test_mechanical_stop_keeps_baselines_and_all_unrun_slots (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_missing_adoption_changed_profile_and_invalid_prior_refuse_before_preparation (test_fresh_clause_runner_v3.FreshStageV3Tests) ... FAIL
+test_reconstruction_is_exclusive_and_rejects_tampered_claim (test_fresh_clause_runner_v3.FreshStageV3Tests) ... ERROR
+test_runner_dispatches_only_inputs_and_continues_all_quality_errors (test_fresh_clause_runner_v3.FreshStageV3Tests) ... FAIL
+test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) ... FAIL
+
+======================================================================
+ERROR: test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 116, in test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions
+    self.assertEqual(80,good['completed_decisions']);self.assertEqual(40,len(good['baseline']))
+KeyError: 'completed_decisions'
+
+======================================================================
+ERROR: test_confirmation_preserves_interval_after_qualification_completion (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 202, in test_confirmation_preserves_interval_after_qualification_completion
+    prior=self.prior();previous=stage.audit(Path(prior['local']),Path(prior['freeze']))[1][-1]['finished_at']
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 81, in prior
+    'artifact_sha256':{name:stage.sha(local/name) for name in names}}))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 81, in <dictcomp>
+    'artifact_sha256':{name:stage.sha(local/name) for name in names}}))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 36, in sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/tmpskyjwr33/qualification/summary.json'
+
+======================================================================
+ERROR: test_confirmation_requires_complete_unchanged_two_audit_qualification (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 187, in test_confirmation_requires_complete_unchanged_two_audit_qualification
+    prior=self.prior();stage.plan_for('confirmation',PROFILE,prior)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 81, in prior
+    'artifact_sha256':{name:stage.sha(local/name) for name in names}}))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 81, in <dictcomp>
+    'artifact_sha256':{name:stage.sha(local/name) for name in names}}))
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_decision_experiment_v8.py", line 36, in sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/tmpr6o_gn1n/qualification/summary.json'
+
+======================================================================
+ERROR: test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 97, in test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages
+    self.assertEqual((40,40,0,31,40),(record['planned_model_calls'],record['planned_baseline_decisions'],record['automatic_retries'],record['completion_gap_seconds'],record['worker_deadline_seconds']))
+KeyError: 'planned_model_calls'
+
+======================================================================
+ERROR: test_mechanical_stop_keeps_baselines_and_all_unrun_slots (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 125, in test_mechanical_stop_keeps_baselines_and_all_unrun_slots
+    self.assertEqual((40,1,0,39,40),(summary['planned_model_calls'],summary['attempted_model_slots'],summary['completed_model_calls'],summary['unrun_model_calls'],summary['completed_baseline_decisions']))
+KeyError: 'planned_model_calls'
+
+======================================================================
+ERROR: test_reconstruction_is_exclusive_and_rejects_tampered_claim (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 180, in test_reconstruction_is_exclusive_and_rejects_tampered_claim
+    self.assertEqual((one/name).read_bytes(),(two/name).read_bytes())
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/tmp71vz_t_9/one/summary.json'
+
+======================================================================
+FAIL: test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 151, in test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry
+    self.assertEqual(['claimed','refused'],sorted(results))
+AssertionError: Lists differ: ['claimed', 'refused'] != ['claimed', 'claimed']
+
+First differing element 1:
+'refused'
+'claimed'
+
+- ['claimed', 'refused']
+?              ^^^^^
+
++ ['claimed', 'claimed']
+?              ^^^^^
+
+
+======================================================================
+FAIL: test_complete_plan_binds_cohort_messages_and_fixed_denominators (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 86, in test_complete_plan_binds_cohort_messages_and_fixed_denominators
+    self.assertEqual(40,len(plan['cases']));self.assertEqual(40,len(plan['slots']));self.assertEqual(40,len(plan['baseline']))
+AssertionError: 40 != 0
+
+======================================================================
+FAIL: test_failed_ci_prevents_claim_credentials_and_worker (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 140, in test_failed_ci_prevents_claim_credentials_and_worker
+    with self.assertRaises(ValueError):stage.run(local,frozen,{})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_failed_qualification_never_allows_confirmation (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 199, in test_failed_qualification_never_allows_confirmation
+    with self.assertRaises(ValueError):stage.plan_for('confirmation',PROFILE,prior)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 170, in test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume
+    with self.assertRaises(KeyboardInterrupt):self.execute(local,frozen,failure=KeyboardInterrupt())
+AssertionError: KeyboardInterrupt not raised
+
+======================================================================
+FAIL: test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) (kind='invalid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 165, in test_invalid_worker_receipt_and_parent_deadline_stop_without_retry
+    self.assertEqual(1,count);self.assertEqual(0,result['completed_model_calls']);self.assertEqual(39,result['unrun_model_calls'])
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) (kind='deadline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 165, in test_invalid_worker_receipt_and_parent_deadline_stop_without_retry
+    self.assertEqual(1,count);self.assertEqual(0,result['completed_model_calls']);self.assertEqual(39,result['unrun_model_calls'])
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v3.FreshStageV3Tests) (kind='transport')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 165, in test_invalid_worker_receipt_and_parent_deadline_stop_without_retry
+    self.assertEqual(1,count);self.assertEqual(0,result['completed_model_calls']);self.assertEqual(39,result['unrun_model_calls'])
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_missing_adoption_changed_profile_and_invalid_prior_refuse_before_preparation (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 108, in test_missing_adoption_changed_profile_and_invalid_prior_refuse_before_preparation
+    self.assertFalse(self.local.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_runner_dispatches_only_inputs_and_continues_all_quality_errors (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 156, in test_runner_dispatches_only_inputs_and_continues_all_quality_errors
+    self.assertEqual(40,count);self.assertEqual(39,len(sleeps));self.assertTrue(all(c.args==(31.0,) for c in sleeps))
+AssertionError: 40 != 0
+
+======================================================================
+FAIL: test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) (length=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 133, in test_strict_audit_rejects_partial_success_order_pacing_and_result_changes
+    with self.subTest(length=len(value)),self.assertRaises(ValueError):stage.summarize(plan,value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) (length=39)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 133, in test_strict_audit_rejects_partial_success_order_pacing_and_result_changes
+    with self.subTest(length=len(value)),self.assertRaises(ValueError):stage.summarize(plan,value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) (length=40)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 133, in test_strict_audit_rejects_partial_success_order_pacing_and_result_changes
+    with self.subTest(length=len(value)),self.assertRaises(ValueError):stage.summarize(plan,value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) (length=41)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 133, in test_strict_audit_rejects_partial_success_order_pacing_and_result_changes
+    with self.subTest(length=len(value)),self.assertRaises(ValueError):stage.summarize(plan,value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) (length=40)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 133, in test_strict_audit_rejects_partial_success_order_pacing_and_result_changes
+    with self.subTest(length=len(value)),self.assertRaises(ValueError):stage.summarize(plan,value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests) (length=40)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 133, in test_strict_audit_rejects_partial_success_order_pacing_and_result_changes
+    with self.subTest(length=len(value)),self.assertRaises(ValueError):stage.summarize(plan,value)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v3.FreshStageV3Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v3.py", line 135, in test_strict_audit_rejects_partial_success_order_pacing_and_result_changes
+    with self.assertRaises(ValueError):stage.summarize(changed_plan,rows)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.426s
+
+FAILED (failures=17, errors=6)
