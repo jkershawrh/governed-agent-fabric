@@ -22,6 +22,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Bounded composition repair v7: development protocol](clause-evidence-protocol-v7.md)
 - [Renewal decision policy v8: paired development experiment](clause-decision-experiment-v8.md)
 - [Renewal policy v8: conditional broader development, unrun](clause-decision-development-v8.md)
+- [Visible term context v9: paired development protocol](clause-context-experiment-v9.md)
 - [Optional relationship-checker adapter v6](clause-live-adapter-v6.md)
 - [Frozen live integration probe v6](clause-live-probe-v6.md)
 - [New reference set v2: proposal and adoption boundary](clause-reference-v2.md)

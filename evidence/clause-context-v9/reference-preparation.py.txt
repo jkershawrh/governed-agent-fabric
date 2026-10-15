@@ -1,0 +1,76 @@
+"""Record explicit authored-development adjudication, preserving old evidence."""
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent / 'governed-agent-fabric'
+sys.path.insert(0, str(ROOT))
+import public_benchmark as benchmark
+import reference_review
+
+def sha(name):
+    return hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+
+def read(name):
+    return json.loads((ROOT / name).read_text())
+
+prefix = 'evidence/renewal-boundary-review-v1/'
+names = [prefix + name for name in ('raw-review.json', 'normalized-review.json',
+    'review-packet.json', 'provisional-cases.json', 'original-expectations.json',
+    'intake.json', 'three-way-comparison.json', 'integrity.json')]
+names += ['contracts/clause-decision-contrasts-v8.json',
+          'evidence/clause-decision-v8/results/summary.json',
+          'evidence/clause-decision-v8/integrity-check.json']
+raw, normalized = read(names[0]), read(names[1])
+assert normalized == dict(raw, raw_submission_sha256=sha(names[0]))
+packet, provisional, original = (read(n) for n in names[2:5])
+intake = reference_review.assess(provisional, [packet], normalized)
+assert intake == read(prefix + 'intake.json')
+by_id = {r['case_id']: r for r in raw['cases']}
+expectations = {r['case_id']: r for r in original}
+inputs = {r['case_id']: r for r in packet['cases']}
+rows = []
+for case in provisional:
+    reviewer = by_id[case['id']]
+    expectation = expectations[case['id']]
+    decision = ('needs_review' if reviewer['status'] == 'unresolved' else
+                'relevant' if reviewer['relevant'] else 'irrelevant')
+    assert benchmark.digest(case['input']) == expectation['input_sha256']
+    rows.append({'id': expectation['source_identity'], 'origin': 'synthetic',
+        'input': case['input'], 'input_sha256': expectation['input_sha256'],
+        'reference': {'decision': decision},
+        'reference_sha256': benchmark.digest({'decision': decision}),
+        'development_reference': {'version': 'authored-visible-term-context-v9',
+            'review_case_id': case['id'], 'review_row_sha256': benchmark.digest(reviewer),
+            'original_expected_decision': expectation['original_expected_decision'],
+            'rationale': reviewer['rationale'], 'ambiguity_note': reviewer['ambiguity_note']}})
+assert len(rows) == 16 and len({r['id'] for r in rows}) == 16
+changes = [{'id': r['id'], 'previous': r['development_reference']['original_expected_decision'],
+            'new': r['reference']['decision']} for r in rows
+           if r['reference']['decision'] != r['development_reference']['original_expected_decision']]
+assert changes == [{'id': 'AUTHORED-V8-automatic-continuation', 'previous': 'relevant', 'new': 'needs_review'}]
+old = read('contracts/clause-decision-contrasts-v8.json')
+rows += old['cases'][-2:]
+assert len({r['id'] for r in rows}) == len({benchmark.digest(r['input']) for r in rows}) == 18
+record = {'schema_version': 'fabric.visible-term-development-references/v9',
+    'at': datetime.now(timezone.utc).isoformat(), 'status': 'adjudicated_development',
+    'recorded_by': 'project development agent under the authorized research goal',
+    'policy': 'Visible periodic renewal or automatic continuation after a visible expired initial term is relevant when notice information is complete. '
+              'Ordinary indefinite operation from inception is irrelevant. Missing antecedent, notice units or material timing requires review. '
+              'No absent source context may be invented.',
+    'adjudication_rationale': 'The missing antecedent controls category membership. The separate reviewer found the excerpt unresolved. '
+        'Both original irrelevant predictions also differ from the new needs_review expectation; this cannot turn v8 into a pass. '
+        'Adopt this explicit task interpretation for the complete authored development set only.',
+    'source_sha256': {name: sha(name) for name in names}, 'changes': changes,
+    'cases': rows, 'cases_sha256': benchmark.digest(rows), 'authored_cases': 16, 'public_cases': 2,
+    'historical_regrading': False, 'public_reference_changes': False,
+    'fresh_reference_adoption': False, 'human_legal_adjudication': False,
+    'candidate_calls': 0, 'authorizes_execution': False,
+    'scope': 'Exposed authored-development expectations informed by model-based review. '
+             'Public cases preserve their separate adopted v2 references. No independent-quality or learning claim.'}
+dest = ROOT / 'contracts/clause-context-cases-v9.json'
+assert not dest.exists()
+dest.write_text(json.dumps(record, indent=2) + '\n')
+print(json.dumps({'case_file_sha256': sha(str(dest.relative_to(ROOT))), 'cases': 18, 'changes': changes}))
