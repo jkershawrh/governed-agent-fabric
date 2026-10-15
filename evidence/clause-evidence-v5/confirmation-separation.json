@@ -1,0 +1,15 @@
+{
+  "schema_version": "local.confirmation-call-separation/v1",
+  "at": "2026-10-15T04:32:53.231323+00:00",
+  "confirmation_cases": 40,
+  "confirmation_artifact_sha256": "2d0a4a569b3a3ab462db660c30306ae755d1aad945f93f4358b3c05a9d354f1b",
+  "journal_files": 188,
+  "journal_rows": 1944,
+  "confirmation_id_occurrences": 0,
+  "scope": "Retained trial journals under this thread workspace only; does not establish absence from unknown external calls or model pretraining. Active v5 probe is separately frozen to nine diagnostic cases.",
+  "private_inventory_sha256": "8658f08287092785086842b063315c0de259ac25a0c309b1e587f9f616e4cd0d",
+  "frozen_v5_plans_disjoint": true,
+  "journal_rows_are_not_unique_model_call_counts": true,
+  "model_pretraining_exposure": "unknown",
+  "authorizes_execution": false
+}

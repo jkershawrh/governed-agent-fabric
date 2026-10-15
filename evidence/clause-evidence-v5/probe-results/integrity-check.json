@@ -1,0 +1,37 @@
+{
+  "schema_version": "fabric.clause-evidence-integrity/v5",
+  "at": "2026-10-15T04:36:00.177284+00:00",
+  "phase": "probe",
+  "frozen_revision": "867a024892f7e0303c05ebdea892a72e0bb6b95c",
+  "all_bindings_and_traces_reconstructed": true,
+  "journal_aggregate_match": true,
+  "byte_identical_reproduction": {
+    "summary.json": "b345b7e321318dceb53a3bda33cc2999c912a0e98585ce75d7d3d0ec399fef3a",
+    "trials.jsonl": "b128a336f05df74200378748eadf3e64893bacd11699005c93a4feccb54441ad"
+  },
+  "recorded_decisions": 18,
+  "model_calls": 9,
+  "beneficial_guard_corrections": 5,
+  "harmful_guard_corrections": 0,
+  "raw_evidence_identical_to_v4_count": 9,
+  "runtime_statistics": {
+    "worker_seconds_median": 3.191686,
+    "worker_seconds_maximum": 9.265282,
+    "worker_seconds_total": 33.871431,
+    "prompt_tokens": 5090,
+    "completion_tokens": 300,
+    "maximum_total_tokens": 975,
+    "reported_models": [
+      "qwen3-4b-instruct-2507-cpu"
+    ],
+    "reported_fingerprints": [
+      "b11610-091b6a7fc"
+    ]
+  },
+  "minimum_model_gap_seconds": 31.2011,
+  "confirmation_candidate_calls": 0,
+  "diagnostic_gate": "GREEN",
+  "scope": "Nine authored/exposed diagnostic cases only; no larger-stage, independent quality, scale, value or transfer pass",
+  "eligible": false,
+  "authorizes_execution": false
+}

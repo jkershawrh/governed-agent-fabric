@@ -1,4 +1,14 @@
-# Source alignment v5: replay passes; live stages pending
+# Source alignment v5: live prerequisite passes; larger phase pending
+
+The frozen live diagnostic passed **9/9 final decisions**, with three automatic completions and six correct review requests. Raw model correctness was **4/9**; the checker corrected five errors without causing an unnecessary review. The unchanged lexical baseline scored 2/9. All nine raw evidence responses were identical to v4. This is GREEN only for nine authored/exposed diagnostic cases, not a forty-case or independent-quality pass.
+
+All eighteen planned model/baseline decisions completed without retries, omissions or mechanical failures. The audit verified source/profile/plan/reference/output bindings, reconstructed all source-alignment and prior-v4 traces, and matched the journals. A second audit reproduced the summary and trials byte for byte. Source and both phase plans were frozen at `867a024892f7e0303c05ebdea892a72e0bb6b95c`; its 341-test suite and CI passed.
+
+Median worker time was 3.192 seconds and maximum 9.265 seconds. Reported usage was 5,090 prompt and 300 completion tokens, with maximum total context 975. Runtime alias/fingerprint matched and the minimum observed completion-to-next-request gap was 31.201 seconds. These serial measurements do not establish cost, equal-capacity value or scale. The [live summary](../evidence/clause-evidence-v5/probe-results/summary.json), [all eighteen decisions](../evidence/clause-evidence-v5/probe-results/trials.jsonl) and [integrity receipt](../evidence/clause-evidence-v5/probe-results/integrity-check.json) retain the result.
+
+The already-frozen forty-case development phase is now permitted and has started. It still requires 40/40 final correctness, full trace and budget validation, and complete denominators. This report does not claim its outcome. Confirmation40 remains unused by candidates; [journal separation evidence](../evidence/clause-evidence-v5/confirmation-separation.json) records zero matching case IDs across 188 retained journal files and verifies disjoint frozen v5 plans. Journal rows include duplicate retained reports and are not unique call counts; this observation does not cover unknown external calls or model pretraining.
+
+## Earlier replay and implementation evidence
 
 The source-alignment revision passes all 49 retained v4 responses under unchanged references: **9/9 diagnostic decisions and 40/40 development decisions**. This makes **zero new model calls** and is not a live qualification result. The raw model responses are unchanged: 4/9 correct on diagnostics and 39/40 on development. The combined replay yields three automatic completions and six correct reviews on diagnostics, then 39 automatic completions and one correct review on development. Correct review remains separate from business completion.
 
@@ -6,6 +16,6 @@ The checker retains the full prior v4 trace, raw evidence and exact recovered so
 
 The original [v4 live development result](clause-evidence-results-v4.md) remains **RED at 30/40**. No earlier label, threshold or output changes. Thirteen v5 tests, including two additional test-first repairs during implementation, bring the full suite to **341 passing tests**. The retained RED/GREEN logs distinguish initial missing-module failure from subsequent behavior failures.
 
-The [protocol](clause-evidence-protocol-v5.md) requires a separate frozen live nine-case prerequisite, followed conditionally by all forty exposed development cases. Each phase must achieve full final correctness, reconstructable traces and unchanged mechanical limits; any unnecessary review fails. Neither phase has a live result in this report yet. Confirmation40 remains unused. No independent quality, consumer capability, scale/recovery, business-value, learning-transfer or RHPDS gate changes.
+The [protocol](clause-evidence-protocol-v5.md) requires a separate frozen live nine-case prerequisite, followed conditionally by all forty exposed development cases. Each phase must achieve full final correctness, reconstructable traces and unchanged mechanical limits; any unnecessary review fails. The live prerequisite has now passed as recorded above; the larger phase remains pending. Confirmation40 remains unused. No independent quality, consumer capability, scale/recovery, business-value, learning-transfer or RHPDS gate changes.
 
 See [replay evidence](../evidence/clause-evidence-v5/replay.json) and [test/provenance details](../evidence/clause-evidence-v5/README.md).

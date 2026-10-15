@@ -1,0 +1,295 @@
+{
+  "schema_version": "fabric.clause-evidence-development/v5",
+  "phase": "probe",
+  "unique_cases": 9,
+  "planned_decisions": 18,
+  "recorded_decisions": 18,
+  "unrun_decisions": 0,
+  "stop_reason": null,
+  "candidate_statistics": {
+    "baseline-v5": {
+      "planned": 9,
+      "final_correct": 2,
+      "raw_correct": 2,
+      "accepted_completions": 2,
+      "correct_review_requests": 0,
+      "guard_interventions": 0,
+      "outcomes": {
+        "unsupported_decision": 7,
+        "accepted_completion": 2
+      }
+    },
+    "model-v5": {
+      "planned": 9,
+      "final_correct": 9,
+      "raw_correct": 4,
+      "accepted_completions": 3,
+      "correct_review_requests": 6,
+      "guard_interventions": 5,
+      "outcomes": {
+        "correct_review_request": 6,
+        "accepted_completion": 3
+      }
+    }
+  },
+  "case_diagnostics": [
+    {
+      "case_id": "AUTHORED-unit-omitted",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-unit-omitted",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "fact_not_source_bound",
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-unit-present",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-unit-present",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_alignment",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-payment-unit-distractor",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-payment-unit-distractor",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "fact_not_source_bound",
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-cure-unit-distractor",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-cure-unit-distractor",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "fact_not_source_bound",
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-renewal-length-distractor",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-renewal-length-distractor",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "fact_not_source_bound",
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-redacted-duration",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-redacted-duration",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "needs_review"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "AUTHORED-explicit-months",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-explicit-months",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_alignment",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "AUTHORED-breach-only",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "AUTHORED-breach-only",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "workload_id": "baseline-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "workload_id": "model-v5",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "fact_not_source_bound",
+      "disposition": "correct_review_request"
+    }
+  ],
+  "stage_passed": true,
+  "minimum_gap_seconds": 31.2011,
+  "confirmation_candidate_calls": 0,
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Exposed/authored development of combined procedure; no fresh quality, transfer, value or scale claim"
+}
