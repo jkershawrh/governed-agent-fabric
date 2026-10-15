@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-15T06:08:02.062121+00:00",
+  "baseline_commit": "ef9be0688eb3843b3c055c390869e6e587b47654",
+  "command": "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python -m unittest discover -s tests -p test_clause_reference_v2.py -v",
+  "source_sha256": {
+    "tests/test_clause_reference_v2.py": "d13a8e9a95aae06983379cf27dc4376834dd1e29ce0caa18b69f149fbb7b9a33",
+    "docs/clause-reference-v2.md": "f2231f1095d219f126659f833cde04d1c7c465e3d0660f087c68369aa18a1ecb"
+  },
+  "failure_scope": "Missing new reference module only. Tests use authored temporary packets, not new case content.",
+  "candidate_calls": 0
+}

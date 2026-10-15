@@ -36,7 +36,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json','clause_requirements.py','contracts/clause-requirements-diagnostics-v1.json','clause_evidence.py','clause_evidence_context.py','clause_evidence_alignment.py','clause_evidence_relations.py','clause_live_v6.py']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json','clause_requirements.py','contracts/clause-requirements-diagnostics-v1.json','clause_evidence.py','clause_evidence_context.py','clause_evidence_alignment.py','clause_evidence_relations.py','clause_live_v6.py','clause_reference_v2.py']}
 
 
 def freeze(plan):
@@ -65,7 +65,11 @@ def freeze(plan):
                 from clause_evidence_alignment import PROCEDURE as expected
             if w['adapter']=='litellm-clause-source-relations':
                 from clause_live_v6 import PROCEDURE as expected
-            if (w['procedure_revision']!=expected or w.get('verifier') not in {VERIFIER,AUTHORED_VERIFIER}
+            allowed_verifiers={VERIFIER,AUTHORED_VERIFIER}
+            if w['adapter'] in {'litellm-clause-source-relations','clause-lexical-three-way'}:
+                from clause_reference_v2 import VERIFIER as NEW_REFERENCE_VERIFIER
+                allowed_verifiers.add(NEW_REFERENCE_VERIFIER)
+            if (w['procedure_revision']!=expected or w.get('verifier') not in allowed_verifiers
                     or w.get('output_schema')!=SCHEMA):raise ValueError('three-way procedure binding mismatch')
         Draft202012Validator.check_schema(w['output_schema'])
         budgets=w.get('budgets',{})
@@ -100,6 +104,9 @@ def freeze(plan):
                 elif w['verifier']=='public-clause-adopted-review-v1':
                     from clause_decision import valid_reference
                     if not valid_reference(c):raise ValueError('invalid adopted clause reference')
+                elif w['verifier']=='public-clause-adopted-review-v2':
+                    from clause_reference_v2 import valid_reference
+                    if not valid_reference(c):raise ValueError('invalid adopted v2 clause reference')
                 elif w['verifier']=='authored-clause-requirements-v1':
                     from clause_requirements import valid_reference
                     if not valid_reference(c):raise ValueError('invalid authored diagnostic reference')
@@ -220,6 +227,9 @@ def run(bundle, output_dir=None):
                         if valid and w.get('verifier')=='public-clause-adopted-review-v1':
                             from clause_decision import verify
                             t['quality']=verify(case,answer);t['quality_basis']='Owner-adopted independent-context model review; no human legal validation'
+                        if valid and w.get('verifier')=='public-clause-adopted-review-v2':
+                            from clause_reference_v2 import verify
+                            t['quality']=verify(case,answer);t['quality_basis']='Owner-adopted v2 independent-context model review; no human legal validation'
                         if valid and w.get('verifier')=='authored-clause-requirements-v1':
                             from clause_requirements import verify
                             t['quality']=verify(case,answer);t['quality_basis']='Authored diagnostic expectation; not independent qualification'

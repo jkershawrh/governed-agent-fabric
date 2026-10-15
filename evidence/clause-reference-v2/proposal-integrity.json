@@ -1,0 +1,32 @@
+{
+  "schema_version": "fabric.reference-proposal-integrity/v2",
+  "at": "2026-10-15T06:13:10.717938+00:00",
+  "proposal_file_sha256": "2d06c1d7380265f28b0daf3be1416f2124a75c7842052a4d740d0d3924802640",
+  "proposal_sha256": "94fdc1a5e08b5c6c983253176e992d3a929a1538f1acd9ad1f82fb587093d2d2",
+  "planned_cases": 80,
+  "counts": {
+    "agreement": 73,
+    "disputed": 1,
+    "unresolved": 6
+  },
+  "decisions": {
+    "needs_review": 6,
+    "relevant": 33,
+    "irrelevant": 41
+  },
+  "source_pins_verified": true,
+  "repeated_proposal_identical": true,
+  "unadopted_load_refused": true,
+  "adoption_sha256": null,
+  "approval_sha256": null,
+  "candidate_calls": 0,
+  "candidate_tuning_access": false,
+  "reference_integrity": "AMBER",
+  "authorizes_execution": false,
+  "source_sha256": {
+    "clause_reference_v2.py": "3b191aae6530eaf2112cff69eb2ffd18b1cc4dfbabd9a77fa248a6eea16c28a4",
+    "tests/test_clause_reference_v2.py": "7574339c2dcbb406d4fb94f36d4aac3168a0837876dd3770b252ee8475b83025",
+    "docs/clause-reference-v2.md": "f2231f1095d219f126659f833cde04d1c7c465e3d0660f087c68369aa18a1ecb"
+  },
+  "scope": "Complete reference proposal only. No owner adoption, candidate invocation, label filtering, historical regrade or product promotion."
+}

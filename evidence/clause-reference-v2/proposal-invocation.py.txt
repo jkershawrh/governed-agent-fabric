@@ -1,0 +1,43 @@
+"""Prepare only a reproducible proposal; never adopt or evaluate a candidate."""
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+REPO=Path('/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric')
+sys.path.insert(0,str(REPO))
+import clause_reference_v2 as refs
+import public_benchmark as benchmark
+
+proposal=refs.propose()
+assert benchmark.digest(proposal)==benchmark.digest(refs.propose())
+assert proposal['status']=='proposed' and proposal['approval'] is None
+assert refs.ADOPTION_SHA256 is None and refs.APPROVAL_SHA256 is None
+assert len(proposal['cohorts']['qualification'])==40 and len(proposal['cohorts']['confirmation'])==40
+try:
+    refs.load_references()
+except ValueError as error:
+    assert str(error)=='New references are not adopted and pinned'
+else:
+    raise AssertionError('Unadopted references were accepted')
+out=REPO/'evidence/clause-reference-v2'
+raw=(json.dumps(proposal,indent=2)+'\n').encode()
+with (out/'proposal.json').open('xb') as f:f.write(raw)
+summary={'schema_version':'fabric.reference-proposal-integrity/v2',
+         'at':datetime.now(timezone.utc).isoformat(),
+         'proposal_file_sha256':hashlib.sha256(raw).hexdigest(),
+         'proposal_sha256':benchmark.digest(proposal),'planned_cases':80,
+         'counts':proposal['counts'],
+         'decisions':dict(Counter(c['reference']['decision'] for group in proposal['cohorts'].values() for c in group)),
+         'source_pins_verified':True,'repeated_proposal_identical':True,
+         'unadopted_load_refused':True,'adoption_sha256':None,'approval_sha256':None,
+         'candidate_calls':0,'candidate_tuning_access':False,'reference_integrity':'AMBER',
+         'authorizes_execution':False,
+         'source_sha256':{n:hashlib.sha256((REPO/n).read_bytes()).hexdigest() for n in
+                         ('clause_reference_v2.py','tests/test_clause_reference_v2.py','docs/clause-reference-v2.md')},
+         'scope':'Complete reference proposal only. No owner adoption, candidate invocation, label filtering, historical regrade or product promotion.'}
+with (out/'proposal-integrity.json').open('x') as f:json.dump(summary,f,indent=2);f.write('\n')
+(out/'proposal-invocation.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps(summary,indent=2))

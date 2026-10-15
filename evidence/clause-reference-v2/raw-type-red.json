@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-15T06:12:16.382986+00:00",
+  "command": "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python -m unittest discover -s tests -p test_clause_reference_v2.py -v",
+  "source_sha256": "4706ba70025b98717b8b20e3bc134a6d630e850cbbf41b87c670badfe34b8482",
+  "test_sha256": "7574339c2dcbb406d4fb94f36d4aac3168a0837876dd3770b252ee8475b83025",
+  "failure_scope": "Raw numeric 1 was treated as identical to normalized boolean true under Python equality. The separate pin-removal check passed and is post-implementation coverage, not a RED repair.",
+  "candidate_calls": 0
+}

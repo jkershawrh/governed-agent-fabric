@@ -1,0 +1,52 @@
+test_approval_must_bind_full_proposal_policy_and_review (test_clause_reference_v2.NewReferenceBoundaryTests) ... ok
+test_changed_source_and_replacement_digests_do_not_pass_loading (test_clause_reference_v2.NewReferenceBoundaryTests) ... ok
+test_missing_adoption_or_unpinned_self_approval_never_loads (test_clause_reference_v2.NewReferenceBoundaryTests) ... ok
+test_new_verifier_refuses_unadopted_and_old_cross_version_cases (test_clause_reference_v2.NewReferenceBoundaryTests) ... ERROR
+test_only_exact_typed_case_and_output_can_grade (test_clause_reference_v2.NewReferenceBoundaryTests) ... ok
+test_pipeline_grades_new_reference_without_live_transport (test_clause_reference_v2.NewReferenceBoundaryTests) ... ERROR
+test_proposal_preserves_every_case_label_and_unresolved_judgment (test_clause_reference_v2.NewReferenceBoundaryTests) ... ok
+
+======================================================================
+ERROR: test_new_verifier_refuses_unadopted_and_old_cross_version_cases (test_clause_reference_v2.NewReferenceBoundaryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_reference_v2.py", line 143, in test_new_verifier_refuses_unadopted_and_old_cross_version_cases
+    plan=refs.plan_for(case,self.profile);bundle=pipeline.freeze(plan)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_reference_v2.py", line 147, in plan_for
+    plan = live_plan(case, profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_live_v6.py", line 13, in plan_for
+    plan = v5.plan_for(case, profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_alignment.py", line 207, in plan_for
+    plan = v4.plan_for(case, profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_context.py", line 38, in plan_for
+    plan=v3.plan_for(case,profile);plan['id']='clause-evidence-v4-'+case['id']
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence.py", line 134, in plan_for
+    plan=requirements.plan_for(case,profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_requirements.py", line 66, in plan_for
+    else:raise ValueError('Unrecognized reference scope')
+ValueError: Unrecognized reference scope
+
+======================================================================
+ERROR: test_pipeline_grades_new_reference_without_live_transport (test_clause_reference_v2.NewReferenceBoundaryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_reference_v2.py", line 155, in test_pipeline_grades_new_reference_without_live_transport
+    plan=refs.plan_for(case,self.profile);plan['workloads']=[plan['workloads'][0]]
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_reference_v2.py", line 147, in plan_for
+    plan = live_plan(case, profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_live_v6.py", line 13, in plan_for
+    plan = v5.plan_for(case, profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_alignment.py", line 207, in plan_for
+    plan = v4.plan_for(case, profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_context.py", line 38, in plan_for
+    plan=v3.plan_for(case,profile);plan['id']='clause-evidence-v4-'+case['id']
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence.py", line 134, in plan_for
+    plan=requirements.plan_for(case,profile)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_requirements.py", line 66, in plan_for
+    else:raise ValueError('Unrecognized reference scope')
+ValueError: Unrecognized reference scope
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.382s
+
+FAILED (errors=2)
