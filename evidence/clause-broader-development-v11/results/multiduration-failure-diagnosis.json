@@ -1,0 +1,969 @@
+{
+  "at": "2026-10-15T17:59:44.532299+00:00",
+  "case_id": "CUAD-1e2ff3ce5cee6a26",
+  "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+  "reference": {
+    "decision": "relevant"
+  },
+  "scope": "Post-observation offline diagnosis only; altered fact variants are synthetic counterfactuals, not new model output or qualification",
+  "new_model_calls": 0,
+  "candidate_changed": false,
+  "reference_changed": false,
+  "variants": [
+    {
+      "label": "retained_new_model_evidence",
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS",
+        "fact": "60 days for interruptible; 180 days for firm"
+      },
+      "answer": {
+        "decision": "needs_review"
+      },
+      "check_status": "fact_not_source_bound",
+      "correct": false,
+      "trace": {
+        "version": "public-clause-source-composition-v7",
+        "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+        "status": "fact_not_source_bound",
+        "intervened": true,
+        "evidence_span": {
+          "start": 1006,
+          "end": 1176,
+          "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+        },
+        "fact_span": null,
+        "context_span": null,
+        "alignment": {
+          "mode": "normalized",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [],
+        "supporting_fact_spans": [],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "evidence_not_unique_literal_source",
+          "intervened": true,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "evidence_not_unique_literal_source",
+          "context_span": null
+        },
+        "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "fact_not_source_bound",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "fact_not_source_bound",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "fact_not_source_bound",
+            "intervened": true,
+            "evidence_span": {
+              "start": 1006,
+              "end": 1176,
+              "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "normalized",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+              "status": "evidence_not_unique_literal_source",
+              "intervened": true,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "evidence_not_unique_literal_source",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6"
+      }
+    },
+    {
+      "label": "retained_prior_model_evidence",
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS",
+        "fact": "60 days"
+      },
+      "answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_composition",
+      "correct": true,
+      "trace": {
+        "version": "public-clause-source-composition-v7",
+        "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+        "status": "supported_source_composition",
+        "intervened": false,
+        "evidence_span": {
+          "start": 1006,
+          "end": 1176,
+          "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+        },
+        "fact_span": {
+          "start": 1006,
+          "end": 1021,
+          "text": "sixty (60) days"
+        },
+        "context_span": {
+          "start": 764,
+          "end": 1177,
+          "text": "Thereafter, this\n\n\n\n\n\n                  Agreement shall be effective month to month, until terminated                   by Transporter or Shipper upon the following written notice to                   the other specifying a termination date: sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS."
+        },
+        "alignment": {
+          "mode": "normalized",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [
+          {
+            "start": 1006,
+            "end": 1021,
+            "text": "sixty (60) days"
+          }
+        ],
+        "supporting_fact_spans": [
+          {
+            "start": 1006,
+            "end": 1021,
+            "text": "sixty (60) days"
+          }
+        ],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "evidence_not_unique_literal_source",
+          "intervened": true,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "evidence_not_unique_literal_source",
+          "context_span": null
+        },
+        "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 1006,
+              "end": 1021,
+              "text": "sixty (60) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [
+          {
+            "start": 753,
+            "end": 762,
+            "text": "ten years"
+          },
+          {
+            "start": 1006,
+            "end": 1021,
+            "text": "sixty (60) days"
+          },
+          {
+            "start": 1102,
+            "end": 1128,
+            "text": "180                   days"
+          }
+        ],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 1006,
+              "end": 1021,
+              "text": "sixty (60) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 1006,
+              "end": 1176,
+              "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "normalized",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 1006,
+                "end": 1021,
+                "text": "sixty (60) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+              "status": "evidence_not_unique_literal_source",
+              "intervened": true,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "evidence_not_unique_literal_source",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 753,
+              "end": 762,
+              "text": "ten years"
+            },
+            {
+              "start": 1006,
+              "end": 1021,
+              "text": "sixty (60) days"
+            },
+            {
+              "start": 1102,
+              "end": 1128,
+              "text": "180                   days"
+            }
+          ],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": {
+          "start": 1021,
+          "end": 1097,
+          "text": " for\n\n                  interruptible transportation under Rate Schedule ITS"
+        },
+        "renewal_context_span": null,
+        "fact_scope": "classification_only_conditional_duration"
+      }
+    },
+    {
+      "label": "offline_single_literal_sixty",
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS",
+        "fact": "sixty (60) days"
+      },
+      "answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_composition",
+      "correct": true,
+      "trace": {
+        "version": "public-clause-source-composition-v7",
+        "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+        "status": "supported_source_composition",
+        "intervened": false,
+        "evidence_span": {
+          "start": 1006,
+          "end": 1176,
+          "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+        },
+        "fact_span": {
+          "start": 1006,
+          "end": 1021,
+          "text": "sixty (60) days"
+        },
+        "context_span": {
+          "start": 764,
+          "end": 1177,
+          "text": "Thereafter, this\n\n\n\n\n\n                  Agreement shall be effective month to month, until terminated                   by Transporter or Shipper upon the following written notice to                   the other specifying a termination date: sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS."
+        },
+        "alignment": {
+          "mode": "normalized",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [
+          {
+            "start": 1006,
+            "end": 1021,
+            "text": "sixty (60) days"
+          }
+        ],
+        "supporting_fact_spans": [
+          {
+            "start": 1006,
+            "end": 1021,
+            "text": "sixty (60) days"
+          }
+        ],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "evidence_not_unique_literal_source",
+          "intervened": true,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "evidence_not_unique_literal_source",
+          "context_span": null
+        },
+        "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 1006,
+              "end": 1021,
+              "text": "sixty (60) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [
+          {
+            "start": 753,
+            "end": 762,
+            "text": "ten years"
+          },
+          {
+            "start": 1006,
+            "end": 1021,
+            "text": "sixty (60) days"
+          },
+          {
+            "start": 1102,
+            "end": 1128,
+            "text": "180                   days"
+          }
+        ],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 1006,
+              "end": 1021,
+              "text": "sixty (60) days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 1006,
+              "end": 1176,
+              "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "normalized",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 1006,
+                "end": 1021,
+                "text": "sixty (60) days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+              "status": "evidence_not_unique_literal_source",
+              "intervened": true,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "evidence_not_unique_literal_source",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 753,
+              "end": 762,
+              "text": "ten years"
+            },
+            {
+              "start": 1006,
+              "end": 1021,
+              "text": "sixty (60) days"
+            },
+            {
+              "start": 1102,
+              "end": 1128,
+              "text": "180                   days"
+            }
+          ],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": {
+          "start": 1021,
+          "end": 1097,
+          "text": " for\n\n                  interruptible transportation under Rate Schedule ITS"
+        },
+        "renewal_context_span": null,
+        "fact_scope": "classification_only_conditional_duration"
+      },
+      "expected_offline_guard_decision": "relevant",
+      "expected_offline_guard_behavior_satisfied": true
+    },
+    {
+      "label": "offline_single_literal_180",
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS",
+        "fact": "180 days"
+      },
+      "answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_composition",
+      "correct": true,
+      "trace": {
+        "version": "public-clause-source-composition-v7",
+        "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+        "status": "supported_source_composition",
+        "intervened": false,
+        "evidence_span": {
+          "start": 1006,
+          "end": 1176,
+          "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+        },
+        "fact_span": {
+          "start": 1102,
+          "end": 1128,
+          "text": "180                   days"
+        },
+        "context_span": {
+          "start": 764,
+          "end": 1177,
+          "text": "Thereafter, this\n\n\n\n\n\n                  Agreement shall be effective month to month, until terminated                   by Transporter or Shipper upon the following written notice to                   the other specifying a termination date: sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS."
+        },
+        "alignment": {
+          "mode": "normalized",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [
+          {
+            "start": 1102,
+            "end": 1128,
+            "text": "180                   days"
+          }
+        ],
+        "supporting_fact_spans": [
+          {
+            "start": 1102,
+            "end": 1128,
+            "text": "180                   days"
+          }
+        ],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "evidence_not_unique_literal_source",
+          "intervened": true,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "evidence_not_unique_literal_source",
+          "context_span": null
+        },
+        "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 1102,
+              "end": 1128,
+              "text": "180                   days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [
+          {
+            "start": 753,
+            "end": 762,
+            "text": "ten years"
+          },
+          {
+            "start": 1006,
+            "end": 1021,
+            "text": "sixty (60) days"
+          },
+          {
+            "start": 1102,
+            "end": 1128,
+            "text": "180                   days"
+          }
+        ],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "source_relationship_missing",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [
+            {
+              "start": 1102,
+              "end": 1128,
+              "text": "180                   days"
+            }
+          ],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "source_relationship_missing",
+            "intervened": true,
+            "evidence_span": {
+              "start": 1006,
+              "end": 1176,
+              "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "normalized",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [
+              {
+                "start": 1102,
+                "end": 1128,
+                "text": "180                   days"
+              }
+            ],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+              "status": "evidence_not_unique_literal_source",
+              "intervened": true,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "evidence_not_unique_literal_source",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [
+            {
+              "start": 753,
+              "end": 762,
+              "text": "ten years"
+            },
+            {
+              "start": 1006,
+              "end": 1021,
+              "text": "sixty (60) days"
+            },
+            {
+              "start": 1102,
+              "end": 1128,
+              "text": "180                   days"
+            }
+          ],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": {
+          "start": 1128,
+          "end": 1177,
+          "text": " for firm transportation under Rate Schedule FTS."
+        },
+        "renewal_context_span": null,
+        "fact_scope": "classification_only_conditional_duration"
+      },
+      "expected_offline_guard_decision": "relevant",
+      "expected_offline_guard_behavior_satisfied": true
+    },
+    {
+      "label": "offline_unsupported_amount_negative_control",
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS",
+        "fact": "999 days"
+      },
+      "answer": {
+        "decision": "needs_review"
+      },
+      "check_status": "fact_not_source_bound",
+      "correct": false,
+      "trace": {
+        "version": "public-clause-source-composition-v7",
+        "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+        "status": "fact_not_source_bound",
+        "intervened": true,
+        "evidence_span": {
+          "start": 1006,
+          "end": 1176,
+          "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+        },
+        "fact_span": null,
+        "context_span": null,
+        "alignment": {
+          "mode": "normalized",
+          "omitted_model_prefix": ""
+        },
+        "candidate_fact_spans": [],
+        "supporting_fact_spans": [],
+        "prior_v4_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "evidence_not_unique_literal_source",
+          "intervened": true,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "evidence_not_unique_literal_source",
+          "context_span": null
+        },
+        "scope": "Bounded positive composition; no negative-claim, general entailment or legal validation",
+        "prior_v5_check": {
+          "version": "public-clause-source-alignment-v5",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "fact_not_source_bound",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+        },
+        "source_recovery_candidates": [],
+        "source_recovery_support": [],
+        "prior_v6_check": {
+          "version": "public-clause-source-relations-v6",
+          "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+          "status": "fact_not_source_bound",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1006,
+            "end": 1176,
+            "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+          },
+          "fact_span": null,
+          "context_span": null,
+          "alignment": {
+            "mode": "normalized",
+            "omitted_model_prefix": ""
+          },
+          "candidate_fact_spans": [],
+          "supporting_fact_spans": [],
+          "prior_v4_check": {
+            "version": "public-clause-evidence-context-v4",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "evidence_not_unique_literal_source",
+            "intervened": true,
+            "evidence_span": null,
+            "fact_span": null,
+            "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+            "quotation_check_status": "evidence_not_unique_literal_source",
+            "context_span": null
+          },
+          "scope": "Bounded positive relationship grammar and explicitly attributed source recovery; not general semantic or negative-claim validation",
+          "prior_v5_check": {
+            "version": "public-clause-source-alignment-v5",
+            "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+            "status": "fact_not_source_bound",
+            "intervened": true,
+            "evidence_span": {
+              "start": 1006,
+              "end": 1176,
+              "text": "sixty (60) days for\n\n                  interruptible transportation under Rate Schedule ITS and 180                   days for firm transportation under Rate Schedule FTS"
+            },
+            "fact_span": null,
+            "context_span": null,
+            "alignment": {
+              "mode": "normalized",
+              "omitted_model_prefix": ""
+            },
+            "candidate_fact_spans": [],
+            "supporting_fact_spans": [],
+            "prior_v4_check": {
+              "version": "public-clause-evidence-context-v4",
+              "input_sha256": "f32596913e02bfb91b698c3d43643bb10c7a6565417ee08b59ab3f8ff0186272",
+              "status": "evidence_not_unique_literal_source",
+              "intervened": true,
+              "evidence_span": null,
+              "fact_span": null,
+              "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+              "quotation_check_status": "evidence_not_unique_literal_source",
+              "context_span": null
+            },
+            "scope": "Declared source alignment and bounded relationship checks; no full semantic, negative-claim or legal validation"
+          },
+          "source_recovery_candidates": [],
+          "source_recovery_support": []
+        },
+        "composition_fact_spans": [],
+        "condition_span": null,
+        "renewal_context_span": null,
+        "fact_scope": "inherited_v6"
+      },
+      "expected_offline_guard_decision": "needs_review",
+      "expected_offline_guard_behavior_satisfied": true
+    }
+  ],
+  "checker_source_sha256": "8bb1660225afea5bf8fcb4ee01b0efe45a3627e6eada83660c31edd43d5be0fd",
+  "interpretation": "Observed combined paraphrase is refused by the unchanged source-binding contract. Each separately supplied literal duration is accepted offline; the unsupported amount remains refused. These interventions isolate representation sensitivity and do not prove a prompt repair will work."
+}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-15T18:09:18.411125+00:00",
+  "audit_processes": 2,
+  "all_three_artifacts_byte_identical": true,
+  "frozen_source_files": 71,
+  "frozen_sources_unchanged": true,
+  "freeze_sha256": "b15ba10dcac09bbca4051a1a1d60236db0f63cde41dfa77e635b34fe9b56a147",
+  "inference_calls_during_audits": 0,
+  "artifact_sha256": {
+    "summary.json": "33f16f19c35c10724f0f367fdb7669a05d62bacaeac5ea69416ddfdc3498102d",
+    "trials.jsonl": "05cbc664be4c92e6aff06d2203a0795b43456c292dfb881bcef7abfb736b3977",
+    "experiment-started.json": "c57259d3193ae8f8e2c0149577cb1713b6ff81e2bf235f7ca35d55320c510e3a"
+  },
+  "scope": "Two separate local reconstruction processes; not provider attestation or independent semantic review"
+}

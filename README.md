@@ -16,7 +16,7 @@ Implemented experiments include operational evidence classification, synthetic i
 
 The [current status and next gate](docs/status.md) is the maintained source for progress, test evidence and remaining gaps. The [documentation index](docs/index.md) separates current guides from frozen protocols and historical results.
 
-The latest [complete development comparison](docs/clause-observed-results-v10.md) passed at 18/18 final treatment decisions, versus 16/18 for control and 11/18 for the lexical baseline. All 36 requests completed and two audits matched. This exposed development pass preserves the earlier interrupted study and failed fresh evaluation; it does not qualify a capability for deployment.
+The latest [broader development test](docs/clause-broader-results-v11.md) completed all 49 requests but failed its fixed quality gate at 48/49 final decisions. It corrected a known error and introduced one unnecessary review. Both audits matched; the earlier paired pass and all failed studies remain preserved. The next step is a bounded evidence-format repair, followed by new evaluation. No capability is qualified for deployment.
 
 ## Two separate responsibilities
 

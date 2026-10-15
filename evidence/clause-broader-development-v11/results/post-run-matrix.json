@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-15T18:09:18.472472+00:00",
+  "scope": "Fixed 49-case exposed development, with complete historical regression comparison",
+  "engineering": {
+    "color": "GREEN",
+    "component_tests": 18,
+    "repository_tests": 507
+  },
+  "mechanics": {
+    "color": "GREEN",
+    "planned_model_slots": 49,
+    "completed": 49,
+    "attempted": 49,
+    "unrun": 0,
+    "retries": 0,
+    "baseline_decisions": 49
+  },
+  "combined_development_quality": {
+    "color": "RED",
+    "correct": 48,
+    "planned": 49,
+    "required_correct": 49,
+    "prior_replay_correct": 48,
+    "prior_correct_regressions": [
+      "CUAD-1e2ff3ce5cee6a26"
+    ],
+    "harmful_checker_changes": 1
+  },
+  "raw_decision_observations": {
+    "correct": 43,
+    "planned": 49,
+    "beneficial_checker_changes": 6
+  },
+  "audit_reconstruction": {
+    "color": "GREEN",
+    "matching_processes": 2,
+    "frozen_sources_unchanged": 71
+  },
+  "historical_fresh_v2_quality": "RED 34/40",
+  "historical_v8_quality": "RED 13/14",
+  "historical_v9_mechanics": "RED",
+  "historical_v9_quality": "AMBER/incomplete",
+  "historical_v10_development": "GREEN 18/18 treatment,16/18 control",
+  "consumer_product_gates": {
+    "fresh_independent_quality": "AMBER",
+    "connected_scale_recovery": "AMBER",
+    "measured_business_value": "AMBER",
+    "independent_learning_transfer": "AMBER"
+  },
+  "reserved_v2_confirmation": "Unused; failed prerequisite unchanged",
+  "authorizes_execution": false
+}

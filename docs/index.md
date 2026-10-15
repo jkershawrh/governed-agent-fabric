@@ -52,6 +52,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Visible term context v9: mechanical stop, quality incomplete](clause-context-results-v9.md)
 - [One-request transport diagnostic: mechanics pass, broader gates unchanged](clause-transport-probe-results-v1.md)
 - [Observed paired comparison v10: complete development gate GREEN](clause-observed-results-v10.md)
+- [Broader development v11: complete quality gate RED](clause-broader-results-v11.md)
 
 - [Blinded reference review and Qwen readiness](blinded-reference-review-results-v1.md)
 - [Bounded read-only workload qualification](bounded-qualification.md)
