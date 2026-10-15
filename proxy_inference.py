@@ -103,6 +103,9 @@ def complete(case, candidate, *, procedure="public-cuad-fewshot-proxy-v1"):
         from clause_requirements import build_messages as requirements_messages
         from clause_decision import SCHEMA
         messages = requirements_messages(case['input'])
+    elif procedure == 'public-clause-evidence-v3':
+        from clause_evidence import build_messages as evidence_messages, SCHEMA
+        messages = evidence_messages(case['input'])
     else:
         raise ValueError('Unknown proxy procedure')
     inventory = request(profile, '/models')
@@ -132,7 +135,16 @@ def complete(case, candidate, *, procedure="public-cuad-fewshot-proxy-v1"):
     metrics = {key: usage.get(key) for key in ('prompt_tokens', 'completion_tokens', 'total_tokens')}
     if any(value is not None and (type(value) is not int or value < 0) for value in metrics.values()):
         raise ValueError('Invalid reported token usage')
-    return {'answer': json.loads(content), 'model_calls': 1, 'reported_model': response['model'],
+    result = {'answer': json.loads(content), 'model_calls': 1, 'reported_model': response['model'],
         'reported_system_fingerprint': response['system_fingerprint'], 'usage': metrics,
         'http_elapsed_seconds': elapsed, 'authorizes_execution': False,
         'identity_scope': 'Reported alias and fingerprint only; weights and physical hardware unverified'}
+    if procedure == 'public-clause-evidence-v3':
+        from clause_evidence import check
+        values=[metrics[k] for k in ('prompt_tokens','completion_tokens','total_tokens')]
+        if (not all(type(v) is int and v>=0 for v in values)
+                or not 1<=values[2]<=4096 or values[0]+values[1]!=values[2]
+                or values[1]>profile['max_tokens']):
+            raise ValueError('Evidence response token budget unverified or exceeded')
+        result.update(check(case['input'], result['answer']))
+    return result

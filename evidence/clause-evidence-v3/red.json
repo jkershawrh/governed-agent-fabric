@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-15T03:31:40.719411+00:00",
+  "baseline_revision": "4b5e28dcc882ec7e957c20f5b5a8165cd4f61950",
+  "command": "python -m unittest discover -s tests -p test_clause_evidence.py",
+  "exit_code": 1,
+  "test_source_sha256": "41b31a13a51713bad2b99d80341ec9ecb0127fa4718f88bd0e3721bc0f5afff9",
+  "scope": "Tests written before implementation; initial missing-module RED does not prove individual behavioral failures."
+}

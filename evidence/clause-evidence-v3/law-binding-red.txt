@@ -1,0 +1,15 @@
+..F..........
+======================================================================
+FAIL: test_jurisdiction_from_other_clause_cannot_supply_governing_fact (test_clause_evidence.ClauseEvidenceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_evidence.py", line 88, in test_jurisdiction_from_other_clause_cannot_supply_governing_fact
+    self.assertEqual({'decision':'needs_review'},self.check(text,'Texas',category='Governing Law')['answer'])
+AssertionError: {'decision': 'needs_review'} != {'decision': 'relevant'}
+- {'decision': 'needs_review'}
++ {'decision': 'relevant'}
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.030s
+
+FAILED (failures=1)

@@ -1,0 +1,11 @@
+# Source evidence v3: test-first evidence and frozen protocol
+
+This revision preserves the three-way task, original reference artifacts and all earlier scores. The internal model response adds a literal quotation and defining fact; the final response remains the original decision schema. Positive support checks may route a raw relevant claim to review, with the raw claim and exact intervention retained. This is combined-procedure behavior, not a claim that the raw model became correct.
+
+`red.*` retains the missing-module failure from tests written before implementation. `tests-before-law-binding.py.txt` preserves that initial test source. `runner-red.*` retains the runner's initial missing-module failure. The later cross-clause jurisdiction test first failed against the implementation; `law-binding-red.*` retains that actual behavioral failure before its repair. `component-green.txt` records 17 passing new component checks, and `full-green.txt` records the full regression suite. Source hashes and limitations are retained; missing-module failures do not prove all individual behavioral failures.
+
+`pre-run-freeze.json` binds source, protocol, schemas, runtime profile and private plans before candidate calls. The first phase has nine model calls and nine baseline decisions. The conditional second phase has forty model calls and forty baseline decisions, and requires a fully audited 9/9 first-phase pass. The output budget is explicitly 128 tokens to accommodate evidence, versus the earlier 64-token decision-only profiles. Confirmation remains unused.
+
+Audit at the frozen source revision with `PYTHONPATH=. python scripts/run_clause_evidence_v3.py audit --local-dir LOCAL_RUN --freeze evidence/clause-evidence-v3/pre-run-freeze.json --phase probe --output-dir NEW_OUTPUT`. Source/profile/plan/reference bindings, every output digest and reconstructed evidence trace, reported runtime identity, pacing and all-case denominators are checked. Credentials and destination-bearing plans remain outside Git. The audit requires neither a credential nor a live endpoint.
+
+See the [protocol, behavior scenarios, stage gates and limitations](../../docs/clause-evidence-protocol-v3.md). This experiment cannot promote product quality, scale/recovery, equal-capacity value, learning transfer or RHPDS eligibility.

@@ -22,8 +22,8 @@ from typed_triage import decide
 ROOT=Path(__file__).resolve().parent
 VERSION='folsom.workload-pipeline/v1'
 LOCAL_ADAPTERS={'ollama-local','ollama-local-fewshot'}
-PROXY_ADAPTERS={'litellm-proxy','litellm-clause-three-way','litellm-clause-requirements'}
-CLAUSE_ADAPTERS={'litellm-clause-three-way','clause-lexical-three-way','litellm-clause-requirements'}
+PROXY_ADAPTERS={'litellm-proxy','litellm-clause-three-way','litellm-clause-requirements','litellm-clause-evidence'}
+CLAUSE_ADAPTERS={'litellm-clause-three-way','clause-lexical-three-way','litellm-clause-requirements','litellm-clause-evidence'}
 ADAPTERS={'typed-triage','replay','maas-live','litellm-proxy','industry-emulator','evidence-constraints','operational-constraints','cuad-lexical'} | LOCAL_ADAPTERS | CLAUSE_ADAPTERS
 
 
@@ -36,7 +36,7 @@ def aggregate(colors):
 
 
 def sources():
-    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json','clause_requirements.py','contracts/clause-requirements-diagnostics-v1.json']}
+    return {n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['workload_pipeline.py','typed_triage.py','evidence_preparation.py','maas_live.py','industry_emulator.py','industry_live_protocol.py','evidence_constraints.py','operational_constraints.py','local_inference.py','public_benchmark.py','proxy_inference.py','reference_audit.py','clause_decision.py','evidence/three-way-reference-v1/adoption.json','clause_requirements.py','contracts/clause-requirements-diagnostics-v1.json','clause_evidence.py']}
 
 
 def freeze(plan):
@@ -57,6 +57,8 @@ def freeze(plan):
             from clause_decision import SCHEMA, PROCEDURE, VERIFIER
             from clause_requirements import PROCEDURE as REQUIREMENTS_PROCEDURE, VERIFIER as AUTHORED_VERIFIER
             expected=REQUIREMENTS_PROCEDURE if w['adapter']=='litellm-clause-requirements' else PROCEDURE
+            if w['adapter']=='litellm-clause-evidence':
+                from clause_evidence import PROCEDURE as expected
             if (w['procedure_revision']!=expected or w.get('verifier') not in {VERIFIER,AUTHORED_VERIFIER}
                     or w.get('output_schema')!=SCHEMA):raise ValueError('three-way procedure binding mismatch')
         Draft202012Validator.check_schema(w['output_schema'])
@@ -105,6 +107,10 @@ def grade(case,candidate,output_sha,procedure_revision):
 
 
 def invoke(adapter,case,candidate):
+    if adapter=='litellm-clause-evidence':
+        from proxy_inference import complete
+        from clause_evidence import PROCEDURE
+        return complete(case,candidate,procedure=PROCEDURE)
     if adapter=='litellm-clause-requirements':
         from proxy_inference import complete
         from clause_requirements import PROCEDURE
