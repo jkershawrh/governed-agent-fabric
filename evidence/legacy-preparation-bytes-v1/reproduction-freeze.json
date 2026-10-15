@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-15T00:16:59.037040+00:00",
+  "source_sha256": {
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "scripts/prepare_public_review_v1.py": "d59dcc952c2aa467541922c457b05bf2fd20fedca1110dc2c48895bc6e76d07f",
+    "docs/legacy-preparation-byte-integrity.md": "d41c3cb7dcf8bac244af9066ee6520202b9a10a919e7d4eac446b5b1b3329432",
+    "contracts/local-cuad-cases-v1.json": "7abc412c8d2cce82deabd9897785ff9b97dca36fac32aa41fd65eef364375045",
+    "contracts/local-cuad-cases-v2.json": "649cd86fc9d0436b4d9a4b69b8a92069ebf588195dfcb5156d8380096543d145"
+  },
+  "planned_case_counts": [
+    24,
+    16,
+    40,
+    40
+  ],
+  "model_calls": 0,
+  "authorizes_execution": false
+}

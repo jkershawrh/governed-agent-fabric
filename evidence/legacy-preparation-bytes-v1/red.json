@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-15T00:16:31.633667+00:00",
+  "baseline_revision": "e6d249597e2abf5e5d351246566e4126c957c65c",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_legacy_preparation_bytes.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "source_sha256": {
+    "public_benchmark.py": "4e9d8dac766e17f89ca68676ea0316a9cfaa876df1714c09ee3b9aa84d3b441d",
+    "tests/test_legacy_preparation_bytes.py": "b2e64ba7a178ec92b7f0eaae0d6e788ed0ad2476434ea8ded81205ca1a71315e",
+    "docs/legacy-preparation-byte-integrity.md": "d41c3cb7dcf8bac244af9066ee6520202b9a10a919e7d4eac446b5b1b3329432"
+  },
+  "failure_scope": "Controlled replacement of the legacy archive path after digest verification changes selected case bytes."
+}

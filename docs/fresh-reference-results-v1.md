@@ -24,4 +24,6 @@ Eight new component tests pass and the complete suite passes **268 tests**. The 
 
 Tests cover source isolation, full denominators, determinism, label-blind packaging, malformed/duplicate source refusal, insufficient strata, partial-window accounting and parsing the exact verified bytes even if the archive path is replaced. No serving adapter, consumer integration or new product architecture was added.
 
+A subsequent [legacy-reader repair](../evidence/legacy-preparation-bytes-v1/README.md) applies the same verified-byte rule to the older sampling utility. The controlled replacement regression failed before the fix and passed afterward; the complete suite now has 269 tests. Reproduction under the new source preserves all 120 old/new cases and this 80-case review packet exactly. The original preparation freeze remains unchanged and is reproducible at commit `e6d249597e2abf5e5d351246566e4126c957c65c`.
+
 The excerpts and provisional annotation-derived strata are adapted from The Atticus Project and Hendrycks, Burns, Chen and Ball, *CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review* (2021), under CC BY 4.0. [Pinned source and license provenance](local-benchmark-protocol-v1.md#public-reference-data-and-selection) are unchanged. The adaptations here are fixed windows, provisional binary strata, source-separated cohorts and review packaging.

@@ -1,0 +1,18 @@
+{
+  "schema_version": "fabric.legacy-preparation-byte-evidence/v1",
+  "source_bindings_verified": true,
+  "test_count": 269,
+  "reproduced_cases": 120,
+  "reference_integrity": "AMBER",
+  "model_calls": 0,
+  "authorizes_execution": false,
+  "artifact_sha256": {
+    "README.md": "9f1018fad5e338834044e9e7e8e3db72ace4e341027ec26effdab0c09b50d2bf",
+    "green.json": "45862e7877a71d6ef6cbf6e8f1f14dac0d3003cbe0ac8041685154efbbd5f2a1",
+    "green.txt": "84793fc6b589e33a48f46e087ea7fe918f284cb7c196a70144c548cd1a1ff28b",
+    "red.json": "eec1d80b9b5e9a745c1b0fb46ca1d49a4396048eb3fb6be058876c50bb7d09b6",
+    "red.txt": "0e5998b1f310d49c28458ca9f23d133b14a4cea8fa95c29b503ab6314e373e74",
+    "reproduction-freeze.json": "880818c443b6b368fe0a5ec152d6407e4a7e2f77b18c5f203b523e519a94f7f3",
+    "reproduction.json": "6013da0179506b265f8408e74670fa5e9fa08d288e1b511e4c7b3f0069859e4f"
+  }
+}

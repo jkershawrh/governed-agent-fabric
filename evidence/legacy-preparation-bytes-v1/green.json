@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-15T00:17:05.598641+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "tests/test_legacy_preparation_bytes.py": "b2e64ba7a178ec92b7f0eaae0d6e788ed0ad2476434ea8ded81205ca1a71315e",
+    "docs/legacy-preparation-byte-integrity.md": "d41c3cb7dcf8bac244af9066ee6520202b9a10a919e7d4eac446b5b1b3329432"
+  },
+  "red_test_and_protocol_unchanged": true,
+  "output_sha256": "84793fc6b589e33a48f46e087ea7fe918f284cb7c196a70144c548cd1a1ff28b",
+  "scope": "Local software regression checks only; no semantic reference or live workload qualification."
+}

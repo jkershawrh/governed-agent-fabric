@@ -1,6 +1,7 @@
-"""Pinned public CUAD excerpts, independently authored labels and fixed baseline."""
+"""Pinned CUAD excerpts, annotation-derived reference agreement and fixed baseline."""
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import zipfile
@@ -58,7 +59,7 @@ def prepare(archive, *, excluded_documents=(), seed='local-cuad-v1', per_label=6
     data = Path(archive).read_bytes()
     if hashlib.sha256(data).hexdigest() != ARCHIVE_SHA256:
         raise ValueError('Public benchmark archive digest mismatch')
-    with zipfile.ZipFile(archive) as z:
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
         raw = z.read('test.json')
     documents = json.loads(raw)['data']
     candidates = {category: {True: [], False: []} for category in DEFINITIONS}

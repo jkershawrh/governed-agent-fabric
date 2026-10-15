@@ -1,0 +1,17 @@
+test_path_replacement_does_not_change_verified_dataset (test_legacy_preparation_bytes.LegacyPreparationByteIntegrity) ... FAIL
+
+======================================================================
+FAIL: test_path_replacement_does_not_change_verified_dataset (test_legacy_preparation_bytes.LegacyPreparationByteIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_legacy_preparation_bytes.py", line 53, in test_path_replacement_does_not_change_verified_dataset
+    self.assertEqual(expected['cases_sha256'], actual['cases_sha256'])
+AssertionError: 'a5f8d1bbbc178ece0f7f1f9ac6f478eb49170cf3cd77e8b988a33a6058484cc6' != '68e77b55191baff6bfcf4d47c25ef8170c1d2a2e922a4f30618924dee7a89f20'
+- a5f8d1bbbc178ece0f7f1f9ac6f478eb49170cf3cd77e8b988a33a6058484cc6
++ 68e77b55191baff6bfcf4d47c25ef8170c1d2a2e922a4f30618924dee7a89f20
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)
