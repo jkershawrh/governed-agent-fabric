@@ -1,4 +1,12 @@
-# Source alignment v5: live prerequisite passes; larger phase pending
+# Source alignment v5: live diagnostic and development phases pass
+
+The frozen forty-case live development phase passed **40/40 final decisions**: 39 automatic completions and one correct review request. Raw model correctness remained **39/40**, and the unchanged lexical baseline scored **35/40**. The checker corrected the missing-unit error without introducing an unnecessary review. All forty raw model evidence responses were identical to v4; the improvement from v4's 30/40 therefore comes from the revised source-alignment procedure on this exposed cohort, not different raw answers.
+
+All eighty planned decisions completed without retries, omissions or mechanical failures. Source/profile/reference/output bindings, every trace and the journal aggregate passed audit; a second audit reproduced both result files byte for byte. Supplementary checks independently recomputed all baseline answers. Median model worker time was 7.251 seconds, p95 by nearest rank 11.092 seconds, maximum 13.460 seconds, and total worker time 294.881 seconds. Reported usage was 34,167 prompt and 1,386 completion tokens, maximum total context 1,355, and minimum completion-to-next-request gap 31.156 seconds. Runtime alias/fingerprint matched throughout. These serial measurements do not establish equal-capacity value or scale.
+
+The [development summary](../evidence/clause-evidence-v5/qualification-results/summary.json), [all eighty decisions](../evidence/clause-evidence-v5/qualification-results/trials.jsonl) and [integrity receipt](../evidence/clause-evidence-v5/qualification-results/integrity-check.json) retain the complete result. This is GREEN for the exposed development phase only. It satisfies the prerequisite for the separately [frozen public confirmation experiment](../evidence/clause-confirmation-v1/pre-run-freeze.json); it does not establish independent quality or production eligibility.
+
+## Live diagnostic prerequisite
 
 The frozen live diagnostic passed **9/9 final decisions**, with three automatic completions and six correct review requests. Raw model correctness was **4/9**; the checker corrected five errors without causing an unnecessary review. The unchanged lexical baseline scored 2/9. All nine raw evidence responses were identical to v4. This is GREEN only for nine authored/exposed diagnostic cases, not a forty-case or independent-quality pass.
 
@@ -6,7 +14,7 @@ All eighteen planned model/baseline decisions completed without retries, omissio
 
 Median worker time was 3.192 seconds and maximum 9.265 seconds. Reported usage was 5,090 prompt and 300 completion tokens, with maximum total context 975. Runtime alias/fingerprint matched and the minimum observed completion-to-next-request gap was 31.201 seconds. These serial measurements do not establish cost, equal-capacity value or scale. The [live summary](../evidence/clause-evidence-v5/probe-results/summary.json), [all eighteen decisions](../evidence/clause-evidence-v5/probe-results/trials.jsonl) and [integrity receipt](../evidence/clause-evidence-v5/probe-results/integrity-check.json) retain the result.
 
-The already-frozen forty-case development phase is now permitted and has started. It still requires 40/40 final correctness, full trace and budget validation, and complete denominators. This report does not claim its outcome. Confirmation40 remains unused by candidates; [journal separation evidence](../evidence/clause-evidence-v5/confirmation-separation.json) records zero matching case IDs across 188 retained journal files and verifies disjoint frozen v5 plans. Journal rows include duplicate retained reports and are not unique call counts; this observation does not cover unknown external calls or model pretraining.
+That diagnostic allowed the frozen forty-case development phase reported above. The earlier [journal separation evidence](../evidence/clause-evidence-v5/confirmation-separation.json) recorded zero confirmation case IDs across 188 retained journal files and verified disjoint v5 plans. The new confirmation freeze rechecks the retained workspace before execution. Journal rows include duplicate retained reports and are not unique call counts; these observations do not cover unknown external calls or model pretraining.
 
 ## Earlier replay and implementation evidence
 
@@ -16,6 +24,6 @@ The checker retains the full prior v4 trace, raw evidence and exact recovered so
 
 The original [v4 live development result](clause-evidence-results-v4.md) remains **RED at 30/40**. No earlier label, threshold or output changes. Thirteen v5 tests, including two additional test-first repairs during implementation, bring the full suite to **341 passing tests**. The retained RED/GREEN logs distinguish initial missing-module failure from subsequent behavior failures.
 
-The [protocol](clause-evidence-protocol-v5.md) requires a separate frozen live nine-case prerequisite, followed conditionally by all forty exposed development cases. Each phase must achieve full final correctness, reconstructable traces and unchanged mechanical limits; any unnecessary review fails. The live prerequisite has now passed as recorded above; the larger phase remains pending. Confirmation40 remains unused. No independent quality, consumer capability, scale/recovery, business-value, learning-transfer or RHPDS gate changes.
+The [protocol](clause-evidence-protocol-v5.md) requires a separate frozen live nine-case prerequisite, followed conditionally by all forty exposed development cases. Each phase must achieve full final correctness, reconstructable traces and unchanged mechanical limits; any unnecessary review fails. Both phases have now passed. The final candidate is selected unchanged for separate confirmation under its [own protocol](clause-confirmation-protocol-v1.md). No independent quality, consumer capability, scale/recovery, business-value, learning-transfer or RHPDS gate changes from the development results.
 
 See [replay evidence](../evidence/clause-evidence-v5/replay.json) and [test/provenance details](../evidence/clause-evidence-v5/README.md).

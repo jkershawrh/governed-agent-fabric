@@ -1,0 +1,41 @@
+{
+  "schema_version": "fabric.clause-evidence-integrity/v5",
+  "at": "2026-10-15T05:01:35.039283+00:00",
+  "phase": "qualification",
+  "frozen_revision": "867a024892f7e0303c05ebdea892a72e0bb6b95c",
+  "all_bindings_and_traces_reconstructed": true,
+  "journal_aggregate_match": true,
+  "deterministic_baseline_recomputed": true,
+  "raw_evidence_identical_to_v4_count": 40,
+  "byte_identical_reproduction": {
+    "summary.json": "0f5481c9a5a0a41d5fc97a8e1898e9d10d2e17e981225ae0af49621b53274aca",
+    "trials.jsonl": "a62b590683dd79f72cd54619e034ef2f8c7ac8b8efefda9dc33671ce5b5e3cc0"
+  },
+  "recorded_decisions": 80,
+  "model_calls": 40,
+  "beneficial_guard_corrections": 1,
+  "harmful_guard_corrections": 0,
+  "failure_check_status_counts": {},
+  "runtime_statistics": {
+    "worker_seconds_median": 7.2509785,
+    "worker_seconds_p95_nearest_rank": 11.092339,
+    "worker_seconds_maximum": 13.459789,
+    "worker_seconds_total": 294.8814329999999,
+    "baseline_worker_seconds_median": 0.18512699999999999,
+    "prompt_tokens": 34167,
+    "completion_tokens": 1386,
+    "maximum_total_tokens": 1355,
+    "reported_models": [
+      "qwen3-4b-instruct-2507-cpu"
+    ],
+    "reported_fingerprints": [
+      "b11610-091b6a7fc"
+    ]
+  },
+  "confirmation_candidate_calls": 0,
+  "minimum_model_gap_seconds": 31.156379,
+  "development_stage_gate": "GREEN",
+  "scope": "Forty exposed development cases only; no independent quality, scale, value or transfer pass",
+  "eligible": false,
+  "authorizes_execution": false
+}
