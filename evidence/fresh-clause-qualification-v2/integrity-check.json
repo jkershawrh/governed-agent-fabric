@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-15T14:07:00.398216+00:00",
+  "freeze_commit": "e4b5b0ae003d272bbcdf905be6dcd1130fe65f41",
+  "freeze_sha256": "fb15e40e85f4c5f6d62768680dfe4ba2620c8815840d4feec6e034526d846b16",
+  "execution_exit_code": 0,
+  "execution_exit_scope": "Mechanics only; audited task quality failed.",
+  "source_unchanged": true,
+  "audit_results_byte_identical": true,
+  "artifact_sha256": {
+    "summary.json": "0b079dcf59e4b952e0a52b518e221f20a6b355024e223633f22a5bfbe91df590",
+    "trials.jsonl": "8df74112339d06238b455b435cdb1fb11bdc609bfd52a95f9c60a7d77f682764",
+    "access-started.json": "54e934ec9adbf55ebb902b42e7d8266361bb032f99de09ec21d943f24c8df01d"
+  },
+  "case_count": 40,
+  "model_calls": 40,
+  "baseline_decisions": 40,
+  "automatic_retries": 0,
+  "unrun_decisions": 0,
+  "model_elapsed_seconds": {
+    "field": "finished_at minus started_at",
+    "median": 7.223656,
+    "p95_nearest_rank": 9.043463,
+    "maximum": 12.494224
+  },
+  "run_started_at": "2026-10-15T13:40:32.047045+00:00",
+  "run_last_updated_at": "2026-10-15T14:05:35.822384+00:00",
+  "confirmation_id_occurrences": 0,
+  "observed_journal_files": 333,
+  "observed_access_claims": 8,
+  "confirmation_executed": false,
+  "authorizes_execution": false,
+  "limitations": [
+    "Owner-adopted independent-context model review, not human legal adjudication.",
+    "Source separation and retained-workspace access inventory do not establish unknown pretraining exposure.",
+    "Serial latency is not capacity, resource efficiency, scale or business-value evidence."
+  ],
+  "pre_run_CI": {
+    "run_id": 38744217136,
+    "head_sha": "e4b5b0ae003d272bbcdf905be6dcd1130fe65f41",
+    "conclusion": "success"
+  }
+}

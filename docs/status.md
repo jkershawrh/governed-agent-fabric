@@ -1,39 +1,35 @@
 # Current qualification status
 
-Updated October 15, 2026, after adoption of reference set v2 and preparation of its fresh qualification freeze, before candidate access. This page tracks current progress. Versioned protocols and results in the [documentation index](index.md) describe their recorded stages, not present service health.
+Updated October 15, 2026, after the complete fresh qualification v2 run and two matching audits. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+
+## Latest outcome: fresh qualification is RED
+
+The [new 40-case qualification](fresh-clause-qualification-results-v2.md) finished at **34/40 correct final decisions**, versus **38/40 raw model decisions** and **34/40 baseline decisions**. All 80 planned decisions completed, with no retries, unrun decisions or mechanical stop. There were 31 automatic completions, three correct reviews and six unnecessary reviews. The checker corrected one raw error but introduced five failed final decisions.
+
+The stage required 40/40 final correctness. It failed. **Confirmation remains unused and blocked by that failed prerequisite.** The two audits reproduced the summary, all trial rows and access claim byte for byte. This cohort is now development-exposed and cannot be reused as fresh evidence.
 
 ## Implemented and evidenced
 
-- The local pipeline freezes contracts, source, profiles and inputs; retains all planned outcomes; checks bounded adapters; and separates execution mechanics from task quality and operational eligibility.
-- The [adoption validation](../evidence/reference-adoption-v2-validation/validation.json) passed **392 tests** with the actual reference pins, following base revision `5be5f598207dc25412c563fb71744aac3ea302a0`. That count is engineering evidence, not a product-quality score.
-- The v6 relationship checker passed [89/89 exposed response replays across 88 identities](clause-evidence-results-v6.md). Its [live diagnostic probe passed 9/9](clause-live-probe-results-v6.md), with three automatic completions and six correct reviews. All eighteen model/baseline decisions completed; two audits reproduced exactly. These are development diagnostics, not new-case quality.
-- The [new reviewed reference set is adopted and pinned](reference-adoption-results-v2.md): 80 cases, one explicit disputed-label correction and six needs-review mappings. The adoption record preserves the owner's exact continuation and its interpretation. Policy conformity does not establish human legal truth.
-- The [fresh-stage runner](fresh-clause-runner-v2.md) enforces committed freezes, fixed configuration, shared one-attempt claims and complete qualification before confirmation. Its tests use authored fixtures rather than the new cases.
+- The local pipeline freezes contracts, source, profiles and inputs; retains planned outcomes; checks bounded adapters; and separates mechanics, task quality and operational eligibility.
+- The [adoption validation](../evidence/reference-adoption-v2-validation/validation.json) passed **392 tests** with the actual reference pins. Freeze commit `e4b5b0ae003d272bbcdf905be6dcd1130fe65f41` passed CI before the live attempt. These are engineering checks, not a workload-quality pass.
+- The [80-case reference set was adopted and pinned](reference-adoption-results-v2.md), preserving one explicit disputed correction and six needs-review mappings. Reference integrity means conformity with that model-review policy, not human legal truth.
+- The [fresh-stage runner](fresh-clause-runner-v2.md) enforced committed freezes, fixed configuration, a one-attempt claim and the qualification prerequisite for confirmation. It remains fail-closed after this failed stage.
+- The earlier v6 [89/89 exposed replays](clause-evidence-results-v6.md) and [9/9 live diagnostics](clause-live-probe-results-v6.md) remain historical development passes. They do not override the fresh failure.
 
-## Next gate
+## Next work
 
-The first 40-case qualification stage has a [prepared freeze](../evidence/fresh-clause-qualification-v2/pre-run-freeze.json). Commit it and every bound source before candidate access, then execute its one allowed attempt and reproduce its audit. Both new cohorts were unused at reference adoption. The [preregistered evaluation](fresh-clause-evaluation-v2.md) requires **40/40 correct final decisions and 80/80 mechanically complete model/baseline decisions**. Correct review and automatic completion are reported separately.
+Use the consumed qualification failures to distinguish missing source-binding/relationship support from raw model errors. Add prospective failing tests and negative controls before a candidate repair, preserving every historical score and threshold. A repair would need a separately preregistered fresh evaluation path; the current failed prerequisite cannot be bypassed and the reserved confirmation cohort must stay out of tuning.
 
-Separate 40-case confirmation may proceed only after complete qualification passes with unchanged candidate, full source set and profile. A failed or uncertain attempt remains consumed; no hidden retry, resampling, threshold change or retrospective freshness claim is allowed. A failed qualification blocks confirmation.
+The public classification task remains a bounded adapter experiment. Its failure does not change the workload-neutral contracts, create a consumer capability or justify expanding the integration system. The [separate consumer's gap-closure plan](https://github.com/jkershawrh/sdavl-inference-pool/blob/main/docs/gap-closure.md) keeps fresh quality, connected scale/recovery, equal-capacity business value and independent learning transfer AMBER.
 
-## Failures that remain failures
+## Historical and operational limits
 
-The previous candidate passed 40/40 exposed development cases, then [failed independent-stage confirmation at 34/40 final decisions](clause-confirmation-results-v1.md), versus 39/40 raw model and 36/40 baseline decisions. It produced 33 automatic completions, one correct review and six unnecessary reviews. That cohort is consumed. The v6 repair and new references do not rewrite this result or any earlier labels and scores.
+The previous [v1 confirmation also failed at 34/40](clause-confirmation-results-v1.md), on a different cohort, versus 39/40 raw and 36/40 baseline. That separate result and its original labels are unchanged. Other operational, synthetic and public-data studies remain in the index with their recorded scope.
 
-The earlier operational, synthetic and public-data studies remain accessible through the index. They are scoped observations, not evidence that arbitrary workloads, larger models or new hardware are qualified.
-
-## What remains unproved
-
-Fresh representative quality, connected load and recovery, measured business value at equal capacity, and independent learning transfer remain open. The [consumer gap-closure plan](https://github.com/jkershawrh/sdavl-inference-pool/blob/main/docs/gap-closure.md) tracks the corresponding four AMBER product gates. No real capability record is exported or admitted there.
-
-The existing CPU-labeled Qwen pilot has reported model identity and retained deployment observations. Those observations do not establish current free slots, physical processor identity, per-request resource use or capacity under load. Saved observations expire; they are not a live health dashboard.
-
-RHPDS/StarGate validation follows only after required current gates pass, with a separate workload-specific matrix and authorization boundary. No new production-data collection or remediation is authorized by this page.
+Reported pilot identity and saved deployment/console observations do not establish current free slots, physical processor identity, exclusive capacity or per-request resource use. No real qualification record is exported or admitted by the consumer. RHPDS/StarGate validation follows only after required current gates pass, with a separate workload-specific matrix and action authority.
 
 ## Documentation maintenance
 
-Update this page when a reference decision, source freeze, completed run or gate changes. Keep the README focused on purpose, implemented capability and a short status pointer. Link to the consumer's status rather than copying its chronology or test counts. Before committing, check current commands, relative links, cross-repository paths and claims against the actual code and retained evidence.
+Update this page with every reference decision, completed run and gate change. Keep the README focused on purpose, implemented capability and a short status pointer. Link to the consumer rather than duplicating its chronology and test counts. Check commands, local/cross-repository links and claims against code and evidence before committing; add new documents to the index.
 
-Frozen protocols, review submissions, result files and original manifests remain historical artifacts with their original bytes and timestamps. Their words “next,” “pending” or “current” refer to their recorded stage. Explain later changes here and in a new result record; never silently edit a past score, acceptance threshold or source-bound protocol to make it look current.
-
-The [October 15 documentation audit](../evidence/documentation-maintenance-v1/README.md) records command checks, link scope and preserved historical artifacts.
+Frozen protocols, raw references and historical results retain their original bytes and stage-specific language. Their words “pending,” “next” and “current” refer to the recorded stage, not today's status. Record later decisions separately rather than silently editing old scores or thresholds. The [documentation audit](../evidence/documentation-maintenance-v1/README.md) records the October 15 reconciliation and its checking limits; the later result publication retains a [separate link-check snapshot](../evidence/documentation-maintenance-v1/post-qualification-audit.json).

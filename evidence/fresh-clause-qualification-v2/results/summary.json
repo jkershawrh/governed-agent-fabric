@@ -1,0 +1,1166 @@
+{
+  "schema_version": "fabric.fresh-clause-evaluation/v2",
+  "stage": "qualification",
+  "unique_cases": 40,
+  "planned_decisions": 80,
+  "recorded_decisions": 80,
+  "unrun_decisions": 0,
+  "stop_reason": null,
+  "candidate_statistics": {
+    "baseline-v6": {
+      "planned": 40,
+      "final_correct": 34,
+      "raw_correct": 34,
+      "accepted_completions": 34,
+      "correct_review_requests": 0,
+      "mechanically_complete": 40,
+      "outcomes": {
+        "unsupported_decision": 6,
+        "accepted_completion": 34
+      }
+    },
+    "model-v6": {
+      "planned": 40,
+      "final_correct": 34,
+      "raw_correct": 38,
+      "accepted_completions": 31,
+      "correct_review_requests": 3,
+      "mechanically_complete": 40,
+      "outcomes": {
+        "correct_review_request": 3,
+        "accepted_completion": 31,
+        "unnecessary_review": 6
+      }
+    }
+  },
+  "case_diagnostics": [
+    {
+      "case_id": "CUAD-0098c496dd1f0fd5",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-0098c496dd1f0fd5",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "needs_review"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "CUAD-00a1430d75965d08",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-00a1430d75965d08",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0110d84bc58b0b85",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0110d84bc58b0b85",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-03898bccd2cee76e",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-03898bccd2cee76e",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-04b7cdb3596245f9",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-04b7cdb3596245f9",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-051287b18ebaac14",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-051287b18ebaac14",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "fact_not_source_bound",
+      "disposition": "unnecessary_review"
+    },
+    {
+      "case_id": "CUAD-06c55e90bb978b84",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-06c55e90bb978b84",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-072ed624e8bba2e6",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-072ed624e8bba2e6",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-085e2fc239c49c8c",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-085e2fc239c49c8c",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0a3bd169017bafe9",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0a3bd169017bafe9",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-000b950b2f1e96c6",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-000b950b2f1e96c6",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-000bd883b7894fcd",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-000bd883b7894fcd",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0010ee1effcaff38",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0010ee1effcaff38",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-001d2a1a8d7eb90b",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-001d2a1a8d7eb90b",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0023437db7958fb0",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0023437db7958fb0",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-003dab79f5a92b24",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-003dab79f5a92b24",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-003ef681119f8ed7",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-003ef681119f8ed7",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-00403d5d3fcc3551",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-00403d5d3fcc3551",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0055fb2527f59b29",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0055fb2527f59b29",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-005e2ca45f001120",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-005e2ca45f001120",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-16caac705b681c39",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-16caac705b681c39",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "needs_review"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "CUAD-1e2ff3ce5cee6a26",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-1e2ff3ce5cee6a26",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "source_relationship_missing",
+      "disposition": "unnecessary_review"
+    },
+    {
+      "case_id": "CUAD-230e6c3cbd2f58c1",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-230e6c3cbd2f58c1",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "source_relationship_missing",
+      "disposition": "unnecessary_review"
+    },
+    {
+      "case_id": "CUAD-281f040ef839970e",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-281f040ef839970e",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-2953b446ce68501f",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-2953b446ce68501f",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "source_relationship_missing",
+      "disposition": "correct_review_request"
+    },
+    {
+      "case_id": "CUAD-2e9009f40cb6a149",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-2e9009f40cb6a149",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "source_relationship_missing",
+      "disposition": "unnecessary_review"
+    },
+    {
+      "case_id": "CUAD-32244c55875d498c",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-32244c55875d498c",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-35a0527f52fb79fc",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-35a0527f52fb79fc",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "source_relationship_missing",
+      "disposition": "unnecessary_review"
+    },
+    {
+      "case_id": "CUAD-3a1ea95a86985b5c",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-3a1ea95a86985b5c",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "supported_source_relationship",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-3b7cf8db1190e132",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "unsupported_decision"
+    },
+    {
+      "case_id": "CUAD-3b7cf8db1190e132",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "relevant"
+      },
+      "output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "check_status": "fact_not_source_bound",
+      "disposition": "unnecessary_review"
+    },
+    {
+      "case_id": "CUAD-00040421ecbb5cfd",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-00040421ecbb5cfd",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0018ce07428102ce",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0018ce07428102ce",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-001bed5186edcfcc",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-001bed5186edcfcc",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-003538fede76cb44",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-003538fede76cb44",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0035801898c1073d",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0035801898c1073d",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-00404a1d0e24d2a7",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-00404a1d0e24d2a7",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-004db54205502359",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-004db54205502359",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-005d2f92f371ecb1",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-005d2f92f371ecb1",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0060f83f151a284e",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-0060f83f151a284e",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-006b0353e5c6c6ce",
+      "workload_id": "baseline-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": null,
+      "check_status": null,
+      "disposition": "accepted_completion"
+    },
+    {
+      "case_id": "CUAD-006b0353e5c6c6ce",
+      "workload_id": "model-v6",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "check_status": "not_positive_support_checked",
+      "disposition": "accepted_completion"
+    }
+  ],
+  "stage_passed": false,
+  "minimum_gap_seconds": 31.256085,
+  "beneficial_decision_changes": 1,
+  "harmful_decision_changes": 5,
+  "deterministic_source_recoveries": 0,
+  "eligible": false,
+  "authorizes_execution": false,
+  "scope": "Owner-adopted model-review references; source-separated public evaluation; pretraining unknown. No consumer, scale, value, learning or production promotion."
+}

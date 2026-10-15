@@ -12,7 +12,7 @@ This repository contains a runnable qualification pipeline and optional inferenc
 
 Implemented experiments include operational evidence classification, synthetic industry contracts and public-document clause classification. Each has its own contract, verifier and evidence limits. Supporting another workload requires its own definition of success and evaluation cases; JSON validity alone cannot establish task quality.
 
-**Current stage: engineering prototype; fresh quality is pending.** The latest 80-case reviewed reference set is adopted and pinned. The revised checker passed exposed replays and a nine-case live diagnostic probe. The earlier separate confirmation remains **RED at 34/40 final decisions**. Neither reference adoption nor diagnostic success qualifies a workload for production.
+**Current stage: engineering prototype; fresh qualification failed.** The latest reviewed reference set is adopted and pinned. The new 40-case evaluation finished at **34/40 final decisions**, versus **38/40 raw model decisions**, with all 80 model/baseline decisions completed. The checker introduced five errors and corrected one. Confirmation remains unused because the fixed 40/40 gate was not met. See the [complete result](docs/fresh-clause-qualification-results-v2.md).
 
 The [current status and next gate](docs/status.md) is the maintained source for progress, test evidence and remaining gaps. The [documentation index](docs/index.md) separates current guides from frozen protocols and historical results.
 

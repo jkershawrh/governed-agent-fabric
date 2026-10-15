@@ -37,6 +37,8 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 ## Historical results and provenance
 
+- [Fresh qualification v2: 34/40, RED](fresh-clause-qualification-results-v2.md)
+
 - [Blinded reference review and Qwen readiness](blinded-reference-review-results-v1.md)
 - [Bounded read-only workload qualification](bounded-qualification.md)
 - [Public confirmation v1: 34/40, RED](clause-confirmation-results-v1.md)
