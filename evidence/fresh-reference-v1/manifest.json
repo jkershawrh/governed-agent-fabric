@@ -1,0 +1,28 @@
+{
+  "schema_version": "fabric.fresh-reference-evidence/v1",
+  "source_bindings_verified": true,
+  "local_document_links_verified": true,
+  "tests_passed": 268,
+  "new_component_tests": 8,
+  "reference_integrity": "AMBER",
+  "model_calls": 0,
+  "authorizes_execution": false,
+  "artifact_sha256": {
+    "README.md": "ff854cd80679430eb3f141d5f9fe87e44cf4555df351d80b730346369d3187e6",
+    "component-green.json": "7c905598dcb615b4f936004e18525fb0fc95535526dfa8b2a55831740a4e1996",
+    "component-green.txt": "819ab79e28967af3fca3211af08a438ffb71fe459b7334d4fe342bcf004b7051",
+    "component-tests.txt": "57dc7c8d9ee71889eabec9d09050a667f61a57b95faf79f138c1c63632a83028",
+    "feasibility-inventory.json": "e3f2c652cc1930be74c92976abdcdbd4250f075255aeaeaccc3777de749300b8",
+    "full-tests.json": "f9ddde0d48bea926f3bde35af06117a694fecaaf00b9655a1efa6dfb5b8bd078",
+    "full-tests.txt": "8060f5ea25bf07188dcd48102b4a57257648baa8dbd9ac6efa35d6878745db7b",
+    "integrity-check.json": "7124734b870c02dab8000a0d5117d5195a51c9b515eb65a0cc96a6216c115f71",
+    "preparation-freeze.json": "b1d4b0fc4ccb49419a62c626315a4a49d23c4f79e2f63aea3f75ba5e14e9dfbe",
+    "preparation-output.txt": "7edadda43f672b59b432f460948db8f8708ff5b8472b12380bc626ebf38c5191",
+    "prepared/confirmation-candidates.json": "2d0a4a569b3a3ab462db660c30306ae755d1aad945f93f4358b3c05a9d354f1b",
+    "prepared/preparation-report.json": "8d1a096aeb55274da235b274867a0013f8486f1ec1027a637567f9e9c0112d17",
+    "prepared/qualification-candidates.json": "3b35152cf1135d79872106a76458987ba5e7d0f0285cad6ab977ff37e8a7b43c",
+    "prepared/review-packet.json": "eeae5a84bf4f83db91ad008706beaaea532366220d71b14710a3023751f8ba4f",
+    "tdd-red.json": "20ac3c931c3faea3a6274a40d2729ca24ee14ac609348857064434d0eece500f",
+    "tdd-red.txt": "3a2bedb764ca66b7911adae35dac53d4b36f5bdc412c1a9c299c0599f206cf25"
+  }
+}

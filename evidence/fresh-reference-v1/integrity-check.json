@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-15T00:11:50.043401+00:00",
+  "cases": 80,
+  "source_documents": 75,
+  "source_overlap_between_cohorts": 0,
+  "source_overlap_with_prior_cases": 0,
+  "identical_inputs_between_cohorts": 0,
+  "identical_inputs_with_prior_cases": 0,
+  "identical_excerpt_text_between_cohorts": 0,
+  "identical_excerpt_text_with_prior_cases": 0,
+  "packet_input_bindings_verified": true,
+  "reference_integrity": "AMBER",
+  "model_calls": 0,
+  "authorizes_execution": false,
+  "limits": "Exact text/input and source-identity checks only; no near-duplicate or model-training-exposure guarantee. No samples changed."
+}

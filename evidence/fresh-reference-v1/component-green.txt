@@ -1,0 +1,13 @@
+test_archive_path_replacement_cannot_change_verified_source_bytes (test_public_review_cohorts.PublicReviewCohortTests) ... ok
+test_blind_packet_has_all_inputs_and_no_labels_cohort_or_annotations (test_public_review_cohorts.PublicReviewCohortTests) ... ok
+test_duplicate_sources_and_malformed_annotations_are_refused (test_public_review_cohorts.PublicReviewCohortTests) ... ok
+test_insufficient_strata_and_invalid_parameters_are_refused (test_public_review_cohorts.PublicReviewCohortTests) ... ok
+test_partial_annotation_window_is_excluded_and_stays_in_accounting (test_public_review_cohorts.PublicReviewCohortTests) ... ok
+test_same_inputs_produce_same_complete_result (test_public_review_cohorts.PublicReviewCohortTests) ... ok
+test_sources_are_excluded_across_categories_and_cohorts_keep_denominators (test_public_review_cohorts.PublicReviewCohortTests) ... ok
+test_untrusted_archive_and_tampered_history_are_refused (test_public_review_cohorts.PublicReviewCohortTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.023s
+
+OK

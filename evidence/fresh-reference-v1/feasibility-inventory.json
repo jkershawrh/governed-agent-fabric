@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-15T00:07:25.430039+00:00",
+  "archive_sha256": "f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a",
+  "prior_bundles": [
+    "contracts/local-cuad-cases-v1.json",
+    "contracts/local-cuad-cases-v2.json"
+  ],
+  "prior_used_documents": 35,
+  "test_documents": 102,
+  "all_documents": 510,
+  "unused_test": {
+    "remaining_documents": 66,
+    "invalid_groups": 0,
+    "distinct_documents_by_annotation_stratum": {
+      "Governing Law": {
+        "True": 44,
+        "False": 66
+      },
+      "Notice Period To Terminate Renewal": {
+        "True": 1,
+        "False": 66
+      }
+    }
+  },
+  "outside_test": {
+    "remaining_documents": 408,
+    "invalid_groups": 0,
+    "distinct_documents_by_annotation_stratum": {
+      "Governing Law": {
+        "True": 310,
+        "False": 407
+      },
+      "Notice Period To Terminate Renewal": {
+        "True": 81,
+        "False": 408
+      }
+    }
+  },
+  "scope": "Metadata-only feasibility inventory; annotation strata are not semantic reference labels; no excerpts or candidate answers inspected.",
+  "model_calls": 0,
+  "authorizes_execution": false
+}

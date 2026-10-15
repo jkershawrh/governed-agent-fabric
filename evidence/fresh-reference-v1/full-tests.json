@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-15T00:11:56.566735+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "docs/fresh-reference-protocol-v1.md": "653e3407c840cca0ff8af77dcd750a10995cad41399a9a53a5effe6ee3c98fe0",
+    "scripts/prepare_public_review_v1.py": "d59dcc952c2aa467541922c457b05bf2fd20fedca1110dc2c48895bc6e76d07f",
+    "tests/test_public_review_cohorts.py": "6c104896ff6510de0b1ca6825e4e2db629c02a8667927db1c16bac6fd84346b0",
+    "public_benchmark.py": "4e9d8dac766e17f89ca68676ea0316a9cfaa876df1714c09ee3b9aa84d3b441d",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "contracts/local-cuad-cases-v1.json": "7abc412c8d2cce82deabd9897785ff9b97dca36fac32aa41fd65eef364375045",
+    "contracts/local-cuad-cases-v2.json": "649cd86fc9d0436b4d9a4b69b8a92069ebf588195dfcb5156d8380096543d145"
+  },
+  "source_unchanged": true,
+  "test_output_sha256": "8060f5ea25bf07188dcd48102b4a57257648baa8dbd9ac6efa35d6878745db7b",
+  "scope": "Local engineering only; semantic reference review and live qualification remain incomplete."
+}

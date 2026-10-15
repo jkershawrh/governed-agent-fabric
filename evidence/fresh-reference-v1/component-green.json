@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-15T00:10:39.270688+00:00",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_public_review_cohorts.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "red_test_and_protocol_digests_unchanged": true,
+  "source_sha256": {
+    "scripts/prepare_public_review_v1.py": "d59dcc952c2aa467541922c457b05bf2fd20fedca1110dc2c48895bc6e76d07f",
+    "public_benchmark.py": "4e9d8dac766e17f89ca68676ea0316a9cfaa876df1714c09ee3b9aa84d3b441d",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "tests/test_public_review_cohorts.py": "6c104896ff6510de0b1ca6825e4e2db629c02a8667927db1c16bac6fd84346b0"
+  }
+}

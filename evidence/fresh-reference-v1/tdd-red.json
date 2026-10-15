@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-15T00:09:15.794651+00:00",
+  "baseline_revision": "ddfa3b04bc325cba6562282698d83283418ed9ae",
+  "command": [
+    "/Users/jkershaw/Documents/cascade-compression/.venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_public_review_cohorts.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "file_sha256": {
+    "tests/test_public_review_cohorts.py": "6c104896ff6510de0b1ca6825e4e2db629c02a8667927db1c16bac6fd84346b0",
+    "docs/fresh-reference-protocol-v1.md": "653e3407c840cca0ff8af77dcd750a10995cad41399a9a53a5effe6ee3c98fe0"
+  },
+  "scope": "Initial missing preparation module; no public-data selection or model invocation."
+}

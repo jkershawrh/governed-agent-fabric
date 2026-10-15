@@ -7,7 +7,8 @@ A Red Hat-grounded workload qualification pipeline for choosing task-appropriate
 - Runnable local workload pipeline with frozen source/input/profile bindings, task schemas, explicit candidate/case lists, hard adapter-worker deadlines, exact-output grade binding and retained trial journals.
 - Five initial workload definitions across three task families: access triage, quota/admission interpretation and network-boundary interpretation. Historical raw/normalized model controls are preserved.
 - Explicitly enabled Granite-only MaaS adapter, exercised in an isolated OpenShift Job in `folsom-agent-testbed`: two calls completed, short-lived keys revoked with readback, temporary resources removed.
-- **260 tests pass.** A 40-call comparison through the existing MaaS proxy gave the CPU-labeled Granite 8B endpoint **38/40 frozen-reference matches**, versus the previous local 2B profile's 31/40 and fixed baseline's 39/40. Its additional-case cohort matched 16/16, including the baseline's missed case. The overall comparison remains RED. A source audit reproduced all 40 references but confirmed that structural alignment does not establish semantic validity. Current pipeline checks keep unreviewed reference integrity AMBER and prevent a development-screen pass. Earlier results remain unchanged.
+- **268 tests pass.** A 40-call comparison through the existing MaaS proxy gave the CPU-labeled Granite 8B endpoint **38/40 frozen-reference matches**, versus the previous local 2B profile's 31/40 and fixed baseline's 39/40. Its additional-case cohort matched 16/16, including the baseline's missed case. The overall comparison remains RED. A source audit reproduced all 40 references but confirmed that structural alignment does not establish semantic validity. Current pipeline checks keep unreviewed reference integrity AMBER and prevent a development-screen pass. Earlier results remain unchanged.
+- [Two new 40-case public cohorts](docs/fresh-reference-results-v1.md) are frozen across 75 previously unused source contracts, with no source or exact-excerpt overlap between cohorts or with the prior cases. Their review packet omits labels and cohort identities. Reference integrity remains AMBER; no new model calls or quality pass follow from preparation.
 - `rhoai-learning`, its shared pipeline service and its 8B endpoint are excluded from current live execution. Older records and manifests are historical evidence, not deployment recommendations.
 - Dedicated Data Science Pipelines service, fresh held-out quality, authenticated external receipts, durable workflows, broader load/recovery and production eligibility remain unproved. No RL, training, model updates or automatic placement.
 
@@ -38,6 +39,7 @@ The first live synthetic comparison completed six Granite calls: **1/6 correct**
 
 ## Read next
 
+- [Fresh reference preparation: 80 cases, source separation and review prerequisites](docs/fresh-reference-results-v1.md)
 - [All-case source audit, blinded review packet and unreviewed-screen refusal](docs/reference-audit-results-v1.md)
 - [Stronger CPU-labeled proxy profile: 40 calls, reference issue and retained outcomes](docs/proxy-benchmark-results-v1.md)
 - [Revised procedure and unused-contract confirmation: 120 calls, failures retained](docs/local-benchmark-results-v2.md)
