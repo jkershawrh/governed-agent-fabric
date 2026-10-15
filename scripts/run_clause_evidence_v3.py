@@ -23,26 +23,27 @@ SOURCES=['scripts/run_clause_evidence_v3.py','scripts/run_three_way_qualificatio
     'evidence/fresh-reference-v1/prepared/confirmation-candidates.json']
 
 
-def bundles_for(phase,profile):
+def bundles_for(phase,profile,*,implementation=evidence):
     public=clause.load_references()['cohorts']['qualification40']
     if phase=='probe':cases=requirements.load_authored()+[next(c for c in public if c['id']=='CUAD-1be1b6967cd0e20c')]
     elif phase=='qualification':cases=public
     else:raise ValueError('Unknown phase')
-    return [pipeline.freeze(evidence.plan_for(c,profile)) for c in cases]
+    return [pipeline.freeze(implementation.plan_for(c,profile)) for c in cases]
 
 
-def validate_bundles(bundles):
+def validate_bundles(bundles,*,implementation=evidence):
     if not isinstance(bundles,list) or len(bundles) not in (9,40):raise ValueError('Incomplete phase')
     try:profile=bundles[0]['plan']['workloads'][1]['candidates'][0]['profile']
     except (KeyError,IndexError,TypeError):raise ValueError('Invalid phase plan') from None
-    for got,wanted in zip(bundles,bundles_for('probe' if len(bundles)==9 else 'qualification',profile)):
+    for got,wanted in zip(bundles,bundles_for('probe' if len(bundles)==9 else 'qualification',profile,implementation=implementation)):
         if (got.get('schema_version')!=pipeline.VERSION or got.get('source_sha256_by_file')!=pipeline.sources()
                 or got.get('plan')!=wanted['plan'] or got.get('plan_sha256')!=pipeline.digest(got.get('plan'))):
             raise ValueError('Frozen source/plan/reference/procedure mismatch')
 
 
-def summarize(report,bundles,phase):
-    validate_bundles(bundles)
+def summarize(report,bundles,phase,*,implementation=evidence):
+    validate_bundles(bundles,implementation=implementation)
+    revision=implementation.PROCEDURE.rsplit('-',1)[-1]
     if len(bundles)!=(9 if phase=='probe' else 40):raise ValueError('Phase mismatch')
     expected={}
     for bundle in bundles:
@@ -61,7 +62,7 @@ def summarize(report,bundles,phase):
             if r['quality']!=('GREEN' if r['output']==case['reference'] else 'RED'):raise ValueError('Changed reference grade')
             if candidate['kind']=='live-model':
                 if (r.get('reported_model')!=candidate['profile']['model'] or r.get('reported_system_fingerprint')!=candidate['profile']['system_fingerprint']):raise ValueError('Runtime identity mismatch')
-                reconstructed=evidence.check(case['input'],r['model_evidence'])
+                reconstructed=implementation.check(case['input'],r['model_evidence'])
                 for name,value in reconstructed.items():
                     if (r.get('output') if name=='answer' else r.get(name))!=value:raise ValueError('Evidence trace reconstruction failed')
         rows[key]=r
@@ -96,15 +97,15 @@ def summarize(report,bundles,phase):
     gaps=[(datetime.fromisoformat(b['started_at'])-datetime.fromisoformat(a['finished_at'])).total_seconds() for a,b in zip(live_rows,live_rows[1:])]
     if any(g<31 for g in gaps):raise ValueError('Pacing violation')
     passed=(mechanically_complete and report['stop_reason'] is None and report['visited_cases']==len(bundles)
-        and groups['model-v3']['final_correct']==len(bundles))
-    return {'schema_version':'fabric.clause-evidence-development/v3','phase':phase,'unique_cases':len(bundles),
+        and groups['model-'+revision]['final_correct']==len(bundles))
+    return {'schema_version':'fabric.clause-evidence-development/'+revision,'phase':phase,'unique_cases':len(bundles),
         'planned_decisions':len(expected),'recorded_decisions':len(rows),'unrun_decisions':len(expected)-len(rows),
         'stop_reason':report['stop_reason'],'candidate_statistics':groups,'case_diagnostics':details,
         'stage_passed':passed,'minimum_gap_seconds':min(gaps) if gaps else None,'confirmation_candidate_calls':0,
         'eligible':False,'authorizes_execution':False,'scope':'Exposed/authored development of combined procedure; no fresh quality, transfer, value or scale claim'}
 
 
-def audit(local,phase,bundles):
+def audit(local,phase,bundles,*,implementation=evidence):
     directory=local/phase;report=json.loads((directory/'report.json').read_text())
     if report['visited_cases']!=len(bundles) and report['stop_reason'] is None:raise ValueError('Phase is still active')
     journals=[]
@@ -113,10 +114,10 @@ def audit(local,phase,bundles):
         if (d/'trials.jsonl').exists():journals.extend(json.loads(s) for s in (d/'trials.jsonl').read_text().splitlines())
         if (d/'frozen-bundle.json').exists() and json.loads((d/'frozen-bundle.json').read_text())!=bundle:raise ValueError('Retained bundle changed')
     if journals!=report['trials']:raise ValueError('Journal mismatch')
-    return summarize(report,bundles,phase),report
+    return summarize(report,bundles,phase,implementation=implementation),report
 
 
-def main():
+def main(*,implementation=evidence,source_names=SOURCES):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode',choices=('freeze','probe','qualification','audit'));p.add_argument('--connection',type=Path)
     p.add_argument('--local-dir',required=True,type=Path);p.add_argument('--freeze',required=True,type=Path)
@@ -130,18 +131,19 @@ def main():
         os.environ['FOLSOM_PROXY_API_BASE']=profile['api_base'];os.environ['FOLSOM_PROXY_KEY_FILE']=c['api_key_file']
         from proxy_inference import credentials
         credentials(profile)
-    sources={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in SOURCES}
+    sources={n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in source_names}
+    revision=implementation.PROCEDURE.rsplit('-',1)[-1]
     if args.mode=='freeze':
         if args.local_dir.exists() or args.freeze.exists():raise FileExistsError('Experiment already exists')
-        phases={phase:bundles_for(phase,profile) for phase in ('probe','qualification')}
-        for b in phases.values():validate_bundles(b)
+        phases={phase:bundles_for(phase,profile,implementation=implementation) for phase in ('probe','qualification')}
+        for b in phases.values():validate_bundles(b,implementation=implementation)
         raw=(json.dumps(phases,indent=2)+'\n').encode()
-        record={'schema_version':'fabric.clause-evidence-freeze/v3','at':datetime.now(timezone.utc).isoformat(),
+        record={'schema_version':'fabric.clause-evidence-freeze/'+revision,'at':datetime.now(timezone.utc).isoformat(),
             'source_sha256':sources,'pipeline_sources':pipeline.sources(),'local_bundles_sha256':hashlib.sha256(raw).hexdigest(),
             'runtime_profile_sha256':pipeline.digest(profile),'profile':{k:v for k,v in profile.items() if k!='api_base'},
             'runtime_destination_sha256':hashlib.sha256(profile['api_base'].encode()).hexdigest(),
             'probe_model_calls':9,'conditional_qualification_model_calls':40,'planned_baseline_decisions':49,
-            'internal_schema_sha256':pipeline.digest(evidence.SCHEMA),'final_schema_sha256':pipeline.digest(clause.SCHEMA),
+            'internal_schema_sha256':pipeline.digest(implementation.SCHEMA),'final_schema_sha256':pipeline.digest(clause.SCHEMA),
             'confirmation_candidate_calls':0,'authorizes_execution':False}
         args.local_dir.mkdir(mode=0o700,parents=True,exist_ok=False)
         fd=os.open(args.local_dir/'bundles.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
@@ -155,18 +157,18 @@ def main():
     phases=json.loads(raw)
     if args.mode=='audit':
         if args.phase is None or args.output_dir is None:raise ValueError('Audit phase/output required')
-        summary,report=audit(args.local_dir,args.phase,phases[args.phase]);args.output_dir.mkdir(parents=True,exist_ok=False)
+        summary,report=audit(args.local_dir,args.phase,phases[args.phase],implementation=implementation);args.output_dir.mkdir(parents=True,exist_ok=False)
         (args.output_dir/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
         (args.output_dir/'trials.jsonl').write_text(''.join(json.dumps(r,sort_keys=True)+'\n' for r in report['trials']))
         print(json.dumps({k:summary[k] for k in ('phase','candidate_statistics','stage_passed','stop_reason')},indent=2));return 0
     if args.mode=='qualification':
-        summary,probe=audit(args.local_dir,'probe',phases['probe'])
+        summary,probe=audit(args.local_dir,'probe',phases['probe'],implementation=implementation)
         if not summary['stage_passed']:raise ValueError('All nine diagnostics must pass before qualification')
         elapsed=(datetime.now(timezone.utc)-max(datetime.fromisoformat(r['finished_at']) for r in probe['trials'])).total_seconds()
         if elapsed<0:raise ValueError('Future completion timestamp')
         if elapsed<31:time.sleep(31-elapsed)
     os.environ['FOLSOM_PROXY_INFERENCE_ENABLED']='1'
-    report=execute(phases[args.mode],args.local_dir/args.mode,progress=True,validator=validate_bundles,
+    report=execute(phases[args.mode],args.local_dir/args.mode,progress=True,validator=lambda b:validate_bundles(b,implementation=implementation),
         reference_scope='Unchanged authored expectations and adopted public references; combined procedure')
     return 2 if report['stop_reason'] else 0
 

@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-15T03:43:47.421603+00:00",
+  "baseline_revision": "08c71d961ac76c0e3c92c1eba1d8935066da71d5",
+  "command": "python -m unittest discover -s tests -p test_clause_evidence_v4.py",
+  "exit_code": 1,
+  "test_source_sha256": "08f065f52dd5dd2422cfe52aa5ed3db6e09b503e3f2948cc770d0bd37aa7f353",
+  "scope": "Tests precede new module; live v3 failures remain separate evidence. Replay is exposed development, not new inference."
+}

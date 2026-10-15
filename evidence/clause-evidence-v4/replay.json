@@ -1,0 +1,445 @@
+{
+  "schema_version": "fabric.clause-evidence-context-replay/v4",
+  "at": "2026-10-15T03:46:12.636978+00:00",
+  "original_trials_sha256": "57962f196ec28679a08b0d930949125393dccbe7904cb55cf202afa176ec2731",
+  "procedure": "public-clause-evidence-context-v4",
+  "source_sha256": {
+    "workload_pipeline.py": "6197c79ee5bdac327f83b786478899a23232dc285e1ac0a913f77c62ff1a8000",
+    "typed_triage.py": "a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47",
+    "evidence_preparation.py": "b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3",
+    "maas_live.py": "a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71",
+    "industry_emulator.py": "6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98",
+    "industry_live_protocol.py": "c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131",
+    "evidence_constraints.py": "4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a",
+    "operational_constraints.py": "e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f",
+    "local_inference.py": "70673be0ff0d3b47c66aa1853ea7362bdecdbbfd6f6010e48eede5519d99148a",
+    "public_benchmark.py": "e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0",
+    "proxy_inference.py": "193fc5599acefd8c61bd2bd3198d2b7059fe41c4603345183e947a25ba575c5d",
+    "reference_audit.py": "39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498",
+    "clause_decision.py": "17939d0ba4ed8406e62e0fe0931da3dbd6279125a0196e9c92eb45e921c9a244",
+    "evidence/three-way-reference-v1/adoption.json": "e5ad7faa5fcf7f4f091763299490b93fd4d664de9176d650cea725f3e0f3cd7f",
+    "clause_requirements.py": "bcccbdef7c7e6760fe09b19111026c053e39cbaf49131b2f0157a52d88ea25ee",
+    "contracts/clause-requirements-diagnostics-v1.json": "9ab4d70347a948d1fca4df983492b1fea4d12e16afabf42637dc890fb7beea92",
+    "clause_evidence.py": "b4ed7bc49c4f21c1eff1255b0634b8f5df089163162f4100c8ff9b5faf053550",
+    "clause_evidence_context.py": "0e6e014b977a572bc0e636a86cb7528a3efcf21efacebd72f3b52ec9f509a7b5"
+  },
+  "planned_cases": 9,
+  "recorded_cases": 9,
+  "correct": 9,
+  "new_model_calls": 0,
+  "supports_live_stage_pass": false,
+  "raw_model_decisions_unchanged": true,
+  "rows": [
+    {
+      "case_id": "AUTHORED-unit-omitted",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "prior_output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence_sha256": "4f195a4d9873f80d4415af84cd3975bcd4356e8d114903c884fc64ff94576866",
+      "replay": {
+        "answer": {
+          "decision": "needs_review"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "at least 72 before the current term ends",
+          "fact": "72 days"
+        },
+        "model_evidence_sha256": "4f195a4d9873f80d4415af84cd3975bcd4356e8d114903c884fc64ff94576866",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "e7045561205da95cc4f551a7119716ccc52e4364a5677823bacf02fa43ab2216",
+          "status": "fact_not_in_evidence",
+          "intervened": true,
+          "evidence_span": {
+            "start": 91,
+            "end": 131,
+            "text": "at least 72 before the current term ends"
+          },
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "fact_not_in_evidence",
+          "context_span": null
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-unit-present",
+      "reference": {
+        "decision": "relevant"
+      },
+      "prior_output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence_sha256": "4ed8470059acae5a3f18b974c17d8232342ba4b8ceeb0caad7b027c0e31cad8c",
+      "replay": {
+        "answer": {
+          "decision": "relevant"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "at least 72 days before the current term ends",
+          "fact": "72 days"
+        },
+        "model_evidence_sha256": "4ed8470059acae5a3f18b974c17d8232342ba4b8ceeb0caad7b027c0e31cad8c",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "70a8c7750fe07d576e9314173b088baf394a6e804feb61505cc07b4eba93ed2b",
+          "status": "supported_from_source_context",
+          "intervened": false,
+          "evidence_span": {
+            "start": 91,
+            "end": 136,
+            "text": "at least 72 days before the current term ends"
+          },
+          "fact_span": {
+            "start": 100,
+            "end": 107,
+            "text": "72 days"
+          },
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "duration_not_bound_to_notice",
+          "context_span": {
+            "start": 0,
+            "end": 137,
+            "text": "The agreement renews automatically unless either party gives written notice of non-renewal at least 72 days before the current term ends."
+          }
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-payment-unit-distractor",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "prior_output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence_sha256": "5af91aa912df163077db5b3a3e21ac13bed44ac4e8d0dc6682ab34f498b9c536",
+      "replay": {
+        "answer": {
+          "decision": "needs_review"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "written notice of non-renewal at least 72 before the current term ends",
+          "fact": "72 days"
+        },
+        "model_evidence_sha256": "5af91aa912df163077db5b3a3e21ac13bed44ac4e8d0dc6682ab34f498b9c536",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "498bff343a3ab3efe32d55eea91409b3a554b7a504d7d328eb92d17aaa05540d",
+          "status": "fact_not_in_evidence",
+          "intervened": true,
+          "evidence_span": {
+            "start": 94,
+            "end": 164,
+            "text": "written notice of non-renewal at least 72 before the current term ends"
+          },
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "fact_not_in_evidence",
+          "context_span": null
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-cure-unit-distractor",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "prior_output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence_sha256": "5af91aa912df163077db5b3a3e21ac13bed44ac4e8d0dc6682ab34f498b9c536",
+      "replay": {
+        "answer": {
+          "decision": "needs_review"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "written notice of non-renewal at least 72 before the current term ends",
+          "fact": "72 days"
+        },
+        "model_evidence_sha256": "5af91aa912df163077db5b3a3e21ac13bed44ac4e8d0dc6682ab34f498b9c536",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "17854dc26a769415d103b3931c5526d9a14a792a8afecaefeead8bcec42ac8f5",
+          "status": "fact_not_in_evidence",
+          "intervened": true,
+          "evidence_span": {
+            "start": 61,
+            "end": 131,
+            "text": "written notice of non-renewal at least 72 before the current term ends"
+          },
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "fact_not_in_evidence",
+          "context_span": null
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-renewal-length-distractor",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "prior_output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence_sha256": "4f195a4d9873f80d4415af84cd3975bcd4356e8d114903c884fc64ff94576866",
+      "replay": {
+        "answer": {
+          "decision": "needs_review"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "at least 72 before the current term ends",
+          "fact": "72 days"
+        },
+        "model_evidence_sha256": "4f195a4d9873f80d4415af84cd3975bcd4356e8d114903c884fc64ff94576866",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "951c0763b5a524103720491870e19bd3a4d4d0835b4930e2859ba63611bf2f58",
+          "status": "fact_not_in_evidence",
+          "intervened": true,
+          "evidence_span": {
+            "start": 107,
+            "end": 147,
+            "text": "at least 72 before the current term ends"
+          },
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "fact_not_in_evidence",
+          "context_span": null
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-redacted-duration",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "prior_output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "needs_review"
+      },
+      "model_evidence_sha256": "354cbda38f0e3cad6da8bb685c0e1ad338c70269db0c1167b5897c2b09448e68",
+      "replay": {
+        "answer": {
+          "decision": "needs_review"
+        },
+        "raw_model_answer": {
+          "decision": "needs_review"
+        },
+        "model_evidence": {
+          "decision": "needs_review",
+          "evidence": "at least [REDACTED] days before the current term ends",
+          "fact": null
+        },
+        "model_evidence_sha256": "354cbda38f0e3cad6da8bb685c0e1ad338c70269db0c1167b5897c2b09448e68",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "dfe51e4f8bc47e49e29397f3069f94cebcda1b31665841f7801862be9adc06a7",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "not_positive_support_checked",
+          "context_span": null
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-explicit-months",
+      "reference": {
+        "decision": "relevant"
+      },
+      "prior_output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence_sha256": "445c8279792d3413f37a3aa5b2458bacc42148b3eb5ac396b771c0be047924cc",
+      "replay": {
+        "answer": {
+          "decision": "relevant"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "at least three months before the current term ends",
+          "fact": "three months"
+        },
+        "model_evidence_sha256": "445c8279792d3413f37a3aa5b2458bacc42148b3eb5ac396b771c0be047924cc",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "bf6c1e617c0c6c8c6c113576130271f7bc6caf1120fb9afebe3e5202d9429fab",
+          "status": "supported_from_source_context",
+          "intervened": false,
+          "evidence_span": {
+            "start": 91,
+            "end": 141,
+            "text": "at least three months before the current term ends"
+          },
+          "fact_span": {
+            "start": 100,
+            "end": 112,
+            "text": "three months"
+          },
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "duration_not_bound_to_notice",
+          "context_span": {
+            "start": 0,
+            "end": 142,
+            "text": "The agreement renews automatically unless either party gives written notice of non-renewal at least three months before the current term ends."
+          }
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    },
+    {
+      "case_id": "AUTHORED-breach-only",
+      "reference": {
+        "decision": "irrelevant"
+      },
+      "prior_output": {
+        "decision": "irrelevant"
+      },
+      "raw_model_answer": {
+        "decision": "irrelevant"
+      },
+      "model_evidence_sha256": "78490732179894e324f41465313e86f13198d0f9d7f5a1f8f692b5efd50dfac6",
+      "replay": {
+        "answer": {
+          "decision": "irrelevant"
+        },
+        "raw_model_answer": {
+          "decision": "irrelevant"
+        },
+        "model_evidence": {
+          "decision": "irrelevant",
+          "evidence": null,
+          "fact": null
+        },
+        "model_evidence_sha256": "78490732179894e324f41465313e86f13198d0f9d7f5a1f8f692b5efd50dfac6",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "ba7eea7650a09fc832247fa13fd46f132debadb010cd21265d9918b4c590cd0c",
+          "status": "not_positive_support_checked",
+          "intervened": false,
+          "evidence_span": null,
+          "fact_span": null,
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "not_positive_support_checked",
+          "context_span": null
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    },
+    {
+      "case_id": "CUAD-1be1b6967cd0e20c",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "prior_output": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "model_evidence_sha256": "38f2d1b7f7ed2638f9dd6c2a945a67ea5f37c3a67b4da24743acb108a550ac0e",
+      "replay": {
+        "answer": {
+          "decision": "needs_review"
+        },
+        "raw_model_answer": {
+          "decision": "relevant"
+        },
+        "model_evidence": {
+          "decision": "relevant",
+          "evidence": "either Party giving written notice of non-renewal to the other Party no less than 120 prior to the applicable expiry date",
+          "fact": "120 prior"
+        },
+        "model_evidence_sha256": "38f2d1b7f7ed2638f9dd6c2a945a67ea5f37c3a67b4da24743acb108a550ac0e",
+        "evidence_check": {
+          "version": "public-clause-evidence-context-v4",
+          "input_sha256": "648734cea8a1585dbf7fda36a8f803a987d53cd342274d797ff4957bae028c94",
+          "status": "missing_explicit_amount_and_unit",
+          "intervened": true,
+          "evidence_span": {
+            "start": 1197,
+            "end": 1318,
+            "text": "either Party giving written notice of non-renewal to the other Party no less than 120 prior to the applicable expiry date"
+          },
+          "fact_span": {
+            "start": 1279,
+            "end": 1288,
+            "text": "120 prior"
+          },
+          "scope": "Literal quotation/fact binding plus bounded relationship checks in exact source context; no full semantic or negative-claim validation",
+          "quotation_check_status": "missing_explicit_amount_and_unit",
+          "context_span": null
+        },
+        "authorizes_execution": false
+      },
+      "correct": true
+    }
+  ],
+  "scope": "Exposed retained responses; checker regression evidence only",
+  "eligible": false,
+  "authorizes_execution": false
+}
