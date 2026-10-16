@@ -155,3 +155,4 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 - [Fresh qualification v3: complete 38/40 failure and diagnosis](fresh-clause-qualification-results-v3.md)
 - [Fresh qualification v3: frozen attempt and retained artifacts](../evidence/fresh-clause-qualification-v3/README.md)
+- [Cascade construction v1: real-data corpus, capability records and honest gaps](../evidence/cascade-construction-v1/README.md)

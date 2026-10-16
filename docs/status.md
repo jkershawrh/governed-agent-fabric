@@ -1,6 +1,6 @@
 # Current qualification status
 
-Updated October 16, 2026, after the owner [closed the public-clause qualification ladder](../evidence/clause-qualification-closure-v1/owner-decision.json) at proven archive exhaustion. The clause workload is development-complete with every retained fresh-evaluation failure corrected offline; its fresh-quality gate is closed as unestablishable on this archive. Other workloads are unaffected. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 16, 2026, after the Cascade compression construction completed with 115,912 real cases, 24 measured capability records and retained gaps. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
 ## Latest work: fresh v3 qualification RED at 38/40
 
@@ -8,9 +8,9 @@ The [complete fresh v3 result](fresh-clause-qualification-results-v3.md) finishe
 
 The fixed requirement was 40/40. Qualification failed, so confirmation remains unused and blocked. The two failures concern explicit continuation after an initial term and conflicting renewal instructions. The qualification cohort is now development-exposed. The [bound diagnosis](../evidence/fresh-clause-qualification-v3/results/failure-diagnosis.json) retains both errors and the successful ambiguous-period referral that a repair must preserve. No references or historical scores changed.
 
-## Cascade compression validation: the third workload, declared and awaiting construction
+## Cascade compression validation: constructed with honest gaps
 
-The [Cascade validation protocol](cascade-validation-protocol-v1.md) binds how the live nine-week compression soak on the RHPDS infrastructure cluster becomes validation evidence: sanitized signal-classification cases under a classification-time cut, references from the soak's own shadow-verification machinery, measured capability records for each real classifier path (rules, the semantic-classifier service, micro and macro models) conforming to the consumer's draft contract, and the anchor pipeline's pending taxonomy proposals frozen as the transfer stream. Fresh cohorts are renewable from continuous signal generation. Construction is test-first with two-process reproduction; nothing in the soak is modified. The operational ladder remains parked; this is the third workload, declared for construction when prioritized.
+The [construction](../evidence/cascade-construction-v1/README.md) is complete and retained: 115,912 sanitized real classification cases under the classification-time cut (92-minute frozen window, 11 domains, 488 secret-scan refusals), 24 real capability records across four classifier paths with honestly measured quality states (5 passed, 8 failed, 11 unknown), a digest-bound anchor freeze of pending taxonomy proposals, and byte-identical two-process reproduction of all ten artifacts. The retained gaps are as informative as the construction: the shadow-verified stratum is margin-gated rather than randomly sampled; the dev/fresh split is not constructible within the single window because all domains were continuously active; post-September-8 per-signal records exist only in a ring buffer outside the permitted sources; and the soak's per-signal evidence output must be re-enabled by its owner before fresh cohorts can form. No routing policy, evaluation, promotion or authority follows from this construction.
 
 ## Qualification ladder closed at archive exhaustion
 
