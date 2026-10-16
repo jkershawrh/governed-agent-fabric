@@ -1,0 +1,238 @@
+test_all_73_synthetic_receipts_fit_and_round_trip_through_parent (test_clause_combined_development_v14.CombinedDevelopmentTests.test_all_73_synthetic_receipts_fit_and_round_trip_through_parent) ... ok
+test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) ... 
+  test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-combined-development-v13/results/summary.json', field='stage_passed') ... FAIL
+  test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-combined-development-v13/results/summary.json', field='completed_model_calls') ... FAIL
+  test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-combined-development-v13/results/integrity-check.json', field='audit_processes') ... FAIL
+  test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-combined-development-v13/results/ci-before-dispatch.json', field='headSha') ... FAIL
+  test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-renewal-scope-v2/replay-summary.json', field='new_regressions') ... FAIL
+  test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-renewal-scope-v2/replay-summary.json', field='response_instances') ... FAIL
+test_changed_plan_and_success_tail_truncation_are_rejected (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_plan_and_success_tail_truncation_are_rejected) ... ok
+test_changed_source_message_profile_and_budget_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_source_message_profile_and_budget_refused) ... FAIL
+test_complete_runner_dispatches_only_inputs_and_all_73_slots (test_clause_combined_development_v14.CombinedDevelopmentTests.test_complete_runner_dispatches_only_inputs_and_all_73_slots) ... ok
+test_exact_coverage_and_unchanged_reference_digest (test_clause_combined_development_v14.CombinedDevelopmentTests.test_exact_coverage_and_unchanged_reference_digest) ... ok
+test_exact_study_identity_is_distinct_from_consumed_and_unrun_studies (test_clause_combined_development_v14.CombinedDevelopmentTests.test_exact_study_identity_is_distinct_from_consumed_and_unrun_studies) ... FAIL
+test_failed_ci_prevents_claim_and_worker (test_clause_combined_development_v14.CombinedDevelopmentTests.test_failed_ci_prevents_claim_and_worker) ... ok
+test_first_mechanical_stop_preserves_73_and_diagnostics (test_clause_combined_development_v14.CombinedDevelopmentTests.test_first_mechanical_stop_preserves_73_and_diagnostics) ... ok
+test_freeze_binds_broader_sources_and_plan (test_clause_combined_development_v14.CombinedDevelopmentTests.test_freeze_binds_broader_sources_and_plan) ... FAIL
+test_harmful_checker_change_is_recorded_and_vetoes_pass (test_clause_combined_development_v14.CombinedDevelopmentTests.test_harmful_checker_change_is_recorded_and_vetoes_pass) ... ok
+test_joint_message_and_source_identity_changes_refuse_frozen_plan (test_clause_combined_development_v14.CombinedDevelopmentTests.test_joint_message_and_source_identity_changes_refuse_frozen_plan) ... FAIL
+test_midrun_failure_retains_full_73_case_denominator (test_clause_combined_development_v14.CombinedDevelopmentTests.test_midrun_failure_retains_full_73_case_denominator) ... ok
+test_only_complete_perfect_result_passes (test_clause_combined_development_v14.CombinedDevelopmentTests.test_only_complete_perfect_result_passes) ... FAIL
+test_parent_rejects_old_receipts_and_invalid_failure_fields (test_clause_combined_development_v14.CombinedDevelopmentTests.test_parent_rejects_old_receipts_and_invalid_failure_fields) ... FAIL
+test_permanent_claim_prevents_new_directory_and_refreeze (test_clause_combined_development_v14.CombinedDevelopmentTests.test_permanent_claim_prevents_new_directory_and_refreeze) ... ok
+test_plan_has_single_treatment_slot_per_case (test_clause_combined_development_v14.CombinedDevelopmentTests.test_plan_has_single_treatment_slot_per_case) ... FAIL
+test_prior_history_has_all_73_outcomes_and_retains_perfection (test_clause_combined_development_v14.CombinedDevelopmentTests.test_prior_history_has_all_73_outcomes_and_retains_perfection) ... FAIL
+test_runner_retains_failure_and_audit_rejects_tampering (test_clause_combined_development_v14.CombinedDevelopmentTests.test_runner_retains_failure_and_audit_rejects_tampering) ... ok
+test_runtime_equality_rejects_different_destination_or_identity (test_clause_combined_development_v14.CombinedDevelopmentTests.test_runtime_equality_rejects_different_destination_or_identity) ... ok
+test_semantic_failure_remains_in_denominator_and_vetoes_pass (test_clause_combined_development_v14.CombinedDevelopmentTests.test_semantic_failure_remains_in_denominator_and_vetoes_pass) ... ok
+test_source_recheck_stops_before_second_dispatch (test_clause_combined_development_v14.CombinedDevelopmentTests.test_source_recheck_stops_before_second_dispatch) ... ok
+test_two_competing_claims_produce_exactly_one_winner (test_clause_combined_development_v14.CombinedDevelopmentTests.test_two_competing_claims_produce_exactly_one_winner) ... ok
+test_zero_journal_interruption_consumes_attempt (test_clause_combined_development_v14.CombinedDevelopmentTests.test_zero_journal_interruption_consumes_attempt) ... ok
+test_actual_request_matches_v13_messages_exactly (test_clause_combined_worker_v14.CombinedWorkerTests.test_actual_request_matches_v13_messages_exactly) ... ok
+test_governing_law_messages_are_unchanged (test_clause_combined_worker_v14.CombinedWorkerTests.test_governing_law_messages_are_unchanged) ... ok
+test_identity_schema_truncation_usage_and_elapsed_stay_guarded (test_clause_combined_worker_v14.CombinedWorkerTests.test_identity_schema_truncation_usage_and_elapsed_stay_guarded) ... ok
+test_input_metadata_is_refused_before_catalog (test_clause_combined_worker_v14.CombinedWorkerTests.test_input_metadata_is_refused_before_catalog) ... ok
+test_malformed_or_reordered_events_are_uncertain (test_clause_combined_worker_v14.CombinedWorkerTests.test_malformed_or_reordered_events_are_uncertain) ... ok
+test_old_receipt_cannot_be_admitted_as_new_procedure (test_clause_combined_worker_v14.CombinedWorkerTests.test_old_receipt_cannot_be_admitted_as_new_procedure) ... FAIL
+test_parent_refuses_old_procedure_even_with_valid_events (test_clause_combined_worker_v14.CombinedWorkerTests.test_parent_refuses_old_procedure_even_with_valid_events) ... FAIL
+test_parent_starts_new_worker_with_only_input_and_profile (test_clause_combined_worker_v14.CombinedWorkerTests.test_parent_starts_new_worker_with_only_input_and_profile) ... ok
+test_previous_module_behavior_is_not_mutated (test_clause_combined_worker_v14.CombinedWorkerTests.test_previous_module_behavior_is_not_mutated) ... FAIL
+test_real_worker_cli_refuses_disabled_access_without_network (test_clause_combined_worker_v14.CombinedWorkerTests.test_real_worker_cli_refuses_disabled_access_without_network) ... ok
+test_recorded_paraphrase_stays_rejected_and_literal_controls_supported (test_clause_combined_worker_v14.CombinedWorkerTests.test_recorded_paraphrase_stays_rejected_and_literal_controls_supported) ... FAIL
+test_renewal_scope_rules_reach_the_worker_checker (test_clause_combined_worker_v14.CombinedWorkerTests.test_renewal_scope_rules_reach_the_worker_checker) ... FAIL
+test_result_round_trip_retains_new_procedure (test_clause_combined_worker_v14.CombinedWorkerTests.test_result_round_trip_retains_new_procedure) ... ok
+test_safe_catalog_and_completion_failures_are_retained (test_clause_combined_worker_v14.CombinedWorkerTests.test_safe_catalog_and_completion_failures_are_retained) ... ok
+test_successful_receipt_has_new_exact_procedure (test_clause_combined_worker_v14.CombinedWorkerTests.test_successful_receipt_has_new_exact_procedure) ... FAIL
+test_timeout_retains_phase_and_does_not_retry (test_clause_combined_worker_v14.CombinedWorkerTests.test_timeout_retains_phase_and_does_not_retry) ... ok
+
+======================================================================
+FAIL: test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-combined-development-v13/results/summary.json', field='stage_passed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 167, in test_changed_or_failed_prerequisite_and_reference_pins_refused
+    with self.assertRaises(ValueError):stage.verify_prerequisite(PROFILE)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-combined-development-v13/results/summary.json', field='completed_model_calls')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 167, in test_changed_or_failed_prerequisite_and_reference_pins_refused
+    with self.assertRaises(ValueError):stage.verify_prerequisite(PROFILE)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-combined-development-v13/results/integrity-check.json', field='audit_processes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 167, in test_changed_or_failed_prerequisite_and_reference_pins_refused
+    with self.assertRaises(ValueError):stage.verify_prerequisite(PROFILE)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-combined-development-v13/results/ci-before-dispatch.json', field='headSha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 167, in test_changed_or_failed_prerequisite_and_reference_pins_refused
+    with self.assertRaises(ValueError):stage.verify_prerequisite(PROFILE)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-renewal-scope-v2/replay-summary.json', field='new_regressions')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 167, in test_changed_or_failed_prerequisite_and_reference_pins_refused
+    with self.assertRaises(ValueError):stage.verify_prerequisite(PROFILE)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_changed_or_failed_prerequisite_and_reference_pins_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_or_failed_prerequisite_and_reference_pins_refused) (name='evidence/clause-renewal-scope-v2/replay-summary.json', field='response_instances')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 167, in test_changed_or_failed_prerequisite_and_reference_pins_refused
+    with self.assertRaises(ValueError):stage.verify_prerequisite(PROFILE)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_changed_source_message_profile_and_budget_refused (test_clause_combined_development_v14.CombinedDevelopmentTests.test_changed_source_message_profile_and_budget_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 128, in test_changed_source_message_profile_and_budget_refused
+    with self.assertRaises(ValueError):stage.load(self.local,self.freeze)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_exact_study_identity_is_distinct_from_consumed_and_unrun_studies (test_clause_combined_development_v14.CombinedDevelopmentTests.test_exact_study_identity_is_distinct_from_consumed_and_unrun_studies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 278, in test_exact_study_identity_is_distinct_from_consumed_and_unrun_studies
+    self.assertEqual('clause-combined-development-v14',stage.IDENTITY)
+AssertionError: 'clause-combined-development-v14' != 'clause-combined-development-v13'
+- clause-combined-development-v14
+?                               ^
++ clause-combined-development-v13
+?                               ^
+
+
+======================================================================
+FAIL: test_freeze_binds_broader_sources_and_plan (test_clause_combined_development_v14.CombinedDevelopmentTests.test_freeze_binds_broader_sources_and_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 119, in test_freeze_binds_broader_sources_and_plan
+    self.assertIn('clause_combined_worker_v14.py',f['source_sha256'])
+AssertionError: 'clause_combined_worker_v14.py' not found in {'workload_pipeline.py': 'a9729b6a1097f930d286d9f84cd8e1afad121311641ea202057aaf4a4c346d67', 'typed_triage.py': 'a4ccf1d80fcaf59d738fac15279e9ba27217f49bf959b6367fe456608ebf4b47', 'evidence_preparation.py': 'b4ec669c54405430f193c6049b05660a704bb3b9ed020fa92ee12e3dd6ed23d3', 'maas_live.py': 'a5eeee137ff447128cfd68f7c399bb1cc3c35618917303d7a69486c1a49dac71', 'industry_emulator.py': '6c9fd116e824040c5d5ab513e91aa28a16468518eb2b36448eb094828d924c98', 'industry_live_protocol.py': 'c51ba12edde5b22eea3da582917b38e9f5733e15e47a79548957b4ee75301131', 'evidence_constraints.py': '4954729e6377d9fc12f7a16fceea79dde0fafd56d32e392a5a8771232a8a169a', 'operational_constraints.py': 'e29900ec8e23414ca7ec62a2fad2612d2543d8a080f07efc3945e737b6809c9f', 'local_inference.py': '70673be0ff0d3b47c66aa1853ea7362bdecdbbfd6f6010e48eede5519d99148a', 'public_benchmark.py': 'e83b8b08bd8004b6644d8459ce360880c3178b1c6d2407b2a0660c642a5936d0', 'proxy_inference.py': 'c24886c59689fca613dabf08cd437068b8f238fa9b1cf2caae87baa1e1634611', 'reference_audit.py': '39f046014c02e115db529a36727e039e4455611e266806955ef0d852354aa498', 'clause_decision.py': '17939d0ba4ed8406e62e0fe0931da3dbd6279125a0196e9c92eb45e921c9a244', 'evidence/three-way-reference-v1/adoption.json': 'e5ad7faa5fcf7f4f091763299490b93fd4d664de9176d650cea725f3e0f3cd7f', 'clause_requirements.py': 'bcccbdef7c7e6760fe09b19111026c053e39cbaf49131b2f0157a52d88ea25ee', 'contracts/clause-requirements-diagnostics-v1.json': '9ab4d70347a948d1fca4df983492b1fea4d12e16afabf42637dc890fb7beea92', 'clause_evidence.py': 'b4ed7bc49c4f21c1eff1255b0634b8f5df089163162f4100c8ff9b5faf053550', 'clause_evidence_context.py': '0e6e014b977a572bc0e636a86cb7528a3efcf21efacebd72f3b52ec9f509a7b5', 'clause_evidence_alignment.py': '49f0935d484863fe48e9c9831160d29b2ffb27e1175acd6645c76f10355798ee', 'clause_evidence_relations.py': '1686e5a3f28f9a0bf4e85ebb00c73483e888cf9de78479f86b0a1a10cfec2e26', 'clause_live_v6.py': '5e877deeafc3f2a3fa25a28514686818535b914a6d0ee36fa4722d63f82aadf6', 'clause_reference_v2.py': '3600a3d5fa5340b0abb0825adb7f64214df7343dae07003dde29badb6165c16b', 'clause_decision_experiment_v8.py': '4208ee1c408bc4d6faba18aebc58e079481050e096abc855761a489c8cae4d73', 'clause_evidence_composition.py': '8bb1660225afea5bf8fcb4ee01b0efe45a3627e6eada83660c31edd43d5be0fd', 'tests/test_clause_decision_experiment_v8.py': '51cd73d3c004e9b411d2fe47b00dfeaa6fb7110647911e9eeb907bebd08f5fe0', 'tests/test_clause_evidence_v7.py': '1f28d60c1befad60008af1babb2a687df7d91e682acf0ae29d81bf70937b2568', 'docs/clause-decision-experiment-v8.md': '7fa18e0983dc7179ad57dd06abf114c6b36c330bf5bd2b37d486f31def22f66a', 'contracts/clause-decision-contrasts-v8.json': '6238834e51bed58c1938c480bccc5ab7649719f381f9e8588c8d4b0e6c829734', 'evidence/clause-evidence-v7/replay-summary.json': '1663c0a8b2f66f5f5f5cc387babcf373bf44611abddf22080a988cd80e6b7df4', 'clause_context_experiment_v9.py': '683fac6abf7dbcce315082fbfca55ff5ff969c9e5a0bdd546df8b257d9e15306', 'reference_review.py': '8bc99aa0ef7c971971bd0375b36ac7418750b57937750ee7c137fe56e3b46600', 'tests/test_clause_context_experiment_v9.py': '752e0cda1bb030cf22099ffe42fde42447581a0af7360c61d9140512fc4d8dc6', 'docs/clause-context-experiment-v9.md': 'f292a06bb33360f4149431e9fda6b18dd8876d2a5495ee6117272d8bdccdca38', 'contracts/clause-context-cases-v9.json': 'f32c260a9b641075f816e04e563b0bf9e70f0784d689e14cddf52105608c9baa', 'evidence/renewal-boundary-review-v1/raw-review.json': 'b4e305c7f8b71f6a3dfc666a45c2d3c9dc0b1b492251e4584023b9612b817d99', 'evidence/renewal-boundary-review-v1/normalized-review.json': '81f51594b47e0a997de8d1064c0fc86595799f2d54e91c97f42978f7b9dcf2c8', 'evidence/renewal-boundary-review-v1/review-packet.json': '936b8a2cbe7ba927798441bf655fff27230772b43da0b598a6839bd5621e8421', 'evidence/renewal-boundary-review-v1/provisional-cases.json': 'c3cc024d00e88aa9cdf4a711f614da558a8e470190571ce922f020c76cf68c97', 'evidence/renewal-boundary-review-v1/original-expectations.json': '7dbce78e58183e541ad025bb62d937e7a88ba66a1df64a5768aca46cbc2622ed', 'evidence/renewal-boundary-review-v1/intake.json': '73617f5c11db34c95bdf079c7521d37565bdea9e883ac6db4e0744a98d46a069', 'evidence/renewal-boundary-review-v1/three-way-comparison.json': 'b4553d19e735a7c88855963f1f23d4a594e6aefc5990b55e3ca344e441c990df', 'evidence/renewal-boundary-review-v1/integrity.json': '618f861e369bb65eb76ec6df59690df83df09b2de37d446120e48ed3c755008f', 'evidence/clause-decision-v8/results/summary.json': '542a91a40a34a6fcbe0e17444f090979dd0b6af85c48e74eee2145caf5dd41ed', 'evidence/clause-decision-v8/integrity-check.json': 'f63825913efebee306e6c7a763468ce796bf799ecc889c615152eb38a127d9bb', 'clause_transport_observation_v1.py': '2a165aa719cd7e9cc2cfffce267cc0f2cc372b4a479cc25a00d61302cd2fd71f', 'tests/test_clause_transport_observation_v1.py': '0ba023dea49a2cf4f41a3bb8657f4e6e28d9f955549578855731f980426a6dc8', 'docs/clause-transport-observation-v1.md': 'c8ad03510f79046dfd1cc7ba4f3d33a6621c7c7243be9bef306dacda43a945e1', 'clause_transport_probe_v1.py': '75ff65922170adbd8697b53906bf82da77da5f64b1dce5ee90e6f8f90de14e42', 'tests/test_clause_transport_probe_v1.py': 'fea1184717d1e14e793a143dea9f83505b0415769fd9d4a0811e143c34edf573', 'docs/clause-transport-probe-v1.md': 'a93dbdc19b148962af32accbd358030703e17fa100f7c22c12f10ca97cc6ebca', 'clause_observed_comparison_v10.py': '010eb2606bc839e09a7e4d7fee2de76635e4905c1ef5b155c32e4203ba359a10', 'tests/test_clause_observed_comparison_v10.py': '1c106a5dafee85f58ab8aef4657013626bff6980da6746fa50a4d4098740c393', 'docs/clause-observed-comparison-v10.md': 'a426092d8b3411590d847353f8cfb0bba898ad7683c52ee411a4556b7e3ab4e1', 'evidence/clause-transport-probe-v1/pre-run-freeze.json': 'b2e6e41adb9a94fc65a77886394ae2cf035534a7eb0d607a095c3e3b59d8d283', 'evidence/clause-transport-probe-v1/results/summary.json': 'b7a9eb8c65a6e9f45c334441c899d4f26c611f337eee6727bffe6d407b6c74be', 'evidence/clause-transport-probe-v1/results/result.json': '06b78811a5064c8b4d20b10365c4347e6df6ad24afcdf89756532d1c59bbed72', 'evidence/clause-transport-probe-v1/results/claim.json': '39278db5859d59d61d852e1e74d84b81ab09987192bfd96859e396cee7f70c49', 'evidence/clause-transport-probe-v1/results/integrity-check.json': '1656d51de81abfcbcd1fe9f2b437b606cdaefb713726b7c5c8458b3e157f23bb', 'evidence/clause-context-v9/results/summary.json': 'e3f369095f80d74799c708fccc97aa871f01bce257b8a8cb78278f6c30bfea4d', 'evidence/clause-context-v9/pre-run-freeze.json': '207c0e5eb5e1c3069f4ca789f7a1a16ca48b3ae41f47c8b4933a9a64ed84fa0b', 'clause_broader_development_v11.py': '71e50c52e500d729cb1bc4556aacc7cc9abbbb31cea5ee82aa73e4238f2c8a71', 'tests/test_clause_broader_development_v11.py': '7118ac5ec64f58f1c261226fda09f13378ec0e79296dac106d9adc34cc9c3f02', 'docs/clause-broader-development-v11.md': 'e163a923a2a58ebcbdbebe83453b2c143082114ec5a02586edf5a37cdc966f5d', 'evidence/clause-evidence-v7/consumed-qualification-inputs.json': '6f2ab4bac3770265c54b9102c58b7ec06ce52204f2c8e5dacd1e481f73564647', 'evidence/clause-evidence-v7/replay-results.json': 'fddd3604ff8c72326c3a72a6aaeadecf56e326747a48aef8eaa5b3e8cae1a8a2', 'evidence/clause-observed-comparison-v10/pre-run-freeze.json': 'f07f852825fca304e59066d4206a263b61bd5903f8b02135284beadb0687b8bc', 'evidence/clause-observed-comparison-v10/results/summary.json': '8f2ed22b6dffa0e3515fd7e0d4e1252140b4128295a2ffc3c52dbe7b9da5a4c8', 'evidence/clause-observed-comparison-v10/results/trials.jsonl': '7b76d47272aa15424313453a405af9d066fb4d8b08e12880bce5c58b1b51b17c', 'evidence/clause-observed-comparison-v10/results/experiment-started.json': '3e2378ea208354b75c53c0695c7f8fd92cc3f711a105b73a2d915325c175dd3d', 'evidence/clause-observed-comparison-v10/results/integrity-check.json': 'cf92a8185ef32b185331ccfdd1435872e787e24cae9cd5b141313fdbd23d47cc', 'evidence/clause-observed-comparison-v10/results/ci-before-dispatch.json': 'ab7d9d2a053a7ecd0ed40640202e29eae9545bcfd658386110f50e3db5e9e54a', 'evidence/clause-broader-development-v11/results/trials.jsonl': '05cbc664be4c92e6aff06d2203a0795b43456c292dfb881bcef7abfb736b3977', 'contracts/clause-single-fact-contrasts-v12.json': 'e0d9c1b7226b2a8815a35906f9cc2a2928157005580f284d1459b7d04cb71c65', 'clause_evidence_term_scope_v1.py': '8e4dd8a70e9c2db0a872cab543b2401187f268af19cb96f7f7de10a941dc7ae4', 'tests/test_clause_term_scope_v1.py': 'fdf66f11e69d687cb0744a130808c56d43712841c396935925a6b13410dde060', 'docs/clause-term-scope-v1.md': 'd28324851da7a388a3ea39e278bdce8464ed23efa68ff49b31c8ff3c88ad446c', 'evidence/clause-term-scope-v1/replay-invocation.py.txt': '0d3cec23972e3d0a586d23e14119c902c2547461af75e34fc98dc3dc396d876b', 'clause_single_fact_v12.py': '4a6d97e96a4747e43855e06f143e3ab7f6eb68075b152cb37d2d7a4bde2ea86e', 'tests/test_clause_single_fact_v12.py': '761349b6e137eee169c29a7aae9677a02612f90639e6efdf9b743a578725e9c1', 'docs/clause-single-fact-v12.md': '13648625de44293bc9522ff10c984b1b60dd381d8672381e697ece50ac13336a', 'clause_combined_development_v13.py': '6cbd1f228195d8201e7b19903ab8f96a00ad2439c709932d9be79e70c8bee4a3', 'clause_combined_worker_v13.py': '1d8f6f2619e7a94fbe8141b6c088cceb26ee7751345a910745e9e0c195e7036a', 'tests/test_clause_combined_development_v13.py': 'd2e314a1ae5733271e50f22f4a431cd546adfe96e90584f300403ad73919eee2', 'tests/test_clause_combined_worker_v13.py': 'ed070d3cb9a05e2306e3573848139f4d15568a3ebaf53a3bf97fcc98925e7992', 'docs/clause-combined-development-v13.md': 'c1daed658dfc0ccb66f1850043044ae42f8ca246a3e96d71f2e758dc12e22b98', 'evidence/clause-broader-development-v11/pre-run-freeze.json': 'b15ba10dcac09bbca4051a1a1d60236db0f63cde41dfa77e635b34fe9b56a147', 'evidence/clause-broader-development-v11/results/summary.json': '33f16f19c35c10724f0f367fdb7669a05d62bacaeac5ea69416ddfdc3498102d', 'evidence/clause-broader-development-v11/results/experiment-started.json': 'c57259d3193ae8f8e2c0149577cb1713b6ff81e2bf235f7ca35d55320c510e3a', 'evidence/clause-broader-development-v11/results/integrity-check.json': 'a903fef6e67a6343cddfe93232205d27ea2c407116b2f142c64e2c606a157eb9', 'evidence/clause-broader-development-v11/results/ci-before-dispatch.json': 'f53624c2fa9adcdd738c75ba938cf4f8b0f1ccfcb997601bab0931277dbf74fe', 'evidence/clause-broader-development-v11/results/multiduration-failure-diagnosis.json': '48cfd5f92db29ed12a279cc16ec33706cea27926d6d47b5abd220fefccd9ebd0', 'evidence/clause-single-fact-v12/feasibility-counterexample.json': '23ada5b77df27d2dfcaef6f88bebf19e5fe38eb0b3f8b5277ba13e20f21fe70a', 'evidence/clause-term-scope-v1/replay-summary.json': 'bddae3f8426bdbb80c67db27458d6b498531e7f91cfc7e1a4ee05b54e589a057', 'evidence/clause-term-scope-v1/replay-results.json': '0d8da26a15b5decdfb570db68262629f27f691cc07c6736d0f068454dda03a3f', 'evidence/clause-term-scope-v1/authored-fixture-results.json': '5511a2c08890d689e8a39a42b2d305bae992e79db4e3993e8b63182256088295', 'evidence/clause-term-scope-v1/integrity-check.json': '2d9e1168af3a7afc644b040f79869f0f7c8dac3d6d1cd6a2bbf8c4d78c57ada7', 'evidence/clause-term-scope-v1/validation-matrix.json': 'c64390b13b157120faaa4150fc12740db3aae1b8fb6cce9033bc8d85a8553154'}
+
+======================================================================
+FAIL: test_joint_message_and_source_identity_changes_refuse_frozen_plan (test_clause_combined_development_v14.CombinedDevelopmentTests.test_joint_message_and_source_identity_changes_refuse_frozen_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 272, in test_joint_message_and_source_identity_changes_refuse_frozen_plan
+    with self.assertRaises(ValueError):stage.load(self.local,self.freeze)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_only_complete_perfect_result_passes (test_clause_combined_development_v14.CombinedDevelopmentTests.test_only_complete_perfect_result_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 80, in test_only_complete_perfect_result_passes
+    self.assertEqual(73,result['prior_history_correct']);self.assertEqual([],result['prior_correct_regressions'])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 73 != 64
+
+======================================================================
+FAIL: test_parent_rejects_old_receipts_and_invalid_failure_fields (test_clause_combined_development_v14.CombinedDevelopmentTests.test_parent_rejects_old_receipts_and_invalid_failure_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 257, in test_parent_rejects_old_receipts_and_invalid_failure_fields
+    with self.assertRaises(ValueError):stage.validated_observation(case['input'],PROFILE,value)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_plan_has_single_treatment_slot_per_case (test_clause_combined_development_v14.CombinedDevelopmentTests.test_plan_has_single_treatment_slot_per_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 73, in test_plan_has_single_treatment_slot_per_case
+    self.assertTrue(all(s['procedure_revision']=='public-clause-single-fact-v14+renewal-scope-v2' for s in plan['slots']))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_prior_history_has_all_73_outcomes_and_retains_perfection (test_clause_combined_development_v14.CombinedDevelopmentTests.test_prior_history_has_all_73_outcomes_and_retains_perfection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_development_v14.py", line 66, in test_prior_history_has_all_73_outcomes_and_retains_perfection
+    self.assertEqual(73,len(rows));self.assertEqual(73,sum(r['correct'] for r in rows))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 73 != 65
+
+======================================================================
+FAIL: test_old_receipt_cannot_be_admitted_as_new_procedure (test_clause_combined_worker_v14.CombinedWorkerTests.test_old_receipt_cannot_be_admitted_as_new_procedure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v14.py", line 58, in test_old_receipt_cannot_be_admitted_as_new_procedure
+    with self.assertRaises(ValueError):candidate.validate_result(DATA,PROFILE,value)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_parent_refuses_old_procedure_even_with_valid_events (test_clause_combined_worker_v14.CombinedWorkerTests.test_parent_refuses_old_procedure_even_with_valid_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v14.py", line 66, in test_parent_refuses_old_procedure_even_with_valid_events
+    self.assertEqual(old.uncertain('invalid_worker_protocol'),candidate.decode_worker(encode(events(value)),0,DATA,PROFILE))
+AssertionError: {'outcome': 'adapter_failure', 'result': None, 'diagno[124 chars]te'}} != {'outcome': 'completed', 'result': {'answer': {'decisi[8952 chars]None}
+Diff is 38784 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_previous_module_behavior_is_not_mutated (test_clause_combined_worker_v14.CombinedWorkerTests.test_previous_module_behavior_is_not_mutated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v14.py", line 128, in test_previous_module_behavior_is_not_mutated
+    self.assertIs(old_worker.checker,candidate.previous.checker);self.assertIs(old_worker,candidate.previous)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <module 'clause_evidence_term_scope_v1' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_term_scope_v1.py'> is not <module 'clause_evidence_composition' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_composition.py'>
+
+======================================================================
+FAIL: test_recorded_paraphrase_stays_rejected_and_literal_controls_supported (test_clause_combined_worker_v14.CombinedWorkerTests.test_recorded_paraphrase_stays_rejected_and_literal_controls_supported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v14.py", line 108, in test_recorded_paraphrase_stays_rejected_and_literal_controls_supported
+    self.assertIs(candidate.checker,new_checker)
+AssertionError: <module 'clause_evidence_term_scope_v1' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_term_scope_v1.py'> is not <module 'clause_evidence_renewal_scope_v2' from '/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/clause_evidence_renewal_scope_v2.py'>
+
+======================================================================
+FAIL: test_renewal_scope_rules_reach_the_worker_checker (test_clause_combined_worker_v14.CombinedWorkerTests.test_renewal_scope_rules_reach_the_worker_checker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v14.py", line 114, in test_renewal_scope_rules_reach_the_worker_checker
+    self.assertEqual({'decision':'needs_review'},actual['answer'])
+AssertionError: {'decision': 'needs_review'} != {'decision': 'relevant'}
+- {'decision': 'needs_review'}
++ {'decision': 'relevant'}
+
+======================================================================
+FAIL: test_successful_receipt_has_new_exact_procedure (test_clause_combined_worker_v14.CombinedWorkerTests.test_successful_receipt_has_new_exact_procedure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_combined_worker_v14.py", line 53, in test_successful_receipt_has_new_exact_procedure
+    value=result();self.assertEqual('public-clause-single-fact-v14+renewal-scope-v2',value['procedure_revision']);candidate.validate_result(DATA,PROFILE,value)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'public-clause-single-fact-v14+renewal-scope-v2' != 'public-clause-single-fact-v13+explicit-monthly-scope-v1'
+- public-clause-single-fact-v14+renewal-scope-v2
+?                             ^ -  ^^^         ^
++ public-clause-single-fact-v13+explicit-monthly-scope-v1
+?                             ^  ++++++++++ ^^ +        ^
+
+
+----------------------------------------------------------------------
+Ran 40 tests in 31.403s
+
+FAILED (failures=20)
