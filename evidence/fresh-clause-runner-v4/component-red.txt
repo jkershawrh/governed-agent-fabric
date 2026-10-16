@@ -1,0 +1,176 @@
+test_changed_prerequisite_and_repurposing_decision_refuse_preparation (test_fresh_clause_runner_v4.FreshStageV4Tests.test_changed_prerequisite_and_repurposing_decision_refuse_preparation) ... ERROR
+test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry) ... ERROR
+test_complete_plan_binds_repurposed_cohort_messages_and_fixed_denominators (test_fresh_clause_runner_v4.FreshStageV4Tests.test_complete_plan_binds_repurposed_cohort_messages_and_fixed_denominators) ... FAIL
+test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions (test_fresh_clause_runner_v4.FreshStageV4Tests.test_complete_quality_result_and_failed_quality_keep_all_eighty_decisions) ... ok
+test_exact_runner_identity_and_single_stage (test_fresh_clause_runner_v4.FreshStageV4Tests.test_exact_runner_identity_and_single_stage) ... FAIL
+test_failed_ci_prevents_claim_credentials_and_worker (test_fresh_clause_runner_v4.FreshStageV4Tests.test_failed_ci_prevents_claim_credentials_and_worker) ... ERROR
+test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages (test_fresh_clause_runner_v4.FreshStageV4Tests.test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages) ... ERROR
+test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume (test_fresh_clause_runner_v4.FreshStageV4Tests.test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume) ... ERROR
+test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_invalid_worker_receipt_and_parent_deadline_stop_without_retry) ... 
+  test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_invalid_worker_receipt_and_parent_deadline_stop_without_retry) (kind='invalid') ... ERROR
+  test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_invalid_worker_receipt_and_parent_deadline_stop_without_retry) (kind='deadline') ... ERROR
+  test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_invalid_worker_receipt_and_parent_deadline_stop_without_retry) (kind='transport') ... ERROR
+test_mechanical_stop_keeps_baselines_and_all_unrun_slots (test_fresh_clause_runner_v4.FreshStageV4Tests.test_mechanical_stop_keeps_baselines_and_all_unrun_slots) ... ok
+test_missing_adoption_and_changed_profile_refuse_before_preparation (test_fresh_clause_runner_v4.FreshStageV4Tests.test_missing_adoption_and_changed_profile_refuse_before_preparation) ... ERROR
+test_reconstruction_is_exclusive_and_rejects_tampered_claim (test_fresh_clause_runner_v4.FreshStageV4Tests.test_reconstruction_is_exclusive_and_rejects_tampered_claim) ... ERROR
+test_runner_dispatches_only_inputs_and_continues_all_quality_errors (test_fresh_clause_runner_v4.FreshStageV4Tests.test_runner_dispatches_only_inputs_and_continues_all_quality_errors) ... ERROR
+test_source_change_after_first_request_refuses_second_dispatch (test_fresh_clause_runner_v4.FreshStageV4Tests.test_source_change_after_first_request_refuses_second_dispatch) ... ERROR
+test_strict_audit_rejects_partial_success_order_pacing_and_result_changes (test_fresh_clause_runner_v4.FreshStageV4Tests.test_strict_audit_rejects_partial_success_order_pacing_and_result_changes) ... ok
+
+======================================================================
+ERROR: test_changed_prerequisite_and_repurposing_decision_refuse_preparation (test_fresh_clause_runner_v4.FreshStageV4Tests.test_changed_prerequisite_and_repurposing_decision_refuse_preparation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 195, in test_changed_prerequisite_and_repurposing_decision_refuse_preparation
+    with self.assertRaises(ValueError):self.prepared()
+                                       ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 133, in test_competing_cohort_claims_have_one_winner_and_new_directory_cannot_retry
+    local,frozen=self.prepared()
+                 ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_failed_ci_prevents_claim_credentials_and_worker (test_fresh_clause_runner_v4.FreshStageV4Tests.test_failed_ci_prevents_claim_credentials_and_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 125, in test_failed_ci_prevents_claim_credentials_and_worker
+    local,frozen=self.prepared()
+                 ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages (test_fresh_clause_runner_v4.FreshStageV4Tests.test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 85, in test_freeze_and_reconstruction_reject_changed_inputs_sources_and_messages
+    local,frozen=self.prepared();record=json.loads(frozen.read_text())
+                 ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume (test_fresh_clause_runner_v4.FreshStageV4Tests.test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 156, in test_interrupted_dispatch_retains_consumed_claim_and_failure_without_resume
+    local,frozen=self.prepared()
+                 ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_invalid_worker_receipt_and_parent_deadline_stop_without_retry) (kind='invalid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 150, in test_invalid_worker_receipt_and_parent_deadline_stop_without_retry
+    local=self.root/label;frozen=self.root/(label+'.json');stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_invalid_worker_receipt_and_parent_deadline_stop_without_retry) (kind='deadline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 150, in test_invalid_worker_receipt_and_parent_deadline_stop_without_retry
+    local=self.root/label;frozen=self.root/(label+'.json');stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_invalid_worker_receipt_and_parent_deadline_stop_without_retry (test_fresh_clause_runner_v4.FreshStageV4Tests.test_invalid_worker_receipt_and_parent_deadline_stop_without_retry) (kind='transport')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 150, in test_invalid_worker_receipt_and_parent_deadline_stop_without_retry
+    local=self.root/label;frozen=self.root/(label+'.json');stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_missing_adoption_and_changed_profile_refuse_before_preparation (test_fresh_clause_runner_v4.FreshStageV4Tests.test_missing_adoption_and_changed_profile_refuse_before_preparation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 96, in test_missing_adoption_and_changed_profile_refuse_before_preparation
+    with self.assertRaises(ValueError):self.prepared()
+                                       ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_reconstruction_is_exclusive_and_rejects_tampered_claim (test_fresh_clause_runner_v4.FreshStageV4Tests.test_reconstruction_is_exclusive_and_rejects_tampered_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 164, in test_reconstruction_is_exclusive_and_rejects_tampered_claim
+    local,frozen=self.prepared();self.execute(local,frozen)
+                 ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_runner_dispatches_only_inputs_and_continues_all_quality_errors (test_fresh_clause_runner_v4.FreshStageV4Tests.test_runner_dispatches_only_inputs_and_continues_all_quality_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 142, in test_runner_dispatches_only_inputs_and_continues_all_quality_errors
+    local,frozen=self.prepared();result,count,sleeps=self.execute(local,frozen,wrong_first=True)
+                 ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+ERROR: test_source_change_after_first_request_refuses_second_dispatch (test_fresh_clause_runner_v4.FreshStageV4Tests.test_source_change_after_first_request_refuses_second_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 174, in test_source_change_after_first_request_refuses_second_dispatch
+    local,frozen=self.prepared();calls=[]
+                 ^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 48, in prepared
+    stage.prepare(profile=PROFILE,local=local,freeze=frozen)
+TypeError: prepare() missing 1 required positional argument: 'stage'
+
+======================================================================
+FAIL: test_complete_plan_binds_repurposed_cohort_messages_and_fixed_denominators (test_fresh_clause_runner_v4.FreshStageV4Tests.test_complete_plan_binds_repurposed_cohort_messages_and_fixed_denominators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 76, in test_complete_plan_binds_repurposed_cohort_messages_and_fixed_denominators
+    self.assertEqual([c['id'] for c in self.groups['confirmation']],[c['id'] for c in plan['cases']])
+AssertionError: Lists differ: ['confirmation-0', 'confirmation-1', 'confi[702 chars]-39'] != ['qualification-0', 'qualification-1', 'qua[742 chars]-39']
+
+First differing element 0:
+'confirmation-0'
+'qualification-0'
+
+Diff is 1780 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_exact_runner_identity_and_single_stage (test_fresh_clause_runner_v4.FreshStageV4Tests.test_exact_runner_identity_and_single_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_fresh_clause_runner_v4.py", line 216, in test_exact_runner_identity_and_single_stage
+    self.assertEqual('fabric.fresh-clause-runner/v4',stage.IDENTITY)
+AssertionError: 'fabric.fresh-clause-runner/v4' != 'fabric.fresh-clause-runner/v3'
+- fabric.fresh-clause-runner/v4
+?                             ^
++ fabric.fresh-clause-runner/v3
+?                             ^
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.391s
+
+FAILED (failures=2, errors=12)

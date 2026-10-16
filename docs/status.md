@@ -1,6 +1,6 @@
 # Current qualification status
 
-Updated October 16, 2026, after the combined v14 development gate passed at 73/73; the complete fresh v3 qualification remains RED at 38/40 with both audits matched. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
+Updated October 16, 2026, after the combined v14 development gate passed at 73/73 and the fresh v4 qualification was prepared on the owner-repurposed confirmation cohort; the complete fresh v3 qualification remains RED at 38/40 with both audits matched. This is the maintained status page. The [documentation index](index.md) separates current guides from versioned protocols and historical evidence.
 
 ## Latest work: fresh v3 qualification RED at 38/40
 
@@ -11,6 +11,10 @@ The fixed requirement was 40/40. Qualification failed, so confirmation remains u
 ## Combined v14 development gate GREEN
 
 The [combined v14 result](clause-combined-results-v14.md) passed all 73 final decisions with 62/73 raw and 50/73 baseline decisions correct. All 73 model calls and baselines completed, with 57 correct automatic decisions, sixteen correct reviews and eleven beneficial checker referrals; zero harmful changes, unnecessary reviews or regressions among the v13 outcomes occurred. Two audits reproduced all three artifacts byte for byte with all 112 frozen sources unchanged, after successful exact-head CI on the committed freeze and one documented pre-flight identity check. The renewal-scope v2 additions leave all 73 development outcomes unchanged; their corrective effect on the two consumed v3 failures is established by the offline replay. The failed fresh v3 qualification remains RED, and fresh evaluation still requires separate preregistration. See the [prospective and completed evidence](../evidence/clause-combined-development-v14/README.md).
+
+## Fresh v4 qualification prepared on the repurposed cohort
+
+The [fresh v4 protocol](fresh-clause-qualification-protocol-v4.md) and the recorded [owner decision](../evidence/clause-reference-v4/owner-decision.json) repurpose the reserved v3 confirmation cohort—forty candidate-unused cases with owner-adopted references—as the v4 qualification cohort, because remaining archive capacity cannot form a new balanced cohort. The [runner](../evidence/fresh-clause-runner-v4/README.md) reconstructs the complete v14 development pass, verifies the v3 qualification remains RED, and binds the cohort by adoption, approval and repurposing digests. Fifteen prospective checks pass after a retained red run, and the repository suite passes 721 tests. The freeze, cohort claim and single qualification attempt are not yet consumed; the gate is 40/40 final decisions. No confirmation reserve remains after this protocol.
 
 ## Renewal-scope v2 development component complete
 

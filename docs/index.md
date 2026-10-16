@@ -140,6 +140,9 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 - [Fresh runner v3: unchanged candidate and qualification controls](fresh-clause-runner-v3.md)
 - [Fresh runner v3: complete test-first and fixture-correction record](../evidence/fresh-clause-runner-v3/README.md)
+- [Fresh qualification v4: repurposed cohort protocol](fresh-clause-qualification-protocol-v4.md)
+- [Fresh runner v4: test-first evidence](../evidence/fresh-clause-runner-v4/README.md)
+- [Cohort repurposing owner decision](../evidence/clause-reference-v4/owner-decision.json)
 
 - [Fresh qualification v3: complete 38/40 failure and diagnosis](fresh-clause-qualification-results-v3.md)
 - [Fresh qualification v3: frozen attempt and retained artifacts](../evidence/fresh-clause-qualification-v3/README.md)
