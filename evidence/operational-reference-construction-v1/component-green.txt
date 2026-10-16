@@ -1,0 +1,14 @@
+test_case_input_uses_only_permitted_fields_and_cuts_at_detection_time (test_operational_reference_v1.ConstructionTests.test_case_input_uses_only_permitted_fields_and_cuts_at_detection_time) ... ok
+test_cohorts_are_incident_and_time_disjoint (test_operational_reference_v1.ConstructionTests.test_cohorts_are_incident_and_time_disjoint) ... ok
+test_complete_investigation_without_root_cause_uses_analysis_boundary (test_operational_reference_v1.ConstructionTests.test_complete_investigation_without_root_cause_uses_analysis_boundary) ... ok
+test_construction_is_deterministic_and_secret_free (test_operational_reference_v1.ConstructionTests.test_construction_is_deterministic_and_secret_free) ... ok
+test_lineage_uniqueness_is_enforced (test_operational_reference_v1.ConstructionTests.test_lineage_uniqueness_is_enforced) ... ok
+test_reference_schema_matches_label_machinery (test_operational_reference_v1.ConstructionTests.test_reference_schema_matches_label_machinery) ... ok
+test_resolution_facts_never_enter_model_facing_input (test_operational_reference_v1.ConstructionTests.test_resolution_facts_never_enter_model_facing_input) ... ok
+test_stratum_assignment_requires_corroboration_or_records_weakness (test_operational_reference_v1.ConstructionTests.test_stratum_assignment_requires_corroboration_or_records_weakness) ... ok
+test_unorderable_or_unjoinable_evidence_is_rejected (test_operational_reference_v1.ConstructionTests.test_unorderable_or_unjoinable_evidence_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
