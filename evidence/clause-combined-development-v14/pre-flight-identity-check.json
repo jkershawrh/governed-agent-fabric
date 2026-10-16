@@ -1,0 +1,8 @@
+{"purpose": "Pre-freeze runtime identity verification after cluster key rotation",
+ "new_model_calls": 1,
+ "model": "qwen3-4b-instruct-2507-cpu",
+ "system_fingerprint": "b11610-091b6a7fc",
+ "fingerprint_matches_v13_profile": true,
+ "finish_reason": "stop",
+ "note": "The racmaas LiteLLM virtual key was rotated by the hosting cleanup job; a new scoped key was minted by the owner via the cluster. The serving deployment is unchanged since 2026-10-14T23:59:56Z, predating the complete v13 run and v3 qualification. This single diagnostic call used a trivial non-study instruction; no study case, reference or frozen input was sent.",
+ "authorizes_execution": false}
