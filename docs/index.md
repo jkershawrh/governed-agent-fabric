@@ -146,6 +146,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Fresh runner v4: test-first evidence](../evidence/fresh-clause-runner-v4/README.md)
 - [Cohort repurposing owner decision](../evidence/clause-reference-v4/owner-decision.json)
 - [Fresh qualification v4: complete 37/40 failure and diagnosis](fresh-clause-qualification-results-v4.md)
+- [Clause-workload qualification ladder closure: owner decision](../evidence/clause-qualification-closure-v1/owner-decision.json)
 
 - [Fresh qualification v3: complete 38/40 failure and diagnosis](fresh-clause-qualification-results-v3.md)
 - [Fresh qualification v3: frozen attempt and retained artifacts](../evidence/fresh-clause-qualification-v3/README.md)

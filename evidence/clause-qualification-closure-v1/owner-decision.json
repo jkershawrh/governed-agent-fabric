@@ -1,0 +1,15 @@
+{
+  "id": "close-clause-workload-qualification-ladder",
+  "owner_decision": "approved",
+  "decided_at": "2026-10-16T07:00:00+00:00",
+  "subject": "Close the public-clause qualification ladder at archive exhaustion",
+  "rationale": "Direct recomputation of the archive shows one renewal-positive source document with one clean window remains, against ten required for a balanced forty-case fresh cohort. The deficit cannot be closed by any disclosed relaxation of the source-independence constraint. The original CUAD v1 archive is fully consumed by the development and evaluation history.",
+  "final_state": "The clause-workload checker chain is development-complete: every fresh-evaluation failure in the retained record (v3: two, v4: three) is corrected offline with zero regressions across all 376 retained response instances, and the combined v14 development gate passed live at 73/73. Fresh independent quality for this workload is not established and cannot be further established on this archive.",
+  "consequences": "No fresh qualification or confirmation attempt will be declared for this workload on this archive. No capability record is exported and the consumer's fresh-quality gate remains unmet for this workload. A reopened ladder requires new source data, its own capacity study, preparation, blinded review, adoption and preregistered protocols. Other workloads are unaffected and start their own qualification ladders.",
+  "retained_evidence": ["evidence/fresh-clause-qualification-v3/results/summary.json",
+    "evidence/fresh-clause-qualification-v4/results/summary.json",
+    "evidence/clause-renewal-scope-v2/replay-summary.json",
+    "evidence/clause-notice-forms-v1/replay-summary.json",
+    "evidence/future-source-capacity-v1/result-one.json"],
+  "authorizes_execution": false
+}
