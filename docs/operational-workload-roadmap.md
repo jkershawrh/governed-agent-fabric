@@ -22,9 +22,9 @@ What does not exist: a model-in-the-loop triage worker and checker chain analogo
 3. **Pass a development gate.** Complete exposed-development evaluation with the same discipline the clause workload used: fixed denominator, beneficial/harmful checker separation, regression vetoes, single attempt, matching audits.
 4. **Fresh qualification.** Candidate-unused snapshots under a preregistered protocol with a fixed correctness gate, operator-adjudicated references, and the same freeze/claim/audit controls.
 
-## The data dependency
+## The data dependency — discovery complete
 
-The fresh-evaluation data source is real operational records—Ansible controller and platform job failures, evidence and outcomes—available read-only through StarGate on RHPDS. That access still awaits employee sign-in and carries its own scoping: permitted fields, retention, processing location and incident-level splitting to avoid outcome leakage. Unlike the public-clause workload, this archive is internal and renewable, so archive exhaustion is not the expected failure mode; access and independent adjudication are the constraints. The synthetic emulator remains the interim path for engineering validation only, and never substitutes for fresh quality.
+Read-only [discovery](../evidence/operational-data-discovery-v1/README.md) against the live StarGate service (October 16, 2026, at the owner's direction) confirms the data source: 4.2M automation evaluations, 26k controller/job source events, 1,807 full investigations with review fields, 7,339 verified resolution records and a running shadow-evaluation loop, continuously renewed from live cluster scans. The human ground-truth layer is built but entirely unused—the reference-labeling pipeline is the missing input, and the approval/ review machinery already exists on the StarGate side. Archive exhaustion is not a plausible failure mode for this workload; access discipline on the production service and independent operator adjudication are the constraints. Any extraction of event content into a development corpus requires a declared protocol with permitted fields, sanitization, retention and processing location agreed by the owner, and incident/time-level splitting to avoid outcome leakage.
 
 ## What this would establish
 
