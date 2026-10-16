@@ -1,0 +1,10 @@
+One authored conditional-termination variant initially used "subject to any
+automatic extension for successive terms ... upon either party providing
+notice" wording. The old positive-support grammar has no renewal anchor for
+that phrasing, so the proposal was already referred to review without the
+new rule firing, and the span assertion failed. The variant was corrected
+to renewal-anchored wording ("subject to any automatic renewal or extension
+of the term ... upon either party providing ... notice") so the case is
+positively supported first and then referred to review by the new rule.
+The checker was not relaxed; the initial test bytes are retained in
+initial-tests.py.txt and the correction is visible here.

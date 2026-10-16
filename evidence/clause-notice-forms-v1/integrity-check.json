@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-16T06:02:50.694223+00:00",
+  "audit_processes": 1,
+  "reconstructed_instances": 376,
+  "reconstructed_correct": 372,
+  "reconstructed_answer_changes": 3,
+  "reconstructed_regressions": 0,
+  "all_rows_byte_reconstructible": true,
+  "sources_unchanged": true,
+  "source_files": 80,
+  "rows_sha256": "46e593d185f0ec1955ab3e737e4b0fbf412447a8877ac0381df0c3faa6644128",
+  "artifact_sha256": {
+    "replay-results.json": "4801ffcb7ad2eb406a2bc04a53c8d6453926881a5085949bc3b0407d1778509b",
+    "replay-summary.json": "bc79ca1ff0c0221e2a400ef4fd6b8e773695a437b105a7214bd542f9a3cce9dd",
+    "component-red.txt": "78c8a9cb5b3864a3d954ca0a04bca6c4ccb994bc5c5b14ffbc977a3b1e6f1e58",
+    "component-red.json": "8cef28dc28188e75b57ef32fe7acf5182a8363f024dda90e6e38ac28d2a48c18",
+    "component-green.txt": "79e5aec8435d387e003df87814dd4d2d59b64aac84f197771e82aea59c6e5158",
+    "fixture-correction.txt": "b6e42b4d623d74e0516c7fd1b69c37931dda5572968e1d32cbb96864ebd3ce18",
+    "replay-invocation.py.txt": "0af39714f283bc34b6468bbd02a65e8da3816d8a2361f95ac2a32dafa3f52fba",
+    "declared-protocol.md.txt": "f5fec37ed25fe7a8aa3c88a14ce34a8cc6570fdb62db1c005c4afd1ba54aa80a",
+    "initial-tests.py.txt": "a9eae3670dadd4a1e7a6c6e114a4aca4b6454caa7c8d97450113c03d2c3e133e"
+  },
+  "new_model_calls": 0,
+  "authorizes_execution": false
+}

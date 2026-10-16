@@ -1,0 +1,19 @@
+test_calendar_date_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_variants_are_supported) ... ok
+test_calendar_date_without_renewal_machinery_or_mismatch_refused (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_without_renewal_machinery_or_mismatch_refused) ... ok
+test_clean_positive_support_never_promotes_negative_proposals (test_clause_notice_forms_v1.NoticeFormsTests.test_clean_positive_support_never_promotes_negative_proposals) ... ok
+test_conditional_termination_variants_require_review (test_clause_notice_forms_v1.NoticeFormsTests.test_conditional_termination_variants_require_review) ... ok
+test_consumed_calendar_date_cancellation_is_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_calendar_date_cancellation_is_supported) ... ok
+test_consumed_conditional_termination_requires_review (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_conditional_termination_requires_review) ... ok
+test_consumed_nonrenewal_election_notice_is_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_nonrenewal_election_notice_is_supported) ... ok
+test_election_notice_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_election_notice_variants_are_supported) ... ok
+test_governing_law_is_isolated_from_notice_form_rules (test_clause_notice_forms_v1.NoticeFormsTests.test_governing_law_is_isolated_from_notice_form_rules) ... ok
+test_negated_or_wrong_purpose_or_mismatched_election_refused (test_clause_notice_forms_v1.NoticeFormsTests.test_negated_or_wrong_purpose_or_mismatched_election_refused) ... ok
+test_prior_trace_raw_proposal_and_authority_are_preserved (test_clause_notice_forms_v1.NoticeFormsTests.test_prior_trace_raw_proposal_and_authority_are_preserved) ... ok
+test_renewal_scope_conflict_and_refusal_outcomes_are_preserved (test_clause_notice_forms_v1.NoticeFormsTests.test_renewal_scope_conflict_and_refusal_outcomes_are_preserved) ... ok
+test_schema_and_actor_input_boundaries_are_unchanged (test_clause_notice_forms_v1.NoticeFormsTests.test_schema_and_actor_input_boundaries_are_unchanged) ... ok
+test_unconditional_termination_and_continuation_support_are_preserved (test_clause_notice_forms_v1.NoticeFormsTests.test_unconditional_termination_and_continuation_support_are_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.055s
+
+OK

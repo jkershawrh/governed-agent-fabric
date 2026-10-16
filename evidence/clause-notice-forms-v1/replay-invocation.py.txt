@@ -1,0 +1,108 @@
+"""Zero-inference historical, development and consumed qualification replay for notice-forms v1."""
+from collections import Counter
+from datetime import datetime,timezone
+import hashlib,json,sys,unittest
+from pathlib import Path
+root=Path(__file__).resolve().parent/'governed-agent-fabric';sys.path.insert(0,str(root))
+import clause_evidence_notice_forms_v1 as candidate
+import clause_evidence_renewal_scope_v2 as baseline
+import clause_context_experiment_v9 as v9
+import clause_broader_development_v11 as v11
+import clause_combined_development_v13 as v13
+import clause_requirements as requirements
+from workload_pipeline import digest
+out=root/'evidence/clause-notice-forms-v1';assert not (out/'replay-results.json').exists()
+(out/'replay-invocation.py.txt').write_bytes(Path(__file__).read_bytes())
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+refs=v9.clause.load_references()['cohorts']
+adopted=json.loads((root/'evidence/clause-reference-v3/adoption.json').read_text())
+registry={}
+def register(cases):
+    for case in cases:
+        if case['id'] in registry:
+            assert registry[case['id']]['input']==case['input'] and registry[case['id']]['reference']==case['reference']
+        else:registry[case['id']]=case
+register(requirements.load_authored());register(refs['qualification40']);register(refs['confirmation40'])
+register(v11.cases());register(v9.cases());register(v13.cases())
+register(adopted['cohorts']['qualification']);register(adopted['cohorts']['confirmation'])
+inputs=['evidence/clause-evidence-v7/replay-results.json','evidence/clause-observed-comparison-v10/results/trials.jsonl',
+        'evidence/clause-broader-development-v11/results/trials.jsonl','evidence/clause-combined-development-v13/results/trials.jsonl',
+        'evidence/fresh-clause-qualification-v3/results/trials.jsonl','evidence/fresh-clause-qualification-v4/results/trials.jsonl']
+sources=['clause_evidence_notice_forms_v1.py','clause_evidence_renewal_scope_v2.py','tests/test_clause_notice_forms_v1.py',
+         'docs/clause-notice-forms-v1.md','evidence/clause-notice-forms-v1/replay-invocation.py.txt']
+pins={**v11.source_hashes(),**{name:sha(root/name) for name in inputs+sources}}
+def spans(value,text):
+    if isinstance(value,dict):
+        if {'start','end','text'}<=set(value):
+            assert 0<=value['start']<value['end']<=len(text) and text[value['start']:value['end']]==value['text']
+        for child in value.values():spans(child,text)
+    elif isinstance(value,list):
+        for child in value:spans(child,text)
+import clause_evidence_term_scope_v1 as v13_checker
+rows=[];groups={}
+phases=[('v7_history',inputs[0],138),('v10_observed',inputs[1],36),('v11_broader',inputs[2],49),
+        ('v13_development',inputs[3],73),('v3_qualification',inputs[4],40),('v4_qualification',inputs[5],40)]
+for phase,filename,expected in phases:
+    source=json.loads((root/filename).read_text()) if phase=='v7_history' else [json.loads(s) for s in (root/filename).read_text().splitlines()]
+    assert len(source)==expected
+    counts=Counter(planned=expected,correct=0,previous_correct=0,answer_changes=0,regressions=0,corrections=0)
+    for index,entry in enumerate(source):
+        case=registry[entry['case_id']];raw=entry['result']['model_evidence']
+        if phase=='v7_history':
+            import clause_evidence_composition as composition
+            original=composition.check(case['input'],raw)
+            assert original==entry['result'] and entry['input_sha256']==digest(case['input']) and entry['reference']==case['reference']
+        elif phase in ('v10_observed','v11_broader'):
+            import clause_evidence_composition as composition
+            original=composition.check(case['input'],raw)
+            assert entry['outcome']=='completed' and all(entry['result'][key]==value for key,value in original.items())
+        elif phase in ('v13_development','v3_qualification'):
+            original=v13_checker.check(case['input'],raw)
+            assert entry['outcome']=='completed' and all(entry['result'][key]==value for key,value in original.items())
+        else:
+            original=baseline.check(case['input'],raw)
+            assert entry['outcome']=='completed' and all(entry['result'][key]==value for key,value in original.items())
+        before=baseline.check(case['input'],raw)
+        actual=candidate.check(case['input'],raw);assert actual==candidate.check(case['input'],raw)
+        assert (actual['model_evidence']==raw and actual['evidence_check']['prior_renewal_scope_check']==before['evidence_check']
+                and actual['authorizes_execution'] is False and actual['model_evidence_sha256']==before['model_evidence_sha256'])
+        spans(actual,case['input']['excerpt'])
+        correct=actual['answer']==case['reference'];previous_correct=before['answer']==case['reference']
+        counts.update(correct=int(correct),previous_correct=int(previous_correct),
+                      answer_changes=int(actual['answer']!=before['answer']),
+                      regressions=int(previous_correct and not correct),corrections=int(not previous_correct and correct))
+        rows.append({'phase':phase,'source_row':index,'case_id':case['id'],'input_sha256':digest(case['input']),
+                     'reference':case['reference'],'reference_sha256':digest(case['reference']),
+                     'prior_answer':before['answer'],'result':actual,'correct':correct})
+    groups[phase]=dict(counts)
+authored=unittest.defaultTestLoader.discover(str(root/'tests'),pattern='test_clause_notice_forms_v1.py')
+authored_result=unittest.TextTestRunner(verbosity=0).run(authored)
+assert pins=={name:sha(root/name) for name in pins}
+assert len(rows)==376 and all(group['regressions']==0 for group in groups.values())
+assert groups['v7_history']['previous_correct']==137 and groups['v10_observed']['previous_correct']==34 \
+    and groups['v11_broader']['previous_correct']==48 and groups['v13_development']['previous_correct']==73 \
+    and groups['v3_qualification']['previous_correct']==40 and groups['v4_qualification']['previous_correct']==37
+assert groups['v7_history']['correct']==137 and groups['v10_observed']['correct']==34 \
+    and groups['v11_broader']['correct']==48 and groups['v13_development']['correct']==73 \
+    and groups['v3_qualification']['correct']==40
+v4_corrections={row['case_id'] for row in rows if row['phase']=='v4_qualification' and row['correct'] and row['prior_answer']!=row['reference']}
+assert groups['v4_qualification']['correct']==40
+assert v4_corrections=={'CUAD-42d034f360db6d3f','CUAD-f7f2c483ff30c63c','CUAD-7b8e61f3569446d7'}
+assert authored_result.testsRun==14 and authored_result.wasSuccessful()
+summary={'at':datetime.now(timezone.utc).isoformat(),'source_sha256':pins,
+    'response_instances':376,'groups':groups,
+    'total_correct':sum(row['correct'] for row in rows),
+    'total_previous_correct':sum(group['previous_correct'] for group in groups.values()),
+    'answer_changes':sum(group['answer_changes'] for group in groups.values()),
+    'new_regressions':0,'v4_qualification_corrections':sorted(v4_corrections),
+    'retained_wrong_results':[{'phase':row['phase'],'case_id':row['case_id'],'source_row':row['source_row']}
+                              for row in rows if not row['correct']],
+    'authored_behaviors':{'tests':authored_result.testsRun,'failures':len(authored_result.failures),
+                          'errors':len(authored_result.errors)},
+    'new_model_calls':0,'scope':'Offline exposed-response preservation and consumed v4 qualification '
+        'correction; no live candidate, fresh evaluation or confirmation',
+    'eligible':False,'authorizes_execution':False,'rows_sha256':digest(rows)}
+for name,value in [('replay-results.json',rows),('replay-summary.json',summary)]:
+    with (out/name).open('x') as stream:json.dump(value,stream,indent=2);stream.write('\n')
+print(json.dumps({key:value for key,value in summary.items() if key not in
+    ('source_sha256','retained_wrong_results','rows_sha256')},indent=2))

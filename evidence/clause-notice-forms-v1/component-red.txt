@@ -1,0 +1,165 @@
+test_calendar_date_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_variants_are_supported) ... 
+  test_calendar_date_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_variants_are_supported) (fact='October 1') ... FAIL
+  test_calendar_date_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_variants_are_supported) (fact='November 15') ... FAIL
+  test_calendar_date_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_variants_are_supported) (fact='March 31') ... FAIL
+test_calendar_date_without_renewal_machinery_or_mismatch_refused (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_without_renewal_machinery_or_mismatch_refused) ... ok
+test_clean_positive_support_never_promotes_negative_proposals (test_clause_notice_forms_v1.NoticeFormsTests.test_clean_positive_support_never_promotes_negative_proposals) ... ok
+test_conditional_termination_variants_require_review (test_clause_notice_forms_v1.NoticeFormsTests.test_conditional_termination_variants_require_review) ... 
+  test_conditional_termination_variants_require_review (test_clause_notice_forms_v1.NoticeFormsTests.test_conditional_termination_variants_require_review) (fact='one hundred twenty days') ... FAIL
+  test_conditional_termination_variants_require_review (test_clause_notice_forms_v1.NoticeFormsTests.test_conditional_termination_variants_require_review) (fact='sixty (60) days') ... FAIL
+  test_conditional_termination_variants_require_review (test_clause_notice_forms_v1.NoticeFormsTests.test_conditional_termination_variants_require_review) (fact='ninety (90) days') ... FAIL
+test_consumed_calendar_date_cancellation_is_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_calendar_date_cancellation_is_supported) ... FAIL
+test_consumed_conditional_termination_requires_review (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_conditional_termination_requires_review) ... FAIL
+test_consumed_nonrenewal_election_notice_is_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_nonrenewal_election_notice_is_supported) ... FAIL
+test_election_notice_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_election_notice_variants_are_supported) ... 
+  test_election_notice_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_election_notice_variants_are_supported) (fact='one hundred twenty days') ... FAIL
+  test_election_notice_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_election_notice_variants_are_supported) (fact='ninety (90) days') ... FAIL
+  test_election_notice_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_election_notice_variants_are_supported) (fact='forty-five (45) days') ... FAIL
+test_governing_law_is_isolated_from_notice_form_rules (test_clause_notice_forms_v1.NoticeFormsTests.test_governing_law_is_isolated_from_notice_form_rules) ... ok
+test_negated_or_wrong_purpose_or_mismatched_election_refused (test_clause_notice_forms_v1.NoticeFormsTests.test_negated_or_wrong_purpose_or_mismatched_election_refused) ... ok
+test_prior_trace_raw_proposal_and_authority_are_preserved (test_clause_notice_forms_v1.NoticeFormsTests.test_prior_trace_raw_proposal_and_authority_are_preserved) ... FAIL
+test_renewal_scope_conflict_and_refusal_outcomes_are_preserved (test_clause_notice_forms_v1.NoticeFormsTests.test_renewal_scope_conflict_and_refusal_outcomes_are_preserved) ... ok
+test_schema_and_actor_input_boundaries_are_unchanged (test_clause_notice_forms_v1.NoticeFormsTests.test_schema_and_actor_input_boundaries_are_unchanged) ... ok
+test_unconditional_termination_and_continuation_support_are_preserved (test_clause_notice_forms_v1.NoticeFormsTests.test_unconditional_termination_and_continuation_support_are_preserved) ... ok
+
+======================================================================
+FAIL: test_calendar_date_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_variants_are_supported) (fact='October 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 130, in test_calendar_date_variants_are_supported
+    r=check(text,fact);self.assertEqual({'decision':'relevant'},r['answer']);self.spans(r,text)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_calendar_date_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_variants_are_supported) (fact='November 15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 130, in test_calendar_date_variants_are_supported
+    r=check(text,fact);self.assertEqual({'decision':'relevant'},r['answer']);self.spans(r,text)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_calendar_date_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_calendar_date_variants_are_supported) (fact='March 31')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 130, in test_calendar_date_variants_are_supported
+    r=check(text,fact);self.assertEqual({'decision':'relevant'},r['answer']);self.spans(r,text)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_conditional_termination_variants_require_review (test_clause_notice_forms_v1.NoticeFormsTests.test_conditional_termination_variants_require_review) (fact='one hundred twenty days')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 90, in test_conditional_termination_variants_require_review
+    r=check(text,fact);self.assertEqual({'decision':'needs_review'},r['answer']);self.spans(r,text)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'needs_review'} != {'decision': 'relevant'}
+- {'decision': 'needs_review'}
++ {'decision': 'relevant'}
+
+======================================================================
+FAIL: test_conditional_termination_variants_require_review (test_clause_notice_forms_v1.NoticeFormsTests.test_conditional_termination_variants_require_review) (fact='sixty (60) days')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 90, in test_conditional_termination_variants_require_review
+    r=check(text,fact);self.assertEqual({'decision':'needs_review'},r['answer']);self.spans(r,text)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'needs_review'} != {'decision': 'relevant'}
+- {'decision': 'needs_review'}
++ {'decision': 'relevant'}
+
+======================================================================
+FAIL: test_conditional_termination_variants_require_review (test_clause_notice_forms_v1.NoticeFormsTests.test_conditional_termination_variants_require_review) (fact='ninety (90) days')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 91, in test_conditional_termination_variants_require_review
+    self.assertGreaterEqual(len(r['evidence_check'].get('conditional_termination_spans',[])),1)
+AssertionError: 0 not greater than or equal to 1
+
+======================================================================
+FAIL: test_consumed_calendar_date_cancellation_is_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_calendar_date_cancellation_is_supported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 78, in test_consumed_calendar_date_cancellation_is_supported
+    self.assertEqual(case['reference'],r['answer']);self.assertEqual({'decision':'relevant'},r['answer'])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_consumed_conditional_termination_requires_review (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_conditional_termination_requires_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 65, in test_consumed_conditional_termination_requires_review
+    self.assertEqual(case['reference'],r['answer']);self.assertEqual({'decision':'needs_review'},r['answer'])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'needs_review'} != {'decision': 'relevant'}
+- {'decision': 'needs_review'}
++ {'decision': 'relevant'}
+
+======================================================================
+FAIL: test_consumed_nonrenewal_election_notice_is_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_consumed_nonrenewal_election_notice_is_supported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 71, in test_consumed_nonrenewal_election_notice_is_supported
+    self.assertEqual(case['reference'],r['answer']);self.assertEqual({'decision':'relevant'},r['answer'])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_election_notice_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_election_notice_variants_are_supported) (fact='one hundred twenty days')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 109, in test_election_notice_variants_are_supported
+    r=check(text,fact);self.assertEqual({'decision':'relevant'},r['answer']);self.spans(r,text)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_election_notice_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_election_notice_variants_are_supported) (fact='ninety (90) days')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 109, in test_election_notice_variants_are_supported
+    r=check(text,fact);self.assertEqual({'decision':'relevant'},r['answer']);self.spans(r,text)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_election_notice_variants_are_supported (test_clause_notice_forms_v1.NoticeFormsTests.test_election_notice_variants_are_supported) (fact='forty-five (45) days')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 109, in test_election_notice_variants_are_supported
+    r=check(text,fact);self.assertEqual({'decision':'relevant'},r['answer']);self.spans(r,text)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'decision': 'relevant'} != {'decision': 'needs_review'}
+- {'decision': 'relevant'}
++ {'decision': 'needs_review'}
+
+======================================================================
+FAIL: test_prior_trace_raw_proposal_and_authority_are_preserved (test_clause_notice_forms_v1.NoticeFormsTests.test_prior_trace_raw_proposal_and_authority_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_clause_notice_forms_v1.py", line 169, in test_prior_trace_raw_proposal_and_authority_are_preserved
+    self.assertEqual(before['evidence_check'],r['evidence_check'].get('prior_renewal_scope_check'))
+AssertionError: {'version': 'public-clause-renewal-scope-[18037 chars]: []} != None
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.053s
+
+FAILED (failures=13)
