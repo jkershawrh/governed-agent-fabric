@@ -11,6 +11,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Workload qualification pipeline](../WORKLOAD-PIPELINE.md)
 - [Governed Agent Fabric](product-definition.md)
 - [Current qualification status](status.md)
+- [Operational workload qualification roadmap](operational-workload-roadmap.md)
 
 ## Versioned protocols and component specifications
 
