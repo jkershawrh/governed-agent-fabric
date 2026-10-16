@@ -47,7 +47,7 @@ def foundation(profile):
     require(integrity['audit_processes'] == 2 and integrity['all_three_artifacts_byte_identical'] is True
             and integrity['frozen_sources_unchanged'] is True and integrity['frozen_source_files'] == 112
             and integrity['freeze_sha256'] == sha(ROOT/V14_FREEZE)
-            and all(sha(ROOT/V14_RESULTS+name) == pin for name, pin in integrity['artifact_sha256'].items()),
+            and all(sha(ROOT/(V14_RESULTS+name)) == pin for name, pin in integrity['artifact_sha256'].items()),
             'V14 audit proof changed')
     require(marker['attempt_consumed'] is True and marker['automatic_retries'] == 0
             and marker['freeze_sha256'] == integrity['freeze_sha256']

@@ -1,0 +1,8 @@
+Post-green production defect: the first freeze invocation failed with
+TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'
+at the v14 artifact-pin verification (ROOT/V14_RESULTS+name), because the
+component tests patch foundation() and never exercise the production path
+operator precedence. Fixed to ROOT/(V14_RESULTS+name). No test, protocol,
+frozen source or evidence byte changed; the component and repository
+suites were re-run green after the fix. No model call occurred during the
+failed invocation and no claim exists for this cohort.
