@@ -13,6 +13,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Current qualification status](status.md)
 - [Operational workload qualification roadmap](operational-workload-roadmap.md)
 - [Operational reference construction protocol v1](operational-reference-protocol-v1.md)
+- [Cascade compression validation protocol v1](cascade-validation-protocol-v1.md)
 - [Operational reference construction: test-first evidence](../evidence/operational-reference-construction-v1/README.md)
 - [Operational data discovery: StarGate read-only inventory](../evidence/operational-data-discovery-v1/README.md)
 
