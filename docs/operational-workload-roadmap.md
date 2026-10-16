@@ -1,6 +1,6 @@
 # Operational workload qualification roadmap
 
-Maintained scoping for the second workload through the qualification machinery, after the public-clause ladder was [closed at archive exhaustion](../evidence/clause-qualification-closure-v1/owner-decision.json). This is a roadmap, not a protocol: each stage below requires its own prospective declaration, test-first evidence and preregistered evaluation before it runs. Nothing here authorizes execution or imports a capability.
+Maintained scoping for a possible second workload through the qualification machinery, after the public-clause ladder was [closed at archive exhaustion](../evidence/clause-qualification-closure-v1/owner-decision.json). **Status: scoped and parked.** The consumer's SDAVL work takes priority; this ladder is not active, and the StarGate service remains a read-only data source with no remediation or execution authority crossing into this repository. This is a roadmap, not a protocol: each stage below requires its own prospective declaration, test-first evidence and preregistered evaluation before it runs. Nothing here authorizes execution or imports a capability.
 
 ## The task
 

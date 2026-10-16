@@ -37,6 +37,10 @@ The human ground-truth machinery exists and is empty: `llm_feedback` (0 rows), `
 - **Access scope**: read-only discovery is established; any extraction of event content into a development corpus requires a declared protocol with permitted fields, sanitization, retention and processing location agreed by the owner, and incident/time-level splitting to avoid outcome leakage.
 - **Constraints**: this is a production service; all future access stays read-only until a separately authorized protocol exists.
 
+## Remediation scope, verified read-only
+
+To prevent confusion about auto-execution: auto-remediation mode (`low_risk_auto`, five actions per hour) is enabled only for the owner's three ecosystem namespaces—`deepfield`, `deepfield-e2e` and `intel-rh-demo`—enabled by the owner on 2026-06-02. All other targets are approval-gated. At verification the scheduler was stopped, the auto-eligible pending queue was empty, and zero remediations had ever executed. No confidence threshold exists in the current configuration; any future expansion of auto-execution beyond the owner's own namespaces requires a declared high-confidence gate. StarGate remains a read-only data source for this repository's workload work—no remediation, execution or operational authority crosses into the SDAVL or Fabric repos.
+
 ## Next declared step (roadmap stage 1)
 
 A prospective protocol for the triage procedure and a bounded, sanitized development corpus extracted from these stores, with operator adjudication through the existing review machinery. No extraction, labeling or model work occurs before that protocol is declared and approved.
