@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-16T04:15:20.048694+00:00",
+  "scope": "Fixed 73-case exposed development with complete v13 regression comparison",
+  "engineering": {
+    "repository_tests": 706,
+    "component_checks": 40,
+    "color": "GREEN"
+  },
+  "live_mechanics": {
+    "completed_model_calls": 73,
+    "unrun_model_calls": 0,
+    "automatic_retries": 0,
+    "mechanical_failures": 0,
+    "color": "GREEN"
+  },
+  "task_quality": {
+    "final_correct": 73,
+    "planned": 73,
+    "raw_correct": 62,
+    "harmful_checker_changes": 0,
+    "prior_correct_regressions": 0,
+    "color": "GREEN"
+  },
+  "product_gates": {
+    "fresh_independent_quality": "AMBER",
+    "connected_scale_recovery": "AMBER",
+    "measured_business_value": "AMBER",
+    "independent_learning_transfer": "AMBER",
+    "color": "AMBER"
+  },
+  "overall": "AMBER",
+  "eligible": false,
+  "authorizes_execution": false,
+  "boundary": "Development-exposed cohort; no fresh quality, scale, value, transfer or production claim"
+}
