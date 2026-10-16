@@ -1,0 +1,14 @@
+import hashlib,json,sys,unittest
+from pathlib import Path
+import clause_evidence_term_scope_v1 as baseline
+sys.modules['clause_evidence_renewal_scope_v2']=baseline
+suite=unittest.defaultTestLoader.discover('tests',pattern='test_clause_renewal_scope_v2.py')
+with Path('evidence/clause-renewal-scope-v2/component-red.txt').open('x') as stream:
+ result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
+record={'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'new_model_calls':0,
+ 'baseline_module':'clause_evidence_term_scope_v1','new_checker_implemented':False,
+ 'test_sha256':hashlib.sha256(Path('tests/test_clause_renewal_scope_v2.py').read_bytes()).hexdigest(),
+ 'baseline_sha256':hashlib.sha256(Path('clause_evidence_term_scope_v1.py').read_bytes()).hexdigest()}
+with Path('evidence/clause-renewal-scope-v2/component-red.json').open('x') as stream:json.dump(record,stream,indent=2);stream.write('\n')
+print(json.dumps(record))
+assert not result.wasSuccessful()

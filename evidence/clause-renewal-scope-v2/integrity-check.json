@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-16T02:14:49.305464+00:00",
+  "audit_processes": 1,
+  "reconstructed_instances": 336,
+  "reconstructed_correct": 332,
+  "reconstructed_answer_changes": 2,
+  "reconstructed_regressions": 0,
+  "all_rows_byte_reconstructible": true,
+  "sources_unchanged": true,
+  "source_files": 80,
+  "rows_sha256": "2230666bc8847148c8891ede5061889ec5a69920fe280c09a265591ed129fcb4",
+  "artifact_sha256": {
+    "replay-results.json": "f0a9c9db440b6c0217b3cdee85e224841035888b501d38f168bcc3042885b404",
+    "replay-summary.json": "b77a0c3406345058912f9df94c0cd391c286d953aaa15b41de72aae11dcbcf04",
+    "component-green.txt": "9fb05e7bf8515e93f6fd5d9428ec4451b39a3267f76554fe8faf2b9107a59e2c",
+    "component-green.json": "12cd4919cf4b7765119031e40f0b7cfb95d94dd51d51044f3ca39366ebeb64da",
+    "component-red.txt": "d484bc25b7879989b515e14693555bc67dc54857923e5295e892f9c3b938d831",
+    "component-red.json": "c5d7aad2d8c2e34e0d1e7abf063aec7a3c92a4c933026cd5c5ce30695f4b4721",
+    "repository-tests.txt": "e86b4542d65adacb68a38bdfed6612c7d5f234bf7db2e288ed0bd161255a19b6",
+    "replay-invocation.py.txt": "d3ae13ab80e5806f0e94a247fe78ad114614abfbb2a0b99efe910f05275b4358",
+    "declared-protocol.md.txt": "340b1cadfadd0d445ae3e676d3e50034ab311230b05bd3b41367058d347635be",
+    "initial-tests.py.txt": "142e031c820fa3c5c2e442feaba3e165c7a28f9a58a4ec9c86d5506a2f760d73",
+    "baseline-invocation.py.txt": "bbf4a89a1e93649573a4f7d4a56dfdb2bb7e02be1281468eb6977a73b61d10ae"
+  },
+  "new_model_calls": 0,
+  "authorizes_execution": false
+}
