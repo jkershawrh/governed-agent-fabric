@@ -1,0 +1,41 @@
+Cascade construction two-process reproduction record
+
+Protocol requirement: "Run the construction twice in separate processes and
+require byte-identical sanitized output."
+
+Commands (two separate interpreter processes over the same read-only raw
+capture directory; identical arguments):
+
+  Process A:
+  /Users/jkershaw/Documents/governed-agent-fabric-review/.venv/bin/python \
+    scripts/run_cascade_construction_v1.py \
+    <raw-capture-dir> evidence/cascade-construction-v1 \
+    --frozen-at 2026-10-16T17:20:00+00:00 \
+    --captured-at 2026-10-16T17:16:00+00:00 \
+    --label cascade-construction-v1
+
+  Process B:
+  /Users/jkershaw/Documents/governed-agent-fabric-review/.venv/bin/python \
+    scripts/run_cascade_construction_v1.py \
+    <raw-capture-dir> <temp-reproduction-dir> \
+    --frozen-at 2026-10-16T17:20:00+00:00 \
+    --captured-at 2026-10-16T17:16:00+00:00 \
+    --label cascade-construction-v1
+
+Byte comparison (cmp) of every artifact written by the runner:
+
+  IDENTICAL  corpus.jsonl.gz
+  IDENTICAL  corpus-manifest.json
+  IDENTICAL  corpus-stats.json
+  IDENTICAL  split-attempts.json
+  IDENTICAL  capability-records.json
+  IDENTICAL  record-evidence.json
+  IDENTICAL  retention-summary.json
+  IDENTICAL  anchor-freeze.json
+  IDENTICAL  source-freeze.json
+  IDENTICAL  construction-run.json
+
+Result: 10/10 artifacts byte-identical (including the deterministic gzip of
+the 186,945,478-byte uncompressed corpus). Date: 2026-10-16T17:16-17:20 UTC.
+The raw capture directory is outside this repository and is deleted after
+the freeze; its contents are bound by digest in source-freeze.json.

@@ -1,0 +1,869 @@
+{
+ "binding": {
+  "any_anchor_promoted": false,
+  "note": "Anchors are candidate lessons. Promotion to a governing taxonomy requires an explicit owner decision recorded after the declared transfer comparison (frozen vs withheld, identical inputs).",
+  "transfer_comparison_declared_not_run": true
+ },
+ "freeze_sha256": "182cf7cad0017305bb13ad021c88653ee3132012149f01fa1fc5806cc6945bf2",
+ "pattern_sets": {
+  "cascade-aap": [
+   "dominant:config_associate_job_template",
+   "dominant:config_update_inventory",
+   "dominant:job_failed",
+   "dominant:job_successful",
+   "dominant:task_playbook_on_no_hosts_matched",
+   "dominant:task_runner_item_on_ok",
+   "dominant:task_runner_item_on_skipped",
+   "dominant:task_runner_on_async_poll",
+   "dominant:task_runner_on_ok",
+   "dominant:task_runner_on_skipped",
+   "dominant:task_runner_retry",
+   "dominant:task_verbose",
+   "dominant:task_warning",
+   "mono_severity:config_associate_job_template:info",
+   "mono_severity:config_create_job:info",
+   "mono_severity:config_create_job_template:info",
+   "mono_severity:config_update_credential:medium",
+   "mono_severity:config_update_execution_environment:info",
+   "mono_severity:config_update_inventory:medium",
+   "mono_severity:config_update_job_template:info",
+   "mono_severity:job_canceled:critical",
+   "mono_severity:job_error:critical",
+   "mono_severity:job_error:high",
+   "mono_severity:job_failed:critical",
+   "mono_severity:job_failed:high",
+   "mono_severity:job_running:info",
+   "mono_severity:job_successful:info",
+   "mono_severity:task_deprecated:info",
+   "mono_severity:task_error:high",
+   "mono_severity:task_playbook_on_no_hosts_matched:info",
+   "mono_severity:task_playbook_on_no_hosts_remaining:info",
+   "mono_severity:task_playbook_on_notify:info",
+   "mono_severity:task_playbook_on_stats:high",
+   "mono_severity:task_playbook_on_stats:info",
+   "mono_severity:task_runner_item_on_failed:high",
+   "mono_severity:task_runner_item_on_ok:info",
+   "mono_severity:task_runner_item_on_skipped:info",
+   "mono_severity:task_runner_on_async_ok:info",
+   "mono_severity:task_runner_on_async_poll:info",
+   "mono_severity:task_runner_on_failed:high",
+   "mono_severity:task_runner_on_failed:info",
+   "mono_severity:task_runner_on_ok:info",
+   "mono_severity:task_runner_on_skipped:low",
+   "mono_severity:task_runner_retry:info",
+   "mono_severity:task_verbose:info",
+   "mono_severity:task_warning:medium",
+   "repeat:config_associate_job_template",
+   "repeat:config_create_instance",
+   "repeat:config_create_job",
+   "repeat:config_create_job_template",
+   "repeat:config_delete_instance",
+   "repeat:config_update_credential",
+   "repeat:config_update_execution_environment",
+   "repeat:config_update_inventory",
+   "repeat:config_update_job_template",
+   "repeat:job_failed",
+   "repeat:job_successful",
+   "repeat:task_deprecated",
+   "repeat:task_error",
+   "repeat:task_playbook_on_no_hosts_matched",
+   "repeat:task_playbook_on_no_hosts_remaining",
+   "repeat:task_playbook_on_notify",
+   "repeat:task_playbook_on_stats",
+   "repeat:task_runner_item_on_failed",
+   "repeat:task_runner_item_on_ok",
+   "repeat:task_runner_item_on_skipped",
+   "repeat:task_runner_on_async_failed",
+   "repeat:task_runner_on_async_ok",
+   "repeat:task_runner_on_async_poll",
+   "repeat:task_runner_on_failed",
+   "repeat:task_runner_on_ok",
+   "repeat:task_runner_on_skipped",
+   "repeat:task_runner_retry",
+   "repeat:task_verbose",
+   "repeat:task_warning"
+  ],
+  "cascade-k8s": [
+   "dominant:anarchy_action_failed",
+   "dominant:anarchy_subject_failed",
+   "dominant:anarchy_subject_provisioning",
+   "dominant:anarchy_subject_started",
+   "dominant:app_outofsync",
+   "dominant:app_synced",
+   "dominant:claim_started",
+   "dominant:event_claimmisbound",
+   "dominant:event_deprecatedannotation",
+   "dominant:event_failedattachvolume",
+   "dominant:event_failedcreate",
+   "dominant:event_failedcreatepodsandbox",
+   "dominant:event_failedmount",
+   "dominant:event_failedscheduling",
+   "dominant:event_ipaddresswrongreference",
+   "dominant:event_logging",
+   "dominant:event_migrated",
+   "dominant:event_provisioningfailed",
+   "dominant:event_resolutionfailed",
+   "dominant:event_syncfailed",
+   "dominant:event_unhealthy",
+   "dominant:event_volumefaileddelete",
+   "dominant:lab_healthy",
+   "dominant:metric_api_server_slow",
+   "dominant:metric_pod_high_restarts",
+   "dominant:metric_pod_stuck_pending",
+   "dominant:node_healthy",
+   "dominant:pod_failed",
+   "dominant:pod_running",
+   "dominant:pod_succeeded",
+   "dominant:pool_healthy",
+   "dominant:pool_low",
+   "mono_severity:anarchy_action_failed:high",
+   "mono_severity:anarchy_subject_destroy_complete:low",
+   "mono_severity:anarchy_subject_destroy_pending:low",
+   "mono_severity:anarchy_subject_destroying:low",
+   "mono_severity:anarchy_subject_failed:high",
+   "mono_severity:anarchy_subject_provision_error:medium",
+   "mono_severity:anarchy_subject_provision_pending:medium",
+   "mono_severity:anarchy_subject_provisioning:medium",
+   "mono_severity:anarchy_subject_started:info",
+   "mono_severity:anarchy_subject_starting:low",
+   "mono_severity:anarchy_subject_stop_pending:low",
+   "mono_severity:anarchy_subject_stopping:low",
+   "mono_severity:app_degraded:high",
+   "mono_severity:app_healthy:low",
+   "mono_severity:app_outofsync:medium",
+   "mono_severity:app_progressing:low",
+   "mono_severity:app_synced:info",
+   "mono_severity:ceph_health_ok:info",
+   "mono_severity:ceph_health_warn:medium",
+   "mono_severity:claim_provision_error:medium",
+   "mono_severity:claim_provision_failed:high",
+   "mono_severity:claim_provision_pending:medium",
+   "mono_severity:claim_provisioning:medium",
+   "mono_severity:claim_start_pending:medium",
+   "mono_severity:claim_started:medium",
+   "mono_severity:claim_starting:medium",
+   "mono_severity:claim_stop_pending:medium",
+   "mono_severity:claim_stopped:medium",
+   "mono_severity:claim_stopping:medium",
+   "mono_severity:deploy_role_pr_open:info",
+   "mono_severity:event_appliedwithwarnings:medium",
+   "mono_severity:event_backoff:medium",
+   "mono_severity:event_backofflimitexceeded:medium",
+   "mono_severity:event_claimmisbound:medium",
+   "mono_severity:event_completed:medium",
+   "mono_severity:event_deprecatedannotation:medium",
+   "mono_severity:event_errcreatingpvcprime:medium",
+   "mono_severity:event_errimportfailed:medium",
+   "mono_severity:event_error:medium",
+   "mono_severity:event_errorupdatingresource:medium",
+   "mono_severity:event_errstartingpod:medium",
+   "mono_severity:event_failed:medium",
+   "mono_severity:event_failedattachvolume:medium",
+   "mono_severity:event_failedcreate:medium",
+   "mono_severity:event_failedcreatepodcontainer:medium",
+   "mono_severity:event_failedcreatepodsandbox:medium",
+   "mono_severity:event_failedkillpod:medium",
+   "mono_severity:event_failedmapvolume:medium",
+   "mono_severity:event_failedmigration:medium",
+   "mono_severity:event_failedmount:medium",
+   "mono_severity:event_failedscheduling:medium",
+   "mono_severity:event_failedtoretrieveimagepullsecret:medium",
+   "mono_severity:event_fastcontrollerresync:medium",
+   "mono_severity:event_imagegcfailed:medium",
+   "mono_severity:event_invalidconfiguration:medium",
+   "mono_severity:event_ipaddresswrongreference:medium",
+   "mono_severity:event_logging:medium",
+   "mono_severity:event_migrated:medium",
+   "mono_severity:event_nodenotready:medium",
+   "mono_severity:event_pending:medium",
+   "mono_severity:event_processingerror:medium",
+   "mono_severity:event_provisioningfailed:medium",
+   "mono_severity:event_resolutionfailed:medium",
+   "mono_severity:event_retryfailed:medium",
+   "mono_severity:event_stopped:medium",
+   "mono_severity:event_syncfailed:medium",
+   "mono_severity:event_unhealthy:medium",
+   "mono_severity:event_unrecognizeddatasourcekind:medium",
+   "mono_severity:event_unschedulable:medium",
+   "mono_severity:event_volumefaileddelete:medium",
+   "mono_severity:event_volumeresizefailed:medium",
+   "mono_severity:lab_healthy:info",
+   "mono_severity:metric_api_server_slow:medium",
+   "mono_severity:metric_pod_high_restarts:medium",
+   "mono_severity:metric_pod_stuck_pending:medium",
+   "mono_severity:metric_pvc_nearly_full:medium",
+   "mono_severity:node_healthy:info",
+   "mono_severity:osd_not_running:critical",
+   "mono_severity:pod_failed:info",
+   "mono_severity:pod_pending:low",
+   "mono_severity:pod_running:info",
+   "mono_severity:pod_succeeded:info",
+   "mono_severity:pool_healthy:info",
+   "mono_severity:pool_low:high",
+   "mono_severity:pvc_pending:medium",
+   "mono_severity:sandbox_db_connections:info",
+   "repeat:app_degraded",
+   "repeat:app_healthy",
+   "repeat:app_outofsync",
+   "repeat:app_progressing",
+   "repeat:app_synced",
+   "repeat:ceph_health_ok",
+   "repeat:ceph_health_warn",
+   "repeat:claim_starting",
+   "repeat:event_backoff",
+   "repeat:event_backofflimitexceeded",
+   "repeat:event_claimmisbound",
+   "repeat:event_completed",
+   "repeat:event_deprecatedannotation",
+   "repeat:event_errcreatingpvcprime",
+   "repeat:event_errimportfailed",
+   "repeat:event_error",
+   "repeat:event_errstartingpod",
+   "repeat:event_failed",
+   "repeat:event_failedattachvolume",
+   "repeat:event_failedcreate",
+   "repeat:event_failedcreatepodsandbox",
+   "repeat:event_failedkillpod",
+   "repeat:event_failedmapvolume",
+   "repeat:event_failedmigration",
+   "repeat:event_failedmount",
+   "repeat:event_failedscheduling",
+   "repeat:event_fastcontrollerresync",
+   "repeat:event_imagegcfailed",
+   "repeat:event_invalidconfiguration",
+   "repeat:event_ipaddressnotallocated",
+   "repeat:event_ipaddresswrongreference",
+   "repeat:event_logging",
+   "repeat:event_migrated",
+   "repeat:event_processingerror",
+   "repeat:event_provisioningfailed",
+   "repeat:event_rebooted",
+   "repeat:event_resolutionfailed",
+   "repeat:event_retryfailed",
+   "repeat:event_syncfailed",
+   "repeat:event_unhealthy",
+   "repeat:event_unrecognizeddatasourcekind",
+   "repeat:event_unschedulable",
+   "repeat:event_volumefaileddelete",
+   "repeat:event_volumeresizefailed",
+   "repeat:lab_healthy",
+   "repeat:metric_api_server_slow",
+   "repeat:metric_node_memory_exhausted",
+   "repeat:metric_pod_high_restarts",
+   "repeat:metric_pvc_nearly_full",
+   "repeat:node_healthy",
+   "repeat:pool_healthy",
+   "repeat:pvc_pending",
+   "repeat:sandbox_db_connections",
+   "repeat:sync_failed"
+  ],
+  "cascade-knowledge": [
+   "dominant:documentation_update",
+   "dominant:issue_closed",
+   "dominant:issue_new",
+   "dominant:page_updated",
+   "dominant:pr_merged",
+   "dominant:pr_open",
+   "dominant:regular_commit",
+   "dominant:runbook_decay",
+   "mono_severity:architecture_update:low",
+   "mono_severity:documentation_gap:medium",
+   "mono_severity:documentation_update:low",
+   "mono_severity:hotfix_pattern:high",
+   "mono_severity:issue_review:info",
+   "mono_severity:onboarding_question:low",
+   "mono_severity:page_updated:info",
+   "mono_severity:pr_abandoned:low",
+   "mono_severity:pr_merged:info",
+   "mono_severity:pr_open:info",
+   "mono_severity:regular_commit:info",
+   "mono_severity:runbook_decay:medium",
+   "mono_severity:runbook_update:low"
+  ]
+ },
+ "proposals": [
+  {
+   "anchor_sha256": "74d3c29e251df6ab85d893b5bde1442dceb2b9b5cfb8d93d6e7fef794c3544d8",
+   "content": {
+    "activation_status": "pending_validation",
+    "anchors": {
+     "known_pattern": [
+      "Known deployment rollout briefly failed a readiness probe",
+      "Recurring low priority warning with an established workaround",
+      "Previously observed configuration issue in a non-production namespace",
+      "Repeated job retry matches a documented benign pattern",
+      "Familiar transient platform event with limited impact",
+      "Known race condition that resolves after the next reconciliation cycle",
+      "Expected timeout during a long-running but non-critical operation",
+      "Intermittent probe failure that always recovers within seconds",
+      "Previously triaged alert for a non-impacting edge case",
+      "Documented false positive from an overly sensitive monitor",
+      "Conditional skip in a workflow that has been observed in prior executions",
+      "Resource lifecycle event following the expected claim and bind sequence",
+      "Credential rotation caused a brief retrieval failure before automatic renewal",
+      "Verbose output from a long-running workflow step during normal execution",
+      "Transient resource state change during a recognized provisioning cycle"
+     ],
+     "needs_attention": [
+      "Unusual error rate increase requires investigation",
+      "Repeated failure no longer matches the normal operating pattern",
+      "Documentation gap is causing the same operational question to recur",
+      "Resource pressure is degrading a production workload",
+      "Unexpected behavior may affect service reliability",
+      "Sustained high restart count indicates an underlying stability issue",
+      "Escalating retry failures suggest a dependency is impaired",
+      "Component health checks have begun intermittently failing",
+      "Error budget consumption has accelerated beyond the projected burn rate",
+      "Automated remediation has been attempted and failed to resolve the issue",
+      "Workflow steps are failing repeatedly across multiple managed endpoints",
+      "Health probe failures are persisting beyond the normal recovery window",
+      "Resource claim has been stuck in a pending state for an unusual duration",
+      "Multiple processing steps are being skipped unexpectedly in a critical job",
+      "Volume or storage attachment failures are blocking workload scheduling"
+     ],
+     "real_incident": [
+      "Production service is unavailable across multiple regions",
+      "Critical data corruption is affecting customer transactions",
+      "Credentials may have been exposed from a production system",
+      "Cluster control plane failure is affecting platform stability",
+      "Active security incident requires immediate response",
+      "Complete loss of connectivity to a critical production dependency",
+      "Cascading failures are spreading across interconnected services",
+      "Customer-facing API is returning errors for all requests",
+      "Production database has become unresponsive and queries are failing",
+      "Critical infrastructure component has entered an unrecoverable state",
+      "Workflow orchestrator has lost connectivity to all managed endpoints",
+      "All resource provisioners have become unresponsive and new claims are failing",
+      "Credential vault is unreachable causing widespread authentication failures",
+      "Platform is unable to schedule or execute any workloads across the fleet",
+      "Storage backend has reported data integrity errors affecting live workloads"
+     ],
+     "routine_noise": [
+      "Scheduled reconciliation completed successfully",
+      "Expected sandbox pod restart during a student exercise",
+      "Routine status update with no action required",
+      "Normal retry recovered without intervention",
+      "Periodic health check reports healthy",
+      "Informational log entry during normal operation",
+      "Automatic cleanup process removed stale entries",
+      "Background maintenance task finished on time",
+      "Standard certificate renewal succeeded on schedule",
+      "Heartbeat signal confirmed component is responsive",
+      "Workflow step was conditionally skipped because its precondition was already met",
+      "Resource claim started provisioning and is progressing through its normal lifecycle",
+      "Temporary binding mismatch will reconcile automatically on the next sync cycle",
+      "Credential retrieval for a dependent resource failed but will retry on schedule",
+      "Processing step completed with a non-critical informational warning",
+      "task conditionally skipped",
+      "workflow step bypassed",
+      "automated process interrupted",
+      "scheduled job postponed",
+      "routine maintenance deferred"
+     ]
+    },
+    "classifier_id": "cascade-classification",
+    "labels": [
+     "routine_noise",
+     "known_pattern",
+     "needs_attention",
+     "real_incident"
+    ],
+    "method": "anchor-topk-mean",
+    "model_repo": "cnuland/llm-d-sc-complexity",
+    "model_revision": "c5f55ef419d268ba843c544dc00988d1e9878044",
+    "provenance": "Auto-proposed by anchor pipeline at 2026-10-16T16:30:10.686732+00:00. Added 5 new anchors across labels from margin-gap analysis. Source taxonomy: cascade-classification-anchors-v8-signal-derived. Gate trigger: margin-gated signals exceeded threshold.",
+    "signal": "cascade_classification",
+    "taxonomy_revision": "cascade-classification-anchors-v9-proposed",
+    "top_k": 14
+   },
+   "file": "cascade-aap-proposed-latest.json",
+   "instance": "cascade-aap"
+  },
+  {
+   "anchor_sha256": "69886836473c3f1fe9045700ed90c9e20b0103dc87d8b24d205780647f89fb13",
+   "content": {
+    "activation_status": "pending_validation",
+    "anchors": {
+     "known_pattern": [
+      "Known deployment rollout briefly failed a readiness probe",
+      "Recurring low priority warning with an established workaround",
+      "Previously observed configuration issue in a non-production namespace",
+      "Repeated job retry matches a documented benign pattern",
+      "Familiar transient platform event with limited impact",
+      "Known race condition that resolves after the next reconciliation cycle",
+      "Expected timeout during a long-running but non-critical operation",
+      "Intermittent probe failure that always recovers within seconds",
+      "Previously triaged alert for a non-impacting edge case",
+      "Documented false positive from an overly sensitive monitor",
+      "Conditional skip in a workflow that has been observed in prior executions",
+      "Resource lifecycle event following the expected claim and bind sequence",
+      "Credential rotation caused a brief retrieval failure before automatic renewal",
+      "Verbose output from a long-running workflow step during normal execution",
+      "Transient resource state change during a recognized provisioning cycle"
+     ],
+     "needs_attention": [
+      "Unusual error rate increase requires investigation",
+      "Repeated failure no longer matches the normal operating pattern",
+      "Documentation gap is causing the same operational question to recur",
+      "Resource pressure is degrading a production workload",
+      "Unexpected behavior may affect service reliability",
+      "Sustained high restart count indicates an underlying stability issue",
+      "Escalating retry failures suggest a dependency is impaired",
+      "Component health checks have begun intermittently failing",
+      "Error budget consumption has accelerated beyond the projected burn rate",
+      "Automated remediation has been attempted and failed to resolve the issue",
+      "Workflow steps are failing repeatedly across multiple managed endpoints",
+      "Health probe failures are persisting beyond the normal recovery window",
+      "Resource claim has been stuck in a pending state for an unusual duration",
+      "Multiple processing steps are being skipped unexpectedly in a critical job",
+      "Volume or storage attachment failures are blocking workload scheduling"
+     ],
+     "real_incident": [
+      "Production service is unavailable across multiple regions",
+      "Critical data corruption is affecting customer transactions",
+      "Credentials may have been exposed from a production system",
+      "Cluster control plane failure is affecting platform stability",
+      "Active security incident requires immediate response",
+      "Complete loss of connectivity to a critical production dependency",
+      "Cascading failures are spreading across interconnected services",
+      "Customer-facing API is returning errors for all requests",
+      "Production database has become unresponsive and queries are failing",
+      "Critical infrastructure component has entered an unrecoverable state",
+      "Workflow orchestrator has lost connectivity to all managed endpoints",
+      "All resource provisioners have become unresponsive and new claims are failing",
+      "Credential vault is unreachable causing widespread authentication failures",
+      "Platform is unable to schedule or execute any workloads across the fleet",
+      "Storage backend has reported data integrity errors affecting live workloads"
+     ],
+     "routine_noise": [
+      "Scheduled reconciliation completed successfully",
+      "Expected sandbox pod restart during a student exercise",
+      "Routine status update with no action required",
+      "Normal retry recovered without intervention",
+      "Periodic health check reports healthy",
+      "Informational log entry during normal operation",
+      "Automatic cleanup process removed stale entries",
+      "Background maintenance task finished on time",
+      "Standard certificate renewal succeeded on schedule",
+      "Heartbeat signal confirmed component is responsive",
+      "Workflow step was conditionally skipped because its precondition was already met",
+      "Resource claim started provisioning and is progressing through its normal lifecycle",
+      "Temporary binding mismatch will reconcile automatically on the next sync cycle",
+      "Credential retrieval for a dependent resource failed but will retry on schedule",
+      "Processing step completed with a non-critical informational warning",
+      "missing persistent volume claim"
+     ]
+    },
+    "classifier_id": "cascade-classification",
+    "labels": [
+     "routine_noise",
+     "known_pattern",
+     "needs_attention",
+     "real_incident"
+    ],
+    "method": "anchor-topk-mean",
+    "model_repo": "cnuland/llm-d-sc-complexity",
+    "model_revision": "c5f55ef419d268ba843c544dc00988d1e9878044",
+    "provenance": "Auto-proposed by anchor pipeline at 2026-09-17T17:15:05.769144+00:00. Added 1 new anchors across labels from margin-gap analysis. Source taxonomy: cascade-classification-anchors-v8-signal-derived. Gate trigger: margin-gated signals exceeded threshold.",
+    "signal": "cascade_classification",
+    "taxonomy_revision": "cascade-classification-anchors-v9-proposed",
+    "top_k": 11
+   },
+   "file": "cascade-k8s-proposed-latest.json",
+   "instance": "cascade-k8s"
+  }
+ ],
+ "provenance": {
+  "captured_at": "2026-10-16T17:16:00+00:00",
+  "quarantined_types": {
+   "cascade-aap": {},
+   "cascade-k8s": {
+    "event_backoff": {
+     "agent": "dominant_noise_suppressor",
+     "quarantined_at": "2026-09-27T06:33:29.207827+00:00",
+     "reason": "severity check(s) failed \u2014 high severity signal suppressed with 85% confidence."
+    },
+    "event_unhealthy": {
+     "agent": "dominant_noise_suppressor",
+     "quarantined_at": "2026-09-26T11:17:15.729043+00:00",
+     "reason": "severity check(s) failed \u2014 high severity signal suppressed with 85% confidence."
+    }
+   }
+  },
+  "source_digests": {
+   "anchor-aap-proposal-report.json": "42d42d5ea7edc41c0918871c7314785d08a2896444130fd00424864b30c52cbd",
+   "anchor-aap-proposal.json": "ce68af4c3653d78d5793f8353b18435da4b1c0877c1a34583f9f952db8b856ae",
+   "anchor-aap-report.json": "cd85849657ed65bfcaea4160b732d570cd60a476d3779f678557ab0ce534f333",
+   "anchor-capture-manifest.json": "215eb260ed5d4132cfa5734d26def82804ed2d91db1f7e785956023c6f05925a",
+   "anchor-k8s-proposal-report.json": "60e46df8be7a8c7e3a5966da2f4214dd01ec27794893cda7db11853ee37373b4",
+   "anchor-k8s-proposal.json": "63da23b25b0d1d36c5dba6790ae2c07b2e6bd3b1526e7bc1f80ab076d6aebd98",
+   "anchor-k8s-report.json": "4ccfe7a47230410c4cef0333d4850763acf5dbf09ef2dc89fbc173ee1f2aa692",
+   "cascade-aap.json": "ddfd97ef343979e451b044282c62615395b682aef5c068fc600da79036893b56",
+   "cascade-k8s.json": "20f30cb96ac6a8679ed2cd0201c529aa99451af68c36af10634a8dc0b801a395",
+   "cascade-knowledge.json": "e7bdca4dfe8df368a363345900209bf0208fb01e8b819d775d787450aa3ee73d",
+   "cascade-memory.json": "81e4746569cfe0221bf31913b57134d1686337e58975a0b7be6fdd5ecc8f8b28",
+   "classifier-evidence-aap.jsonl": "733233268da75e54ae4114c3d537e73d4e11fdd32f3615bfc59efd2d3d97ef3b",
+   "classifier-evidence-k8s.jsonl": "3725c50efe9be80d5a5818766a32e00eefc7d8ae08e526526a3daf9730b40c0c",
+   "health-cascade-aap.json": "fc667f573601ee3353c5f7620cc6f50beba25d888120a457ed4244cfbd5b03ea",
+   "health-cascade-k8s.json": "ee910045e5e379be44fc7443af9485e0192c8e396eed5dd306212d7e2c83f072",
+   "health-cascade-knowledge.json": "bbfb31f094d7d120189d7bc15f8ea8c55cb260c85bbb30efe12e8a481d5295f5",
+   "health-cascade-memory.json": "08cf2faa46464eda2b7748b865505798ff6966c9b0fc86ad7c733e3bb6ee4ba6",
+   "memory-digest.json": "8b2e3d275d2436007f6ed5c43325e92897945eca9df1c7e2f922aa30f9301b37",
+   "racmaas-usage-k8s.json": "8d47368036d5421788e3035f97db0de5c4194c296f2e130c93018f53a61d3bb5",
+   "racmaas-usage-memory.json": "0f44e6219458bf09562acf19bf93f5bcaf672828805202dcb5e3a8aa6db4735a",
+   "split_matching_reports.sh": "4e88006ed425697c4ef5df0fb2bedcefa6243ca7a60f6ef6638d073a01a60739",
+   "stats-cascade-aap.json": "3ea5f2fd71269b7e53eb45a435439cf94963692e0716a36094c842a31887d2ea",
+   "stats-cascade-k8s.json": "451f0f03705aab543cd472c835ef398da0a7905822b6dbb0c2dc54e40091e8c9",
+   "stats-cascade-knowledge.json": "10d55c548339148a43dca1190ae60f1a21035467d6fe9c469c4ee076131987dc",
+   "stats-cascade-memory.json": "f15d263b6d9e8550f33e38b434777d873ff62903b09508fa982aa9ffc5a79b20"
+  }
+ },
+ "reports": [
+  {
+   "content": {
+    "gap_count": 2,
+    "gaps": [
+     {
+      "agreement_rate": 0.69,
+      "avg_margin": 0.182,
+      "count": 29,
+      "llm_label_distribution": {
+       "needs_attention": 9,
+       "routine_noise": 20
+      },
+      "max_margin": 0.1994,
+      "min_margin": 0.1637,
+      "sc_label_distribution": {
+       "routine_noise": 29
+      },
+      "severity_distribution": {
+       "low": 29
+      },
+      "signal_type": "task_runner_on_skipped"
+     },
+     {
+      "agreement_rate": 0.0,
+      "avg_margin": 0.1984,
+      "count": 3,
+      "llm_label_distribution": {
+       "needs_attention": 3
+      },
+      "max_margin": 0.1984,
+      "min_margin": 0.1984,
+      "sc_label_distribution": {
+       "routine_noise": 3
+      },
+      "severity_distribution": {
+       "medium": 3
+      },
+      "signal_type": "task_warning"
+     }
+    ],
+    "gate": {
+     "gcl_fail_rate_sc": 0.0,
+     "gcl_fail_types": {},
+     "gcl_fails_sc": 0,
+     "gcl_threshold": 0.005,
+     "margin_gated_rate": 0.1652,
+     "min_signals": 500,
+     "reason": "margin_gated=16.5% > 15%",
+     "threshold": 0.15,
+     "total_signals": 154381,
+     "trigger_source": "margin",
+     "triggered": true
+    },
+    "instance": "http://cascade-aap.cascade-compression.svc:8090",
+    "pipeline": "anchor-bootstrap",
+    "proposed_anchors": {
+     "known_pattern": [],
+     "needs_attention": [],
+     "real_incident": [],
+     "routine_noise": []
+    },
+    "rejected_anchors": [
+     {
+      "anchor": "task conditionally skipped",
+      "label": "routine_noise",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "workflow step bypassed",
+      "label": "routine_noise",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "automatic process circumvented",
+      "label": "routine_noise",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "scheduled action overridden",
+      "label": "routine_noise",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "routine task deviated from standard path",
+      "label": "routine_noise",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "recurring skipped task",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "pattern of conditional task exclusion",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "regularly bypassed workflow step",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "consistent task circumvention",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "frequent routine deviation",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     }
+    ],
+    "source_taxonomy": "/config/cascade-sc-taxonomy.json",
+    "status": "no_proposals",
+    "timestamp": "2026-10-16T16:45:06.869507+00:00",
+    "total_proposed": 0
+   },
+   "file": "cascade-aap-report-latest.json",
+   "instance": "cascade-aap",
+   "report_sha256": "40698ca4072adfe6d5dc900aac73a8a8718d2d15b5b4915b6902853c210c1383"
+  },
+  {
+   "content": {
+    "action": "Run the encoder bakeoff on an isolated benchmark host; do not activate this taxonomy before it passes",
+    "bakeoff": {
+     "bakeoff_completed": false,
+     "reason": "torch/transformers not available \u2014 run bakeoff manually"
+    },
+    "gap_count": 2,
+    "gaps": [
+     {
+      "agreement_rate": 0.0,
+      "avg_margin": 0.1974,
+      "count": 12,
+      "llm_label_distribution": {
+       "needs_attention": 12
+      },
+      "max_margin": 0.1984,
+      "min_margin": 0.1932,
+      "sc_label_distribution": {
+       "routine_noise": 12
+      },
+      "severity_distribution": {
+       "medium": 12
+      },
+      "signal_type": "task_warning"
+     },
+     {
+      "agreement_rate": 1.0,
+      "avg_margin": 0.1897,
+      "count": 11,
+      "llm_label_distribution": {
+       "routine_noise": 11
+      },
+      "max_margin": 0.1978,
+      "min_margin": 0.1714,
+      "sc_label_distribution": {
+       "routine_noise": 11
+      },
+      "severity_distribution": {
+       "low": 11
+      },
+      "signal_type": "task_runner_on_skipped"
+     }
+    ],
+    "gate": {
+     "gcl_fail_rate_sc": 0.0,
+     "gcl_fail_types": {},
+     "gcl_fails_sc": 0,
+     "gcl_threshold": 0.005,
+     "margin_gated_rate": 0.1654,
+     "min_signals": 500,
+     "reason": "margin_gated=16.5% > 15%",
+     "threshold": 0.15,
+     "total_signals": 153525,
+     "trigger_source": "margin",
+     "triggered": true
+    },
+    "instance": "http://cascade-aap.cascade-compression.svc:8090",
+    "output": "/proposals/cascade-aap-proposed-20261016-163007.json",
+    "pipeline": "anchor-bootstrap",
+    "proposed_anchors": {
+     "known_pattern": [],
+     "needs_attention": [],
+     "real_incident": [],
+     "routine_noise": [
+      "task conditionally skipped",
+      "workflow step bypassed",
+      "automated process interrupted",
+      "scheduled job postponed",
+      "routine maintenance deferred"
+     ]
+    },
+    "proposed_taxonomy_revision": "cascade-classification-anchors-v9-proposed",
+    "rejected_anchors": [
+     {
+      "anchor": "recurring task pattern",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "scheduled event sequence",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "periodic system check",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     }
+    ],
+    "source_taxonomy": "/config/cascade-sc-taxonomy.json",
+    "status": "pending_validation",
+    "timestamp": "2026-10-16T16:30:08.194089+00:00",
+    "total_proposed": 5,
+    "validation": "bakeoff_required"
+   },
+   "file": "cascade-aap-report-proposal-run.json",
+   "instance": "cascade-aap",
+   "report_sha256": "c53be7696717c984462c8dc269ac27bdda3a3a04311cc5683c1454dc22ac9db4"
+  },
+  {
+   "content": {
+    "gate": {
+     "gcl_fail_rate_sc": 0.0,
+     "gcl_fail_types": {},
+     "gcl_fails_sc": 0,
+     "gcl_threshold": 0.005,
+     "margin_gated_rate": 0.0944,
+     "min_signals": 500,
+     "reason": "below gates: margin=9.4%/15%, gcl_sc=0.00%/0.5%, signals=717216",
+     "threshold": 0.15,
+     "total_signals": 717216,
+     "trigger_source": "none",
+     "triggered": false
+    },
+    "instance": "http://cascade-k8s.cascade-compression.svc:8090",
+    "pipeline": "anchor-bootstrap",
+    "source_taxonomy": "/config/cascade-sc-taxonomy.json",
+    "status": "gate_closed",
+    "timestamp": "2026-10-16T17:00:03.200126+00:00"
+   },
+   "file": "cascade-k8s-report-latest.json",
+   "instance": "cascade-k8s",
+   "report_sha256": "ef7fe72ebe65b490a5c1f85c017b4fe0f762b87b130713ac01d6196754538a8e"
+  },
+  {
+   "content": {
+    "action": "Run the encoder bakeoff on an isolated benchmark host; do not activate this taxonomy before it passes",
+    "bakeoff": {
+     "bakeoff_completed": false,
+     "reason": "torch/transformers not available \u2014 run bakeoff manually"
+    },
+    "gap_count": 2,
+    "gaps": [
+     {
+      "agreement_rate": 1.0,
+      "avg_margin": 0.1891,
+      "count": 2,
+      "llm_label_distribution": {
+       "routine_noise": 2
+      },
+      "max_margin": 0.1891,
+      "min_margin": 0.1891,
+      "sc_label_distribution": {
+       "routine_noise": 2
+      },
+      "severity_distribution": {
+       "medium": 2
+      },
+      "signal_type": "event_failedtoretrieveimagepullsecret"
+     },
+     {
+      "agreement_rate": 0.0,
+      "avg_margin": 0.2351,
+      "count": 1,
+      "llm_label_distribution": {
+       "real_incident": 1
+      },
+      "max_margin": 0.2351,
+      "min_margin": 0.2351,
+      "sc_label_distribution": {
+       "routine_noise": 1
+      },
+      "severity_distribution": {
+       "critical": 1
+      },
+      "signal_type": "pvc_lost"
+     }
+    ],
+    "gate": {
+     "gcl_fail_rate_sc": 0.0,
+     "gcl_fail_types": {
+      "event_unhealthy": 1
+     },
+     "gcl_fails_sc": 0,
+     "gcl_threshold": 0.005,
+     "margin_gated_rate": 0.1512,
+     "min_signals": 500,
+     "reason": "margin_gated=15.1% > 15%",
+     "threshold": 0.15,
+     "total_signals": 41002,
+     "trigger_source": "margin",
+     "triggered": true
+    },
+    "instance": "http://cascade-k8s.cascade-compression.svc:8090",
+    "output": "/proposals/cascade-k8s-proposed-20260917-171503.json",
+    "pipeline": "anchor-bootstrap",
+    "proposed_anchors": {
+     "known_pattern": [],
+     "needs_attention": [],
+     "real_incident": [],
+     "routine_noise": [
+      "missing persistent volume claim"
+     ]
+    },
+    "proposed_taxonomy_revision": "cascade-classification-anchors-v9-proposed",
+    "rejected_anchors": [
+     {
+      "anchor": "failed image pull secret retrieval",
+      "label": "routine_noise",
+      "reason": "incident_language_in_suppressive_anchor"
+     },
+     {
+      "anchor": "persistent volume claim loss",
+      "label": "known_pattern",
+      "reason": "no_high_agreement_evidence_for_label"
+     },
+     {
+      "anchor": "critical storage issue",
+      "label": "real_incident",
+      "reason": "no_high_agreement_evidence_for_label"
+     }
+    ],
+    "source_taxonomy": "/config/cascade-sc-taxonomy.json",
+    "status": "pending_validation",
+    "timestamp": "2026-09-17T17:15:04.082282+00:00",
+    "total_proposed": 1,
+    "validation": "bakeoff_required"
+   },
+   "file": "cascade-k8s-report-proposal-run.json",
+   "instance": "cascade-k8s",
+   "report_sha256": "0a085b5e28fc7cd157ebb155fdf19b829cdd3a3d61c4ab53aa820c22ac31cbb4"
+  }
+ ],
+ "version": "fabric.cascade-construction/v1"
+}

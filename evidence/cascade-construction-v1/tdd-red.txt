@@ -1,0 +1,56 @@
+Cascade construction TDD record — prospective tests written before implementation.
+
+Run 1 — module absent (proves only that the implementation was absent):
+
+  Command: /Users/jkershaw/Documents/governed-agent-fabric-review/.venv/bin/python \
+           -m unittest tests.test_cascade_reference_v1 -v
+  Result: Ran 1 test — FAILED (errors=1)
+  ModuleNotFoundError: No module named 'cascade_reference_v1'
+
+Run 2 — first implementation, before any correction (real behavioral failures):
+
+  Command: /Users/jkershaw/Documents/governed-agent-fabric-review/.venv/bin/python \
+           -m unittest tests.test_cascade_reference_v1 -v
+  Result: Ran 20 tests — FAILED (failures=1, errors=3)
+
+  ERROR test_cohorts_are_source_and_time_disjoint / test_shared_domains_across_the_boundary_are_refused /
+         test_degenerate_split_is_refused:
+    File "tests/test_cascade_reference_v1.py", line 204, in cases_for_split
+      case['stratum'] = 'unverified'
+    TypeError: 'NoneType' object does not support item assignment
+    (The classification-time cut correctly rejected the split fixtures: their synthetic
+    content.timestamp of 2026-09-08T01:45:30Z postdates the fixture classification days
+    2026-09-01..08. Test-fixture defect, corrected in the test contract by binding each
+    fixture's content timestamp to its own day; no implementation rule was relaxed.)
+
+  FAIL test_stratum_assignment_covers_all_four_strata:
+    AssertionError: 'routine_noise' != 'unknown'
+    (Implementation defect: the retained final_label was read only inside the dual-comparison
+    branch, so single-backend (semantic-authoritative) unverified references lost their
+    retained classification. Corrected in the implementation by reading final_label for
+    every comparison record.)
+
+Run 3 — after both corrections: Ran 20 tests — OK.
+
+Run 4 — scan-mechanics correction during extraction smoke (before any freeze):
+
+  The first end-to-end run over the real capture refused 488 cases through the
+  secret scan. Diagnosis: the matches were serialization artifacts — the
+  pattern matched the keyword inside a legitimate value (an AAP task named
+  "Print Admin credentials", pod names of a bitwarden-secrets-manager
+  workload) followed by JSON structure characters from the *next* field
+  (`credentials"}, "lineage": {"classification_time`). No secret value existed.
+  Correction: the scan now operates on decoded string values
+  (scan_object_values) rather than the serialized envelope — the same
+  protection within every value, no cross-field-boundary matches. All 488
+  real refusals that remain are per-value matches on secrets-manager
+  workload identifiers and credential-object operations, retained as
+  rejections with the specific reason 'potential secret material in payload'.
+  A prospective test covers both directions (legitimate operational text
+  accepted; embedded password refused). Rejection reasons were made specific
+  in the same pass; one test fixture initially reused a signal identity and
+  was corrected in the test contract (the duplicate-identity rejection fired
+  before the cut check). No protocol rule was relaxed.
+
+Final: Ran 21 tests — OK (component-green.txt).
+

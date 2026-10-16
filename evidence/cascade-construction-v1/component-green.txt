@@ -1,0 +1,26 @@
+test_anchor_freeze_binds_content_deterministically (tests.test_cascade_reference_v1.AnchorFreezeTests.test_anchor_freeze_binds_content_deterministically) ... ok
+test_anchor_freeze_claims_no_promotion (tests.test_cascade_reference_v1.AnchorFreezeTests.test_anchor_freeze_claims_no_promotion) ... ok
+test_builder_refuses_malformed_load_points_and_times (tests.test_cascade_reference_v1.CapabilityRecordTests.test_builder_refuses_malformed_load_points_and_times) ... ok
+test_malformed_records_are_refused (tests.test_cascade_reference_v1.CapabilityRecordTests.test_malformed_records_are_refused) ... ok
+test_quality_unknown_is_never_promoted_from_insufficient_volume (tests.test_cascade_reference_v1.CapabilityRecordTests.test_quality_unknown_is_never_promoted_from_insufficient_volume) ... ok
+test_record_conforms_to_consumer_contract_semantics (tests.test_cascade_reference_v1.CapabilityRecordTests.test_record_conforms_to_consumer_contract_semantics) ... ok
+test_record_set_uniqueness_is_enforced (tests.test_cascade_reference_v1.CapabilityRecordTests.test_record_set_uniqueness_is_enforced) ... ok
+test_case_input_uses_only_permitted_fields_and_cuts_at_classification_time (tests.test_cascade_reference_v1.CaseConstructionTests.test_case_input_uses_only_permitted_fields_and_cuts_at_classification_time) ... ok
+test_case_rejects_secrets_and_malformed_structure (tests.test_cascade_reference_v1.CaseConstructionTests.test_case_rejects_secrets_and_malformed_structure) ... ok
+test_construction_is_deterministic_and_secret_free (tests.test_cascade_reference_v1.CaseConstructionTests.test_construction_is_deterministic_and_secret_free) ... ok
+test_model_exposure_provenance_lists_classifier_paths (tests.test_cascade_reference_v1.CaseConstructionTests.test_model_exposure_provenance_lists_classifier_paths) ... ok
+test_orphaned_and_duplicate_comparisons_are_recorded_not_forced (tests.test_cascade_reference_v1.CaseConstructionTests.test_orphaned_and_duplicate_comparisons_are_recorded_not_forced) ... ok
+test_payload_timestamp_absent_is_accepted_and_recorded_in_provenance (tests.test_cascade_reference_v1.CaseConstructionTests.test_payload_timestamp_absent_is_accepted_and_recorded_in_provenance) ... ok
+test_post_classification_facts_never_enter_model_facing_input (tests.test_cascade_reference_v1.CaseConstructionTests.test_post_classification_facts_never_enter_model_facing_input) ... ok
+test_rejections_carry_specific_reasons (tests.test_cascade_reference_v1.CaseConstructionTests.test_rejections_carry_specific_reasons) ... ok
+test_signal_identity_uniqueness_is_enforced (tests.test_cascade_reference_v1.CaseConstructionTests.test_signal_identity_uniqueness_is_enforced) ... ok
+test_stratum_assignment_covers_all_four_strata (tests.test_cascade_reference_v1.CaseConstructionTests.test_stratum_assignment_covers_all_four_strata) ... ok
+test_cohorts_are_source_and_time_disjoint (tests.test_cascade_reference_v1.CohortSplitTests.test_cohorts_are_source_and_time_disjoint) ... ok
+test_degenerate_split_is_refused (tests.test_cascade_reference_v1.CohortSplitTests.test_degenerate_split_is_refused) ... ok
+test_shared_domains_across_the_boundary_are_refused (tests.test_cascade_reference_v1.CohortSplitTests.test_shared_domains_across_the_boundary_are_refused) ... ok
+test_type_volumes_follow_the_soak_agreement_semantics (tests.test_cascade_reference_v1.DualEvidenceTests.test_type_volumes_follow_the_soak_agreement_semantics) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.008s
+
+OK

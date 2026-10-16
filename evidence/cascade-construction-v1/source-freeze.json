@@ -1,0 +1,32 @@
+{
+ "captured_at": "2026-10-16T17:16:00+00:00",
+ "extraction_module_sha256": "978cf1783822fd7f0eabe7172201ecd270e3bb0a22406465d1b9e75e9e706071",
+ "frozen_at": "2026-10-16T17:20:00+00:00",
+ "source_digests": {
+  "anchor-aap-proposal-report.json": "42d42d5ea7edc41c0918871c7314785d08a2896444130fd00424864b30c52cbd",
+  "anchor-aap-proposal.json": "ce68af4c3653d78d5793f8353b18435da4b1c0877c1a34583f9f952db8b856ae",
+  "anchor-aap-report.json": "cd85849657ed65bfcaea4160b732d570cd60a476d3779f678557ab0ce534f333",
+  "anchor-capture-manifest.json": "215eb260ed5d4132cfa5734d26def82804ed2d91db1f7e785956023c6f05925a",
+  "anchor-k8s-proposal-report.json": "60e46df8be7a8c7e3a5966da2f4214dd01ec27794893cda7db11853ee37373b4",
+  "anchor-k8s-proposal.json": "63da23b25b0d1d36c5dba6790ae2c07b2e6bd3b1526e7bc1f80ab076d6aebd98",
+  "anchor-k8s-report.json": "4ccfe7a47230410c4cef0333d4850763acf5dbf09ef2dc89fbc173ee1f2aa692",
+  "cascade-aap.json": "ddfd97ef343979e451b044282c62615395b682aef5c068fc600da79036893b56",
+  "cascade-k8s.json": "20f30cb96ac6a8679ed2cd0201c529aa99451af68c36af10634a8dc0b801a395",
+  "cascade-knowledge.json": "e7bdca4dfe8df368a363345900209bf0208fb01e8b819d775d787450aa3ee73d",
+  "cascade-memory.json": "81e4746569cfe0221bf31913b57134d1686337e58975a0b7be6fdd5ecc8f8b28",
+  "classifier-evidence-aap.jsonl": "733233268da75e54ae4114c3d537e73d4e11fdd32f3615bfc59efd2d3d97ef3b",
+  "classifier-evidence-k8s.jsonl": "3725c50efe9be80d5a5818766a32e00eefc7d8ae08e526526a3daf9730b40c0c",
+  "health-cascade-aap.json": "fc667f573601ee3353c5f7620cc6f50beba25d888120a457ed4244cfbd5b03ea",
+  "health-cascade-k8s.json": "ee910045e5e379be44fc7443af9485e0192c8e396eed5dd306212d7e2c83f072",
+  "health-cascade-knowledge.json": "bbfb31f094d7d120189d7bc15f8ea8c55cb260c85bbb30efe12e8a481d5295f5",
+  "health-cascade-memory.json": "08cf2faa46464eda2b7748b865505798ff6966c9b0fc86ad7c733e3bb6ee4ba6",
+  "memory-digest.json": "8b2e3d275d2436007f6ed5c43325e92897945eca9df1c7e2f922aa30f9301b37",
+  "racmaas-usage-k8s.json": "8d47368036d5421788e3035f97db0de5c4194c296f2e130c93018f53a61d3bb5",
+  "racmaas-usage-memory.json": "0f44e6219458bf09562acf19bf93f5bcaf672828805202dcb5e3a8aa6db4735a",
+  "split_matching_reports.sh": "4e88006ed425697c4ef5df0fb2bedcefa6243ca7a60f6ef6638d073a01a60739",
+  "stats-cascade-aap.json": "3ea5f2fd71269b7e53eb45a435439cf94963692e0716a36094c842a31887d2ea",
+  "stats-cascade-k8s.json": "451f0f03705aab543cd472c835ef398da0a7905822b6dbb0c2dc54e40091e8c9",
+  "stats-cascade-knowledge.json": "10d55c548339148a43dca1190ae60f1a21035467d6fe9c469c4ee076131987dc",
+  "stats-cascade-memory.json": "f15d263b6d9e8550f33e38b434777d873ff62903b09508fa982aa9ffc5a79b20"
+ }
+}

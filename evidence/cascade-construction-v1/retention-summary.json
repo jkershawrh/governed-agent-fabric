@@ -1,0 +1,98 @@
+{
+ "instances": {
+  "cascade-aap": {
+   "capacity_rejection_window": [
+    "2026-10-16T08:45:40.350121+00:00",
+    "2026-10-16T16:20:10.228828+00:00"
+   ],
+   "capacity_rejections": 20000,
+   "evictions_total": 7634000,
+   "formed_total": 7643044,
+   "live_classifications": {
+    "auth_failure": 23,
+    "needs_attention": 5530,
+    "network_failure": 1,
+    "real_incident": 3346,
+    "routine_noise": 144
+   },
+   "live_memories": 9044,
+   "max_capacity": 10000,
+   "memory_archive_sha256": "eafc5f96b2a8cb74228e0fb8993f9e060f136e95735f497e7b2d70fdc3554a2d",
+   "rejection_set_size": 20000
+  },
+  "cascade-k8s": {
+   "capacity_rejection_window": null,
+   "capacity_rejections": 0,
+   "evictions_total": 6114000,
+   "formed_total": 6123839,
+   "live_classifications": {
+    "": 5446,
+    "auth_failure": 416,
+    "disk_pressure": 2,
+    "needs_attention": 506,
+    "network_failure": 924,
+    "real_incident": 551,
+    "routine_noise": 1981,
+    "scaling_limit": 13
+   },
+   "live_memories": 9839,
+   "max_capacity": 10000,
+   "memory_archive_sha256": "57186977a80d452d2e2620949928077239d35925a8851037c3e655ba1ee5072a",
+   "rejection_set_size": 20000
+  },
+  "cascade-knowledge": {
+   "capacity_rejection_window": null,
+   "capacity_rejections": 0,
+   "evictions_total": 0,
+   "formed_total": 9594,
+   "live_classifications": {
+    "": 1821,
+    "auth_failure": 27,
+    "disk_pressure": 1,
+    "memory_exhaustion": 3,
+    "needs_attention": 890,
+    "network_failure": 4,
+    "real_incident": 58,
+    "routine_noise": 6790
+   },
+   "live_memories": 9594,
+   "max_capacity": 10000,
+   "memory_archive_sha256": "9217dd31973315ca813836d42c4e82712857a47555ee56d0421892bf84fc197f",
+   "rejection_set_size": 0
+  },
+  "cascade-memory": {
+   "capacity_rejection_window": [
+    "2026-10-14T19:45:59.805553+00:00",
+    "2026-10-16T14:10:15.597891+00:00"
+   ],
+   "capacity_rejections": 50000,
+   "evictions_total": 1211485,
+   "formed_total": 1259365,
+   "live_classifications": {
+    "auth_failure": 186,
+    "needs_attention": 31721,
+    "network_failure": 236,
+    "real_incident": 8006,
+    "routine_noise": 7727,
+    "scaling_limit": 4
+   },
+   "live_memories": 47880,
+   "max_capacity": 50000,
+   "memory_archive_sha256": "bb737c675bfcafaf3c6b9b80e6ff5783dadae04ac9340b3507ba9b49851d6639",
+   "rejection_set_size": 100000
+  }
+ },
+ "memory_digest": {
+  "classifications": {
+   "auth_failure": 5,
+   "needs_attention": 1126,
+   "network_failure": 20,
+   "real_incident": 90,
+   "routine_noise": 8757,
+   "scaling_limit": 2
+  },
+  "memory_digest_sha256": "d6c47b260bc2b0f403e6914e91eefdceddf36ad20ac4028bab60420b2588aedb",
+  "record_count": 10000
+ },
+ "version": "fabric.cascade-construction/v1"
+}

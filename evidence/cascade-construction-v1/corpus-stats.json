@@ -1,0 +1,317 @@
+{
+ "cases": 115912,
+ "domains": {
+  "aap": 64105,
+  "agnosticv": 30,
+  "babylon": 4241,
+  "ceph": 62,
+  "gitops": 3637,
+  "kubernetes": 39116,
+  "labagator": 1372,
+  "poolboy": 2342,
+  "prometheus": 921,
+  "sandbox": 13,
+  "stargate": 73
+ },
+ "duplicate_comparisons": 0,
+ "instances": {
+  "cascade-aap": {
+   "cases": 64105,
+   "generation": "classifier-evidence-gen1-frozen-20260908",
+   "sampling": {
+    "note": "aggregate counters only; per-signal shadow outcomes are not retained",
+    "shadow_checks": 96966,
+    "shadow_demotions": 1094,
+    "shadow_disagreement_rate": 1.128,
+    "shadow_sample_rate": 0.05,
+    "shadow_status": "observed"
+   }
+  },
+  "cascade-k8s": {
+   "cases": 51807,
+   "generation": "classifier-evidence-gen1-frozen-20260908",
+   "sampling": {
+    "note": "aggregate counters only; per-signal shadow outcomes are not retained",
+    "shadow_checks": 12329,
+    "shadow_demotions": 0,
+    "shadow_disagreement_rate": 0.0,
+    "shadow_sample_rate": 0.05,
+    "shadow_status": "observed"
+   }
+  }
+ },
+ "orphaned_comparisons": 198,
+ "rejection_count": 488,
+ "rejection_reasons": {
+  "potential secret material in payload": 488
+ },
+ "sample_cases": {
+  "disagreement": {
+   "input": {
+    "classification_time": "2026-09-08T00:36:17.069215+00:00",
+    "cluster": "",
+    "collector_instance": "cascade-aap",
+    "content": {
+     "changed": false,
+     "event": "runner_on_skipped",
+     "failed": false,
+     "host": "localhost",
+     "job_id": 158011,
+     "message": "Fail if PVC does not exist on localhost",
+     "play": "Step 001.1 Deploy Infrastructure",
+     "playbook": "ansible/main.yml",
+     "resource_kind": "",
+     "role": "resources",
+     "task": "Fail if PVC does not exist"
+    },
+    "domain": "aap",
+    "namespace": "aap-general",
+    "severity": "low",
+    "signal_type": "task_runner_on_skipped",
+    "source": "Fail if PVC does not exist"
+   },
+   "lineage": {
+    "classification_time": "2026-09-08T00:36:17.069215+00:00",
+    "domain": "aap",
+    "generation": "classifier-evidence-gen1-frozen-20260908",
+    "instance": "cascade-aap",
+    "signal_hash": "3e21a01fc97ebe66b055c1b7fe1e63c7172b8fa5d7723f62eb459a7b714eced2",
+    "signal_id": "511f91e6-ec6b-4af2-a8e0-ebf1a96a9530"
+   },
+   "provenance": {
+    "agreement": false,
+    "agreement_recheck": false,
+    "classifier_paths": [
+     "generative-micro:granite-2b-cpu",
+     "semantic-classifier"
+    ],
+    "final_label": "needs_attention",
+    "payload_timestamp_absent": true,
+    "positions": {
+     "generative": {
+      "backend": "generative",
+      "confidence": null,
+      "label": "needs_attention",
+      "model_revision": "granite-2b-cpu"
+     },
+     "semantic": {
+      "backend": "semantic",
+      "confidence": 0.1978018581867218,
+      "label": "routine_noise",
+      "model_revision": "c5f55ef419d268ba843c544dc00988d1e9878044"
+     }
+    },
+    "stratum_basis": "dual-classification disagreement"
+   },
+   "reference": {
+    "acceptable_next_actions": [
+     "owner_adjudication",
+     "operator_review"
+    ],
+    "assessment": "unknown",
+    "material_unknowns": [
+     "disputed classification awaits owner adjudication"
+    ],
+    "rationale": "Both positions retained; no reference until the owner adjudicates."
+   },
+   "stratum": "disagreement"
+  },
+  "quarantined": {
+   "input": {
+    "classification_time": "2026-09-08T01:45:40.513690+00:00",
+    "cluster": "",
+    "collector_instance": "cascade-k8s",
+    "content": {
+     "count": 813,
+     "kind": "Pod",
+     "message": "Liveness probe failed: Get \"http://10.130.17.174:8081/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+     "name": "multicluster-engine-operator-96d44cff4-ls85j",
+     "namespace": "multicluster-engine",
+     "reason": "Unhealthy",
+     "resource_kind": "",
+     "timestamp": "2026-09-07T23:15:12Z",
+     "type": "event"
+    },
+    "domain": "kubernetes",
+    "namespace": "multicluster-engine",
+    "severity": "medium",
+    "signal_type": "event_unhealthy",
+    "source": "multicluster-engine-operator-96d44cff4-ls85j"
+   },
+   "lineage": {
+    "classification_time": "2026-09-08T01:45:40.513690+00:00",
+    "domain": "kubernetes",
+    "generation": "classifier-evidence-gen1-frozen-20260908",
+    "instance": "cascade-k8s",
+    "signal_hash": "56bb0b51797d92a59c1a9d72671a94562982c43b44bd08c78009f9efc2f2215e",
+    "signal_id": "12960377-1af0-4795-84b6-c01a5a8ab993"
+   },
+   "provenance": {
+    "classifier_paths": [
+     "builtin-nano:deduplicate"
+    ],
+    "payload_timestamp_absent": false,
+    "quarantine": {
+     "agent": "dominant_noise_suppressor",
+     "quarantined_at": "2026-09-26T11:17:15.729043+00:00",
+     "reason": "severity check(s) failed \u2014 high severity signal suppressed with 85% confidence."
+    },
+    "stratum_basis": "soak quarantine set"
+   },
+   "reference": {
+    "acceptable_next_actions": [
+     "operator_review",
+     "abstain"
+    ],
+    "assessment": "unknown",
+    "material_unknowns": [
+     "soak quarantined this signal type as known-difficult"
+    ],
+    "rationale": "Correct handling is review or abstention, not silent classification."
+   },
+   "stratum": "quarantined"
+  },
+  "shadow-verified": {
+   "input": {
+    "classification_time": "2026-09-08T00:32:15.192730+00:00",
+    "cluster": "",
+    "collector_instance": "cascade-aap",
+    "content": {
+     "changed": false,
+     "event": "runner_on_skipped",
+     "failed": false,
+     "host": "bastion.6lkk2.internal",
+     "job_id": 157960,
+     "message": "Make sure API calls succeed on bastion.6lkk2.internal",
+     "play": "Install workloads",
+     "playbook": "ansible/main.yml",
+     "resource_kind": "",
+     "role": "ocp4_workload_cert_manager",
+     "task": "Make sure API calls succeed"
+    },
+    "domain": "aap",
+    "namespace": "aap-general",
+    "severity": "low",
+    "signal_type": "task_runner_on_skipped",
+    "source": "Make sure API calls succeed"
+   },
+   "lineage": {
+    "classification_time": "2026-09-08T00:32:15.192730+00:00",
+    "domain": "aap",
+    "generation": "classifier-evidence-gen1-frozen-20260908",
+    "instance": "cascade-aap",
+    "signal_hash": "dfef995cbb43103912ac811a107a407ca666bcfe6983cbd98f01ec1ef8ec2f0c",
+    "signal_id": "24132cfc-731e-4645-9a8b-bb3085965637"
+   },
+   "provenance": {
+    "agreement": true,
+    "agreement_recheck": true,
+    "classifier_paths": [
+     "generative-micro:granite-2b-cpu",
+     "semantic-classifier"
+    ],
+    "final_label": "routine_noise",
+    "payload_timestamp_absent": true,
+    "positions": {
+     "generative": {
+      "backend": "generative",
+      "confidence": null,
+      "label": "routine_noise",
+      "model_revision": "granite-2b-cpu"
+     },
+     "semantic": {
+      "backend": "semantic",
+      "confidence": 0.19184112548828125,
+      "label": "routine_noise",
+      "model_revision": "c5f55ef419d268ba843c544dc00988d1e9878044"
+     }
+    },
+    "stratum_basis": "dual-classification agreement"
+   },
+   "reference": {
+    "acceptable_next_actions": [
+     "accept_reference",
+     "operator_review"
+    ],
+    "assessment": "routine_noise",
+    "material_unknowns": [
+     "dual path is margin/severity gated (low-confidence selection)"
+    ],
+    "rationale": "Retained uncompressed generative classification; the semantic path agreed."
+   },
+   "stratum": "shadow-verified"
+  },
+  "unverified": {
+   "input": {
+    "classification_time": "2026-09-08T00:30:13.911969+00:00",
+    "cluster": "",
+    "collector_instance": "cascade-aap",
+    "content": {
+     "changed": false,
+     "event": "runner_on_async_poll",
+     "failed": false,
+     "host": "localhost",
+     "job_id": 157990,
+     "message": "async_status on localhost",
+     "play": "Step 004 - Software",
+     "playbook": "ansible/main.yml",
+     "resource_kind": "",
+     "role": "host_ocp4_assisted_installer",
+     "task": "async_status"
+    },
+    "domain": "aap",
+    "namespace": "aap-general",
+    "severity": "info",
+    "signal_type": "task_runner_on_async_poll",
+    "source": "async_status"
+   },
+   "lineage": {
+    "classification_time": "2026-09-08T00:30:13.911969+00:00",
+    "domain": "aap",
+    "generation": "classifier-evidence-gen1-frozen-20260908",
+    "instance": "cascade-aap",
+    "signal_hash": "dbaeeddb3f8aa8c863a564641736cfaa0eaf79df1dc1a3031c91bc7ee4a57744",
+    "signal_id": "3103ee7e-d2d1-489f-9759-f4a020c35b48"
+   },
+   "provenance": {
+    "classifier_paths": [
+     "builtin-nano:severity_gate"
+    ],
+    "compression_decision": {
+     "agent_name": "severity_gate",
+     "classification": "",
+     "outcome": "drop"
+    },
+    "payload_timestamp_absent": true,
+    "sampling": {
+     "note": "aggregate counters only; per-signal shadow outcomes are not retained",
+     "shadow_checks": 96966,
+     "shadow_demotions": 1094,
+     "shadow_disagreement_rate": 1.128,
+     "shadow_sample_rate": 0.05,
+     "shadow_status": "observed"
+    },
+    "stratum_basis": "nano compression without per-signal verification"
+   },
+   "reference": {
+    "acceptable_next_actions": [
+     "operator_review"
+    ],
+    "assessment": "unknown",
+    "material_unknowns": [
+     "per-signal verification outcome not retained"
+    ],
+    "rationale": "Signal compressed before classification; only aggregate shadow sampling covers it."
+   },
+   "stratum": "unverified"
+  }
+ },
+ "strata": {
+  "disagreement": 1398,
+  "quarantined": 1045,
+  "shadow-verified": 1581,
+  "unverified": 111888
+ },
+ "window_end": "2026-09-08T02:02:30.564160+00:00",
+ "window_start": "2026-09-08T00:30:13.911969+00:00"
+}

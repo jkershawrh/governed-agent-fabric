@@ -1,0 +1,263 @@
+{
+ "frozen_at": "2026-10-16T17:20:00+00:00",
+ "instances": {
+  "cascade-aap": {
+   "activated_agents": 6,
+   "candidate_agents": 42,
+   "comparison_events": 3244,
+   "generation": "classifier-evidence-gen1-frozen-20260908",
+   "input_events": 64137,
+   "known_patterns": 75,
+   "latencies": {
+    "generative:granite-2b-cpu": {
+     "count": 285,
+     "p50_ms": 1103.3776850090362,
+     "p95_ms": 6568.127651989926
+    },
+    "generative:granite-3-2-8b-instruct": {
+     "count": 95,
+     "p50_ms": 204.0093120012898,
+     "p95_ms": 331.32236599340104
+    },
+    "semantic": {
+     "count": 3244,
+     "p50_ms": 4.112577007617801,
+     "p95_ms": 191.37096498161554
+    }
+   },
+   "max_payload_message_chars": 348,
+   "quarantined_types": [],
+   "state_version": 5,
+   "sustained_rates": {
+    "classifications_per_second": 0.586,
+    "inputs_per_second": 11.584,
+    "window_seconds": 5536.652191
+   },
+   "type_volumes": {
+    "job_failed": {
+     "agree": 0,
+     "dual": 89
+    },
+    "task_playbook_on_stats": {
+     "agree": 1,
+     "dual": 1
+    },
+    "task_runner_item_on_failed": {
+     "agree": 0,
+     "dual": 1
+    },
+    "task_runner_on_failed": {
+     "agree": 0,
+     "dual": 4
+    },
+    "task_runner_on_skipped": {
+     "agree": 181,
+     "dual": 202
+    },
+    "task_warning": {
+     "agree": 72,
+     "dual": 83
+    }
+   },
+   "window_start": "2026-09-08T00:30:13.911969+00:00"
+  },
+  "cascade-k8s": {
+   "activated_agents": 76,
+   "candidate_agents": 86,
+   "comparison_events": 9609,
+   "generation": "classifier-evidence-gen1-frozen-20260908",
+   "input_events": 52263,
+   "known_patterns": 172,
+   "latencies": {
+    "generative:granite-2b-cpu": {
+     "count": 1592,
+     "p50_ms": 3365.365326986648,
+     "p95_ms": 9295.738703978714
+    },
+    "generative:granite-3-2-8b-instruct": {
+     "count": 1087,
+     "p50_ms": 210.54579498013481,
+     "p95_ms": 333.167280012276
+    },
+    "semantic": {
+     "count": 9609,
+     "p50_ms": 1.7647999920882285,
+     "p95_ms": 42.24369800067507
+    }
+   },
+   "max_payload_message_chars": 200,
+   "quarantined_types": [
+    "event_backoff",
+    "event_unhealthy"
+   ],
+   "state_version": 5,
+   "sustained_rates": {
+    "classifications_per_second": 11.729,
+    "inputs_per_second": 63.793,
+    "window_seconds": 819.258926
+   },
+   "type_volumes": {
+    "anarchy_subject_failed": {
+     "agree": 48,
+     "dual": 48
+    },
+    "app_degraded": {
+     "agree": 52,
+     "dual": 52
+    },
+    "claim_provision_failed": {
+     "agree": 88,
+     "dual": 110
+    },
+    "event_claimmisbound": {
+     "agree": 0,
+     "dual": 1065
+    },
+    "event_error": {
+     "agree": 0,
+     "dual": 10
+    },
+    "event_failedattachvolume": {
+     "agree": 264,
+     "dual": 264
+    },
+    "event_failedtoretrieveimagepullsecret": {
+     "agree": 80,
+     "dual": 80
+    },
+    "event_provisioningfailed": {
+     "agree": 0,
+     "dual": 173
+    },
+    "pool_exhausted": {
+     "agree": 0,
+     "dual": 2
+    },
+    "pool_low": {
+     "agree": 875,
+     "dual": 875
+    }
+   },
+   "window_start": "2026-09-08T01:45:36.631087+00:00"
+  }
+ },
+ "live_stats_context": {
+  "cascade-aap": {
+   "classifier": {
+    "agreement_rate": 0.396,
+    "agreements": 10739,
+    "buffered": 5000,
+    "capacity": 5000,
+    "comparisons": 153032,
+    "config_error": "",
+    "disagreements": 16381,
+    "dual_comparisons": 27120,
+    "fallback_rate": 0.1772,
+    "fallbacks": 27120,
+    "inputs": 0,
+    "last_write_error": "",
+    "latency_ms": {
+     "generative": {
+      "p50": 700.379,
+      "p95": 867.313,
+      "p99": 962.491
+     },
+     "semantic": {
+      "p50": 41.534,
+      "p95": 154.604,
+      "p99": 166.639
+     }
+    },
+    "margin_distribution": {
+     "0_10_to_0_20": 775,
+     "0_20_to_0_40": 3889,
+     "gte_0_40": 334,
+     "lt_0_10": 2
+    },
+    "mode": "hybrid",
+    "persistence_healthy": true,
+    "sc_failures": 0,
+    "semantic_failure_rate": 0.0,
+    "serializer_revision": "cascade-classifier-text-v1",
+    "write_failures": 0
+   },
+   "compression_ratio": 0.9681749233352425,
+   "last_updated": "2026-10-16T16:21:12.006486+00:00",
+   "llm_classified": 152997,
+   "note": "current generation (pod restart 2026-10-13/14), not the frozen spool window",
+   "shadow": {
+    "shadow_checks": 96966,
+    "shadow_demotions": 1094,
+    "shadow_disagreement_rate": 1.128,
+    "shadow_sample_rate": 0.05,
+    "shadow_status": "observed"
+   },
+   "signals_processed": 4808598,
+   "started_at": "2026-10-14T19:44:31.905824+00:00"
+  },
+  "cascade-k8s": {
+   "classifier": {
+    "agreement_rate": 0.5736,
+    "agreements": 63773,
+    "buffered": 5000,
+    "capacity": 5000,
+    "comparisons": 710245,
+    "config_error": "",
+    "disagreements": 47408,
+    "dual_comparisons": 111181,
+    "fallback_rate": 0.1565,
+    "fallbacks": 111181,
+    "inputs": 0,
+    "last_write_error": "",
+    "latency_ms": {
+     "generative": {
+      "p50": 641.677,
+      "p95": 812.08,
+      "p99": 898.209
+     },
+     "semantic": {
+      "p50": 41.437,
+      "p95": 51.42,
+      "p99": 62.503
+     }
+    },
+    "margin_distribution": {
+     "0_10_to_0_20": 140,
+     "0_20_to_0_40": 2580,
+     "gte_0_40": 1862,
+     "lt_0_10": 418
+    },
+    "mode": "hybrid",
+    "persistence_healthy": true,
+    "sc_failures": 0,
+    "semantic_failure_rate": 0.0,
+    "serializer_revision": "cascade-classifier-text-v1",
+    "write_failures": 0
+   },
+   "compression_ratio": 0.517496023785302,
+   "last_updated": "2026-10-16T16:21:11.135773+00:00",
+   "llm_classified": 710082,
+   "note": "current generation (pod restart 2026-10-13/14), not the frozen spool window",
+   "shadow": {
+    "shadow_checks": 12329,
+    "shadow_demotions": 0,
+    "shadow_disagreement_rate": 0.0,
+    "shadow_sample_rate": 0.05,
+    "shadow_status": "observed"
+   },
+   "signals_processed": 1472506,
+   "started_at": "2026-10-13T19:38:06.877506+00:00"
+  }
+ },
+ "notes": [
+  "The builtin rule path has no per-signal shadow-verified records: the 5% suppression shadow sample retains aggregates only, so its records stay quality=unknown with no measured load point.",
+  "The micro and macro generative models are the uncompressed reference side of the dual comparison; pair agreement is circular evidence for them, so their records stay quality=unknown with measured latency load points only.",
+  "Records carry a real-evidence origin the consumer draft contract refuses by design; admission requires the consumer-side contract bump declared in its roadmap.",
+  "expires_at is the construction freeze time: the records are historical measurements and are not current qualification for any later selection."
+ ],
+ "thresholds": {
+  "min_dual_per_type": 30,
+  "pass_rate": 0.95
+ },
+ "version": "fabric.cascade-construction/v1"
+}

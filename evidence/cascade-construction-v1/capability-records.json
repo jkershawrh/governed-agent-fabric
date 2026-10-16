@@ -1,0 +1,618 @@
+{
+ "contract_problems": [],
+ "record_count": 24,
+ "records": [
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 0,
+   "profile_id": "cascade-aap:builtin-nano-rules",
+   "profile_sha256": "265c57bd5c4d2101381a12f8dd4f27c6bb0d46abce1bc4740072dedfa8572bfb",
+   "quality": "unknown",
+   "record_id": "rec-cascade-aap-builtin-nano-rules-v1",
+   "rubric_revision": "nano-agents-state-v5",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 191
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-aap:semantic-classifier-service",
+   "profile_sha256": "24b35d846cbd6a69b323dcce40e8f9dbf1bbdaa5869162ea47ad61bee3342e33",
+   "quality": "failed",
+   "record_id": "rec-cascade-aap-semantic-classifier-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 6568
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 2,
+   "profile_id": "cascade-aap:generative-micro:granite-2b-cpu",
+   "profile_sha256": "db50dccb4ac031376e82cd32af20ccdee075e670b8bd74b9e8e81c10c341c1d7",
+   "quality": "unknown",
+   "record_id": "rec-cascade-aap-micro-v1",
+   "rubric_revision": "5e1d3d2f6f70fa66476d5056d334e81a483afbdfa30d438aebb829001c91eac8",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 331
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 3,
+   "profile_id": "cascade-aap:generative-macro:granite-3-2-8b-instruct",
+   "profile_sha256": "a65d0397bc8f6eb0536267e43fb7f381291d786d4d5f67dab8e2d48c904ed251",
+   "quality": "unknown",
+   "record_id": "rec-cascade-aap-macro-v1",
+   "rubric_revision": "5e1d3d2f6f70fa66476d5056d334e81a483afbdfa30d438aebb829001c91eac8",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 191
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-aap:semantic-classifier-service:job_failed",
+   "profile_sha256": "72469e2ca26609164d7f890bff20a3886073fbaa85d4f389869d4ce4f5b9e9d5",
+   "quality": "failed",
+   "record_id": "rec-cascade-aap-semantic-job_failed-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/job_failed"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 191
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-aap:semantic-classifier-service:task_playbook_on_stats",
+   "profile_sha256": "3f5ab606449e9942e1b2bf7445e36ced3e34f615b67bbc885ce55b7d02103870",
+   "quality": "unknown",
+   "record_id": "rec-cascade-aap-semantic-task_playbook_on_stats-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/task_playbook_on_stats"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 191
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-aap:semantic-classifier-service:task_runner_item_on_failed",
+   "profile_sha256": "d42f7ff694eeeee113430a12c15bd2a6da2a4371c6c2842d268841791d34fd16",
+   "quality": "unknown",
+   "record_id": "rec-cascade-aap-semantic-task_runner_item_on_failed-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/task_runner_item_on_failed"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 191
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-aap:semantic-classifier-service:task_runner_on_failed",
+   "profile_sha256": "95e3323f289e7124bf1ca0845c57abc028decb48e4c904e060abe9e9b2073bf1",
+   "quality": "unknown",
+   "record_id": "rec-cascade-aap-semantic-task_runner_on_failed-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/task_runner_on_failed"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 191
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-aap:semantic-classifier-service:task_runner_on_skipped",
+   "profile_sha256": "24bdf4832466662b278be17ea01f95d36ff6b200875f52e18716c3d23e296101",
+   "quality": "failed",
+   "record_id": "rec-cascade-aap-semantic-task_runner_on_skipped-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/task_runner_on_skipped"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 191
+    }
+   ],
+   "observed_at": "2026-09-08T00:30:13.911969+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-aap:semantic-classifier-service:task_warning",
+   "profile_sha256": "fb4670fe1467c675ee801e67e2c8dc3293ea20ba9f8dd16c83ad4fe1c3dd466e",
+   "quality": "failed",
+   "record_id": "rec-cascade-aap-semantic-task_warning-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/task_warning"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 0,
+   "profile_id": "cascade-k8s:builtin-nano-rules",
+   "profile_sha256": "27a0b1c4a5b227e5a5a1d1d88b32087c48a16b6278639225385c7e18af6e5b7f",
+   "quality": "unknown",
+   "record_id": "rec-cascade-k8s-builtin-nano-rules-v1",
+   "rubric_revision": "nano-agents-state-v5",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service",
+   "profile_sha256": "8891b5b6630a589550b2451fa68840bcd44ad5fbb54d727ca0b2053c41486c31",
+   "quality": "failed",
+   "record_id": "rec-cascade-k8s-semantic-classifier-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 9296
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 2,
+   "profile_id": "cascade-k8s:generative-micro:granite-2b-cpu",
+   "profile_sha256": "3595f4a46404e2451d9cc59bc67ce17f30955b9802fcc03583e321730f181644",
+   "quality": "unknown",
+   "record_id": "rec-cascade-k8s-micro-v1",
+   "rubric_revision": "eca311833cbf48a113d3b635226cdb72f7a355721e005032f2ce8a3080d72ad3",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 333
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 3,
+   "profile_id": "cascade-k8s:generative-macro:granite-3-2-8b-instruct",
+   "profile_sha256": "c252d13daf564e1282f04425d1d96f5c19c1ef35f51753fe1a86bae65e14eda0",
+   "quality": "unknown",
+   "record_id": "rec-cascade-k8s-macro-v1",
+   "rubric_revision": "eca311833cbf48a113d3b635226cdb72f7a355721e005032f2ce8a3080d72ad3",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:anarchy_subject_failed",
+   "profile_sha256": "95afaf8273455fc7d9538022232683dfce6da40107a9dced25e0777f4fd75ab0",
+   "quality": "passed",
+   "record_id": "rec-cascade-k8s-semantic-anarchy_subject_failed-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/anarchy_subject_failed"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:app_degraded",
+   "profile_sha256": "aecaa26c6302fc260f1880a563eb774c137203cf84831eae8e2facca0728499a",
+   "quality": "passed",
+   "record_id": "rec-cascade-k8s-semantic-app_degraded-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/app_degraded"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:claim_provision_failed",
+   "profile_sha256": "646ed31aa63391c946cd060a8b51e684488ee17578c62d280b77523a8bab073b",
+   "quality": "failed",
+   "record_id": "rec-cascade-k8s-semantic-claim_provision_failed-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/claim_provision_failed"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:event_claimmisbound",
+   "profile_sha256": "10dad46b0d71220fafeddd98285fe6ef14e1730c101f856127e4d17d635485c9",
+   "quality": "failed",
+   "record_id": "rec-cascade-k8s-semantic-event_claimmisbound-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/event_claimmisbound"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:event_error",
+   "profile_sha256": "ff41424c74dddfcacfa916c958c974d6e0e4b54eafd40a1beb915d43f8444f24",
+   "quality": "unknown",
+   "record_id": "rec-cascade-k8s-semantic-event_error-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/event_error"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:event_failedattachvolume",
+   "profile_sha256": "e214b7be602eccc9ab53d620484513fe77bf137ef3dd475d686a2db60da1fa9d",
+   "quality": "passed",
+   "record_id": "rec-cascade-k8s-semantic-event_failedattachvolume-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/event_failedattachvolume"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:event_failedtoretrieveimagepullsecret",
+   "profile_sha256": "ee3e6fea672baf994da3f64b5ed64e45a5a5a709b64a33ede3257d80205cbfc8",
+   "quality": "passed",
+   "record_id": "rec-cascade-k8s-semantic-event_failedtoretrieveimagepullsecret-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/event_failedtoretrieveimagepullsecret"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:event_provisioningfailed",
+   "profile_sha256": "5dc8bda9395d41ed4ecc81fbc61cbe4a92e820116568d6c9119e01de8cc312d0",
+   "quality": "failed",
+   "record_id": "rec-cascade-k8s-semantic-event_provisioningfailed-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/event_provisioningfailed"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:pool_exhausted",
+   "profile_sha256": "4a21f0bc0af79fd03d1002a10d910cb2e78bf7b59adf39c877b0e8a9d29f421d",
+   "quality": "unknown",
+   "record_id": "rec-cascade-k8s-semantic-pool_exhausted-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/pool_exhausted"
+  },
+  {
+   "authorizes_execution": false,
+   "environment": "cascade-compression/ocpv-infra01",
+   "expires_at": "2026-10-16T17:20:00+00:00",
+   "input_unit": "items",
+   "load_points": [
+    {
+     "concurrency": 1,
+     "input_size_max": 1,
+     "response_p95_ms": 42
+    }
+   ],
+   "observed_at": "2026-09-08T01:45:36.631087+00:00",
+   "origin": "cascade-soak-construction-v1",
+   "preference_rank": 1,
+   "profile_id": "cascade-k8s:semantic-classifier-service:pool_low",
+   "profile_sha256": "a8bedaec70681d58e1aaeedc50bcd511ebcf5f1b321f49c2e80c03c95180cabb",
+   "quality": "passed",
+   "record_id": "rec-cascade-k8s-semantic-pool_low-v1",
+   "rubric_revision": "cascade-classification-anchors-v8-signal-derived",
+   "schema_version": "cascade-capability-record/v1",
+   "sensitivities": [
+    "private"
+   ],
+   "task_kind": "signal-classification/pool_low"
+  }
+ ]
+}
