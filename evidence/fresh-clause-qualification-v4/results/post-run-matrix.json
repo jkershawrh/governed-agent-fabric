@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-16T05:40:30.495840+00:00",
+  "scope": "Fixed repurposed 40-case fresh qualification cohort",
+  "engineering": {
+    "repository_tests": 721,
+    "component_checks": 15,
+    "color": "GREEN"
+  },
+  "live_mechanics": {
+    "completed_model_calls": 40,
+    "unrun_model_calls": 0,
+    "automatic_retries": 0,
+    "mechanical_failures": 0,
+    "color": "GREEN"
+  },
+  "task_quality": {
+    "final_correct": 37,
+    "required": 40,
+    "raw_correct": 39,
+    "color": "RED"
+  },
+  "product_gates": {
+    "fresh_independent_quality": "RED",
+    "connected_scale_recovery": "AMBER",
+    "measured_business_value": "AMBER",
+    "independent_learning_transfer": "AMBER"
+  },
+  "overall": "RED",
+  "eligible": false,
+  "authorizes_execution": false,
+  "boundary": "Fresh quality gate failed at 37/40; the renewal-scope layer is not implicated and a separately versioned repair of the older grammar layers is required before another preregistered attempt. No confirmation cohort remains."
+}

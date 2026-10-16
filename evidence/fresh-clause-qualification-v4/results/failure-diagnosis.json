@@ -1,0 +1,113 @@
+{
+  "at": "2026-10-16T05:40:16.855934+00:00",
+  "stage": "qualification",
+  "stage_passed": false,
+  "final_correct": 37,
+  "raw_correct": 39,
+  "required": 40,
+  "failure_count": 3,
+  "failures": [
+    {
+      "case_id": "CUAD-42d034f360db6d3f",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "needs_review"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "final_answer": {
+        "decision": "relevant"
+      },
+      "checker_status": "supported_source_relationship",
+      "v13_answer": {
+        "decision": "relevant"
+      },
+      "v13_identical": true,
+      "renewal_scope_layer_fired": false,
+      "excerpt_sha256": "521470438283649f55d243e1e3109cd6bfd5023e271eaa480a18045fef40b9cb",
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "either party giving at least one hundred twenty (120) days advance written notice to the other, if not otherwise contrary to applicable law or this Agreement",
+        "fact": "one hundred twenty days"
+      }
+    },
+    {
+      "case_id": "CUAD-f7f2c483ff30c63c",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "final_answer": {
+        "decision": "needs_review"
+      },
+      "checker_status": "source_relationship_missing",
+      "v13_answer": {
+        "decision": "needs_review"
+      },
+      "v13_identical": true,
+      "renewal_scope_layer_fired": false,
+      "excerpt_sha256": "7b9577f27c016beccf6ae6f4884030c499366e2e3aa793d7e7f78c1b41e25d01",
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "unless either party notifies the other in writing of its election not to renew the Agreement at least one hundred twenty (120) days prior to the expiration of the then-current term",
+        "fact": "one hundred twenty days"
+      }
+    },
+    {
+      "case_id": "CUAD-7b8e61f3569446d7",
+      "category": "Notice Period To Terminate Renewal",
+      "reference": {
+        "decision": "relevant"
+      },
+      "raw_model_answer": {
+        "decision": "relevant"
+      },
+      "final_answer": {
+        "decision": "needs_review"
+      },
+      "checker_status": "fact_not_source_bound",
+      "v13_answer": {
+        "decision": "needs_review"
+      },
+      "v13_identical": true,
+      "renewal_scope_layer_fired": false,
+      "excerpt_sha256": "579ff57981f3de52bf3147d9cacc66a03c8693ac2a9420fbbdb95eb81f4ed9a5",
+      "model_evidence": {
+        "decision": "relevant",
+        "evidence": "unless either party gives notice of cancellation on or before October 1 of any such year",
+        "fact": "October 1"
+      }
+    }
+  ],
+  "v13_comparison": {
+    "v13_final_correct_on_this_cohort": 36,
+    "v14_final_correct": 37,
+    "answer_differences": [
+      {
+        "case_id": "CUAD-6d71ecd99a6811df",
+        "v13_answer": {
+          "decision": "needs_review"
+        },
+        "v14_answer": {
+          "decision": "relevant"
+        },
+        "cause": "supported_post_initial_continuation",
+        "classification": "v14 corrects a would-be v13 harmful downgrade; reference is relevant"
+      }
+    ],
+    "conclusion": "All three v4 failures are identical under v13; none is caused by the renewal-scope v2 layer. The renewal-scope layer fired once and was correct."
+  },
+  "failure_classification": {
+    "CUAD-42d034f360db6d3f": "Raw model error accepted by the pre-existing positive-support grammar: a termination notice conditioned on automatic renewal is accepted as relevant, while the adopted reference requires review. Old-layer acceptance boundary.",
+    "CUAD-f7f2c483ff30c63c": "Pre-existing vocabulary gap: \"notifies ... of its election not to renew\" is a non-renewal notice in verb form the old notice grammar does not anchor, so a correct literal fact is left unbound. Old-layer fact-binding boundary.",
+    "CUAD-7b8e61f3569446d7": "Pre-existing fact-type gap: \"October 1\" is a calendar-date cancellation deadline, not an amount-and-unit duration, so the literal-fact grammar refuses a correct answer. Old-layer fact-type boundary."
+  },
+  "repair_scope": "The next separately versioned repair targets the older grammar layers (conditional-termination acceptance, non-renewal notice verbs, calendar-date facts). The renewal-scope v2 layer is not implicated.",
+  "no_reference_or_score_changed": true,
+  "new_model_calls": 0,
+  "authorizes_execution": false
+}
