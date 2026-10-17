@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-007-pure-function",
+  "category": "pure_function_addition",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-007-pure-function",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "05cb65d549647e8fa91d4367b8a3831fc3ed6e3b8e94954952d92d47fd5a3f25",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "calendarx.py": "ee7c68facb0cf4d79b5093dd3f3c1ecb04e415a06c6df3d98e125e88f28383db",
+    "test_calendarx.py": "b80ca7f9c35c2753d13b4d55bf0783cde5bb81989e0ad44ab23ef59e2b7395a0"
+  },
+  "baseline_before_model": {
+    "suite": "1 error (quarter_start not implemented); month_start tests pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

@@ -1,0 +1,13 @@
+"""Pagination slicing for list views."""
+
+
+def page_slice(items, page, size):
+    """Return the items on the 1-based page number `page` of `size` items each.
+
+    Pages beyond the end return an empty list; page and size must be positive.
+    """
+    start = (page - 1) * size
+    end = start + size
+    if end > len(items):
+        end = len(items)
+    return items[start:end]

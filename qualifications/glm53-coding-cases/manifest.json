@@ -4,7 +4,7 @@
   "protocol_doc": "docs/glm53-coding-qualification-protocol-v1.md",
   "total_cases_target": 30,
   "status": "authoring",
-  "authored": 4,
+  "authored": 20,
   "authoring_rule": "Every case is failing-first (RED) at baseline, verified before entry. The model implements; the tests never change. Digests freeze at corpus completion; changing any case requires a new protocol revision.",
   "cases": [
     {
@@ -30,7 +30,103 @@
       "category": "schema_validated_document_generation",
       "case_sha256": "1ec00d18fc2cf76c6cb280fc88c192c2137a96e3e0ac15e5a48d67cc3dbbff55",
       "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-005-pure-function",
+      "category": "pure_function_addition",
+      "case_sha256": "ad9927dc683c594b96f07f5f66b60abae76ede0c3742eccb8555934b4c0e46c4",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-006-pure-function",
+      "category": "pure_function_addition",
+      "case_sha256": "4d3a3b22086eec06a573f3f84cf1b9d9f6c7ac3818386caae6694f1c0dce93c1",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-007-pure-function",
+      "category": "pure_function_addition",
+      "case_sha256": "7b30be33e290dfb9af9e166d271283d0f54a2688522561e11c19dcc7a7b4e534",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-008-pure-function",
+      "category": "pure_function_addition",
+      "case_sha256": "3f83c1b05ab9c6287c4fa20490fd23c1b0e5ee416b013cff6be84915edb1f2f1",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-009-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "case_sha256": "520cfcfdb3098c53971f750067ae1b2cfe1be66ecc030a48a82120e9d5488913",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-010-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "case_sha256": "0887f11934f53cb585c9a44c800235a67ad690416daddf135e8a4703e1460914",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-011-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "case_sha256": "d170455d1c28e85cae5a12b68e6b7f5bce956c7728096c4080108cb197a99943",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-012-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "case_sha256": "8fbb9561abf525342725c26822f47599d06f98aebd822dd87e756889a3a9368f",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-013-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "case_sha256": "f3287e98d2f760f8d190cbec73fc3ecee823c001932a913c398d8b1c00915a65",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-014-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "case_sha256": "357f29045f01de62480d422dfc3059ca8d86fe286a436bad6fcc73b142fa4789",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-015-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "case_sha256": "48330f280e74bb57021398c44843f1fcd94786fb6071b9c88411be696b66182d",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-016-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "case_sha256": "e9b8c7d8de7582af8b3d0915b0c19da6a002bc57fe31629f25ebb4085eba6188",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-017-schema-document",
+      "category": "schema_validated_document_generation",
+      "case_sha256": "6b3e245e041564d85f1150ea1bd4c8da9b4dc68895e0a40c6f956cb5eb25b878",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-018-schema-document",
+      "category": "schema_validated_document_generation",
+      "case_sha256": "4535091aa45bedda0d60705f6f843da4d6fb6add3eef08b270a78de6ac861508",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-019-schema-document",
+      "category": "schema_validated_document_generation",
+      "case_sha256": "bf315a3dafeafd4480f5df626ef0f67d88a9d3172045594c94246e4f99cf7698",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-020-schema-document",
+      "category": "schema_validated_document_generation",
+      "case_sha256": "a244656ef1e752b661a5f2bf9548f47d75484c9c4ff3a4ca359b97090d4914e9",
+      "status": "authored"
     }
   ],
-  "note": "4 of 30 exemplar cases authored, one per declared task-mix category. No model has been run against any case."
+  "note": "20 of 30 cases authored and RED-verified at baseline across all four task-mix categories. No model has been run against any case."
 }

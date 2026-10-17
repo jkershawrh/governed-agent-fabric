@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-008-pure-function",
+  "category": "pure_function_addition",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-008-pure-function",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "07495c834266723d51807212440fe0b3e75410e5c2e27d9ccf8ae3f361ec8db4",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "grouping.py": "e9855d05484cd613785d385191de9a29dc2ac847f96814c5084ce735c090e1b5",
+    "test_grouping.py": "4971a0f9e0902b4e64bc46c5321a246bcb27130a94b0286ab7b08bc41b79e867"
+  },
+  "baseline_before_model": {
+    "suite": "1 error (index_by not implemented); first_or_none tests pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

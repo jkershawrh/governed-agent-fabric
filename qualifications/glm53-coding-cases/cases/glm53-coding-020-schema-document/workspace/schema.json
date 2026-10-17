@@ -1,0 +1,11 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Workspace settings export",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema_version", "retention_days"],
+ "properties": {
+  "schema_version": {"type": "string", "const": "settings/v1"},
+  "retention_days": {"type": "integer"}
+ }
+}

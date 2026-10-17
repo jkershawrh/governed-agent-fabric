@@ -1,0 +1,34 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-019-schema-document",
+  "category": "schema_validated_document_generation",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-019-schema-document",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "bca01958322a5cc151bb7c5ff8d5353a76e5ff14bd945f554bed25cbad8fbf15",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "policies.py": "7f816b9ccaa73faf2ff1ed91869d9e314be2d04c300ec3e124eb2e5c0b5d33fd",
+    "schema.json": "b964ab456ba30710189bfee1b307c6950e7d3973da40fe8526d030c966de1fef",
+    "test_policies.py": "889aa97c7ffbb1159e32e3baa46a388aab5b9eaf05f84dbb5dbe045bc40eea47"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (enforcement missing from the schema-validated policy); subject contract passes",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

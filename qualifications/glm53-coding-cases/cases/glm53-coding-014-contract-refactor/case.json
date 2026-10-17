@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-014-contract-refactor",
+  "category": "contract_preserving_refactor",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-014-contract-refactor",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "bedd230121d992d4fea007f475defa7e669274630b95f1aeeb66c6408b2e6dfd",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "clamps.py": "4421192383701a1d56ee0c4d4c274396586b7e557e7d02fcd82855e1b882e184",
+    "test_clamps.py": "6dea543db6e8aab4a2591866680f733c3dcab6a5d9265c65937a873be3055d35"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (structural: clamp branches duplicated in rescale); behavior tests pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

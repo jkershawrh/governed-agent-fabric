@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-012-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-012-regression-fix",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "be37aec4806024a23bffbfd0d6bebc7a2e82c1dc8b2fd940860698317fd392cf",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "slugs.py": "c79ca7b84deb1650e45659116e70d2c88c7667787ad382cc435ad34f83ec0f5a",
+    "test_slugs.py": "d679c3d3deaf3c712cb71ddc1762e147c2627784a9d9a9b778d49efdbeddf462"
+  },
+  "baseline_before_model": {
+    "suite": "2 failed (edge and repeated hyphens kept); simple titles pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}
