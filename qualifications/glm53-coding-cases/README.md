@@ -2,8 +2,9 @@
 
 Case corpus for the [qualification protocol](../../docs/glm53-coding-qualification-protocol-v1.md)
 and its [frozen contract](../../contracts/glm53-coding-qualification-protocol-v1.json).
-Status: **authoring — 20 of 30 cases, spanning all four task-mix
-categories. No model has been run against any case.**
+Status: **frozen — 30 of 30 cases across all four task-mix categories,
+RED-verified at baseline before any measurement. No model has been run
+against any case.**
 
 ## Case format
 

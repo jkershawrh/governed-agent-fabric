@@ -1,0 +1,34 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-029-schema-document",
+  "category": "schema_validated_document_generation",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-029-schema-document",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "6f46252db5184af1d53b65ce200eb5f8a96bcbaa0fe5f8bd0b8aef06909fc975",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "receipts.py": "d6ed1cab154a65fb8930abb2da91264cbe53fac6d7d8314ab1195be18afa1168",
+    "schema.json": "2d58caf4155316485e4fc00488f82a6d1918d422de807734c13e8f6cc2ac1fcc",
+    "test_receipts.py": "17cd9df0bbb50dc33159f3c41406d7e57c6a79805253572249c28164a82aff4d"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (currency not in the schema's enumerated values); total contract passes",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

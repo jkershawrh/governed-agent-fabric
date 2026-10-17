@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-028-contract-refactor",
+  "category": "contract_preserving_refactor",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-028-contract-refactor",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "950a8864ef24fb17d213d2a5352997dd34e0e09d6c7720b55fe217a7ada48fce",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "limits.py": "c849530e2881049afd9fb1906f5bb0f0dc4696e1c67825ee1c275ddb57896afa",
+    "test_limits.py": "b7fb85acb1c83c10346c17bc39389d1d9dd70bb2c61951525462522b1e6b1b58"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (structural: truncate-or-reject logic duplicated); behavior tests pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

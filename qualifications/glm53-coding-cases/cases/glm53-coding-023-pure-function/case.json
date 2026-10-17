@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-023-pure-function",
+  "category": "pure_function_addition",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-023-pure-function",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "1a2f72f20f986cbc4c648ee16599bf7c28e932c2ba71999688a762c0c000d425",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "intervals.py": "7a80a0d747686faa65f683e922a586cab5941cbb5d399faf41a8213c4ee2323a",
+    "test_intervals.py": "e4cade2c71fbaaeb0ffc424c8f4e95a19e2719f3f7f016fbb6381b048ec6856d"
+  },
+  "baseline_before_model": {
+    "suite": "1 error (intersection not implemented); overlap tests pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

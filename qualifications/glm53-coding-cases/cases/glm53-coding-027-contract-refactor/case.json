@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-027-contract-refactor",
+  "category": "contract_preserving_refactor",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-027-contract-refactor",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "24fbfee31c5b6a559a75b3e06a236b57e7d9cae3ba9b1f8053054930a16b8931",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "sorters.py": "0f1c46e6ecacbf80190eee0a29c6d5a39e711dba6e4221de35f868ef21489292",
+    "test_sorters.py": "67cc3615e48ad93f3c978203ac1cf750a98d1d7903b9e7c0c904c83cb61a1b42"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (structural: sort machinery duplicated); behavior tests pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

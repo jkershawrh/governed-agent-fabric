@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-026-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-026-regression-fix",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "47fee47ffe5da02503ea105f48061b0a3f559221a75496da357e11a475ae3b41",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "test_versions.py": "41769d52a7b2daffcc979f1d2355d0986065f8b5ec1ff0feb1b140f7bde151a1",
+    "versions.py": "b4cd244b7ac62bebdf30b50a57dc6c330c8976ac667493420476f6821cb0d8ab"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (lexicographic instead of numeric component comparison); simple cases pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

@@ -35,9 +35,9 @@
   ],
   "corpus_path": "qualifications/glm53-coding-cases",
   "digests": "AUTHORED_AND_FROZEN_BEFORE_ANY_MEASUREMENT; changing the list requires a new protocol revision",
-  "status": "authoring",
-  "authored": 20,
-  "authoring_note": "20 cases authored and RED-verified at baseline across all four task-mix categories; 10 remain. Digests freeze when the corpus reaches 30 and this status moves to frozen.",
+  "status": "frozen",
+  "authored": 30,
+  "authoring_note": "30 of 30 cases authored, RED-verified at baseline and frozen before any measurement. Changing any case requires a new protocol revision.",
   "integrity_checks": "tests/test_glm53_coding_cases.py enforces manifest digests and failing-first baselines"
  },
  "gates": {

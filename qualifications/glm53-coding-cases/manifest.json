@@ -3,8 +3,8 @@
   "protocol": "contracts/glm53-coding-qualification-protocol-v1.json",
   "protocol_doc": "docs/glm53-coding-qualification-protocol-v1.md",
   "total_cases_target": 30,
-  "status": "authoring",
-  "authored": 20,
+  "status": "frozen",
+  "authored": 30,
   "authoring_rule": "Every case is failing-first (RED) at baseline, verified before entry. The model implements; the tests never change. Digests freeze at corpus completion; changing any case requires a new protocol revision.",
   "cases": [
     {
@@ -126,7 +126,67 @@
       "category": "schema_validated_document_generation",
       "case_sha256": "a244656ef1e752b661a5f2bf9548f47d75484c9c4ff3a4ca359b97090d4914e9",
       "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-021-pure-function",
+      "category": "pure_function_addition",
+      "case_sha256": "8be6e2cd70cc38c741c3a1c4dcc655db0cec6824a729aac3c493c8f23a771308",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-022-pure-function",
+      "category": "pure_function_addition",
+      "case_sha256": "164910193fa2aa692f508e0abd208bcfe319e6f8c25fc11cf0b1b62f072939d9",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-023-pure-function",
+      "category": "pure_function_addition",
+      "case_sha256": "af630afbbe99ad7dfbdb2446076b3e1732726bb091173ab96c1f1f0b7321cb4c",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-024-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "case_sha256": "571ee66b51e67b284adef6554af8786dd0575c6e239332107fd032bbfc601639",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-025-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "case_sha256": "753bb4f583f57498bc08d2a2a220010ac95ce0d1d3add7f2341759225b906e9f",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-026-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "case_sha256": "7b98f680c4033a6e87cd494398b9de75bdd2189062115dc365ebaf7924a03791",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-027-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "case_sha256": "9339beef7b36cc17a39abe899adb1fe678ecde611b3d055775f56c32bbdd3762",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-028-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "case_sha256": "81e28f5b5dfa36e841cf1843e682c7ddd479ad4d3eceeff9a79baa174dc544c8",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-029-schema-document",
+      "category": "schema_validated_document_generation",
+      "case_sha256": "c75b22c1bb9021a35ded87b0b120d454c46afb7ad34d9b715acaa7afe46a441c",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-030-schema-document",
+      "category": "schema_validated_document_generation",
+      "case_sha256": "62e9c14302b41df4f8cb4c59b5a5d8c554427378ba55b7a019acea292ba8f30d",
+      "status": "authored"
     }
   ],
-  "note": "20 of 30 cases authored and RED-verified at baseline across all four task-mix categories. No model has been run against any case."
+  "note": "30 of 30 cases authored, RED-verified at baseline and frozen. Digests are frozen before any measurement; changing any case requires a new protocol revision. No model has been run against any case."
 }

@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-025-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-025-regression-fix",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "054b07070415510b9f3294298902a971b77afab0b81c88c7bde236577069d35b",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "test_timers.py": "de4bc173e5a372bcf81ea8064d2f2ac71f516b8f54705837fc555d2e6f892283",
+    "timers.py": "83f588aae023eb8d7bbb75740e263b1678eeeeee1528a499d8653ee33a24fd2c"
+  },
+  "baseline_before_model": {
+    "suite": "2 failed (fractional seconds truncated to whole numbers); whole seconds pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

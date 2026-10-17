@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-022-pure-function",
+  "category": "pure_function_addition",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-022-pure-function",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "4613e647f17240d3a137c4b82ef3e80923dbab864606d59459d5614cd5384b28",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "checksums.py": "84aea86695eddebd8e7f7ad57a76d358aba135df7dc7483841b1a9c903034058",
+    "test_checksums.py": "6c0c2b906bb8688ea54841a3acb97b670dd28316f67313aadbf734b38a067b0e"
+  },
+  "baseline_before_model": {
+    "suite": "1 error (luhn_checksum_digit not implemented); luhn_is_valid tests pass",
+    "verified_on": "2026-10-17",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}
