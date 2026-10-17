@@ -1,0 +1,17 @@
+{
+  "case_id": "glm53-coding-009-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "baseline_failing": [
+    "test_rounding.py::test_hundredths_half_rounds_up",
+    "test_rounding.py::test_negative_half_rounds_away_from_zero",
+    "test_rounding.py::test_positive_half_rounds_away_from_zero"
+  ],
+  "latency_ms": 238636,
+  "prompt_tokens": 480,
+  "completion_tokens": 19790,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "4 passed in 0.11s",
+  "wall_seconds": 240.16,
+  "outcome": "accepted"
+}

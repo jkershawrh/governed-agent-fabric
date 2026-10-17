@@ -1,0 +1,16 @@
+{
+  "case_id": "glm53-coding-012-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "baseline_failing": [
+    "test_slugs.py::test_punctuation_and_padding_produce_no_edge_hyphens",
+    "test_slugs.py::test_symbols_between_words_collapse_to_one_hyphen"
+  ],
+  "latency_ms": 18866,
+  "prompt_tokens": 479,
+  "completion_tokens": 1381,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "4 passed in 0.09s",
+  "wall_seconds": 20.25,
+  "outcome": "accepted"
+}

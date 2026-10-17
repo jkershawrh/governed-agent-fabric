@@ -1,0 +1,17 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+___________________ test_validation_pattern_is_defined_once ____________________
+
+    def test_validation_pattern_is_defined_once():
+        # The address pattern is duplicated across the two functions; define a
+        # single module-level pattern (or helper) so the literal appears once.
+        source = inspect.getsource(__import__("emails"))
+        occurrences = source.count(r'r"^[^@\s]+@[^@\s]+\.[^@\s]+$"')
+>       assert occurrences == 1, f"pattern appears {occurrences} times; define it once"
+E       AssertionError: pattern appears 2 times; define it once
+E       assert 2 == 1
+
+test_emails.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED test_emails.py::test_validation_pattern_is_defined_once - AssertionErr...
+1 failed, 4 passed in 0.14s

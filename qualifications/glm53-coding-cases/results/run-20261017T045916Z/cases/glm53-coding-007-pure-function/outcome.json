@@ -1,0 +1,15 @@
+{
+  "case_id": "glm53-coding-007-pure-function",
+  "category": "pure_function_addition",
+  "baseline_failing": [
+    "test_calendarx.py"
+  ],
+  "latency_ms": 116361,
+  "prompt_tokens": 526,
+  "completion_tokens": 8384,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "6 passed in 0.11s",
+  "wall_seconds": 117.77,
+  "outcome": "accepted"
+}

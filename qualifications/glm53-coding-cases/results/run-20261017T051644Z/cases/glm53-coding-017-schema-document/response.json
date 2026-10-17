@@ -1,0 +1,18 @@
+{
+  "text": "```python\n\"\"\"Builds the service runbook document used by the on-call tooling.\"\"\"\n\nSCHEMA_VERSION = \"runbook/v1\"\n\n\ndef build_runbook(title, owner, steps):\n    \"\"\"Return the runbook document for the given service.\"\"\"\n    return {\n        \"schema_version\": SCHEMA_VERSION,\n        \"title\": title,\n        \"owner\": owner,\n        \"steps\": list(steps),\n    }\n```\n\nThe fix adds the missing `owner` field to the returned document. The schema (`schema.json`) lists `owner` as a required string with `minLength: 1`, and the `owner` parameter was already being passed into `build_runbook` by the tests \u2014 it simply wasn't being included in the output. Since the schema also sets `additionalProperties: false`, no other keys were added, and the existing `schema_version`, `title`, and `steps` entries already satisfy their constraints. With this change, `python3 -m pytest -q` passes both tests.",
+  "usage": {
+    "completion_tokens": 560,
+    "prompt_tokens": 1052,
+    "total_tokens": 1612,
+    "completion_tokens_details": {
+      "reasoning_tokens": 352
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 1024,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 8226,
+  "finish_reason": "stop"
+}

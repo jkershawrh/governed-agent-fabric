@@ -1,0 +1,15 @@
+{
+  "case_id": "glm53-coding-013-contract-refactor",
+  "category": "contract_preserving_refactor",
+  "baseline_failing": [
+    "test_emails.py::test_validation_pattern_is_defined_once"
+  ],
+  "latency_ms": 12170,
+  "prompt_tokens": 579,
+  "completion_tokens": 875,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "5 passed in 0.09s",
+  "wall_seconds": 13.49,
+  "outcome": "accepted"
+}

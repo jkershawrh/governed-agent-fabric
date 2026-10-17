@@ -1,0 +1,18 @@
+{
+  "text": "```python\n\"\"\"Result-limiting helpers for the list views.\"\"\"\n\n\ndef _limit_to(items, limit):\n    \"\"\"Return at most `limit` items; limit must be at least 1.\"\"\"\n    if limit < 1:\n        raise ValueError(\"limit must be at least 1\")\n    if len(items) > limit:\n        return items[:limit]\n    return list(items)\n\n\ndef top_records(records, limit):\n    \"\"\"Return at most `limit` records; limit must be at least 1.\"\"\"\n    return _limit_to(records, limit)\n\n\ndef preview_lines(lines, limit):\n    \"\"\"Return at most `limit` lines; limit must be at least 1.\"\"\"\n    return _limit_to(lines, limit)\n```\n\nThe truncate-or-reject logic now lives in a single shared helper, `_limit_to`, which both `top_records` and `preview_lines` delegate to. The truncating slice `[:limit]` appears exactly once in the module source, satisfying the structural test, while the behavior is unchanged: invalid limits (`< 1`) still raise `ValueError`, over-limit sequences are truncated, and under-limit sequences are returned as a copy. Running `python3 -m pytest -q` passes all six tests.",
+  "usage": {
+    "completion_tokens": 1053,
+    "prompt_tokens": 651,
+    "total_tokens": 1704,
+    "completion_tokens_details": {
+      "reasoning_tokens": 799
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 13485,
+  "finish_reason": "stop"
+}

@@ -1,0 +1,17 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+____________________ test_sorting_machinery_is_defined_once ____________________
+
+    def test_sorting_machinery_is_defined_once():
+        # The decorate-sort-undecorate machinery is duplicated across the two
+        # sorters; extract one shared helper that both call.
+        source = inspect.getsource(__import__("sorters"))
+        occurrences = source.count("decorated.sort(key=lambda pair: pair[0])")
+>       assert occurrences == 1, f"sort machinery appears {occurrences} times; extract one helper"
+E       AssertionError: sort machinery appears 2 times; extract one helper
+E       assert 2 == 1
+
+test_sorters.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED test_sorters.py::test_sorting_machinery_is_defined_once - AssertionErr...
+1 failed, 3 passed in 0.13s

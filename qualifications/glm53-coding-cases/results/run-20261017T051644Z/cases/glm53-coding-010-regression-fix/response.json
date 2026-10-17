@@ -1,0 +1,18 @@
+{
+  "text": "```python\n\"\"\"Pagination slicing for list views.\"\"\"\n\n\ndef page_slice(items, page, size):\n    \"\"\"Return the items on the 1-based page number `page` of `size` items each.\n\n    Pages beyond the end return an empty list; page and size must be positive.\n    \"\"\"\n    if page < 1:\n        raise ValueError(f\"page must be a positive integer, got {page!r}\")\n    if size < 1:\n        raise ValueError(f\"size must be a positive integer, got {size!r}\")\n    start = (page - 1) * size\n    end = start + size\n    if end > len(items):\n        end = len(items)\n    return items[start:end]\n```\n\nWith this change:\n\n- `page < 1` (including 0 and negative pages) now raises `ValueError` before any slicing happens, so Python's negative-index behavior can no longer silently return items from the end of the list.\n- `size < 1` is also rejected, matching the documented contract that both arguments must be positive.\n- In-range paging is unchanged: `start`/`end` are computed exactly as before, and pages beyond the end still yield an empty list (when `start` exceeds `len(items)`, the slice `items[start:end]` is empty).\n\nRunning `python3 -m pytest -q` now passes all four tests in `test_pager.py`, which was not modified.",
+  "usage": {
+    "completion_tokens": 1145,
+    "prompt_tokens": 536,
+    "total_tokens": 1681,
+    "completion_tokens_details": {
+      "reasoning_tokens": 842
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 512,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 16099,
+  "finish_reason": "stop"
+}

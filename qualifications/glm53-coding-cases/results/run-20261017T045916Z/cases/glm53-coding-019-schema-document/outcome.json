@@ -1,0 +1,20 @@
+{
+  "case_id": "glm53-coding-019-schema-document",
+  "category": "schema_validated_document_generation",
+  "baseline_failing": [
+    "test_policies.py::test_policy_validates_against_the_schema"
+  ],
+  "latency_ms": 11160,
+  "prompt_tokens": 969,
+  "completion_tokens": 838,
+  "finish_reason": "stop",
+  "verifier_failing": [
+    "test_policies.py"
+  ],
+  "verifier_output": "1 error in 0.18s",
+  "wall_seconds": 12.65,
+  "outcome": "critical_broken_prior_test",
+  "new_failures": [
+    "test_policies.py"
+  ]
+}

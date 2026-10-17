@@ -1,0 +1,15 @@
+{
+  "case_id": "glm53-coding-002-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "baseline_failing": [
+    "test_shifts.py::test_next_day_in_february"
+  ],
+  "latency_ms": 7625,
+  "prompt_tokens": 556,
+  "completion_tokens": 464,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "4 passed in 0.09s",
+  "wall_seconds": 8.92,
+  "outcome": "accepted"
+}

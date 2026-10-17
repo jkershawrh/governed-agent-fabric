@@ -1,0 +1,15 @@
+{
+  "case_id": "glm53-coding-018-schema-document",
+  "category": "schema_validated_document_generation",
+  "baseline_failing": [
+    "test_exports.py::test_manifest_validates_against_the_schema"
+  ],
+  "latency_ms": 18661,
+  "prompt_tokens": 1091,
+  "completion_tokens": 1375,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "2 passed in 0.11s",
+  "wall_seconds": 19.99,
+  "outcome": "accepted"
+}

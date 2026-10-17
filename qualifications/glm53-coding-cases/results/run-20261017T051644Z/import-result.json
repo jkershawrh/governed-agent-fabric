@@ -1,0 +1,28 @@
+{
+  "schema_version": "kern-capability-import-result/v1",
+  "accepted": true,
+  "idempotent": false,
+  "capability_id": "coding_change",
+  "record_id": "glm53-coding-qual-20261017-001",
+  "preference_rank": 0,
+  "evidence_class": "measured_evaluation",
+  "qualification_reference": {
+    "record_id": "glm53-coding-qual-20261017-001",
+    "evidence_class": "measured_evaluation",
+    "preference_rank": 0,
+    "receipt_sha256": "77f4a0675efafe40b60f345044294a6e48908081ca5e0998e171dbcd942470a8",
+    "observed_at": "2026-10-17T05:29:10Z",
+    "expires_at": "2026-10-24T05:29:10Z",
+    "model": {
+      "model_id": "rits/zai-org/glm-5-3",
+      "model_revision": "rits/zai-org/glm-5-3",
+      "environment": "enmaas",
+      "target": "arf!"
+    },
+    "authorizes_execution": false
+  },
+  "authorizes_execution": false,
+  "can_execute": false,
+  "task_qualified": false,
+  "note": "An evidence reference is retained locally. Nothing is qualified, assigned, dispatched or executable; model choice remains a separate approval."
+}

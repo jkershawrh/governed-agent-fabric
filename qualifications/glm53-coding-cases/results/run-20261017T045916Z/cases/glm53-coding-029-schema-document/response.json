@@ -1,0 +1,18 @@
+{
+  "text": "```python\n\"\"\"Builds the payment receipt document for the ledger tooling.\"\"\"\n\nSCHEMA_VERSION = \"receipt/v1\"\n\n\ndef build_receipt(total_cents, currency):\n    \"\"\"Return the receipt document for a completed charge.\"\"\"\n    return {\n        \"schema_version\": SCHEMA_VERSION,\n        \"total_cents\": total_cents,\n        \"currency\": currency.upper(),\n    }\n```\n\nThe bug was that `build_receipt` lowercased the currency (`currency.lower()`), producing values like `\"usd\"` that are not in the schema's `enum: [\"USD\", \"EUR\"]`. Normalizing to uppercase instead (`currency.upper()`) emits `\"USD\"`/`\"EUR\"`, so the document satisfies every schema requirement \u2014 `schema_version` const, `total_cents` integer, required fields, and no additional properties \u2014 and `python3 -m pytest -q` passes with both tests green.",
+  "usage": {
+    "completion_tokens": 493,
+    "prompt_tokens": 986,
+    "total_tokens": 1479,
+    "completion_tokens_details": {
+      "reasoning_tokens": 307
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 8086,
+  "finish_reason": "stop"
+}

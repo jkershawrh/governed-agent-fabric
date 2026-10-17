@@ -1,0 +1,15 @@
+{
+  "case_id": "glm53-coding-005-pure-function",
+  "category": "pure_function_addition",
+  "baseline_failing": [
+    "test_textutil.py"
+  ],
+  "latency_ms": 53259,
+  "prompt_tokens": 506,
+  "completion_tokens": 4493,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "5 passed in 0.11s",
+  "wall_seconds": 54.79,
+  "outcome": "accepted"
+}

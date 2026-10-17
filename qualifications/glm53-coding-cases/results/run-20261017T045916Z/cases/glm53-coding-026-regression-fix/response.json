@@ -1,0 +1,18 @@
+{
+  "text": "```python\n\"\"\"Version comparison for the release views.\"\"\"\n\n\ndef compare_versions(a, b):\n    \"\"\"Compare dotted numeric versions a and b: -1, 0 or 1.\"\"\"\n    a_parts = [int(part) for part in a.split(\".\")]\n    b_parts = [int(part) for part in b.split(\".\")]\n\n    for a_part, b_part in zip(a_parts, b_parts):\n        if a_part != b_part:\n            return -1 if a_part < b_part else 1\n\n    # All shared components are equal; the longer version (strict\n    # extension of the shorter one) compares as greater.\n    return (len(a_parts) > len(b_parts)) - (len(a_parts) < len(b_parts))\n```\n\nThis splits each version on `.` and converts components to integers so `\"10\"` compares greater than `\"9\"`. Components are compared pairwise; on the first difference the direction is returned. If every shared component matches, the version with more components (e.g. `\"1.9.1\"` vs `\"1.9\"`) is greater, and identical strings of equal length compare as `0`. Running `python3 -m pytest -q` now passes all four tests.",
+  "usage": {
+    "completion_tokens": 680,
+    "prompt_tokens": 474,
+    "total_tokens": 1154,
+    "completion_tokens_details": {
+      "reasoning_tokens": 426
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 9985,
+  "finish_reason": "stop"
+}

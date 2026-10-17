@@ -1,0 +1,12 @@
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting test_policies.py _______________________
+test_policies.py:51: in <module>
+    from policies import build_policy
+policies.py:3: in <module>
+    def build_policy(subject, enforcement=DEFAULT_ENFORCEMENT):
+E   NameError: name 'DEFAULT_ENFORCEMENT' is not defined
+=========================== short test summary info ============================
+ERROR test_policies.py - NameError: name 'DEFAULT_ENFORCEMENT' is not defined
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.18s

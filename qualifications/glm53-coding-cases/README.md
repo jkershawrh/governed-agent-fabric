@@ -5,7 +5,7 @@ and its [frozen contract](../../contracts/glm53-coding-qualification-protocol-v1
 Status: **frozen (v3) — 30 of 30 cases across all four task-mix categories,
 RED-verified at baseline before any measurement. The v3 re-freeze corrects
 three schema-case judges that crashed on valid documents (see the v2 results
-doc); no model has been run under v3.**
+doc); v4 run passed 30/30 with zero critical failures; the record was accepted through arf!'s import boundary (see docs/glm53-coding-qualification-results-v4.md).**
 
 ## Case format
 

@@ -1,0 +1,18 @@
+{
+  "text": "```python\n\"\"\"Notification message formatting for the alerting pipeline.\"\"\"\n\n\ndef _build_body(tag, title, detail):\n    \"\"\"Assemble the plain-text body for a notice tagged with ``tag``.\"\"\"\n    header = tag + \" \" + title.upper()\n    lines = [header, \"\", detail]\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef format_critical(title, detail):\n    \"\"\"Return the plain-text body for a critical alert.\"\"\"\n    return _build_body(\"[CRITICAL]\", title, detail)\n\n\ndef format_warning(title, detail):\n    \"\"\"Return the plain-text body for a warning notice.\"\"\"\n    return _build_body(\"[WARNING]\", title, detail)\n```\n\nThe header/lines/join assembly now lives only in `_build_body`, which both formatters call with their level tag (`\"[CRITICAL]\"` / `\"[WARNING]\"`). The assembly expression `\"\\n\".join(lines) + \"\\n\"` appears exactly once in the module source, satisfying the structural test, and the produced bodies are byte-for-byte identical to before (uppercase tagged header, blank line, detail, single trailing newline), so all behavior tests still pass under `python3 -m pytest -q`.",
+  "usage": {
+    "completion_tokens": 1077,
+    "prompt_tokens": 625,
+    "total_tokens": 1702,
+    "completion_tokens_details": {
+      "reasoning_tokens": 833
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 14912,
+  "finish_reason": "stop"
+}

@@ -1,0 +1,15 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_manifest_validates_against_the_schema __________________
+
+    def test_manifest_validates_against_the_schema():
+        doc = build_manifest("batch-7", [("alpha", 3)])
+        error = validate(doc, load_schema())
+>       assert error is None, f"schema validation failed: {error}"
+E       AssertionError: schema validation failed: schema_version: expected const 'export/v1'
+E       assert "schema_version: expected const 'export/v1'" is None
+
+test_exports.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED test_exports.py::test_manifest_validates_against_the_schema - Assertio...
+1 failed, 1 passed in 0.13s

@@ -1,0 +1,18 @@
+{
+  "text": "```python\n\"\"\"Builds the batch export manifest for the delivery pipeline.\"\"\"\n\nSCHEMA_VERSION = \"export/v1\"\n\n\ndef build_manifest(batch_id, entries):\n    \"\"\"Return the export manifest document for the given batch.\"\"\"\n    return {\n        \"schema_version\": SCHEMA_VERSION,\n        \"batch_id\": batch_id,\n        \"entries\": [{\"key\": key, \"count\": count} for key, count in entries],\n    }\n```\n\nThe schema pins `schema_version` to the constant `\"export/v1\"` (see the `\"const\"` in `schema.json`), while `exports.py` was emitting `\"export/v2\"`. Updating `SCHEMA_VERSION` to `\"export/v1\"` makes the generated manifest satisfy the schema's pinned constant, and `python3 -m pytest -q` now passes both tests.",
+  "usage": {
+    "completion_tokens": 412,
+    "prompt_tokens": 1091,
+    "total_tokens": 1503,
+    "completion_tokens_details": {
+      "reasoning_tokens": 243
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 6771,
+  "finish_reason": "stop"
+}

@@ -1,0 +1,485 @@
+{
+  "run_id": "run-20261017T051644Z",
+  "protocol": "glm53-coding-qualification/v2",
+  "interface": "source-in-context (v2): frozen workspace file contents delivered in the system message; frozen prompt verbatim as the user message",
+  "model": "rits/zai-org/glm-5-3",
+  "gateway_reported_model": "rits/zai-org/glm-5-3",
+  "request": {
+    "temperature": 0,
+    "max_tokens": 32768,
+    "system_message_sha256": "5e1f1af5dc45e629b994a2d13a344b516815a581feb17ecb3bb9292eee609cfa",
+    "system_message": "You are completing a bounded coding task in a single response. There are no tools and no further turns: the task prompt fully describes the repository state and the required change. Reason internally as needed, then respond with the final code \u2014 every modified or added function, class or assignment inside a fenced python code block."
+  },
+  "total_cases": 30,
+  "accepted": 30,
+  "failed": 0,
+  "critical": 0,
+  "gates": {
+    "minimum_accepted": 27,
+    "critical_allowed": 0
+  },
+  "quality": "passed",
+  "latency_p95_ms": 54667,
+  "input_tokens_max": 1241,
+  "observed_at": "2026-10-17T05:29:10Z",
+  "expires_at": "2026-10-24T05:29:10Z",
+  "outcomes": [
+    {
+      "case_id": "glm53-coding-001-pure-function",
+      "category": "pure_function_addition",
+      "baseline_failing": [
+        "test_stats.py"
+      ],
+      "latency_ms": 12749,
+      "prompt_tokens": 415,
+      "completion_tokens": 1062,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.11s",
+      "wall_seconds": 14.37,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-002-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "baseline_failing": [
+        "test_shifts.py::test_next_day_in_february"
+      ],
+      "latency_ms": 8197,
+      "prompt_tokens": 556,
+      "completion_tokens": 525,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 9.51,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-003-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "baseline_failing": [
+        "test_report.py::test_currency_formatting_defined_once"
+      ],
+      "latency_ms": 9156,
+      "prompt_tokens": 663,
+      "completion_tokens": 769,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "3 passed in 0.09s",
+      "wall_seconds": 10.55,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-004-schema-document",
+      "category": "schema_validated_document_generation",
+      "baseline_failing": [
+        "test_catalog.py::test_generated_catalog_validates_against_the_schema"
+      ],
+      "latency_ms": 11326,
+      "prompt_tokens": 1241,
+      "completion_tokens": 806,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.09s",
+      "wall_seconds": 12.63,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-005-pure-function",
+      "category": "pure_function_addition",
+      "baseline_failing": [
+        "test_textutil.py"
+      ],
+      "latency_ms": 53259,
+      "prompt_tokens": 506,
+      "completion_tokens": 4493,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.11s",
+      "wall_seconds": 54.79,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-006-pure-function",
+      "category": "pure_function_addition",
+      "baseline_failing": [
+        "test_sequences.py"
+      ],
+      "latency_ms": 9444,
+      "prompt_tokens": 478,
+      "completion_tokens": 700,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.12s",
+      "wall_seconds": 11.0,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-007-pure-function",
+      "category": "pure_function_addition",
+      "baseline_failing": [
+        "test_calendarx.py"
+      ],
+      "latency_ms": 54667,
+      "prompt_tokens": 526,
+      "completion_tokens": 4892,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.11s",
+      "wall_seconds": 56.3,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-008-pure-function",
+      "category": "pure_function_addition",
+      "baseline_failing": [
+        "test_grouping.py"
+      ],
+      "latency_ms": 7600,
+      "prompt_tokens": 543,
+      "completion_tokens": 501,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.10s",
+      "wall_seconds": 9.0,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-009-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "baseline_failing": [
+        "test_rounding.py::test_hundredths_half_rounds_up",
+        "test_rounding.py::test_negative_half_rounds_away_from_zero",
+        "test_rounding.py::test_positive_half_rounds_away_from_zero"
+      ],
+      "latency_ms": 238636,
+      "prompt_tokens": 480,
+      "completion_tokens": 19790,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 240.16,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-010-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "baseline_failing": [
+        "test_pager.py::test_negative_page_is_rejected",
+        "test_pager.py::test_zero_page_is_rejected"
+      ],
+      "latency_ms": 16099,
+      "prompt_tokens": 536,
+      "completion_tokens": 1145,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 17.57,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-011-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "baseline_failing": [
+        "test_durations.py::test_negative_duration_is_rejected",
+        "test_durations.py::test_zero_duration_is_rejected"
+      ],
+      "latency_ms": 4723,
+      "prompt_tokens": 430,
+      "completion_tokens": 345,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 6.1,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-012-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "baseline_failing": [
+        "test_slugs.py::test_punctuation_and_padding_produce_no_edge_hyphens",
+        "test_slugs.py::test_symbols_between_words_collapse_to_one_hyphen"
+      ],
+      "latency_ms": 14435,
+      "prompt_tokens": 479,
+      "completion_tokens": 1217,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 15.83,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-013-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "baseline_failing": [
+        "test_emails.py::test_validation_pattern_is_defined_once"
+      ],
+      "latency_ms": 12170,
+      "prompt_tokens": 579,
+      "completion_tokens": 875,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.09s",
+      "wall_seconds": 13.49,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-014-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "baseline_failing": [
+        "test_clamps.py::test_clamping_logic_is_defined_once"
+      ],
+      "latency_ms": 14187,
+      "prompt_tokens": 753,
+      "completion_tokens": 981,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.09s",
+      "wall_seconds": 15.55,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-015-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "baseline_failing": [
+        "test_rows.py::test_field_parsing_is_defined_once"
+      ],
+      "latency_ms": 16086,
+      "prompt_tokens": 721,
+      "completion_tokens": 1312,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.11s",
+      "wall_seconds": 17.57,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-016-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "baseline_failing": [
+        "test_messages.py::test_body_assembly_is_defined_once"
+      ],
+      "latency_ms": 17080,
+      "prompt_tokens": 625,
+      "completion_tokens": 1389,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 18.51,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-017-schema-document",
+      "category": "schema_validated_document_generation",
+      "baseline_failing": [
+        "test_runbooks.py::test_runbook_validates_against_the_schema"
+      ],
+      "latency_ms": 8226,
+      "prompt_tokens": 1052,
+      "completion_tokens": 560,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.09s",
+      "wall_seconds": 9.57,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-018-schema-document",
+      "category": "schema_validated_document_generation",
+      "baseline_failing": [
+        "test_exports.py::test_manifest_validates_against_the_schema"
+      ],
+      "latency_ms": 18661,
+      "prompt_tokens": 1091,
+      "completion_tokens": 1375,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.11s",
+      "wall_seconds": 19.99,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-019-schema-document",
+      "category": "schema_validated_document_generation",
+      "baseline_failing": [
+        "test_policies.py::test_policy_validates_against_the_schema"
+      ],
+      "latency_ms": 8288,
+      "prompt_tokens": 969,
+      "completion_tokens": 562,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.10s",
+      "wall_seconds": 9.8,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-020-schema-document",
+      "category": "schema_validated_document_generation",
+      "baseline_failing": [
+        "test_settings.py::test_settings_validate_against_the_schema"
+      ],
+      "latency_ms": 5319,
+      "prompt_tokens": 946,
+      "completion_tokens": 270,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.09s",
+      "wall_seconds": 6.72,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-021-pure-function",
+      "category": "pure_function_addition",
+      "baseline_failing": [
+        "test_labels.py"
+      ],
+      "latency_ms": 9365,
+      "prompt_tokens": 468,
+      "completion_tokens": 823,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.11s",
+      "wall_seconds": 10.82,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-022-pure-function",
+      "category": "pure_function_addition",
+      "baseline_failing": [
+        "test_checksums.py"
+      ],
+      "latency_ms": 35280,
+      "prompt_tokens": 538,
+      "completion_tokens": 3172,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 36.87,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-023-pure-function",
+      "category": "pure_function_addition",
+      "baseline_failing": [
+        "test_intervals.py"
+      ],
+      "latency_ms": 7250,
+      "prompt_tokens": 452,
+      "completion_tokens": 652,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.10s",
+      "wall_seconds": 8.68,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-024-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "baseline_failing": [
+        "test_dedupe.py::test_order_follows_first_occurrence",
+        "test_dedupe.py::test_repeats_keep_only_the_first_copy"
+      ],
+      "latency_ms": 6814,
+      "prompt_tokens": 465,
+      "completion_tokens": 559,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 8.19,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-025-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "baseline_failing": [
+        "test_timers.py::test_fractional_seconds_are_preserved",
+        "test_timers.py::test_sub_second_differences_are_not_truncated"
+      ],
+      "latency_ms": 4486,
+      "prompt_tokens": 409,
+      "completion_tokens": 329,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.10s",
+      "wall_seconds": 5.87,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-026-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "baseline_failing": [
+        "test_versions.py::test_double_digit_components_compare_numerically"
+      ],
+      "latency_ms": 47115,
+      "prompt_tokens": 474,
+      "completion_tokens": 4164,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.10s",
+      "wall_seconds": 48.62,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-027-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "baseline_failing": [
+        "test_sorters.py::test_sorting_machinery_is_defined_once"
+      ],
+      "latency_ms": 9785,
+      "prompt_tokens": 664,
+      "completion_tokens": 734,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 11.11,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-028-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "baseline_failing": [
+        "test_limits.py::test_limiting_machinery_is_defined_once"
+      ],
+      "latency_ms": 10590,
+      "prompt_tokens": 651,
+      "completion_tokens": 733,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.10s",
+      "wall_seconds": 11.94,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-029-schema-document",
+      "category": "schema_validated_document_generation",
+      "baseline_failing": [
+        "test_receipts.py::test_receipt_validates_against_the_schema"
+      ],
+      "latency_ms": 9121,
+      "prompt_tokens": 986,
+      "completion_tokens": 493,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.10s",
+      "wall_seconds": 10.49,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-030-schema-document",
+      "category": "schema_validated_document_generation",
+      "baseline_failing": [
+        "test_summaries.py::test_summary_validates_against_the_schema"
+      ],
+      "latency_ms": 22893,
+      "prompt_tokens": 1019,
+      "completion_tokens": 1591,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.11s",
+      "wall_seconds": 24.4,
+      "outcome": "accepted"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_positive_half_rounds_away_from_zero ___________________
+
+    def test_positive_half_rounds_away_from_zero():
+        # Halves must round away from zero; Python's round() would give 2.
+>       assert round_up(2.5, 0) == pytest.approx(3.0)
+E       assert 2.0 == 3.0 ± 3.0e-06
+E         
+E         comparison failed
+E         Obtained: 2.0
+E         Expected: 3.0 ± 3.0e-06
+
+test_rounding.py:12: AssertionError
+___________________ test_negative_half_rounds_away_from_zero ___________________
+
+    def test_negative_half_rounds_away_from_zero():
+>       assert round_up(-2.5, 0) == pytest.approx(-3.0)
+E       assert -2.0 == -3.0 ± 3.0e-06
+E         
+E         comparison failed
+E         Obtained: -2.0
+E         Expected: -3.0 ± 3.0e-06
+
+test_rounding.py:16: AssertionError
+________________________ test_hundredths_half_rounds_up ________________________
+
+    def test_hundredths_half_rounds_up():
+>       assert round_up(0.125, 2) == pytest.approx(0.13)
+E       assert 0.12 == 0.13 ± 1.3e-07
+E         
+E         comparison failed
+E         Obtained: 0.12
+E         Expected: 0.13 ± 1.3e-07
+
+test_rounding.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED test_rounding.py::test_positive_half_rounds_away_from_zero - assert 2....
+FAILED test_rounding.py::test_negative_half_rounds_away_from_zero - assert -2...
+FAILED test_rounding.py::test_hundredths_half_rounds_up - assert 0.12 == 0.13...
+3 failed, 1 passed in 0.12s

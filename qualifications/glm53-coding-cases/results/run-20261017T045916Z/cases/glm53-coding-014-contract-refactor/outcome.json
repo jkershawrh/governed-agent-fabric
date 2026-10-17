@@ -1,0 +1,15 @@
+{
+  "case_id": "glm53-coding-014-contract-refactor",
+  "category": "contract_preserving_refactor",
+  "baseline_failing": [
+    "test_clamps.py::test_clamping_logic_is_defined_once"
+  ],
+  "latency_ms": 15394,
+  "prompt_tokens": 753,
+  "completion_tokens": 1212,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "5 passed in 0.11s",
+  "wall_seconds": 16.7,
+  "outcome": "accepted"
+}

@@ -1,0 +1,18 @@
+{
+  "text": "The fix: build the slug in a single pass that only emits a hyphen when one is actually needed (there's preceding content and the previous emitted character isn't already a hyphen), then drop a trailing hyphen if present.\n\n```python\n\"\"\"URL slug generation for the content pipeline.\"\"\"\n\n\ndef slugify(title):\n    \"\"\"Return the slug for title: lowercase, non-alphanumerics become hyphens.\n\n    The result never starts or ends with a hyphen, and never contains a run\n    of more than one hyphen.\n    \"\"\"\n    parts = []\n    for c in title:\n        if c.isalnum():\n            parts.append(c.lower())\n        elif parts and parts[-1] != \"-\":\n            # Emit a separator only when there is content before it and the\n            # previous emitted character is not already a hyphen; this\n            # suppresses leading and repeated hyphens in one pass.\n            parts.append(\"-\")\n    if parts and parts[-1] == \"-\":\n        parts.pop()\n    return \"\".join(parts)\n```\n\nBehavior against the pinned tests:\n\n- `\"Hello World\"` \u2192 `\"hello-world\"` (unchanged from before)\n- `\"hello\"` \u2192 `\"hello\"` (unchanged)\n- `\"  Great Work!  \"` \u2192 leading spaces emit nothing (no content yet), the run of trailing junk collapses to a single hyphen that is then popped \u2192 `\"great-work\"`\n- `\"a -- b\"` \u2192 the space and both dashes collapse into one separator \u2192 `\"a-b\"`\n\nRun `python3 -m pytest -q` to confirm all four tests pass.",
+  "usage": {
+    "completion_tokens": 1381,
+    "prompt_tokens": 479,
+    "total_tokens": 1860,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1052
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 18866,
+  "finish_reason": "stop"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "measured-capability-handoff/v0-proposed",
+  "record_id": "glm53-coding-qual-20261017-001",
+  "evidence_class": "measured_evaluation",
+  "preference_rank": 0,
+  "status": "active",
+  "authorizes_execution": false,
+  "receipt_sha256": "77f4a0675efafe40b60f345044294a6e48908081ca5e0998e171dbcd942470a8",
+  "scope": {
+    "source_repository": "https://github.com/jkershawrh/governed-agent-fabric",
+    "source_revision": "63840213fab6b0646170317375eaa9ad109abc4d",
+    "source_sha256": "0cd0815ab5d4e2c728f1319cf968da0eba782e1461cdd3f229e025b5325b370f",
+    "target": "arf!",
+    "environment": "enmaas",
+    "model_id": "rits/zai-org/glm-5-3",
+    "model_revision": "rits/zai-org/glm-5-3",
+    "workload_id": "bounded-coding",
+    "rubric_revision": "glm53-coding/v1",
+    "input_unit": "tokens",
+    "data_class": "internal",
+    "profile_sha256": "0e692de828043dfc65db77ec6d9e3ea319eef8eba4fbc9a8237511711fc8e71e",
+    "prompt_sha256": "70e6bab72fdbfd2913a7eada3543ca89d6fe9761c01f905fa764c8f6246f2be9",
+    "verifier_sha256": "9e0bec25d9665d5be6442350323d508872c3d334d08e137e3bda169493301028",
+    "dataset_sha256": "bcc56f8a6bda43170e898dbeae2ff33e7ad070b6b72959d3fcd27aaa888c0923",
+    "rubric_sha256": "da329394a0ec9ce6914eb6d0308ae4b0ea4d5bd8a33c7f8bb0d6f95d56896f9f"
+  },
+  "qualification": {
+    "observed_at": "2026-10-17T05:29:10Z",
+    "expires_at": "2026-10-24T05:29:10Z",
+    "quality": "passed",
+    "total_cases": 30,
+    "accepted_cases": 30,
+    "minimum_accepted_cases": 27,
+    "critical_failures": 0
+  },
+  "load_points": [
+    {
+      "concurrency": 1,
+      "input_size_max": 1241,
+      "response_p95_ms": 54667,
+      "quality": "passed"
+    }
+  ]
+}

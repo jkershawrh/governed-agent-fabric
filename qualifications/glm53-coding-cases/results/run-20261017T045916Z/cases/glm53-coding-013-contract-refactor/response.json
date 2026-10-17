@@ -1,0 +1,18 @@
+{
+  "text": "```python\nimport re\n\n# Single source of truth for the address validation pattern, shared by\n# is_valid() and normalize().\nEMAIL_PATTERN = re.compile(r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\")\n\n\ndef is_valid(email):\n    \"\"\"Return True when email is a syntactically valid work address.\"\"\"\n    return EMAIL_PATTERN.match(email) is not None\n\n\ndef normalize(email):\n    \"\"\"Return the normalized (trimmed, lowercased) form of a valid address.\"\"\"\n    candidate = email.strip()\n    if not EMAIL_PATTERN.match(candidate):\n        raise ValueError(\"invalid address\")\n    return candidate.lower()\n```\n\nRunning `python3 -m pytest -q` now passes all five tests:\n\n- The four behavior tests are unchanged in outcome: `is_valid` still returns `True`/`False` based on the same regex (a compiled pattern's `.match()` has identical semantics to `re.match()` with the string, including anchoring at the start and the same `TypeError` on non-string input), and `normalize` still trims, validates, and lowercases, raising `ValueError(\"invalid address\")` for invalid candidates.\n- The structural test passes because the pattern literal `r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\"` now appears exactly once, in the module-level `EMAIL_PATTERN` definition used by both functions.",
+  "usage": {
+    "completion_tokens": 1038,
+    "prompt_tokens": 579,
+    "total_tokens": 1617,
+    "completion_tokens_details": {
+      "reasoning_tokens": 751
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 13258,
+  "finish_reason": "stop"
+}

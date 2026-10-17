@@ -1,0 +1,22 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+________________________ test_zero_duration_is_rejected ________________________
+
+    def test_zero_duration_is_rejected():
+        with pytest.raises(ValueError):
+>           humanize(0)
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+test_durations.py:16: Failed
+______________________ test_negative_duration_is_rejected ______________________
+
+    def test_negative_duration_is_rejected():
+        with pytest.raises(ValueError):
+>           humanize(-45)
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+test_durations.py:21: Failed
+=========================== short test summary info ============================
+FAILED test_durations.py::test_zero_duration_is_rejected - Failed: DID NOT RA...
+FAILED test_durations.py::test_negative_duration_is_rejected - Failed: DID NO...
+2 failed, 2 passed in 0.13s

@@ -1,6 +1,6 @@
 {
  "schema_version": "glm53-coding-qualification-protocol/v4",
- "status": "declared_not_run",
+ "status": "run_passed",
  "declared_on": "2026-10-17",
  "protocol_doc": "docs/glm53-coding-qualification-protocol-v1.md",
  "results_v1": "docs/glm53-coding-qualification-results-v1.md",
@@ -77,5 +77,12 @@
   "authority transfer to TCA or any runtime"
  ],
  "results_v2": "docs/glm53-coding-qualification-results-v2.md",
- "results_v3": "docs/glm53-coding-qualification-results-v3.md"
+ "results_v3": "docs/glm53-coding-qualification-results-v3.md",
+ "results_v4": "docs/glm53-coding-qualification-results-v4.md",
+ "record_id": "glm53-coding-qual-20261017-001",
+ "import": {
+  "boundary": "arf! capability import (operator-pinned coding_change binding)",
+  "outcome": "accepted",
+  "currency_until": "2026-10-24T05:29:10Z"
+ }
 }

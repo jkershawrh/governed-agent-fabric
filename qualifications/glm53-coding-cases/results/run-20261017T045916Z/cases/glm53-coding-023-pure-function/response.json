@@ -1,0 +1,18 @@
+{
+  "text": "```python\ndef intersection(a_start, a_end, b_start, b_end):\n    \"\"\"Return the shared subinterval of two closed intervals as a (start, end)\n    tuple, or None when the intervals are disjoint.\n\n    Touching intervals (a single shared point) yield a degenerate interval\n    where start == end.\n    \"\"\"\n    if not overlaps(a_start, a_end, b_start, b_end):\n        return None\n    return (max(a_start, b_start), min(a_end, b_end))\n```\n\nThis is added to `intervals.py` (below the existing `overlaps` helper, which it reuses). It returns `None` for disjoint intervals, and otherwise the overlap region \u2014 e.g. `intersection(1, 5, 3, 8) == (3, 5)`, `intersection(2, 4, 2, 4) == (2, 4)`, and touching intervals like `intersection(1, 5, 5, 9) == (5, 5)`. Running `python3 -m pytest -q` now passes all five tests.",
+  "usage": {
+    "completion_tokens": 546,
+    "prompt_tokens": 452,
+    "total_tokens": 998,
+    "completion_tokens_details": {
+      "reasoning_tokens": 307
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 8172,
+  "finish_reason": "stop"
+}
