@@ -143,11 +143,37 @@ def extract_python_blocks(text: str) -> list:
     return blocks
 
 
+def _module_docstring(code: str) -> bool:
+    tree = ast.parse(code)
+    return ast.get_docstring(tree) is not None
+
+
+def _top_level_names(code: str):
+    tree = ast.parse(code)
+    return {name for name in (_name_of(stmt) for stmt in tree.body) if name}
+
+
+def _imports_cleanly(directory: Path, module_name: str) -> bool:
+    run = subprocess.run(
+        [sys.executable, "-c", f"import {module_name}"],
+        cwd=directory,
+        capture_output=True,
+        timeout=30,
+    )
+    return run.returncode == 0
+
+
 def apply_response(workspace: Path, response_text: str) -> str:
     """Apply the model's response to the single non-test module.
 
-    Returns the merged source. Raises ValueError when no parseable block
-    exists or the workspace does not have exactly one non-test module.
+    A block that is a complete module rewrite (it carries a module docstring,
+    or re-declares every top-level name the file already has) replaces the
+    file verbatim so the model's statement order — which its own semantics
+    may depend on, e.g. constants used in default arguments — is preserved
+    exactly. Snippet blocks still merge by name. After writing, the module
+    must import cleanly; if a splice broke an ordering dependency the model's
+    own code did not have, the model's final full-module block is honored
+    verbatim. Returns the applied source.
     """
     targets = [p for p in sorted(workspace.glob("*.py")) if not p.name.startswith("test_")]
     if len(targets) != 1:
@@ -156,9 +182,28 @@ def apply_response(workspace: Path, response_text: str) -> str:
     if not blocks:
         raise ValueError("no parseable python block in response")
     source = targets[0].read_text()
+    existing_names = _top_level_names(source)
     for block in blocks:
-        source = merge_block(source, block)
+        block_names = _top_level_names(block)
+        if _module_docstring(block) or (existing_names and existing_names <= block_names):
+            # Full-module rewrite: the model's order is the contract.
+            source = block
+        else:
+            source = merge_block(source, block)
     targets[0].write_text(source)
+
+    module = targets[0].stem
+    if not _imports_cleanly(workspace, module):
+        # The applied result fails to import. If the model's final block is
+        # itself a clean, importable module, the splice (not the model) broke
+        # an ordering dependency: honor the model's order verbatim.
+        last = blocks[-1]
+        with tempfile.TemporaryDirectory() as scratch:
+            scratch_path = Path(scratch)
+            (scratch_path / targets[0].name).write_text(last)
+            if _imports_cleanly(scratch_path, module):
+                targets[0].write_text(last)
+                source = last
     return source
 
 
@@ -241,7 +286,7 @@ def _system_message(workspace: Path) -> str:
 
 def _scope() -> dict:
     """Recompute the frozen scope from the repository state (v2 contract)."""
-    protocol_path = REPO / "contracts" / "glm53-coding-qualification-protocol-v3.json"
+    protocol_path = REPO / "contracts" / "glm53-coding-qualification-protocol-v4.json"
     protocol = json.loads(protocol_path.read_text())
     case_dirs = sorted((CASES).iterdir())
     revision = (
@@ -330,7 +375,35 @@ def replace_me(a):
     # 5: extract blocks skips non-python fences
     blocks = extract_python_blocks("explanation\n```sh\npython -m pytest\n```\n```python\ndef f():\n    pass\n```\n")
     assert len(blocks) == 1 and "def f" in blocks[0]
-    print("self-test: 5/5 merge checks passed")
+    # 6: v3 regression — a full-module block whose constants precede a
+    # function that uses them in a default argument must keep that order
+    # (the name-splice merge once moved the constants after the function).
+    import tempfile
+    from pathlib import Path
+
+    original = '"""Doc."""\n\n\nSCHEMA_VERSION = "policy/v1"\n\n\ndef build_policy(subject):\n    return {"schema_version": SCHEMA_VERSION, "subject": subject}\n'
+    full_module = (
+        '"""Doc."""\nSCHEMA_VERSION = "policy/v1"\n'
+        'ACTIONS = ("block", "warn")\nDEFAULT_ACTION = "block"\n\n\n'
+        "def build_policy(subject, action=DEFAULT_ACTION):\n"
+        '    return {"schema_version": SCHEMA_VERSION, "subject": subject, "action": action}\n'
+    )
+    with tempfile.TemporaryDirectory() as scratch:
+        workspace = Path(scratch)
+        (workspace / "policies.py").write_text(original)
+        (workspace / "test_policies.py").write_text("from policies import build_policy\n\n\ndef test_ok():\n    assert build_policy('s')\n")
+        applied = apply_response(workspace, f"```python\n{full_module}\n```")
+        assert applied.strip() == full_module.strip(), "full-module rewrite must preserve the model's order verbatim"
+        assert _imports_cleanly(workspace, "policies"), "applied module must import cleanly"
+    # 7: snippet blocks still merge by name (partial replacement)
+    with tempfile.TemporaryDirectory() as scratch:
+        workspace = Path(scratch)
+        (workspace / "mod.py").write_text(original)
+        (workspace / "test_mod.py").write_text("from mod import build_policy\n")
+        applied = apply_response(workspace, "```python\ndef build_policy(subject):\n    return {}\n```\n")
+        assert "def build_policy(subject):\n    return {}" in applied
+        assert 'SCHEMA_VERSION = "policy/v1"' in applied
+    print("self-test: 7/7 merge and application checks passed")
     return True
 
 
