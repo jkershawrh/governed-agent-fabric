@@ -1,0 +1,36 @@
+{
+  "schema_version": "glm53-coding-corpus/v1",
+  "protocol": "contracts/glm53-coding-qualification-protocol-v1.json",
+  "protocol_doc": "docs/glm53-coding-qualification-protocol-v1.md",
+  "total_cases_target": 30,
+  "status": "authoring",
+  "authored": 4,
+  "authoring_rule": "Every case is failing-first (RED) at baseline, verified before entry. The model implements; the tests never change. Digests freeze at corpus completion; changing any case requires a new protocol revision.",
+  "cases": [
+    {
+      "case_id": "glm53-coding-001-pure-function",
+      "category": "pure_function_addition",
+      "case_sha256": "8e8bcb09e787106f1e26f8f4e764ab550785a735c4155a8220e9563ab888117c",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-002-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "case_sha256": "8dc496a06ee0bff20396bf6dd674a03ac94969a4169a6aef5889fcbc447dbae7",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-003-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "case_sha256": "f377cc38ef1a91b68eb0172b33a4975bcc50fc418b17fee30342fcb1185d9815",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-004-schema-document",
+      "category": "schema_validated_document_generation",
+      "case_sha256": "1ec00d18fc2cf76c6cb280fc88c192c2137a96e3e0ac15e5a48d67cc3dbbff55",
+      "status": "authored"
+    }
+  ],
+  "note": "4 of 30 exemplar cases authored, one per declared task-mix category. No model has been run against any case."
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-002-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-002-regression-fix",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "38238e6f92e3fff89ef01aaa5d1cbd6dd586d29e9ab7c78ad136e9746f617b1a",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "shifts.py": "a979ef8859f4f0a0c456e21c8c57a4890156b9add1ecace901a7114229027946",
+    "test_shifts.py": "56df04e31328df1fc6b2c3a426fdfae4ddcda67c4363c6d0d447fc6070176047"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (non-leap February boundary); mid-month, month-end and year-end pass",
+    "verified_on": "2026-10-16",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

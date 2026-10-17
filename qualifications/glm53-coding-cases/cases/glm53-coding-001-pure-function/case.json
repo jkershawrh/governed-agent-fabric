@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-001-pure-function",
+  "category": "pure_function_addition",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-001-pure-function",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "29f8ce4e65338b6253e85cf091f8727da49a6480d1c75b617e29283cbcc2fa2e",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "stats.py": "e2cba410ff4afb35ca1a8bad727af7f7003a575f4740f0fb702fc0bdde3fb78b",
+    "test_stats.py": "ffe7432db8a9419f8303e3a17b7b71f371452a1dd307ec4cb915adc32d8ea30e"
+  },
+  "baseline_before_model": {
+    "suite": "1 error (median not implemented); mean tests pass",
+    "verified_on": "2026-10-16",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

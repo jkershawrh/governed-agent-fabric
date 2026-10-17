@@ -1,0 +1,34 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-004-schema-document",
+  "category": "schema_validated_document_generation",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-004-schema-document",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "a47b9859b30dbfb4bd2a0c574de7a023d4fa5001065b770f9bbea69d94bd09f8",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "catalog.py": "2f9c46d0b8e2e9d88787be84ae8c6e5278917207364274b97153c4f7348f789c",
+    "schema.json": "96efe2721f67ef15ca85f61f5c4f204e2ec9dac8a1cce3e7f9952a5625b6a1b7",
+    "test_catalog.py": "dfaaf235d971bafc9dc52e612f31ee97fa10232f61099840698f0befe8285b18"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (generated_at missing from schema-validated document); entry contract passes",
+    "verified_on": "2026-10-16",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}
