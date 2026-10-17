@@ -1,0 +1,12 @@
+
+==================================== ERRORS ====================================
+_______________________ ERROR collecting test_shifts.py ________________________
+test_shifts.py:1: in <module>
+    from shifts import next_day
+shifts.py:64: in <module>
+    d = date(year, month, day) + timedelta(days=1)
+E   NameError: name 'date' is not defined
+=========================== short test summary info ============================
+ERROR test_shifts.py - NameError: name 'date' is not defined
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.19s

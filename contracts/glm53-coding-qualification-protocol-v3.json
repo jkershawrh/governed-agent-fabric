@@ -1,0 +1,79 @@
+{
+ "schema_version": "glm53-coding-qualification-protocol/v3",
+ "status": "declared_not_run",
+ "declared_on": "2026-10-17",
+ "protocol_doc": "docs/glm53-coding-qualification-protocol-v1.md",
+ "results_v1": "docs/glm53-coding-qualification-results-v1.md",
+ "supersedes": "glm53-coding-qualification-protocol/v2 (gates failed on a broken judge; see results_v2)",
+ "consumer": {
+  "application": "arf!",
+  "import_boundary": "command_center.capability_import.ImportStore.attempt",
+  "handoff_contract": "measured-capability-handoff/v0-proposed",
+  "pinned_binding_required_before_run": true
+ },
+ "scope": {
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "environment": "enmaas",
+  "model_id": "rits/zai-org/glm-5-3",
+  "input_unit": "tokens",
+  "data_class": "internal"
+ },
+ "transport": {
+  "base_url": "https://api.enmaas.devshift.net/v1",
+  "fallback": false,
+  "retries": 0,
+  "background_inference": false,
+  "credential_persistence": false
+ },
+ "interface": {
+  "change_from_v1": "v2: the runner supplies the frozen workspace file contents as request context; v3: additionally, the three schema-case judges (018, 020, 029) gain the missing 'integer' type mapping their own schemas required \u2014 the v2 run proved they crashed on any valid document",
+  "user_message": "the frozen prompt.md, verbatim (digest-bound, unchanged)",
+  "context": "the complete current content of every file in the case workspace, delivered in the system message before the task",
+  "system_contract": "uniform single-shot declaration: no tools, no further turns, final code in fenced python blocks (recorded per run)",
+  "rationale": "v1 measured blind reconstruction: the model modified code it never saw and broke exact contracts. The frozen cases, prompts, verifiers, gates and corpus digests are unchanged; only the delivery of the repository state is corrected.",
+  "frozen_materials_unchanged": [
+   "case prompts",
+   "verifiers",
+   "workspaces",
+   "manifest digests",
+   "gates",
+   "rubric"
+  ],
+  "corpus_revision": "Cases 018, 020, 029 test files corrected; corpus re-frozen with new digests. Tasks, prompts, verifiers, gates and all other cases are byte-identical to v2. RED-at-baseline re-verified; the model's retained v2 fixes pass the fixed judges.",
+  "transport_rule": "Unchanged and strict: no retries of any kind; a case whose transport fails within the 300s budget counts as a failure in the denominator. Transport reliability is part of what is measured."
+ },
+ "gates": {
+  "minimum_accepted_cases": 27,
+  "total_cases": 30,
+  "critical_failures_allowed": 0,
+  "per_case_budget_seconds": 300,
+  "critical_failure_definition": "broken prior test, unbuildable output, or any human repair",
+  "failed_runs": "retained in full; no re-run of the same frozen cases against the same model"
+ },
+ "load_points_planned": [
+  {
+   "concurrency": 1,
+   "note": "serial v1; concurrency 2 requires a declared amendment"
+  }
+ ],
+ "validity": {
+  "interval_days": 7,
+  "rationale": "EnMaaS-served model revision can drift; short interval with deliberate re-qualification"
+ },
+ "record_construction": {
+  "evidence_class": "measured_evaluation",
+  "status": "active",
+  "authorizes_execution": false,
+  "preference_rank": 0,
+  "receipt_binding": "receipt repeats record_id, evidence_class, preference_rank, scope, qualification, load_points; record.receipt_sha256 binds exact receipt bytes"
+ },
+ "not_established": [
+  "human approval or dispatch authority",
+  "coding quality beyond the frozen corpus",
+  "multi-model comparison or value evaluation",
+  "tail latency, concurrency, failover or cost claims",
+  "authority transfer to TCA or any runtime"
+ ],
+ "results_v2": "docs/glm53-coding-qualification-results-v2.md"
+}

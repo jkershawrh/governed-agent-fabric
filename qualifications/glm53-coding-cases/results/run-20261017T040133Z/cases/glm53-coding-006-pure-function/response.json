@@ -1,0 +1,18 @@
+{
+  "text": "Add the following to `sequences.py` (merge the `import math` with the module's existing top-level imports, and replace any existing `std_dev` stub with this definition). No other file is touched.\n\n```python\nimport math\n\n\ndef std_dev(values):\n    \"\"\"Return the population standard deviation of ``values``.\n\n    The population standard deviation is the square root of the\n    population variance, i.e. the square root of::\n\n        sum((x - mean) ** 2 for x in values) / len(values)\n\n    Raises:\n        ValueError: If ``values`` is empty.\n    \"\"\"\n    if not values:\n        raise ValueError(\"std_dev requires at least one data point\")\n    n = len(values)\n    mean = sum(values) / n\n    variance = sum((x - mean) ** 2 for x in values) / n\n    return math.sqrt(variance)\n```\n\nNotes on the implementation:\n\n- **Population, not sample**: the sum of squared deviations is divided by `N` (not `N - 1`), so e.g. `std_dev([2, 4, 4, 4, 5, 5, 7, 9])` returns `2.0` (mean `5.0`, variance `4.0`), and `std_dev([1, 2, 3, 4])` returns `1.118033988749895`, matching `statistics.pstdev`.\n- **Single value**: `std_dev([5])` returns `0.0` (variance of a single point is 0).\n- **Empty input**: an empty sequence raises `ValueError` before any arithmetic, satisfying the existing error-handling test.\n- It is a two-pass computation (mean first, then squared deviations), which is numerically stable and keeps the function self-contained.\n\nVerify with:\n\n```\npython3 -m pytest -q\n```",
+  "usage": {
+    "completion_tokens": 9283,
+    "prompt_tokens": 209,
+    "total_tokens": 9492,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8878
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 91180,
+  "finish_reason": "stop"
+}

@@ -1,0 +1,15 @@
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting test_checksums.py ______________________
+ImportError while importing test module '/Users/jkershaw/Documents/governed-agent-fabric-review/qualifications/glm53-coding-cases/results/run-20261017T043440Z/cases/glm53-coding-022-pure-function/workspace/test_checksums.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test_checksums.py:1: in <module>
+    from checksums import luhn_checksum_digit, luhn_is_valid
+E   ImportError: cannot import name 'luhn_checksum_digit' from 'checksums' (/Users/jkershaw/Documents/governed-agent-fabric-review/qualifications/glm53-coding-cases/results/run-20261017T043440Z/cases/glm53-coding-022-pure-function/workspace/checksums.py)
+=========================== short test summary info ============================
+ERROR test_checksums.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.17s

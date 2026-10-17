@@ -1,0 +1,22 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+____________________ test_fractional_seconds_are_preserved _____________________
+
+    def test_fractional_seconds_are_preserved():
+>       assert elapsed_seconds(1.0, 2.5) == 1.5
+E       assert 1 == 1.5
+E        +  where 1 = elapsed_seconds(1.0, 2.5)
+
+test_timers.py:13: AssertionError
+________________ test_sub_second_differences_are_not_truncated _________________
+
+    def test_sub_second_differences_are_not_truncated():
+>       assert elapsed_seconds(10.25, 10.75) == 0.5
+E       assert 0 == 0.5
+E        +  where 0 = elapsed_seconds(10.25, 10.75)
+
+test_timers.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED test_timers.py::test_fractional_seconds_are_preserved - assert 1 == 1.5
+FAILED test_timers.py::test_sub_second_differences_are_not_truncated - assert...
+2 failed, 2 passed in 0.12s

@@ -241,7 +241,7 @@ def _system_message(workspace: Path) -> str:
 
 def _scope() -> dict:
     """Recompute the frozen scope from the repository state (v2 contract)."""
-    protocol_path = REPO / "contracts" / "glm53-coding-qualification-protocol-v2.json"
+    protocol_path = REPO / "contracts" / "glm53-coding-qualification-protocol-v3.json"
     protocol = json.loads(protocol_path.read_text())
     case_dirs = sorted((CASES).iterdir())
     revision = (

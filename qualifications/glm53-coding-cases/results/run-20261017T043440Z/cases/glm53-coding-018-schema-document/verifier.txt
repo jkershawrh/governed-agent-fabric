@@ -1,0 +1,36 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_manifest_validates_against_the_schema __________________
+
+    def test_manifest_validates_against_the_schema():
+        doc = build_manifest("batch-7", [("alpha", 3)])
+>       error = validate(doc, load_schema())
+
+test_exports.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_exports.py:31: in validate
+    error = validate(value, properties[key])
+test_exports.py:38: in validate
+    error = validate(item, schema["items"])
+test_exports.py:31: in validate
+    error = validate(value, properties[key])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = 3, schema = {'type': 'integer'}
+
+    def validate(document, schema):
+        # Minimal validator for the constructs this schema uses (draft 2020-12
+        # keywords: type, const, required, additionalProperties, minItems,
+        # minLength, pattern, enum).
+        if "const" in schema and document != schema["const"]:
+            return f"expected const {schema['const']!r}"
+        if "enum" in schema and document not in schema["enum"]:
+            return f"{document!r} not in enum"
+        type_map = {"object": dict, "array": list, "string": str}
+>       if "type" in schema and type_map[schema["type"]] is not type(document):
+E       KeyError: 'integer'
+
+test_exports.py:18: KeyError
+=========================== short test summary info ============================
+FAILED test_exports.py::test_manifest_validates_against_the_schema - KeyError...
+1 failed, 1 passed in 0.12s

@@ -14,7 +14,7 @@ def validate(document, schema):
         return f"expected const {schema['const']!r}"
     if "enum" in schema and document not in schema["enum"]:
         return f"{document!r} not in enum"
-    type_map = {"object": dict, "array": list, "string": str}
+    type_map = {"object": dict, "array": list, "string": str, "integer": int}
     if "type" in schema and type_map[schema["type"]] is not type(document):
         return f"expected {schema['type']}"
     if schema["type"] == "object":

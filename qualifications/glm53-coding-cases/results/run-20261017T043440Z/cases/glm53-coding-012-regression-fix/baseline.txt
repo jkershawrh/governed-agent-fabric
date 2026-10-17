@@ -1,0 +1,27 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_punctuation_and_padding_produce_no_edge_hyphens _____________
+
+    def test_punctuation_and_padding_produce_no_edge_hyphens():
+>       assert slugify("  Great Work!  ") == "great-work"
+E       AssertionError: assert '--great-work---' == 'great-work'
+E         
+E         - great-work
+E         + --great-work---
+E         ? ++          +++
+
+test_slugs.py:13: AssertionError
+______________ test_symbols_between_words_collapse_to_one_hyphen _______________
+
+    def test_symbols_between_words_collapse_to_one_hyphen():
+>       assert slugify("a -- b") == "a-b"
+E       AssertionError: assert 'a----b' == 'a-b'
+E         
+E         - a-b
+E         + a----b
+
+test_slugs.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED test_slugs.py::test_punctuation_and_padding_produce_no_edge_hyphens - ...
+FAILED test_slugs.py::test_symbols_between_words_collapse_to_one_hyphen - Ass...
+2 failed, 2 passed in 0.14s

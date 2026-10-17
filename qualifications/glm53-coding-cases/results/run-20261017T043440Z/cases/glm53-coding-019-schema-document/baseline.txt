@@ -1,0 +1,15 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_policy_validates_against_the_schema ___________________
+
+    def test_policy_validates_against_the_schema():
+        doc = build_policy("service-accounts/release-bot")
+        error = validate(doc, load_schema())
+>       assert error is None, f"schema validation failed: {error}"
+E       AssertionError: schema validation failed: missing required field 'enforcement'
+E       assert "missing required field 'enforcement'" is None
+
+test_policies.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED test_policies.py::test_policy_validates_against_the_schema - Assertion...
+1 failed, 1 passed in 0.13s

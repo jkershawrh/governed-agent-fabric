@@ -1,0 +1,17 @@
+{
+  "text": "## The bug\n\n`next_day` increments the day by hand and rolls over to the next month whenever the day counter exceeds 30 \u2014 i.e., it treats every month as 30 days long. The real calendar disagrees, so the function returns wrong or outright invalid dates at real boundaries. A 30-day model produces results like:\n\n- `(2023, 4, 30)` \u2192 `(2023, 4, 31)` \u2014 April 31 doesn't exist; should be `(2023, 5, 1)`\n- `(2023, 2, 28)` \u2192 `(2023, 2, 29)` \u2014 2023 isn't a leap year; should be `(2023, 3, 1)`\n- `(2024, 2, 29)` \u2192 `(2024, 2, 30)` \u2014 should be `(2024, 3, 1)`\n- `(2023, 12, ",
+  "usage": {
+    "completion_tokens": 8192,
+    "prompt_tokens": 167,
+    "total_tokens": 8359,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7993
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 81488
+}

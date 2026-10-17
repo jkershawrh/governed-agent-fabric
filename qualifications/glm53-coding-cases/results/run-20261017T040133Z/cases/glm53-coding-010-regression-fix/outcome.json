@@ -1,0 +1,16 @@
+{
+  "case_id": "glm53-coding-010-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "baseline_failing": [
+    "test_pager.py::test_negative_page_is_rejected",
+    "test_pager.py::test_zero_page_is_rejected"
+  ],
+  "latency_ms": 39785,
+  "prompt_tokens": 257,
+  "completion_tokens": 2659,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "4 passed in 0.09s",
+  "wall_seconds": 41.19,
+  "outcome": "accepted"
+}

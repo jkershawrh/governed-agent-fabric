@@ -1,0 +1,17 @@
+{
+  "text": "Here's the implementation to drop into `stats.py`. If there's already a `median` stub (e.g., a body with `pass` or `raise NotImplementedError`), replace just that function and leave the rest of the file untouched:\n\n```python\ndef median(values):\n    \"\"\"Return the median of *values*.\n\n    Odd-length input returns the middle value of the sorted data;\n    even-length input returns the average of the two middle values.\n    Raises ValueError for empty input.\n    \"\"\"\n    data = sorted(values)\n    n = len(data)\n    if n == 0:\n        raise ValueError(\"no median for empty data\")\n    mid = n // 2\n    if n % 2 == 1:\n        return data[mid]\n    return (data[mid - 1] + data[mid]) / 2\n```\n\n**Why this matches the spec (and the tests):**\n\n- **Sorting first** \u2014 the input may be unsorted (`median([3, 1, 2])` must return `2`), and `sorted()` returns a new list, so the caller's data is never mutated.\n- **Odd length** \u2014 returns the middle element itself (`data[n // 2]`), so `median([7])` returns `7`, not `7.0`.\n- **Even length** \u2014 returns the true average via `/ 2`, so `median([1, 2, 3, 4])` returns `2.5`. When the two middle values are equal ints (e.g. `median([1, 2, 2, 3])`), you get `2.0`, which still satisfies `== 2`.\n- **Empty input** \u2014 raises `ValueError` before any indexing.\n- **No new imports** needed; works for lists, tuples, or any iterable.\n\n**Quick behavior check:**\n\n| Call | Result |\n|---|---|\n| `median([3, 1, 2])` | `2` |\n| `median([1, 2, 3, 4])` | `2.5` |\n| `median([7])` | `7` |\n| `median([4, 1, 3, 2])` | `2.5` |\n| `median([])` | `ValueError` |\n\n**Verify** with:\n\n```\npython3 -m pytest -q\n```\n\nI can't execute the suite from here, so run that command yourself \u2014 with this implementation the median tests should pass along with the rest of the suite. One caveat: if a test uses `pytest.raises(ValueError, match=\"...\")` to check the exact error text, paste the failure output (or the test file) and I'll align the message string precisely.",
+  "usage": {
+    "completion_tokens": 5698,
+    "prompt_tokens": 152,
+    "total_tokens": 5850,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5120
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 57273
+}

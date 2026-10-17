@@ -1,0 +1,18 @@
+{
+  "text": "The failure is caused by the `\"debug\": True` key in the document: `schema.json` declares `additionalProperties: false` and only defines `schema_version` and `retention_days`, so any other key fails validation. Removing the extra field makes the document validate while still satisfying both required properties.\n\n```python\ndef build_settings(retention_days):\n    \"\"\"Return the settings export document for the workspace.\"\"\"\n    return {\n        \"schema_version\": SCHEMA_VERSION,\n        \"retention_days\": retention_days,\n    }\n```\n\nWith this change, `build_settings(30)` produces `{\"schema_version\": \"settings/v1\", \"retention_days\": 30}`, which passes the schema validator (correct `const` for `schema_version`, integer `retention_days`, no undeclared fields) and preserves the retention value, so `python3 -m pytest -q` succeeds. No other files were modified.",
+  "usage": {
+    "completion_tokens": 479,
+    "prompt_tokens": 941,
+    "total_tokens": 1420,
+    "completion_tokens_details": {
+      "reasoning_tokens": 290
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 7807,
+  "finish_reason": "stop"
+}

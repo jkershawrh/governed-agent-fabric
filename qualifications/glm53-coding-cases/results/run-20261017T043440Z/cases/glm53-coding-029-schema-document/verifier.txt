@@ -1,0 +1,32 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_receipt_validates_against_the_schema ___________________
+
+    def test_receipt_validates_against_the_schema():
+        doc = build_receipt(1999, "USD")
+>       error = validate(doc, load_schema())
+
+test_receipts.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_receipts.py:31: in validate
+    error = validate(value, properties[key])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+document = 1999, schema = {'type': 'integer'}
+
+    def validate(document, schema):
+        # Minimal validator for the constructs this schema uses (draft 2020-12
+        # keywords: type, const, required, additionalProperties, minItems,
+        # minLength, pattern, enum).
+        if "const" in schema and document != schema["const"]:
+            return f"expected const {schema['const']!r}"
+        if "enum" in schema and document not in schema["enum"]:
+            return f"{document!r} not in enum"
+        type_map = {"object": dict, "array": list, "string": str}
+>       if "type" in schema and type_map[schema["type"]] is not type(document):
+E       KeyError: 'integer'
+
+test_receipts.py:18: KeyError
+=========================== short test summary info ============================
+FAILED test_receipts.py::test_receipt_validates_against_the_schema - KeyError...
+1 failed, 1 passed in 0.13s

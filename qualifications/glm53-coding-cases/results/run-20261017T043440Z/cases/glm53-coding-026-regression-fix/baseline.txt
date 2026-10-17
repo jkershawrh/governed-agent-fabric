@@ -1,0 +1,14 @@
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+_______________ test_double_digit_components_compare_numerically _______________
+
+    def test_double_digit_components_compare_numerically():
+        # "10" is greater than "9" numerically, not lexicographically.
+>       assert compare_versions("1.10.0", "1.9.0") == 1
+E       AssertionError: assert -1 == 1
+E        +  where -1 = compare_versions('1.10.0', '1.9.0')
+
+test_versions.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED test_versions.py::test_double_digit_components_compare_numerically - A...
+1 failed, 3 passed in 0.12s

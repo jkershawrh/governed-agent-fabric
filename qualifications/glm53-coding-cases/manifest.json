@@ -112,8 +112,8 @@
     {
       "case_id": "glm53-coding-018-schema-document",
       "category": "schema_validated_document_generation",
-      "case_sha256": "4535091aa45bedda0d60705f6f843da4d6fb6add3eef08b270a78de6ac861508",
-      "status": "authored"
+      "case_sha256": "05609082136aa20a10c5d358f186c528db8177dcaf349350736740ce24eb17b1",
+      "status": "authored_v3_judge_fix"
     },
     {
       "case_id": "glm53-coding-019-schema-document",
@@ -124,8 +124,8 @@
     {
       "case_id": "glm53-coding-020-schema-document",
       "category": "schema_validated_document_generation",
-      "case_sha256": "a244656ef1e752b661a5f2bf9548f47d75484c9c4ff3a4ca359b97090d4914e9",
-      "status": "authored"
+      "case_sha256": "dfdf4cda8de98d47b1c707e0a01c30a32f67e45997b5fbf213b17290f5d56fc0",
+      "status": "authored_v3_judge_fix"
     },
     {
       "case_id": "glm53-coding-021-pure-function",
@@ -178,8 +178,8 @@
     {
       "case_id": "glm53-coding-029-schema-document",
       "category": "schema_validated_document_generation",
-      "case_sha256": "c75b22c1bb9021a35ded87b0b120d454c46afb7ad34d9b715acaa7afe46a441c",
-      "status": "authored"
+      "case_sha256": "5ea61cb75016ef5af1cfdaad42d68820248b50bde6ff8cb22d0f0abd2e3952ff",
+      "status": "authored_v3_judge_fix"
     },
     {
       "case_id": "glm53-coding-030-schema-document",
@@ -188,5 +188,5 @@
       "status": "authored"
     }
   ],
-  "note": "30 of 30 cases authored, RED-verified at baseline and frozen. Digests are frozen before any measurement; changing any case requires a new protocol revision. No model has been run against any case."
+  "note": "30 of 30 cases frozen. Re-frozen 2026-10-17 under protocol v3: the three schema-case judges (018, 020, 029) gained the missing 'integer' type mapping their own schemas required \u2014 the v2 run proved they crashed on any valid document, failing correct model fixes (verified: the model's v2 outputs pass the fixed judges). Tasks, prompts, verifiers, gates and all other cases are byte-identical to the v2 freeze. No model has been run under v3."
 }

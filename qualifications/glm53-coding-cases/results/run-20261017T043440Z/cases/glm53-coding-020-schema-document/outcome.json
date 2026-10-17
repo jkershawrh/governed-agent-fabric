@@ -1,0 +1,17 @@
+{
+  "case_id": "glm53-coding-020-schema-document",
+  "category": "schema_validated_document_generation",
+  "baseline_failing": [
+    "test_settings.py::test_settings_validate_against_the_schema"
+  ],
+  "latency_ms": 7807,
+  "prompt_tokens": 941,
+  "completion_tokens": 479,
+  "finish_reason": "stop",
+  "verifier_failing": [
+    "test_settings.py::test_settings_validate_against_the_schema"
+  ],
+  "verifier_output": "1 failed, 1 passed in 0.12s",
+  "wall_seconds": 9.06,
+  "outcome": "failed"
+}

@@ -1,0 +1,26 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_generated_catalog_validates_against_the_schema ______________
+
+    def test_generated_catalog_validates_against_the_schema():
+>       document = catalog.build_catalog(
+            "fabric-capabilities",
+            [{"id": "bounded-qualification", "title": "Bounded qualification", "status": "active"}],
+        )
+E       TypeError: build_catalog() takes from 0 to 1 positional arguments but 2 were given
+
+test_catalog.py:54: TypeError
+_______________________ test_entry_contract_is_enforced ________________________
+
+    def test_entry_contract_is_enforced():
+>       document = catalog.build_catalog(
+            "fabric-capabilities",
+            [{"id": "bounded-qualification", "title": "Bounded qualification", "status": "active"}],
+        )
+E       TypeError: build_catalog() takes from 0 to 1 positional arguments but 2 were given
+
+test_catalog.py:63: TypeError
+=========================== short test summary info ============================
+FAILED test_catalog.py::test_generated_catalog_validates_against_the_schema
+FAILED test_catalog.py::test_entry_contract_is_enforced - TypeError: build_ca...
+2 failed in 0.15s

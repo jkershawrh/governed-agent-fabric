@@ -1,0 +1,17 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_body_assembly_is_defined_once ______________________
+
+    def test_body_assembly_is_defined_once():
+        # The header/lines/join assembly is duplicated across the two
+        # formatters; extract one shared body builder that both call.
+        source = inspect.getsource(__import__("messages"))
+        occurrences = source.count('"\\n".join(lines) + "\\n"')
+>       assert occurrences == 1, f"assembly appears {occurrences} times; extract one builder"
+E       AssertionError: assembly appears 2 times; extract one builder
+E       assert 2 == 1
+
+test_messages.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED test_messages.py::test_body_assembly_is_defined_once - AssertionError:...
+1 failed, 3 passed in 0.13s
