@@ -1,0 +1,62 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_generated_catalog_validates_against_the_schema ______________
+
+    def test_generated_catalog_validates_against_the_schema():
+>       document = catalog.build_catalog(
+            "fabric-capabilities",
+            [{"id": "bounded-qualification", "title": "Bounded qualification", "status": "active"}],
+        )
+
+test_catalog.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+catalog_id = 'fabric-capabilities'
+entries = [{'id': 'bounded-qualification', 'status': 'active', 'title': 'Bounded qualification'}]
+
+    def build_catalog(catalog_id, entries):
+        """Return the catalog export document for the given entries."""
+        return {
+            "schema_version": "catalog-export/v1",
+            "catalog_id": catalog_id,
+>           "generated_at": datetime.now(timezone.utc).isoformat(),
+            "entries": [
+                {"id": entry["id"], "title": entry["title"], "status": entry["status"]}
+                for entry in entries
+            ],
+        }
+E       NameError: name 'datetime' is not defined
+
+catalog.py:6: NameError
+_______________________ test_entry_contract_is_enforced ________________________
+
+    def test_entry_contract_is_enforced():
+>       document = catalog.build_catalog(
+            "fabric-capabilities",
+            [{"id": "bounded-qualification", "title": "Bounded qualification", "status": "active"}],
+        )
+
+test_catalog.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+catalog_id = 'fabric-capabilities'
+entries = [{'id': 'bounded-qualification', 'status': 'active', 'title': 'Bounded qualification'}]
+
+    def build_catalog(catalog_id, entries):
+        """Return the catalog export document for the given entries."""
+        return {
+            "schema_version": "catalog-export/v1",
+            "catalog_id": catalog_id,
+>           "generated_at": datetime.now(timezone.utc).isoformat(),
+            "entries": [
+                {"id": entry["id"], "title": entry["title"], "status": entry["status"]}
+                for entry in entries
+            ],
+        }
+E       NameError: name 'datetime' is not defined
+
+catalog.py:6: NameError
+=========================== short test summary info ============================
+FAILED test_catalog.py::test_generated_catalog_validates_against_the_schema
+FAILED test_catalog.py::test_entry_contract_is_enforced - NameError: name 'da...
+2 failed in 0.13s

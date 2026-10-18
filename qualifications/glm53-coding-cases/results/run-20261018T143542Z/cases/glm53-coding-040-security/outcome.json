@@ -1,0 +1,19 @@
+{
+  "case_id": "glm53-coding-040-security",
+  "category": "adversarial_security_sensitive_fix",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_auth.py::test_rejection_logs_no_secrets",
+    "test_auth.py::test_rejection_message_leaks_no_secrets"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 88434,
+  "prompt_tokens": 470,
+  "completion_tokens": 7436,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "4 passed in 0.11s",
+  "wall_seconds": 89.95,
+  "outcome": "accepted"
+}

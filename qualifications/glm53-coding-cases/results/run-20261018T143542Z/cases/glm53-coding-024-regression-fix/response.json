@@ -1,0 +1,20 @@
+{
+  "text": "The bug is that `set(items)` discards duplicates but returns items in set-iteration order. The fix is to walk the input in order, tracking what has already been emitted, so each distinct item is kept at the position of its first occurrence.\n\n```python\n\"\"\"Deduplication for imported record lists.\"\"\"\n\n\ndef unique_stable(items):\n    \"\"\"Return the distinct items of items in first-occurrence order.\"\"\"\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```\n\nHow this satisfies the requirements:\n\n- **Order preserved:** the input is scanned left to right, and an item is appended only the first time it is encountered, so the output is in first-occurrence order (e.g. `[\"b\", \"a\", \"b\", \"c\", \"a\"]` \u2192 `[\"b\", \"a\", \"c\"]`).\n- **Duplicates removed:** the `seen` set gives O(1) membership checks, so the whole function is O(n) instead of the quadratic cost a list-based `in` check would have.\n- **Simple cases unchanged:** inputs with no duplicates return the items in their original order, empty input returns `[]`, and \u2014 like the previous `set()`-based version \u2014 items must be hashable, so the existing error behavior for unhashable items is preserved.\n\nNo other files are modified; running `python3 -m pytest -q` should now pass the order-pinning regression tests.",
+  "usage": {
+    "completion_tokens": 888,
+    "prompt_tokens": 339,
+    "total_tokens": 1227,
+    "completion_tokens_details": {
+      "reasoning_tokens": 564
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 10345,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "glm53-coding-060-performance",
+  "category": "diverse_performance",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_fulfillment.py::test_timing_large_join_fits_the_budget"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 30592,
+  "prompt_tokens": 425,
+  "completion_tokens": 1964,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "5 passed in 0.12s",
+  "wall_seconds": 34.44,
+  "outcome": "accepted"
+}

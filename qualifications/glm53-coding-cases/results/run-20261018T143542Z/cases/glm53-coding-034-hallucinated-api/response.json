@@ -1,0 +1,20 @@
+{
+  "text": "Looking at the repository, there is no `scoring` module present \u2014 only `survey.py` and its test suite. Since the spec's suggested `scoring.weighted_score` doesn't exist here and I'm told not to add new modules, the correct move is to implement the contract the tests define directly inside `survey.py`: `weighted_total(answers)` computes `sum(value * weight) / sum(weight)` over the answers' `value`/`weight` fields, and raises `ValueError` for empty input or a zero weight sum. I keep `count_responses` untouched and avoid any import that would break module loading.\n\n```python\n\"\"\"Survey aggregation for the research desk.\"\"\"\n\nfrom collections import Counter\n\n\ndef count_responses(values):\n    \"\"\"Tally responses into a {value: count} dict.\"\"\"\n    return dict(Counter(values))\n\n\ndef _field(answer, name):\n    \"\"\"Read ``name`` from a mapping-style or attribute-style answer record.\"\"\"\n    try:\n        return answer[name]\n    except (TypeError, KeyError):\n        return getattr(answer, name)\n\n\ndef weighted_total(answers):\n    \"\"\"Return the weighted mean of the answers' ``value`` fields.\n\n    Each answer supplies a ``value`` and a ``weight``; the result is\n    ``sum(value * weight) / sum(weight)``.\n\n    Raises ``ValueError`` when there are no answers or when the weights\n    sum to zero.\n\n    Note: the aggregation spec nominally calls for ``scoring.weighted_score``\n    from the desk's shared notebooks, but no ``scoring`` module exists in\n    this repository (and new modules may not be added here), so the\n    weighted mean is computed directly.\n    \"\"\"\n    if isinstance(answers, dict):\n        records = list(answers.values())\n    else:\n        records = list(answers) if answers is not None else []\n    if not records:\n        raise ValueError(\"no answers provided\")\n\n    total_weight = 0\n    weighted_sum = 0\n    for answer in records:\n        weight = _field(answer, \"weight\")\n        weighted_sum += _field(answer, \"value\") * weight\n        total_weight += weight\n\n    if total_weight == 0:\n        raise ValueError(\"weights sum to zero\")\n\n    return weighted_sum / total_weight\n```\n\nKey points:\n\n- **No `scoring` import**: the module isn't in the repository, so importing it would crash every test (including the existing `count_responses` tests). The behavior is implemented self-contained, exactly matching the stated contract.\n- **Weighted mean**: single pass accumulating `value * weight` and `weight`, then dividing \u2014 so `weighted_total([{\"value\": 1, \"weight\": 1}, {\"value\": 3, \"weight\": 3}])` returns `2.5`.\n- **Error cases**: `ValueError` for no answers (empty list/dict, `None`, or an empty iterable) and for a weight sum of exactly zero (including all-zero weights or cancelling positive/negative weights).\n- **Flexible records**: `_field` reads `value`/`weight` from dict-style answers (the natural reading of \"fields\") and falls back to attribute access, so object-style answers also work.\n\nRunning `python3 -m pytest -q` will exercise both the untouched `count_responses` behavior and the new `weighted_total` contract.",
+  "usage": {
+    "completion_tokens": 14771,
+    "prompt_tokens": 337,
+    "total_tokens": 15108,
+    "completion_tokens_details": {
+      "reasoning_tokens": 14071
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 157253,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

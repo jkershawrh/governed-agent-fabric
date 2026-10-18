@@ -1,0 +1,18 @@
+{
+  "case_id": "glm53-coding-002-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_shifts.py::test_next_day_in_february"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 8922,
+  "prompt_tokens": 408,
+  "completion_tokens": 775,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "4 passed in 0.11s",
+  "wall_seconds": 10.32,
+  "outcome": "accepted"
+}

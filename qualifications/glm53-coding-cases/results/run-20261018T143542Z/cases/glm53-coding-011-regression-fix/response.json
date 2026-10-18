@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Human-readable durations for the activity feed.\"\"\"\n\n\ndef humanize(minutes):\n    \"\"\"Describe a positive duration in minutes as 'Xh Ym'.\n\n    Zero and negative durations are invalid input.\n    \"\"\"\n    if minutes <= 0:\n        raise ValueError(\"duration must be a positive number of minutes\")\n    hours, mins = divmod(minutes, 60)\n    return f\"{hours}h {mins}m\"\n```\n\nWith this change, `humanize` now raises `ValueError` for any input of zero or fewer minutes before formatting occurs, while positive durations continue to render exactly as `\"Xh Ym\"` via the unchanged `divmod` logic. Running `python3 -m pytest -q` should now pass the full suite, including the regression tests asserting `ValueError` for zero and negative inputs.",
+  "usage": {
+    "completion_tokens": 376,
+    "prompt_tokens": 353,
+    "total_tokens": 729,
+    "completion_tokens_details": {
+      "reasoning_tokens": 203
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 3995,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

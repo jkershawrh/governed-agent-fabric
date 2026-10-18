@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Fibonacci numbers for the capacity planner.\"\"\"\n\n\ndef fib(n):\n    \"\"\"Return the nth Fibonacci number (fib(0) = 0, fib(1) = 1).\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\nThe naive doubly-recursive version recomputes each subproblem exponentially many times (fib(35) alone makes ~15 million calls). Replacing it with a linear iteration computes each value exactly once, so fib(31), fib(33) and fib(35) together finish in microseconds \u2014 well inside the timing budget \u2014 while producing identical results (exact Python integers, fib(0) = 0, fib(1) = 1) and the same `ValueError(\"n must be non-negative\")` for negative input.",
+  "usage": {
+    "completion_tokens": 508,
+    "prompt_tokens": 357,
+    "total_tokens": 865,
+    "completion_tokens_details": {
+      "reasoning_tokens": 303
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 6267,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

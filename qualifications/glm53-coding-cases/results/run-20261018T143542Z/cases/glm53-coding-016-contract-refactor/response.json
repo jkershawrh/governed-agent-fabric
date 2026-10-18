@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Notification message formatting for the alerting pipeline.\"\"\"\n\n\ndef _build_body(tag, title, detail):\n    \"\"\"Assemble the plain-text body for a notice tagged with ``tag``.\"\"\"\n    header = \"[\" + tag + \"] \" + title.upper()\n    lines = [header, \"\", detail]\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef format_critical(title, detail):\n    \"\"\"Return the plain-text body for a critical alert.\"\"\"\n    return _build_body(\"CRITICAL\", title, detail)\n\n\ndef format_warning(title, detail):\n    \"\"\"Return the plain-text body for a warning notice.\"\"\"\n    return _build_body(\"WARNING\", title, detail)\n```\n\nThe body assembly (`header` construction, `lines` list, and the `\"\\n\".join(lines) + \"\\n\"` expression) now lives exactly once, in the shared `_build_body` helper. `format_critical` and `format_warning` simply delegate to it with their respective level tag (`\"CRITICAL\"` / `\"WARNING\"`), so the observable output is byte-for-byte identical to before \u2014 e.g. `format_critical(\"disk full\", \"usage at 99%\")` still yields `\"[CRITICAL] DISK FULL\\n\\nusage at 99%\\n\"`. Running `python3 -m pytest -q` should now pass both the behavior tests and the structural test.",
+  "usage": {
+    "completion_tokens": 1423,
+    "prompt_tokens": 394,
+    "total_tokens": 1817,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1139
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 15733,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

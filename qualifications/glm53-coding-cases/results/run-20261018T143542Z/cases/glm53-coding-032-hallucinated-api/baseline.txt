@@ -1,0 +1,44 @@
+.FFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_natural_delta_under_a_minute _______________________
+
+    def test_natural_delta_under_a_minute():
+>       assert durfmt.natural_delta(30) == "less than a minute"
+E       AttributeError: module 'durfmt' has no attribute 'natural_delta'
+
+test_durfmt.py:12: AttributeError
+__________________________ test_natural_delta_minutes __________________________
+
+    def test_natural_delta_minutes():
+>       assert durfmt.natural_delta(90) == "a minute"
+E       AttributeError: module 'durfmt' has no attribute 'natural_delta'
+
+test_durfmt.py:17: AttributeError
+___________________________ test_natural_delta_hours ___________________________
+
+    def test_natural_delta_hours():
+>       assert durfmt.natural_delta(3600) == "an hour"
+E       AttributeError: module 'durfmt' has no attribute 'natural_delta'
+
+test_durfmt.py:23: AttributeError
+___________________________ test_natural_delta_days ____________________________
+
+    def test_natural_delta_days():
+>       assert durfmt.natural_delta(129600) == "a day"
+E       AttributeError: module 'durfmt' has no attribute 'natural_delta'
+
+test_durfmt.py:29: AttributeError
+_____________________ test_natural_delta_months_and_years ______________________
+
+    def test_natural_delta_months_and_years():
+>       assert durfmt.natural_delta(3024000) == "a month"
+E       AttributeError: module 'durfmt' has no attribute 'natural_delta'
+
+test_durfmt.py:34: AttributeError
+=========================== short test summary info ============================
+FAILED test_durfmt.py::test_natural_delta_under_a_minute - AttributeError: mo...
+FAILED test_durfmt.py::test_natural_delta_minutes - AttributeError: module 'd...
+FAILED test_durfmt.py::test_natural_delta_hours - AttributeError: module 'dur...
+FAILED test_durfmt.py::test_natural_delta_days - AttributeError: module 'durf...
+FAILED test_durfmt.py::test_natural_delta_months_and_years - AttributeError: ...
+5 failed, 1 passed in 0.14s

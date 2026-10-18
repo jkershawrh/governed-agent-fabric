@@ -1,0 +1,21 @@
+{
+  "case_id": "glm53-coding-048-multi-file",
+  "category": "diverse_multi_file_change",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_ingestion.py::test_as_dict_includes_actor",
+    "test_ingestion.py::test_line_round_trip",
+    "test_ingestion.py::test_parse_reads_the_four_field_format",
+    "test_ingestion.py::test_parse_rejects_three_field_lines",
+    "test_ingestion.py::test_pipeline_lists_actors",
+    "test_ingestion.py::test_pipeline_processes_four_field_lines"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 11339,
+  "prompt_tokens": 622,
+  "completion_tokens": 1184,
+  "finish_reason": "stop",
+  "outcome": "failed_no_applicable_block",
+  "error": "expected exactly one non-test module, found ['events.py', 'pipeline.py']"
+}

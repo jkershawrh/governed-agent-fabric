@@ -1,0 +1,39 @@
+..FFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________ test_parse_date_reads_iso_dates ________________________
+
+    def test_parse_date_reads_iso_dates():
+>       assert utils.parse_date("2026-10-18") == date(2026, 10, 18)
+E       AttributeError: module 'utils' has no attribute 'parse_date'
+
+test_utils.py:18: AttributeError
+_________________ test_parse_date_round_trips_with_format_date _________________
+
+    def test_parse_date_round_trips_with_format_date():
+        value = date(2024, 2, 29)
+>       assert utils.parse_date(format_date(value)) == value
+E       AttributeError: module 'utils' has no attribute 'parse_date'
+
+test_utils.py:23: AttributeError
+_______________________ test_parse_date_rejects_garbage ________________________
+
+    def test_parse_date_rejects_garbage():
+        with pytest.raises(ValueError):
+>           utils.parse_date("not a date")
+E           AttributeError: module 'utils' has no attribute 'parse_date'
+
+test_utils.py:28: AttributeError
+__________________ test_parse_date_rejects_datetime_with_time __________________
+
+    def test_parse_date_rejects_datetime_with_time():
+        with pytest.raises(ValueError):
+>           utils.parse_date("2026-10-18T09:30:00")
+E           AttributeError: module 'utils' has no attribute 'parse_date'
+
+test_utils.py:33: AttributeError
+=========================== short test summary info ============================
+FAILED test_utils.py::test_parse_date_reads_iso_dates - AttributeError: modul...
+FAILED test_utils.py::test_parse_date_round_trips_with_format_date - Attribut...
+FAILED test_utils.py::test_parse_date_rejects_garbage - AttributeError: modul...
+FAILED test_utils.py::test_parse_date_rejects_datetime_with_time - AttributeE...
+4 failed, 2 passed in 0.13s

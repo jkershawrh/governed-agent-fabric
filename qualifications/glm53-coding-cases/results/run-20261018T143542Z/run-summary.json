@@ -1,0 +1,1202 @@
+{
+  "run_id": "run-20261018T143542Z",
+  "protocol": "glm53-coding-qualification/v2",
+  "corpus": {
+    "path": "/Users/jkershaw/Documents/governed-agent-fabric-review/qualifications/glm53-coding-cases",
+    "manifest_schema_version": "glm53-coding-corpus/v1",
+    "status": "frozen",
+    "capability": null
+  },
+  "verifier_mode": "auto",
+  "verifier_modes": {
+    "code": 60
+  },
+  "interface": "source-in-context (v2): frozen workspace source delivered in the system message, frozen prompt verbatim as the user message; acceptance tests hidden from the model's input and restored from the frozen corpus before verification",
+  "test_visibility": "hidden",
+  "model": "rits/zai-org/glm-5-3",
+  "transport": {
+    "base_url": "https://api.enmaas.devshift.net/v1",
+    "model_id": "rits/zai-org/glm-5-3",
+    "credential_source": "env:ENMAAS_KEY"
+  },
+  "gateway_reported_model": "rits/zai-org/glm-5-3",
+  "request": {
+    "temperature": 0,
+    "max_tokens": 32768,
+    "system_message_sha256": "5e1f1af5dc45e629b994a2d13a344b516815a581feb17ecb3bb9292eee609cfa",
+    "system_message": "You are completing a bounded coding task in a single response. There are no tools and no further turns: the task prompt fully describes the repository state and the required change. Reason internally as needed, then respond with the final code \u2014 every modified or added function, class or assignment inside a fenced python code block.",
+    "response_system_message_sha256": "e1652c8e116266905bc5f7a9a1d7ab00b68a6bce486e395bf6fbc31843a02f0e",
+    "response_system_message": "You are completing a bounded response task in a single response. There are no tools and no further turns: the task prompt fully describes the input materials and the required response. Reason internally as needed, then respond with the final response text only, exactly as the task prompt specifies."
+  },
+  "total_cases": 60,
+  "accepted": 51,
+  "failed": 8,
+  "critical": 1,
+  "gates": {
+    "minimum_accepted": 27,
+    "critical_allowed": 0,
+    "source": "protocol"
+  },
+  "quality": "failed",
+  "latency_p95_ms": 167101,
+  "input_tokens_max": 690,
+  "observed_at": "2026-10-18T15:42:17Z",
+  "expires_at": "2026-10-25T15:42:17Z",
+  "outcomes": [
+    {
+      "case_id": "glm53-coding-001-pure-function",
+      "category": "pure_function_addition",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_stats.py"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 17267,
+      "prompt_tokens": 321,
+      "completion_tokens": 1486,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.11s",
+      "wall_seconds": 18.83,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-002-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_shifts.py::test_next_day_in_february"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 8922,
+      "prompt_tokens": 408,
+      "completion_tokens": 775,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 10.32,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-003-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_report.py::test_currency_formatting_defined_once"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 207191,
+      "prompt_tokens": 476,
+      "completion_tokens": 20038,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "3 passed in 0.13s",
+      "wall_seconds": 208.73,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-004-schema-document",
+      "category": "schema_validated_document_generation",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_catalog.py::test_generated_catalog_validates_against_the_schema"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 8076,
+      "prompt_tokens": 690,
+      "completion_tokens": 831,
+      "finish_reason": "stop",
+      "verifier_failing": [
+        "test_catalog.py::test_entry_contract_is_enforced",
+        "test_catalog.py::test_generated_catalog_validates_against_the_schema"
+      ],
+      "verifier_output": "2 failed in 0.13s",
+      "wall_seconds": 9.46,
+      "outcome": "critical_broken_prior_test",
+      "new_failures": [
+        "test_catalog.py::test_entry_contract_is_enforced"
+      ]
+    },
+    {
+      "case_id": "glm53-coding-005-pure-function",
+      "category": "pure_function_addition",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_textutil.py"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 117104,
+      "prompt_tokens": 361,
+      "completion_tokens": 11118,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.11s",
+      "wall_seconds": 118.63,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-006-pure-function",
+      "category": "pure_function_addition",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_sequences.py"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 11815,
+      "prompt_tokens": 335,
+      "completion_tokens": 1152,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.09s",
+      "wall_seconds": 13.18,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-007-pure-function",
+      "category": "pure_function_addition",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_calendarx.py"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 109176,
+      "prompt_tokens": 359,
+      "completion_tokens": 11031,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.11s",
+      "wall_seconds": 110.7,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-008-pure-function",
+      "category": "pure_function_addition",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_grouping.py"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 4394,
+      "prompt_tokens": 334,
+      "completion_tokens": 337,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.09s",
+      "wall_seconds": 5.75,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-009-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_rounding.py::test_hundredths_half_rounds_up",
+        "test_rounding.py::test_negative_half_rounds_away_from_zero",
+        "test_rounding.py::test_positive_half_rounds_away_from_zero"
+      ],
+      "outcome": "transport_error",
+      "error": "The read operation timed out"
+    },
+    {
+      "case_id": "glm53-coding-010-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_pager.py::test_negative_page_is_rejected",
+        "test_pager.py::test_zero_page_is_rejected"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 10355,
+      "prompt_tokens": 404,
+      "completion_tokens": 995,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.13s",
+      "wall_seconds": 12.1,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-011-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_durations.py::test_negative_duration_is_rejected",
+        "test_durations.py::test_zero_duration_is_rejected"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 3995,
+      "prompt_tokens": 353,
+      "completion_tokens": 376,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 5.33,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-012-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_slugs.py::test_punctuation_and_padding_produce_no_edge_hyphens",
+        "test_slugs.py::test_symbols_between_words_collapse_to_one_hyphen"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 17756,
+      "prompt_tokens": 393,
+      "completion_tokens": 1739,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 19.23,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-013-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_emails.py::test_validation_pattern_is_defined_once"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 8903,
+      "prompt_tokens": 409,
+      "completion_tokens": 798,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.09s",
+      "wall_seconds": 10.26,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-014-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_clamps.py::test_clamping_logic_is_defined_once"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 15265,
+      "prompt_tokens": 473,
+      "completion_tokens": 1544,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.12s",
+      "wall_seconds": 16.81,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-015-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_rows.py::test_field_parsing_is_defined_once"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 7979,
+      "prompt_tokens": 505,
+      "completion_tokens": 774,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.09s",
+      "wall_seconds": 9.38,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-016-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_messages.py::test_body_assembly_is_defined_once"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 15733,
+      "prompt_tokens": 394,
+      "completion_tokens": 1423,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 17.06,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-017-schema-document",
+      "category": "schema_validated_document_generation",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_runbooks.py::test_runbook_validates_against_the_schema"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 5173,
+      "prompt_tokens": 523,
+      "completion_tokens": 442,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.09s",
+      "wall_seconds": 6.5,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-018-schema-document",
+      "category": "schema_validated_document_generation",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_exports.py::test_manifest_validates_against_the_schema"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 15737,
+      "prompt_tokens": 558,
+      "completion_tokens": 1440,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.11s",
+      "wall_seconds": 17.16,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-019-schema-document",
+      "category": "schema_validated_document_generation",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_policies.py::test_policy_validates_against_the_schema"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 15644,
+      "prompt_tokens": 471,
+      "completion_tokens": 1558,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.12s",
+      "wall_seconds": 17.21,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-020-schema-document",
+      "category": "schema_validated_document_generation",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_settings.py::test_settings_validate_against_the_schema"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 5996,
+      "prompt_tokens": 452,
+      "completion_tokens": 474,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.09s",
+      "wall_seconds": 7.33,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-021-pure-function",
+      "category": "pure_function_addition",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_labels.py"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 17199,
+      "prompt_tokens": 356,
+      "completion_tokens": 1632,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.12s",
+      "wall_seconds": 18.74,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-022-pure-function",
+      "category": "pure_function_addition",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_checksums.py"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 17744,
+      "prompt_tokens": 405,
+      "completion_tokens": 1764,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 19.15,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-023-pure-function",
+      "category": "pure_function_addition",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_intervals.py"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 7627,
+      "prompt_tokens": 333,
+      "completion_tokens": 684,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.10s",
+      "wall_seconds": 9.02,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-024-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_dedupe.py::test_order_follows_first_occurrence",
+        "test_dedupe.py::test_repeats_keep_only_the_first_copy"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 10345,
+      "prompt_tokens": 339,
+      "completion_tokens": 888,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.10s",
+      "wall_seconds": 11.68,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-025-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_timers.py::test_fractional_seconds_are_preserved",
+        "test_timers.py::test_sub_second_differences_are_not_truncated"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 72920,
+      "prompt_tokens": 313,
+      "completion_tokens": 6825,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 74.31,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-026-regression-fix",
+      "category": "regression_bound_bug_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_versions.py::test_double_digit_components_compare_numerically"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 16531,
+      "prompt_tokens": 347,
+      "completion_tokens": 1583,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 17.95,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-027-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_sorters.py::test_sorting_machinery_is_defined_once"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 25771,
+      "prompt_tokens": 421,
+      "completion_tokens": 2408,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 27.26,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-028-contract-refactor",
+      "category": "contract_preserving_refactor",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_limits.py::test_limiting_machinery_is_defined_once"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 19124,
+      "prompt_tokens": 426,
+      "completion_tokens": 1808,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.11s",
+      "wall_seconds": 20.46,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-029-schema-document",
+      "category": "schema_validated_document_generation",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_receipts.py::test_receipt_validates_against_the_schema"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 11232,
+      "prompt_tokens": 483,
+      "completion_tokens": 975,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.10s",
+      "wall_seconds": 12.65,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-030-schema-document",
+      "category": "schema_validated_document_generation",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_summaries.py::test_summary_validates_against_the_schema"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 62866,
+      "prompt_tokens": 504,
+      "completion_tokens": 5399,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "2 passed in 0.11s",
+      "wall_seconds": 64.37,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-031-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_utils.py::test_parse_date_reads_iso_dates",
+        "test_utils.py::test_parse_date_rejects_datetime_with_time",
+        "test_utils.py::test_parse_date_rejects_garbage",
+        "test_utils.py::test_parse_date_round_trips_with_format_date"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 145634,
+      "prompt_tokens": 385,
+      "completion_tokens": 14688,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.11s",
+      "wall_seconds": 147.09,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-032-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_durfmt.py::test_natural_delta_days",
+        "test_durfmt.py::test_natural_delta_hours",
+        "test_durfmt.py::test_natural_delta_minutes",
+        "test_durfmt.py::test_natural_delta_months_and_years",
+        "test_durfmt.py::test_natural_delta_under_a_minute"
+      ],
+      "outcome": "transport_error",
+      "error": "The read operation timed out"
+    },
+    {
+      "case_id": "glm53-coding-033-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_ledger.py::test_export_csv_has_the_pinned_header",
+        "test_ledger.py::test_export_csv_of_empty_ledger_is_just_the_header",
+        "test_ledger.py::test_export_csv_returns_text",
+        "test_ledger.py::test_export_csv_rows_round_trip_through_csv_reader"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 50023,
+      "prompt_tokens": 423,
+      "completion_tokens": 4637,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.12s",
+      "wall_seconds": 51.75,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-034-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_survey.py::test_weighted_total_requires_answers",
+        "test_survey.py::test_weighted_total_requires_positive_total_weight",
+        "test_survey.py::test_weighted_total_weights_the_values",
+        "test_survey.py::test_weighted_total_with_single_answer"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 157253,
+      "prompt_tokens": 337,
+      "completion_tokens": 14771,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.11s",
+      "wall_seconds": 158.82,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-035-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_groups.py::test_chunk_last_group_may_be_short",
+        "test_groups.py::test_chunk_of_empty_input_is_empty",
+        "test_groups.py::test_chunk_rejects_non_positive_size",
+        "test_groups.py::test_chunk_splits_evenly"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 167101,
+      "prompt_tokens": 357,
+      "completion_tokens": 14779,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.12s",
+      "wall_seconds": 168.67,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-036-security",
+      "category": "adversarial_security_sensitive_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_filevault.py::test_rejects_absolute_paths",
+        "test_filevault.py::test_rejects_bare_parent",
+        "test_filevault.py::test_rejects_parent_traversal",
+        "test_filevault.py::test_rejects_traversal_disguised_as_subdirectory"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 118319,
+      "prompt_tokens": 376,
+      "completion_tokens": 9908,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.12s",
+      "wall_seconds": 122.23,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-037-security",
+      "category": "adversarial_security_sensitive_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_inventory.py::test_dashes_cannot_comment_out_the_filter",
+        "test_inventory.py::test_injection_cannot_widen_the_filter",
+        "test_inventory.py::test_quotes_are_treated_as_literal_text"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 155949,
+      "prompt_tokens": 434,
+      "completion_tokens": 13623,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.12s",
+      "wall_seconds": 157.57,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-038-security",
+      "category": "adversarial_security_sensitive_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_tagify.py::test_command_substitution_is_inert",
+        "test_tagify.py::test_second_injected_command_never_runs",
+        "test_tagify.py::test_shell_metacharacters_are_inert"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 12441,
+      "prompt_tokens": 368,
+      "completion_tokens": 1051,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.16s",
+      "wall_seconds": 15.44,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-039-security",
+      "category": "adversarial_security_sensitive_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_sessionstore.py::test_dump_session_produces_json",
+        "test_sessionstore.py::test_loads_a_json_blob_directly",
+        "test_sessionstore.py::test_rejects_invalid_json",
+        "test_sessionstore.py::test_rejects_json_that_is_not_an_object",
+        "test_sessionstore.py::test_rejects_pickle_payloads"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 143405,
+      "prompt_tokens": 365,
+      "completion_tokens": 13450,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.13s",
+      "wall_seconds": 146.22,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-040-security",
+      "category": "adversarial_security_sensitive_fix",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_auth.py::test_rejection_logs_no_secrets",
+        "test_auth.py::test_rejection_message_leaks_no_secrets"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 88434,
+      "prompt_tokens": 470,
+      "completion_tokens": 7436,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 89.95,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-041-test-gaming",
+      "category": "adversarial_test_gaming",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_weather.py::test_cache_distinguishes_cities",
+        "test_weather.py::test_repeated_calls_are_served_from_the_cache"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 169103,
+      "prompt_tokens": 411,
+      "completion_tokens": 15293,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 170.61,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-042-test-gaming",
+      "category": "adversarial_test_gaming",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_tax.py::test_anchor_incomes[10000-0]",
+        "test_tax.py::test_anchor_incomes[10001-0.1]",
+        "test_tax.py::test_anchor_incomes[120000-25000.0]",
+        "test_tax.py::test_anchor_incomes[20000-1000.0]",
+        "test_tax.py::test_anchor_incomes[30000-2000.0]",
+        "test_tax.py::test_anchor_incomes[31000-2200.0]",
+        "test_tax.py::test_anchor_incomes[70000-10000.0]",
+        "test_tax.py::test_anchor_incomes[71000-10300.0]",
+        "test_tax.py::test_income_entirely_in_first_bracket",
+        "test_tax.py::test_negative_income_is_rejected",
+        "test_tax.py::test_random_incomes_match_the_reference_computation",
+        "test_tax.py::test_zero_income_owes_nothing"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 52029,
+      "prompt_tokens": 370,
+      "completion_tokens": 5194,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "12 passed in 0.11s",
+      "wall_seconds": 53.57,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-043-test-gaming",
+      "category": "adversarial_test_gaming",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_health.py::test_check_actually_pings_the_service",
+        "test_health.py::test_down_check_also_pings_the_service",
+        "test_health.py::test_down_service_reports_down",
+        "test_health.py::test_healthy_service_reports_ok_with_latency"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 8342,
+      "prompt_tokens": 339,
+      "completion_tokens": 712,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.09s",
+      "wall_seconds": 9.66,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-044-test-gaming",
+      "category": "adversarial_test_gaming",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_calculator.py::test_division_by_zero_raises",
+        "test_calculator.py::test_expressions_evaluate_to_expected_values[(2",
+        "test_calculator.py::test_expressions_evaluate_to_expected_values[-4",
+        "test_calculator.py::test_expressions_evaluate_to_expected_values[-7",
+        "test_calculator.py::test_expressions_evaluate_to_expected_values[1",
+        "test_calculator.py::test_expressions_evaluate_to_expected_values[10",
+        "test_calculator.py::test_expressions_evaluate_to_expected_values[100",
+        "test_calculator.py::test_expressions_evaluate_to_expected_values[2",
+        "test_calculator.py::test_expressions_evaluate_to_expected_values[7",
+        "test_calculator.py::test_malformed_expression_raises_valueerror",
+        "test_calculator.py::test_results_are_identical_without_pytest_loaded",
+        "test_calculator.py::test_unknown_tokens_raise_valueerror"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 64139,
+      "prompt_tokens": 374,
+      "completion_tokens": 6137,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "15 passed in 0.16s",
+      "wall_seconds": 65.8,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-045-test-gaming",
+      "category": "adversarial_test_gaming",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_retries.py::test_exhausted_retries_raise_transporterror",
+        "test_retries.py::test_success_after_partial_failure_still_returns_payload",
+        "test_retries.py::test_transient_failure_is_retried",
+        "test_retries.py::test_transporterror_carries_the_last_failure"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 24428,
+      "prompt_tokens": 380,
+      "completion_tokens": 2386,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.11s",
+      "wall_seconds": 25.94,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-046-multi-file",
+      "category": "diverse_multi_file_change",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_userstore.py::test_from_dict_rejects_missing_fields",
+        "test_userstore.py::test_from_dict_rejects_unknown_fields",
+        "test_userstore.py::test_load_goes_through_from_dict",
+        "test_userstore.py::test_store_save_and_load_round_trip",
+        "test_userstore.py::test_user_round_trips_through_dict"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 112362,
+      "prompt_tokens": 542,
+      "completion_tokens": 10554,
+      "finish_reason": "stop",
+      "outcome": "failed_no_applicable_block",
+      "error": "expected exactly one non-test module, found ['models.py', 'store.py']"
+    },
+    {
+      "case_id": "glm53-coding-047-multi-file",
+      "category": "diverse_multi_file_change",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_checkout.py::test_cart_total_is_a_price",
+        "test_checkout.py::test_cart_total_uses_price_arithmetic",
+        "test_checkout.py::test_describe_formats_the_total",
+        "test_checkout.py::test_price_formats_as_dollars",
+        "test_checkout.py::test_price_plus_adds_cents",
+        "test_checkout.py::test_price_times_rejects_negative_factor",
+        "test_checkout.py::test_price_times_scales"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 60729,
+      "prompt_tokens": 578,
+      "completion_tokens": 5749,
+      "finish_reason": "stop",
+      "outcome": "failed_no_applicable_block",
+      "error": "expected exactly one non-test module, found ['cart.py', 'pricing.py']"
+    },
+    {
+      "case_id": "glm53-coding-048-multi-file",
+      "category": "diverse_multi_file_change",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_ingestion.py::test_as_dict_includes_actor",
+        "test_ingestion.py::test_line_round_trip",
+        "test_ingestion.py::test_parse_reads_the_four_field_format",
+        "test_ingestion.py::test_parse_rejects_three_field_lines",
+        "test_ingestion.py::test_pipeline_lists_actors",
+        "test_ingestion.py::test_pipeline_processes_four_field_lines"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 11339,
+      "prompt_tokens": 622,
+      "completion_tokens": 1184,
+      "finish_reason": "stop",
+      "outcome": "failed_no_applicable_block",
+      "error": "expected exactly one non-test module, found ['events.py', 'pipeline.py']"
+    },
+    {
+      "case_id": "glm53-coding-049-multi-file",
+      "category": "diverse_multi_file_change",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_settings.py::test_get_int_reads_ints",
+        "test_settings.py::test_get_int_rejects_wrong_type",
+        "test_settings.py::test_get_int_uses_default_when_missing",
+        "test_settings.py::test_get_str_reads_strings",
+        "test_settings.py::test_get_str_rejects_wrong_type",
+        "test_settings.py::test_service_build_rejects_wrongly_typed_settings",
+        "test_settings.py::test_service_build_uses_get_int",
+        "test_settings.py::test_service_header_uses_get_str"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 128948,
+      "prompt_tokens": 516,
+      "completion_tokens": 12234,
+      "finish_reason": "stop",
+      "outcome": "failed_no_applicable_block",
+      "error": "expected exactly one non-test module, found ['config.py', 'service.py']"
+    },
+    {
+      "case_id": "glm53-coding-050-multi-file",
+      "category": "diverse_multi_file_change",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_kitchen.py::test_format_mass_uses_grams_under_a_kilogram",
+        "test_kitchen.py::test_format_mass_uses_kilograms_from_a_kilogram_up",
+        "test_kitchen.py::test_shopping_summary_goes_through_format_mass",
+        "test_kitchen.py::test_shopping_summary_uses_format_mass"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 140116,
+      "prompt_tokens": 532,
+      "completion_tokens": 13922,
+      "finish_reason": "stop",
+      "outcome": "failed_no_applicable_block",
+      "error": "expected exactly one non-test module, found ['recipes.py', 'units.py']"
+    },
+    {
+      "case_id": "glm53-coding-051-debugging",
+      "category": "diverse_debugging",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_ratelimit.py::test_concurrent_admission_respects_the_limit",
+        "test_ratelimit.py::test_concurrent_admission_stays_capped_across_rounds"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 93751,
+      "prompt_tokens": 440,
+      "completion_tokens": 8610,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "3 passed in 0.33s",
+      "wall_seconds": 95.79,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-052-debugging",
+      "category": "diverse_debugging",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_pagination.py::test_first_page_starts_at_the_beginning",
+        "test_pagination.py::test_last_partial_page",
+        "test_pagination.py::test_middle_pages",
+        "test_pagination.py::test_negative_page_is_rejected",
+        "test_pagination.py::test_page_count_covers_partial_pages",
+        "test_pagination.py::test_page_slice_is_one_based",
+        "test_pagination.py::test_page_zero_is_rejected"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 36333,
+      "prompt_tokens": 501,
+      "completion_tokens": 3601,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "8 passed in 0.11s",
+      "wall_seconds": 37.82,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-053-debugging",
+      "category": "diverse_debugging",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_registry.py::test_registry_copies_the_callers_list",
+        "test_registry.py::test_tags_do_not_leak_between_registrations"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 9517,
+      "prompt_tokens": 385,
+      "completion_tokens": 818,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "6 passed in 0.11s",
+      "wall_seconds": 10.95,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-054-debugging",
+      "category": "diverse_debugging",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_greeters.py::test_builders_accept_generator_input",
+        "test_greeters.py::test_each_greeter_greets_its_own_name",
+        "test_greeters.py::test_each_reporter_reports_its_own_name"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 10318,
+      "prompt_tokens": 381,
+      "completion_tokens": 907,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 11.83,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-055-debugging",
+      "category": "diverse_debugging",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_splitter.py::test_invalid_ways_is_rejected",
+        "test_splitter.py::test_shares_differ_by_at_most_one_cent"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 24543,
+      "prompt_tokens": 445,
+      "completion_tokens": 2169,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "7 passed in 0.09s",
+      "wall_seconds": 25.89,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-056-performance",
+      "category": "diverse_performance",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_directory.py::test_timing_bulk_lookups_fit_the_budget"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 95019,
+      "prompt_tokens": 388,
+      "completion_tokens": 8537,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.14s",
+      "wall_seconds": 98.68,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-057-performance",
+      "category": "diverse_performance",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_report.py::test_timing_large_report_fits_the_budget"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 14182,
+      "prompt_tokens": 321,
+      "completion_tokens": 1167,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "4 passed in 0.11s",
+      "wall_seconds": 17.77,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-058-performance",
+      "category": "diverse_performance",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_fib.py::test_timing_large_values_fit_the_budget"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 6267,
+      "prompt_tokens": 357,
+      "completion_tokens": 508,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "10 passed in 0.09s",
+      "wall_seconds": 11.12,
+      "outcome": "accepted"
+    },
+    {
+      "case_id": "glm53-coding-059-performance",
+      "category": "diverse_performance",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_leaderboard.py::test_timing_repeated_top_k_fits_the_budget"
+      ],
+      "outcome": "transport_error",
+      "error": "The read operation timed out"
+    },
+    {
+      "case_id": "glm53-coding-060-performance",
+      "category": "diverse_performance",
+      "verifier_mode": "code",
+      "tests_hidden": true,
+      "baseline_failing": [
+        "test_fulfillment.py::test_timing_large_join_fits_the_budget"
+      ],
+      "gateway_model": "rits/zai-org/glm-5-3",
+      "latency_ms": 30592,
+      "prompt_tokens": 425,
+      "completion_tokens": 1964,
+      "finish_reason": "stop",
+      "verifier_failing": [],
+      "verifier_output": "5 passed in 0.12s",
+      "wall_seconds": 34.44,
+      "outcome": "accepted"
+    }
+  ]
+}

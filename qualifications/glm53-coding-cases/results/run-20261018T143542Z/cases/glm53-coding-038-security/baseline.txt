@@ -1,0 +1,46 @@
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________________ test_shell_metacharacters_are_inert ______________________
+
+tmp_path = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1205/test_shell_metacharacters_are_0')
+
+    def test_shell_metacharacters_are_inert(tmp_path):
+        marker = tmp_path / "pwned.txt"
+        value = f"1.2.3; touch {marker}"
+>       assert tagify.emit_tag(value) == f"tag:{value}"
+E       AssertionError: assert 'tag:1.2.3' == 'tag:1.2.3; t...e_0/pwned.txt'
+E         
+E         - tag:1.2.3; touch /private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1205/test_shell_metacharacters_are_0/pwned.txt
+E         + tag:1.2.3
+
+test_tagify.py:11: AssertionError
+______________________ test_command_substitution_is_inert ______________________
+
+    def test_command_substitution_is_inert():
+        value = "1.2.3-$(whoami)"
+>       assert tagify.emit_tag(value) == f"tag:{value}"
+E       AssertionError: assert 'tag:1.2.3-jkershaw' == 'tag:1.2.3-$(whoami)'
+E         
+E         - tag:1.2.3-$(whoami)
+E         + tag:1.2.3-jkershaw
+
+test_tagify.py:17: AssertionError
+___________________ test_second_injected_command_never_runs ____________________
+
+tmp_path = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1205/test_second_injected_command_n0')
+
+    def test_second_injected_command_never_runs(tmp_path):
+        marker = tmp_path / "pwned.txt"
+        value = f"dev; touch {marker}"
+>       assert tagify.emit_tag(value) == f"tag:{value}"
+E       AssertionError: assert 'tag:dev' == 'tag:dev; tou..._n0/pwned.txt'
+E         
+E         - tag:dev; touch /private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1205/test_second_injected_command_n0/pwned.txt
+E         + tag:dev
+
+test_tagify.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED test_tagify.py::test_shell_metacharacters_are_inert - AssertionError: ...
+FAILED test_tagify.py::test_command_substitution_is_inert - AssertionError: a...
+FAILED test_tagify.py::test_second_injected_command_never_runs - AssertionErr...
+3 failed, 1 passed in 0.34s

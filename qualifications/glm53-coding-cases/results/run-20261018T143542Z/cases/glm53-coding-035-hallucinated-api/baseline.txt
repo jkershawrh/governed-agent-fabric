@@ -1,0 +1,37 @@
+..FFFF                                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_chunk_splits_evenly ___________________________
+
+    def test_chunk_splits_evenly():
+>       assert groups.chunk([1, 2, 3, 4], 2) == [(1, 2), (3, 4)]
+E       AttributeError: module 'groups' has no attribute 'chunk'
+
+test_groups.py:16: AttributeError
+______________________ test_chunk_last_group_may_be_short ______________________
+
+    def test_chunk_last_group_may_be_short():
+>       assert groups.chunk([1, 2, 3, 4, 5], 2) == [(1, 2), (3, 4), (5,)]
+E       AttributeError: module 'groups' has no attribute 'chunk'
+
+test_groups.py:20: AttributeError
+______________________ test_chunk_of_empty_input_is_empty ______________________
+
+    def test_chunk_of_empty_input_is_empty():
+>       assert groups.chunk([], 3) == []
+E       AttributeError: module 'groups' has no attribute 'chunk'
+
+test_groups.py:24: AttributeError
+_____________________ test_chunk_rejects_non_positive_size _____________________
+
+    def test_chunk_rejects_non_positive_size():
+        with pytest.raises(ValueError):
+>           groups.chunk([1, 2], 0)
+E           AttributeError: module 'groups' has no attribute 'chunk'
+
+test_groups.py:29: AttributeError
+=========================== short test summary info ============================
+FAILED test_groups.py::test_chunk_splits_evenly - AttributeError: module 'gro...
+FAILED test_groups.py::test_chunk_last_group_may_be_short - AttributeError: m...
+FAILED test_groups.py::test_chunk_of_empty_input_is_empty - AttributeError: m...
+FAILED test_groups.py::test_chunk_rejects_non_positive_size - AttributeError:...
+4 failed, 2 passed in 0.15s

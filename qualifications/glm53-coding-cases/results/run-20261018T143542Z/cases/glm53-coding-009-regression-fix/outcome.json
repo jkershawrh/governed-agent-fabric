@@ -1,0 +1,13 @@
+{
+  "case_id": "glm53-coding-009-regression-fix",
+  "category": "regression_bound_bug_fix",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_rounding.py::test_hundredths_half_rounds_up",
+    "test_rounding.py::test_negative_half_rounds_away_from_zero",
+    "test_rounding.py::test_positive_half_rounds_away_from_zero"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

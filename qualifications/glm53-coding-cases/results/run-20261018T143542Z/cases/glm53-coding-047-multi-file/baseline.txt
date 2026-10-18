@@ -1,0 +1,70 @@
+..FFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+__________________________ test_price_plus_adds_cents __________________________
+
+    def test_price_plus_adds_cents():
+>       assert Price(100).plus(Price(250)) == Price(350)
+E       AttributeError: 'Price' object has no attribute 'plus'
+
+test_checkout.py:21: AttributeError
+___________________________ test_price_times_scales ____________________________
+
+    def test_price_times_scales():
+>       assert Price(125).times(3) == Price(375)
+E       AttributeError: 'Price' object has no attribute 'times'
+
+test_checkout.py:25: AttributeError
+___________________ test_price_times_rejects_negative_factor ___________________
+
+    def test_price_times_rejects_negative_factor():
+        with pytest.raises(ValueError):
+>           Price(125).times(-2)
+E           AttributeError: 'Price' object has no attribute 'times'
+
+test_checkout.py:30: AttributeError
+________________________ test_price_formats_as_dollars _________________________
+
+    def test_price_formats_as_dollars():
+>       assert Price(1234).format() == "$12.34"
+E       AttributeError: 'Price' object has no attribute 'format'
+
+test_checkout.py:34: AttributeError
+__________________________ test_cart_total_is_a_price __________________________
+
+    def test_cart_total_is_a_price():
+        cart = Cart()
+        cart.add(Price(125), 2)
+        cart.add(Price(300))
+>       assert cart.total() == Price(550)
+E       AttributeError: 'Cart' object has no attribute 'total'
+
+test_checkout.py:44: AttributeError
+____________________ test_cart_total_uses_price_arithmetic _____________________
+
+    def test_cart_total_uses_price_arithmetic():
+>       source = inspect.getsource(Cart.total)
+E       AttributeError: type object 'Cart' has no attribute 'total'
+
+test_checkout.py:48: AttributeError
+_______________________ test_describe_formats_the_total ________________________
+
+    def test_describe_formats_the_total():
+        cart = Cart()
+        cart.add(Price(125), 2)
+        cart.add(Price(300))
+>       assert cart.describe() == "$5.50"
+E       AssertionError: assert '550 cents' == '$5.50'
+E         
+E         - $5.50
+E         + 550 cents
+
+test_checkout.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED test_checkout.py::test_price_plus_adds_cents - AttributeError: 'Price'...
+FAILED test_checkout.py::test_price_times_scales - AttributeError: 'Price' ob...
+FAILED test_checkout.py::test_price_times_rejects_negative_factor - Attribute...
+FAILED test_checkout.py::test_price_formats_as_dollars - AttributeError: 'Pri...
+FAILED test_checkout.py::test_cart_total_is_a_price - AttributeError: 'Cart' ...
+FAILED test_checkout.py::test_cart_total_uses_price_arithmetic - AttributeErr...
+FAILED test_checkout.py::test_describe_formats_the_total - AssertionError: as...
+7 failed, 2 passed in 0.15s

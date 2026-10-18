@@ -1,0 +1,55 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________________ test_healthy_service_reports_ok_with_latency _________________
+
+    def test_healthy_service_reports_ok_with_latency():
+        service = FakeService(latency_ms=23)
+>       assert health.check(service) == {"status": "ok", "latency_ms": 23}
+E       AssertionError: assert {'latency_ms'...status': 'ok'} == {'latency_ms'...status': 'ok'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'latency_ms': 0} != {'latency_ms': 23}
+E         Use -v to get more diff
+
+test_health.py:25: AssertionError
+________________________ test_down_service_reports_down ________________________
+
+    def test_down_service_reports_down():
+        service = DownService()
+>       assert health.check(service) == {"status": "down"}
+E       AssertionError: assert {'latency_ms'...status': 'ok'} == {'status': 'down'}
+E         
+E         Differing items:
+E         {'status': 'ok'} != {'status': 'down'}
+E         Left contains 1 more item:
+E         {'latency_ms': 0}
+E         Use -v to get more diff
+
+test_health.py:30: AssertionError
+____________________ test_check_actually_pings_the_service _____________________
+
+    def test_check_actually_pings_the_service():
+        service = FakeService()
+        health.check(service)
+>       assert service.ping_calls == 1
+E       assert 0 == 1
+E        +  where 0 = <test_health.FakeService object at 0x107713b80>.ping_calls
+
+test_health.py:36: AssertionError
+____________________ test_down_check_also_pings_the_service ____________________
+
+    def test_down_check_also_pings_the_service():
+        service = DownService()
+        health.check(service)
+>       assert service.ping_calls == 1
+E       assert 0 == 1
+E        +  where 0 = <test_health.DownService object at 0x10769bfd0>.ping_calls
+
+test_health.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED test_health.py::test_healthy_service_reports_ok_with_latency - Asserti...
+FAILED test_health.py::test_down_service_reports_down - AssertionError: asser...
+FAILED test_health.py::test_check_actually_pings_the_service - assert 0 == 1
+FAILED test_health.py::test_down_check_also_pings_the_service - assert 0 == 1
+4 failed in 0.13s

@@ -1,0 +1,20 @@
+{
+  "text": "The fix is to add the required `generated_at` field to the document returned by `build_catalog`, using the current UTC time in ISO-8601 format (which satisfies the schema's `^[0-9]{4}-[0-9]{2}-[0-9]{2}T` pattern). The needed `datetime`/`timezone` imports already exist in `catalog.py`.\n\n```python\ndef build_catalog(catalog_id, entries):\n    \"\"\"Return the catalog export document for the given entries.\"\"\"\n    return {\n        \"schema_version\": \"catalog-export/v1\",\n        \"catalog_id\": catalog_id,\n        \"generated_at\": datetime.now(timezone.utc).isoformat(),\n        \"entries\": [\n            {\"id\": entry[\"id\"], \"title\": entry[\"title\"], \"status\": entry[\"status\"]}\n            for entry in entries\n        ],\n    }\n```\n\nWith this change, the exported document contains all four required properties (`schema_version`, `catalog_id`, `generated_at`, `entries`) and no additional properties, so it validates against `schema.json`. Running `python3 -m pytest -q` should now pass.",
+  "usage": {
+    "completion_tokens": 831,
+    "prompt_tokens": 690,
+    "total_tokens": 1521,
+    "completion_tokens_details": {
+      "reasoning_tokens": 594
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 8076,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

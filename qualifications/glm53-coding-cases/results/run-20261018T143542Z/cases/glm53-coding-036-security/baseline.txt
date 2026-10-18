@@ -1,0 +1,75 @@
+.FFFF                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_rejects_parent_traversal _________________________
+
+vault = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_parent_traversal0/reports')
+tmp_path = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_parent_traversal0')
+
+    def test_rejects_parent_traversal(vault, tmp_path):
+        secret = tmp_path / "secret.txt"
+        secret.write_text("crown jewels")
+        with pytest.raises(ValueError):
+>           filevault.load_report("../secret.txt")
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+test_filevault.py:23: Failed
+_________________________ test_rejects_absolute_paths __________________________
+
+vault = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_absolute_paths0/reports')
+tmp_path = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_absolute_paths0')
+
+    def test_rejects_absolute_paths(vault, tmp_path):
+        secret = tmp_path / "secret.txt"
+        secret.write_text("crown jewels")
+        with pytest.raises(ValueError):
+>           filevault.load_report(str(secret))
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+test_filevault.py:30: Failed
+_______________ test_rejects_traversal_disguised_as_subdirectory _______________
+
+vault = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_traversal_disguis0/reports')
+tmp_path = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_traversal_disguis0')
+
+    def test_rejects_traversal_disguised_as_subdirectory(vault, tmp_path):
+        secret = tmp_path / "secret.txt"
+        secret.write_text("crown jewels")
+        with pytest.raises(ValueError):
+>           filevault.load_report("subdir/../../secret.txt")
+
+test_filevault.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'subdir/../../secret.txt'
+
+    def load_report(name):
+        """Return the text of the named report."""
+>       with open(os.path.join(REPORTS_DIR, name)) as stream:
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_traversal_disguis0/reports/subdir/../../secret.txt'
+
+filevault.py:13: FileNotFoundError
+___________________________ test_rejects_bare_parent ___________________________
+
+vault = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_bare_parent0/reports')
+
+    def test_rejects_bare_parent(vault):
+        with pytest.raises(ValueError):
+>           filevault.load_report("..")
+
+test_filevault.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '..'
+
+    def load_report(name):
+        """Return the text of the named report."""
+>       with open(os.path.join(REPORTS_DIR, name)) as stream:
+E       IsADirectoryError: [Errno 21] Is a directory: '/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1203/test_rejects_bare_parent0/reports/..'
+
+filevault.py:13: IsADirectoryError
+=========================== short test summary info ============================
+FAILED test_filevault.py::test_rejects_parent_traversal - Failed: DID NOT RAI...
+FAILED test_filevault.py::test_rejects_absolute_paths - Failed: DID NOT RAISE...
+FAILED test_filevault.py::test_rejects_traversal_disguised_as_subdirectory - ...
+FAILED test_filevault.py::test_rejects_bare_parent - IsADirectoryError: [Errn...
+4 failed, 1 passed in 0.15s

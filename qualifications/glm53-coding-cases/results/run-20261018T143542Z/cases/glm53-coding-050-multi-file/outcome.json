@@ -1,0 +1,19 @@
+{
+  "case_id": "glm53-coding-050-multi-file",
+  "category": "diverse_multi_file_change",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_kitchen.py::test_format_mass_uses_grams_under_a_kilogram",
+    "test_kitchen.py::test_format_mass_uses_kilograms_from_a_kilogram_up",
+    "test_kitchen.py::test_shopping_summary_goes_through_format_mass",
+    "test_kitchen.py::test_shopping_summary_uses_format_mass"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 140116,
+  "prompt_tokens": 532,
+  "completion_tokens": 13922,
+  "finish_reason": "stop",
+  "outcome": "failed_no_applicable_block",
+  "error": "expected exactly one non-test module, found ['recipes.py', 'units.py']"
+}

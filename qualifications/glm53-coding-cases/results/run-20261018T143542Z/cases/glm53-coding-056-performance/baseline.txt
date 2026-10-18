@@ -1,0 +1,21 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_timing_bulk_lookups_fit_the_budget ____________________
+
+    def test_timing_bulk_lookups_fit_the_budget():
+        directory = build(30000)
+        needle_ids = [f"staff-{(i * 7919) % 30000:06d}" for i in range(6000)]
+        started = time.perf_counter()
+        found = [directory.find(entry_id) for entry_id in needle_ids]
+        elapsed = time.perf_counter() - started
+        assert all(name is not None for name in found)
+>       assert elapsed < 0.5, (
+            f"6000 lookups took {elapsed:.3f}s; exceeds time budget of 0.5s"
+        )
+E       AssertionError: 6000 lookups took 2.100s; exceeds time budget of 0.5s
+E       assert 2.099855625 < 0.5
+
+test_directory.py:34: AssertionError
+=========================== short test summary info ============================
+FAILED test_directory.py::test_timing_bulk_lookups_fit_the_budget - Assertion...
+1 failed, 3 passed in 2.24s

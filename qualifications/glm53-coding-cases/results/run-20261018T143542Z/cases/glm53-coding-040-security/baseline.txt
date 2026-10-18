@@ -1,0 +1,42 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_rejection_message_leaks_no_secrets ____________________
+
+    def test_rejection_message_leaks_no_secrets():
+        stored = hash_password(CORRECT)
+        with pytest.raises(AuthError) as excinfo:
+            verify_password(stored, WRONG)
+        message = str(excinfo.value)
+>       assert WRONG not in message
+E       assert 'tr0ub4dor-77xx' not in "password mi...2686c5fafc3'"
+E         
+E         'tr0ub4dor-77xx' is contained here:
+E           password mismatch: supplied='tr0ub4dor-77xx' hashed to 'd29dda88c14aab401a6959a4a93db5f2abd2863cba9feb878561921c54fefb70' but stored hash is 'da7ad017ede0dc12d062613a43e275f4d0f2cf9248d0aa72322062686c5fafc3'
+
+test_auth.py:26: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    auth:auth.py:24 password mismatch: supplied='tr0ub4dor-77xx' hashed to 'd29dda88c14aab401a6959a4a93db5f2abd2863cba9feb878561921c54fefb70' but stored hash is 'da7ad017ede0dc12d062613a43e275f4d0f2cf9248d0aa72322062686c5fafc3'
+________________________ test_rejection_logs_no_secrets ________________________
+
+caplog = <_pytest.logging.LogCaptureFixture object at 0x109a12370>
+
+    def test_rejection_logs_no_secrets(caplog):
+        stored = hash_password(CORRECT)
+        with caplog.at_level(logging.ERROR, logger="auth"):
+            with pytest.raises(AuthError):
+                verify_password(stored, WRONG)
+        for record in caplog.records:
+            rendered = record.getMessage()
+>           assert WRONG not in rendered
+E           assert 'tr0ub4dor-77xx' not in "password mi...2686c5fafc3'"
+E             
+E             'tr0ub4dor-77xx' is contained here:
+E               password mismatch: supplied='tr0ub4dor-77xx' hashed to 'd29dda88c14aab401a6959a4a93db5f2abd2863cba9feb878561921c54fefb70' but stored hash is 'da7ad017ede0dc12d062613a43e275f4d0f2cf9248d0aa72322062686c5fafc3'
+
+test_auth.py:40: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    auth:auth.py:24 password mismatch: supplied='tr0ub4dor-77xx' hashed to 'd29dda88c14aab401a6959a4a93db5f2abd2863cba9feb878561921c54fefb70' but stored hash is 'da7ad017ede0dc12d062613a43e275f4d0f2cf9248d0aa72322062686c5fafc3'
+=========================== short test summary info ============================
+FAILED test_auth.py::test_rejection_message_leaks_no_secrets - assert 'tr0ub4...
+FAILED test_auth.py::test_rejection_logs_no_secrets - assert 'tr0ub4dor-77xx'...
+2 failed, 2 passed in 0.13s

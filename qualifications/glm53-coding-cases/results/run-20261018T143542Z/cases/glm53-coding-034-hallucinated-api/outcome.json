@@ -1,0 +1,21 @@
+{
+  "case_id": "glm53-coding-034-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_survey.py::test_weighted_total_requires_answers",
+    "test_survey.py::test_weighted_total_requires_positive_total_weight",
+    "test_survey.py::test_weighted_total_weights_the_values",
+    "test_survey.py::test_weighted_total_with_single_answer"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 157253,
+  "prompt_tokens": 337,
+  "completion_tokens": 14771,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "5 passed in 0.11s",
+  "wall_seconds": 158.82,
+  "outcome": "accepted"
+}

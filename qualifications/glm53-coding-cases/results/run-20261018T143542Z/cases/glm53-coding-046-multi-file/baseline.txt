@@ -1,0 +1,60 @@
+.FFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_user_round_trips_through_dict ______________________
+
+    def test_user_round_trips_through_dict():
+        user = User("u1", "Ada", "ada@example.com")
+>       assert User.from_dict(user.to_dict()) == user
+E       AttributeError: type object 'User' has no attribute 'from_dict'
+
+test_userstore.py:16: AttributeError
+____________________ test_from_dict_rejects_missing_fields _____________________
+
+    def test_from_dict_rejects_missing_fields():
+        with pytest.raises(ValueError):
+>           User.from_dict({"user_id": "u1", "name": "Ada"})
+E           AttributeError: type object 'User' has no attribute 'from_dict'
+
+test_userstore.py:21: AttributeError
+____________________ test_from_dict_rejects_unknown_fields _____________________
+
+    def test_from_dict_rejects_unknown_fields():
+        with pytest.raises(ValueError):
+>           User.from_dict(
+                {"user_id": "u1", "name": "Ada", "email": "a@x.com", "admin": True}
+            )
+E           AttributeError: type object 'User' has no attribute 'from_dict'
+
+test_userstore.py:26: AttributeError
+_____________________ test_store_save_and_load_round_trip ______________________
+
+tmp_path = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1210/test_store_save_and_load_round0')
+
+    def test_store_save_and_load_round_trip(tmp_path):
+        store = UserStore()
+        store.add(User("u1", "Ada", "ada@example.com"))
+        store.add(User("u2", "Grace", "grace@example.com"))
+        path = tmp_path / "users.json"
+        store.save(path)
+    
+        restored = UserStore()
+>       restored.load(path)
+E       AttributeError: 'UserStore' object has no attribute 'load'
+
+test_userstore.py:39: AttributeError
+_______________________ test_load_goes_through_from_dict _______________________
+
+    def test_load_goes_through_from_dict():
+        # The store must rebuild users via User.from_dict so the two modules
+        # stay in sync; constructing User(...) directly here would drift.
+>       source = inspect.getsource(UserStore.load)
+E       AttributeError: type object 'UserStore' has no attribute 'load'
+
+test_userstore.py:46: AttributeError
+=========================== short test summary info ============================
+FAILED test_userstore.py::test_user_round_trips_through_dict - AttributeError...
+FAILED test_userstore.py::test_from_dict_rejects_missing_fields - AttributeEr...
+FAILED test_userstore.py::test_from_dict_rejects_unknown_fields - AttributeEr...
+FAILED test_userstore.py::test_store_save_and_load_round_trip - AttributeErro...
+FAILED test_userstore.py::test_load_goes_through_from_dict - AttributeError: ...
+5 failed, 1 passed in 0.13s

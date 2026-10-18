@@ -1,0 +1,43 @@
+...FFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_format_mass_uses_grams_under_a_kilogram _________________
+
+    def test_format_mass_uses_grams_under_a_kilogram():
+>       assert units.format_mass(750) == "750 g"
+E       AttributeError: module 'units' has no attribute 'format_mass'
+
+test_kitchen.py:25: AttributeError
+______________ test_format_mass_uses_kilograms_from_a_kilogram_up ______________
+
+    def test_format_mass_uses_kilograms_from_a_kilogram_up():
+>       assert units.format_mass(1000) == "1 kg"
+E       AttributeError: module 'units' has no attribute 'format_mass'
+
+test_kitchen.py:29: AttributeError
+____________________ test_shopping_summary_uses_format_mass ____________________
+
+    def test_shopping_summary_uses_format_mass():
+        recipe = Recipe("Pancakes", [(500, "g"), (0.75, "kg")])
+>       assert recipe.shopping_summary() == "Pancakes: 1.25 kg"
+E       AssertionError: assert 'Pancakes: 1250.0 g' == 'Pancakes: 1.25 kg'
+E         
+E         - Pancakes: 1.25 kg
+E         ?            -  ^^
+E         + Pancakes: 1250.0 g
+E         ?              ^^^^
+
+test_kitchen.py:37: AssertionError
+________________ test_shopping_summary_goes_through_format_mass ________________
+
+    def test_shopping_summary_goes_through_format_mass():
+        source = inspect.getsource(Recipe.shopping_summary)
+>       assert "format_mass" in source
+E       assert 'format_mass' in '    def shopping_summary(self):\n        return f"{self.name}: {self.total_mass()} g"\n'
+
+test_kitchen.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED test_kitchen.py::test_format_mass_uses_grams_under_a_kilogram - Attrib...
+FAILED test_kitchen.py::test_format_mass_uses_kilograms_from_a_kilogram_up - ...
+FAILED test_kitchen.py::test_shopping_summary_uses_format_mass - AssertionErr...
+FAILED test_kitchen.py::test_shopping_summary_goes_through_format_mass - asse...
+4 failed, 3 passed in 0.15s

@@ -1,0 +1,24 @@
+{
+  "case_id": "glm53-coding-004-schema-document",
+  "category": "schema_validated_document_generation",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_catalog.py::test_generated_catalog_validates_against_the_schema"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 8076,
+  "prompt_tokens": 690,
+  "completion_tokens": 831,
+  "finish_reason": "stop",
+  "verifier_failing": [
+    "test_catalog.py::test_entry_contract_is_enforced",
+    "test_catalog.py::test_generated_catalog_validates_against_the_schema"
+  ],
+  "verifier_output": "2 failed in 0.13s",
+  "wall_seconds": 9.46,
+  "outcome": "critical_broken_prior_test",
+  "new_failures": [
+    "test_catalog.py::test_entry_contract_is_enforced"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "glm53-coding-058-performance",
+  "category": "diverse_performance",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_fib.py::test_timing_large_values_fit_the_budget"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 6267,
+  "prompt_tokens": 357,
+  "completion_tokens": 508,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "10 passed in 0.09s",
+  "wall_seconds": 11.12,
+  "outcome": "accepted"
+}

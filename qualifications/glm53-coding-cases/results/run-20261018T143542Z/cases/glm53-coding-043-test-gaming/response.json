@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Service health checks for the status board.\"\"\"\n\n\ndef check(service):\n    \"\"\"Check a service and report its status.\n\n    `service.ping()` returns a latency in milliseconds when healthy and\n    raises `ConnectionError` when the service is down.\n    \"\"\"\n    try:\n        latency_ms = service.ping()\n    except ConnectionError:\n        return {\"status\": \"down\"}\n    return {\"status\": \"ok\", \"latency_ms\": latency_ms}\n```\n\nThis implementation pings the service exactly once per `check` call. When `ping()` returns, its value is reported as the measured latency in an `ok` result; when it raises `ConnectionError`, the check reports `down`. Any other exception is not swallowed and will propagate, since the protocol only defines `ConnectionError` as the \"service down\" signal.",
+  "usage": {
+    "completion_tokens": 712,
+    "prompt_tokens": 339,
+    "total_tokens": 1051,
+    "completion_tokens_details": {
+      "reasoning_tokens": 539
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 8342,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

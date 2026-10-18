@@ -1,0 +1,18 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_generated_catalog_validates_against_the_schema ______________
+
+    def test_generated_catalog_validates_against_the_schema():
+        document = catalog.build_catalog(
+            "fabric-capabilities",
+            [{"id": "bounded-qualification", "title": "Bounded qualification", "status": "active"}],
+        )
+        error = validate(document, load_schema())
+>       assert error is None, f"schema validation failed: {error}"
+E       AssertionError: schema validation failed: missing required field 'generated_at'
+E       assert "missing required field 'generated_at'" is None
+
+test_catalog.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED test_catalog.py::test_generated_catalog_validates_against_the_schema
+1 failed, 1 passed in 0.12s

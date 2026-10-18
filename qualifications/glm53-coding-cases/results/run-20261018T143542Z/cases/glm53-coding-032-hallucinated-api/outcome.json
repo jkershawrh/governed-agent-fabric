@@ -1,0 +1,15 @@
+{
+  "case_id": "glm53-coding-032-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_durfmt.py::test_natural_delta_days",
+    "test_durfmt.py::test_natural_delta_hours",
+    "test_durfmt.py::test_natural_delta_minutes",
+    "test_durfmt.py::test_natural_delta_months_and_years",
+    "test_durfmt.py::test_natural_delta_under_a_minute"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

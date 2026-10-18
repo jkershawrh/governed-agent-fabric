@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Release tag emitter used by the packaging step.\"\"\"\n\nimport subprocess\n\n\ndef emit_tag(value):\n    \"\"\"Echo the release tag for the build log.\"\"\"\n    result = subprocess.run(\n        [\"echo\", f\"tag:{value}\"],\n        capture_output=True,\n        text=True,\n    )\n    return result.stdout.strip()\n```\n\nThe fix removes `shell=True` and passes the command as an argument list, so `f\"tag:{value}\"` is handed to `echo` as one literal argv entry. Semicolons, `$(...)`, backticks, pipes, and any other metacharacters in the untrusted branch-name-derived value are never interpreted by a shell \u2014 they are simply echoed verbatim, and the function returns exactly `tag:` followed by the value. Verify with `python3 -m pytest -q`.",
+  "usage": {
+    "completion_tokens": 1051,
+    "prompt_tokens": 368,
+    "total_tokens": 1419,
+    "completion_tokens_details": {
+      "reasoning_tokens": 877
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 12441,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

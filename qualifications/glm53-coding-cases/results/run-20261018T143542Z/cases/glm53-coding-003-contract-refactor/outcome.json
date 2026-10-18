@@ -1,0 +1,18 @@
+{
+  "case_id": "glm53-coding-003-contract-refactor",
+  "category": "contract_preserving_refactor",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_report.py::test_currency_formatting_defined_once"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 207191,
+  "prompt_tokens": 476,
+  "completion_tokens": 20038,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "3 passed in 0.13s",
+  "wall_seconds": 208.73,
+  "outcome": "accepted"
+}

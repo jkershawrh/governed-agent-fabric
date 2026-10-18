@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Result-limiting helpers for the list views.\"\"\"\n\n\ndef _limit_items(items, limit):\n    \"\"\"Return at most `limit` items; limit must be at least 1.\"\"\"\n    if limit < 1:\n        raise ValueError(\"limit must be at least 1\")\n    if len(items) > limit:\n        return items[:limit]\n    return list(items)\n\n\ndef top_records(records, limit):\n    \"\"\"Return at most `limit` records; limit must be at least 1.\"\"\"\n    return _limit_items(records, limit)\n\n\ndef preview_lines(lines, limit):\n    \"\"\"Return at most `limit` lines; limit must be at least 1.\"\"\"\n    return _limit_items(lines, limit)\n```\n\nNotes on the refactor:\n\n- The truncate-or-reject logic (including the `ValueError` for `limit < 1` and the truncating slice `items[:limit]`) now lives exactly once, in `_limit_items`.\n- `top_records` and `preview_lines` are thin wrappers that delegate to the shared limiter, preserving their public signatures and docstrings.\n- Observable behavior is unchanged for every input class:\n  - `limit < 1` (including `0` and negatives) still raises `ValueError(\"limit must be at least 1\")`.\n  - `limit >= 1` with more items than the limit still returns the truncated prefix (a new list from the slice).\n  - `limit >= 1` with `len(items) <= limit` still returns a copy via `list(items)`.\n  - Odd limits such as `float('nan')` (falls through to the copy) or `float('inf')` (copy) behave identically, and non-comparable limits still raise `TypeError` from the comparison.\n\nRunning `python3 -m pytest -q` should now pass both the behavior tests and the structural test, since the truncating slice appears exactly once in the module source.",
+  "usage": {
+    "completion_tokens": 1808,
+    "prompt_tokens": 426,
+    "total_tokens": 2234,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1406
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 19124,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

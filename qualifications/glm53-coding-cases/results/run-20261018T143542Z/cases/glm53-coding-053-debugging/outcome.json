@@ -1,0 +1,19 @@
+{
+  "case_id": "glm53-coding-053-debugging",
+  "category": "diverse_debugging",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_registry.py::test_registry_copies_the_callers_list",
+    "test_registry.py::test_tags_do_not_leak_between_registrations"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 9517,
+  "prompt_tokens": 385,
+  "completion_tokens": 818,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "6 passed in 0.11s",
+  "wall_seconds": 10.95,
+  "outcome": "accepted"
+}

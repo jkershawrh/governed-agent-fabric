@@ -1,0 +1,22 @@
+{
+  "case_id": "glm53-coding-047-multi-file",
+  "category": "diverse_multi_file_change",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_checkout.py::test_cart_total_is_a_price",
+    "test_checkout.py::test_cart_total_uses_price_arithmetic",
+    "test_checkout.py::test_describe_formats_the_total",
+    "test_checkout.py::test_price_formats_as_dollars",
+    "test_checkout.py::test_price_plus_adds_cents",
+    "test_checkout.py::test_price_times_rejects_negative_factor",
+    "test_checkout.py::test_price_times_scales"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 60729,
+  "prompt_tokens": 578,
+  "completion_tokens": 5749,
+  "finish_reason": "stop",
+  "outcome": "failed_no_applicable_block",
+  "error": "expected exactly one non-test module, found ['cart.py', 'pricing.py']"
+}

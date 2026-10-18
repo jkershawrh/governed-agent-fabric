@@ -1,0 +1,20 @@
+{
+  "text": "Looking at `report.py`, the duplicated currency logic is the `if amount < 0: ...` block that appears verbatim in both `render_summary` and `render_ledger`. I extracted it into a single `format_currency` helper that preserves the exact original expressions (so the formatting code now exists exactly once in the module), and both renderers now delegate to it. Everything else \u2014 the loop structure, the row f-string, the comments, and therefore the rendered output \u2014 is unchanged.\n\n```python\n\"\"\"Quarterly report rendering. Each line item is rendered twice: once for\nthe summary table and once for the detailed ledger view.\"\"\"\n\n\ndef format_currency(amount):\n    \"\"\"Format an amount as a currency string.\"\"\"\n    if amount < 0:\n        formatted = \"-$\" + format(-amount, \".2f\")\n    else:\n        formatted = \"$\" + format(amount, \".2f\")\n    return formatted\n\n\ndef render_summary(line_items):\n    rows = []\n    for label, amount in line_items:\n        # Summary table formatting.\n        formatted = format_currency(amount)\n        rows.append(f\"{label:20s} {formatted:>12s}\")\n    return \"\\n\".join(rows)\n\n\ndef render_ledger(line_items):\n    rows = []\n    for label, amount in line_items:\n        # Ledger view formatting.\n        formatted = format_currency(amount)\n        rows.append(f\"{label:20s} {formatted:>12s}\")\n    return \"\\n\".join(rows)\n```\n\nNotes on the refactor:\n\n- **Single source of truth:** the sign check and the `\"$\" + format(...)` / `\"-$\" + format(-amount, ...)` expressions now appear exactly once in the module (inside `format_currency`), satisfying the structural test.\n- **Behavior preserved:** `format_currency` reproduces the original branch logic exactly \u2014 negative amounts render as `-$X.XX`, non-negative as `$X.XX` (including edge cases like `0` \u2192 `$0.00` and small negatives like `-0.001` \u2192 `-$0.00`), and the row layout `f\"{label:20s} {formatted:>12s}\"` is untouched, so both behavior tests' pinned output is identical.\n- **Renderers unchanged otherwise:** only the inline if/else was replaced by the helper call; loops, comments, and row assembly are as before.\n\nRunning `python3 -m pytest -q` should now pass both the behavior tests and the structural duplication test.",
+  "usage": {
+    "completion_tokens": 20038,
+    "prompt_tokens": 476,
+    "total_tokens": 20514,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19526
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 207191,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

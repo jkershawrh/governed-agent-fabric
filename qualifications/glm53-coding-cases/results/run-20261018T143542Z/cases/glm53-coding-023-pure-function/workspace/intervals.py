@@ -1,0 +1,17 @@
+"""Interval helpers for the scheduling views."""
+def overlaps(a_start, a_end, b_start, b_end):
+    """Return True when the two closed intervals share at least one point."""
+    return a_start <= b_end and b_start <= a_end
+
+
+def intersection(a_start, a_end, b_start, b_end):
+    """Return the shared subinterval of two closed intervals as a (start, end) tuple.
+
+    Returns None when the two closed intervals are disjoint. A single shared
+    point counts as an intersection and is returned as (point, point).
+    """
+    start = max(a_start, b_start)
+    end = min(a_end, b_end)
+    if start > end:
+        return None
+    return (start, end)

@@ -1,0 +1,19 @@
+{
+  "case_id": "glm53-coding-051-debugging",
+  "category": "diverse_debugging",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_ratelimit.py::test_concurrent_admission_respects_the_limit",
+    "test_ratelimit.py::test_concurrent_admission_stays_capped_across_rounds"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 93751,
+  "prompt_tokens": 440,
+  "completion_tokens": 8610,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "3 passed in 0.33s",
+  "wall_seconds": 95.79,
+  "outcome": "accepted"
+}

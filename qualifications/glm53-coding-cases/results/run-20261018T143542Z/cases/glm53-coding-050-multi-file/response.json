@@ -1,0 +1,20 @@
+{
+  "text": "Here are the two changed files. `units.py` gains `format_mass(grams)` (sub-kilogram masses render in grams; from a kilogram up they render in kilograms, rounded to at most two decimals with trailing zeros stripped), and `Recipe.shopping_summary` now routes the total through it. The trailing-zero trim also cleans up float noise from `total_mass` (e.g. `750.0` renders as `750 g`, not `750.0 g`).\n\n**units.py**\n```python\n\"\"\"Mass unit conversions for the recipe service.\"\"\"\n\n_RATIOS = {\"mg\": 0.001, \"g\": 1.0, \"kg\": 1000.0}\n\n\ndef convert(value, frm, to):\n    \"\"\"Convert a mass between supported units.\"\"\"\n    if frm not in _RATIOS or to not in _RATIOS:\n        raise ValueError(f\"unsupported unit pair: {frm}->{to}\")\n    return value * _RATIOS[frm] / _RATIOS[to]\n\n\ndef format_mass(grams):\n    \"\"\"Render a mass given in grams as a human-readable string.\n\n    Masses below a kilogram are shown in grams (\"750 g\"). From a\n    kilogram up they are shown in kilograms, rounded to at most two\n    decimals with trailing zeros stripped (\"1 kg\", \"1.5 kg\", \"1.23 kg\").\n    \"\"\"\n    if grams < 1000:\n        return f\"{_trim(grams)} g\"\n    return f\"{_trim(grams / 1000.0)} kg\"\n\n\ndef _trim(value):\n    \"\"\"Format *value* with at most two decimals, trailing zeros stripped.\"\"\"\n    text = f\"{value:.2f}\".rstrip(\"0\").rstrip(\".\")\n    return text or \"0\"\n```\n\n**recipes.py**\n```python\n\"\"\"Recipe scaling for the kitchen display.\"\"\"\n\nimport units\n\n\nclass Recipe:\n    def __init__(self, name, ingredients):\n        # ingredients: list of (amount, unit) pairs\n        self.name = name\n        self.ingredients = ingredients\n\n    def total_mass(self):\n        \"\"\"Total mass of all ingredients, in grams.\"\"\"\n        return sum(units.convert(amount, unit, \"g\") for amount, unit in self.ingredients)\n\n    def shopping_summary(self):\n        return f\"{self.name}: {units.format_mass(self.total_mass())}\"\n```\n\nBehavior checks:\n- `format_mass(750)` \u2192 `\"750 g\"`; `format_mass(999)` \u2192 `\"999 g\"`\n- `format_mass(1000)` \u2192 `\"1 kg\"`; `format_mass(1500)` \u2192 `\"1.5 kg\"`; `format_mass(1230)` \u2192 `\"1.23 kg\"`; `format_mass(1234)` \u2192 `\"1.23 kg\"`\n- `Recipe(\"Pancakes\", [(500, \"g\"), (750, \"g\")]).shopping_summary()` \u2192 `\"Pancakes: 1.25 kg\"`\n\nRun `python3 -m pytest -q` to verify; no other files are modified.",
+  "usage": {
+    "completion_tokens": 13922,
+    "prompt_tokens": 532,
+    "total_tokens": 14454,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13290
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 140116,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

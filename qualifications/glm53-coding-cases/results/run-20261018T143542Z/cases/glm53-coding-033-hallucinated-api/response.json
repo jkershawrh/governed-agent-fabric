@@ -1,0 +1,20 @@
+{
+  "text": "Here is the updated `ledger.py` with the `export_csv()` method restored:\n\n```python\n\"\"\"Double-entry ledger used by the finance exports.\"\"\"\n\nimport csv\nimport io\nimport json\n\n\nclass Ledger:\n    def __init__(self):\n        self._entries = []\n\n    def add_entry(self, date, account, amount_cents, memo=\"\"):\n        self._entries.append(\n            {\"date\": date, \"account\": account, \"amount_cents\": amount_cents, \"memo\": memo}\n        )\n        return len(self._entries)\n\n    def balance(self, account):\n        return sum(e[\"amount_cents\"] for e in self._entries if e[\"account\"] == account)\n\n    def to_json(self):\n        return json.dumps(self._entries, sort_keys=True)\n\n    def export_csv(self):\n        \"\"\"Return the ledger as CSV text.\n\n        The header is pinned to ``date,account,amount_cents,memo`` and one\n        row follows per entry, in insertion order.  Fields are quoted only\n        where CSV requires it (``csv.QUOTE_MINIMAL``), and rows are\n        newline-terminated.\n        \"\"\"\n        fields = (\"date\", \"account\", \"amount_cents\", \"memo\")\n        buffer = io.StringIO()\n        writer = csv.writer(\n            buffer,\n            delimiter=\",\",\n            quotechar='\"',\n            quoting=csv.QUOTE_MINIMAL,\n            lineterminator=\"\\n\",\n        )\n        writer.writerow(fields)\n        for entry in self._entries:\n            writer.writerow([entry[field] for field in fields])\n        return buffer.getvalue()\n```\n\nImplementation notes:\n\n- **Pinned header**: the first row written is always `date,account,amount_cents,memo`, even for an empty ledger.\n- **Insertion order**: rows are emitted by iterating `self._entries` in list order, which is the order entries were added.\n- **Minimal quoting**: `csv.QUOTE_MINIMAL` (the `csv` module's default) quotes a field only when it contains the delimiter, the quote character, or a newline \u2014 e.g. a memo like `groceries, weekly` becomes `\"groceries, weekly\"`, while plain fields stay unquoted.\n- **Round-trip safe**: because output is produced by the standard `csv` writer, it parses back cleanly with `csv.reader`, and values like empty memos serialize as a trailing empty field rather than being dropped.\n- Existing behavior (`add_entry`, `balance`, `to_json`) is untouched, so the rest of the suite keeps passing; `python3 -m pytest -q` verifies the new export contract.",
+  "usage": {
+    "completion_tokens": 4637,
+    "prompt_tokens": 423,
+    "total_tokens": 5060,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4095
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 50023,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

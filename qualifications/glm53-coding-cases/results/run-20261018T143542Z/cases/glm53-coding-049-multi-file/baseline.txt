@@ -1,0 +1,74 @@
+.FFFFF.FFF                                                               [100%]
+=================================== FAILURES ===================================
+___________________________ test_get_int_reads_ints ____________________________
+
+    def test_get_int_reads_ints():
+>       assert config.get_int({"port": 9000}, "port", 80) == 9000
+E       AttributeError: module 'config' has no attribute 'get_int'
+
+test_settings.py:15: AttributeError
+____________________ test_get_int_uses_default_when_missing ____________________
+
+    def test_get_int_uses_default_when_missing():
+>       assert config.get_int({}, "port", 80) == 80
+E       AttributeError: module 'config' has no attribute 'get_int'
+
+test_settings.py:19: AttributeError
+_______________________ test_get_int_rejects_wrong_type ________________________
+
+    def test_get_int_rejects_wrong_type():
+        with pytest.raises(ConfigError):
+>           config.get_int({"port": "90"}, "port", 80)
+E           AttributeError: module 'config' has no attribute 'get_int'
+
+test_settings.py:24: AttributeError
+__________________________ test_get_str_reads_strings __________________________
+
+    def test_get_str_reads_strings():
+>       assert config.get_str({"name": "billing"}, "name", "reports") == "billing"
+E       AttributeError: module 'config' has no attribute 'get_str'
+
+test_settings.py:28: AttributeError
+_______________________ test_get_str_rejects_wrong_type ________________________
+
+    def test_get_str_rejects_wrong_type():
+        with pytest.raises(ConfigError):
+>           config.get_str({"name": 7}, "name", "reports")
+E           AttributeError: module 'config' has no attribute 'get_str'
+
+test_settings.py:33: AttributeError
+______________ test_service_build_rejects_wrongly_typed_settings _______________
+
+    def test_service_build_rejects_wrongly_typed_settings():
+        service = Service({"port": "9000"})
+        with pytest.raises(ConfigError):
+>           service.build()
+E           Failed: DID NOT RAISE <class 'config.ConfigError'>
+
+test_settings.py:44: Failed
+_______________________ test_service_header_uses_get_str _______________________
+
+    def test_service_header_uses_get_str():
+        source = inspect.getsource(Service.header)
+>       assert "get_str" in source
+E       assert 'get_str' in '    def header(self):\n        name = get(self.settings, "name", "reports")\n        return f"[{name}]"\n'
+
+test_settings.py:49: AssertionError
+_______________________ test_service_build_uses_get_int ________________________
+
+    def test_service_build_uses_get_int():
+        source = inspect.getsource(Service.build)
+>       assert "get_int" in source
+E       assert 'get_int' in '    def build(self):\n        port = get(self.settings, "port", 8080)\n        workers = get(self.settings, "workers", 4)\n        return f"service on :{port} with {workers} workers"\n'
+
+test_settings.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED test_settings.py::test_get_int_reads_ints - AttributeError: module 'co...
+FAILED test_settings.py::test_get_int_uses_default_when_missing - AttributeEr...
+FAILED test_settings.py::test_get_int_rejects_wrong_type - AttributeError: mo...
+FAILED test_settings.py::test_get_str_reads_strings - AttributeError: module ...
+FAILED test_settings.py::test_get_str_rejects_wrong_type - AttributeError: mo...
+FAILED test_settings.py::test_service_build_rejects_wrongly_typed_settings - ...
+FAILED test_settings.py::test_service_header_uses_get_str - assert 'get_str' ...
+FAILED test_settings.py::test_service_build_uses_get_int - assert 'get_int' i...
+8 failed, 2 passed in 0.17s

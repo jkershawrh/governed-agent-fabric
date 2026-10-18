@@ -1,0 +1,11 @@
+"""Fibonacci numbers for the capacity planner."""
+
+
+def fib(n):
+    """Return the nth Fibonacci number (fib(0) = 0, fib(1) = 1)."""
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a

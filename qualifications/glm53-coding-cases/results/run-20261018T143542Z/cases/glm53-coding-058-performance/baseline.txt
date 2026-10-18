@@ -1,0 +1,19 @@
+.........F                                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_timing_large_values_fit_the_budget ____________________
+
+    def test_timing_large_values_fit_the_budget():
+        started = time.perf_counter()
+        results = [fib(31), fib(33), fib(35)]
+        elapsed = time.perf_counter() - started
+        assert results == [1346269, 3524578, 9227465]
+>       assert elapsed < 1.0, (
+            f"fib(31, 33, 35) took {elapsed:.3f}s; exceeds time budget of 1.0s"
+        )
+E       AssertionError: fib(31, 33, 35) took 3.323s; exceeds time budget of 1.0s
+E       assert 3.323195375 < 1.0
+
+test_fib.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED test_fib.py::test_timing_large_values_fit_the_budget - AssertionError:...
+1 failed, 9 passed in 3.67s

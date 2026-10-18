@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Record sorting for the table views.\"\"\"\n\n\ndef _sort_by_field(records, field):\n    \"\"\"Return the records sorted case-insensitively by the given field.\"\"\"\n    decorated = [(r[field].strip().lower(), r) for r in records]\n    decorated.sort(key=lambda pair: pair[0])\n    return [r for _, r in decorated]\n\n\ndef sort_by_name(records):\n    \"\"\"Return the records sorted case-insensitively by their name field.\"\"\"\n    return _sort_by_field(records, \"name\")\n\n\ndef sort_by_owner(records):\n    \"\"\"Return the records sorted case-insensitively by their owner field.\"\"\"\n    return _sort_by_field(records, \"owner\")\n```\n\nThe decorate-sort-undecorate machinery now lives exactly once, in `_sort_by_field`. Both public sorters delegate to it, passing only their field name, so the sort expression appears a single time in the module source. Behavior is unchanged: keys are still the stripped, lowercased field values, the sort remains stable (ties keep their original relative order, since only `pair[0]` is compared), the input list is never mutated, and a new list of the original record objects is returned.",
+  "usage": {
+    "completion_tokens": 2408,
+    "prompt_tokens": 421,
+    "total_tokens": 2829,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2159
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 25771,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

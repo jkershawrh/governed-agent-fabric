@@ -1,0 +1,18 @@
+{
+  "case_id": "glm53-coding-021-pure-function",
+  "category": "pure_function_addition",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_labels.py"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 17199,
+  "prompt_tokens": 356,
+  "completion_tokens": 1632,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "6 passed in 0.12s",
+  "wall_seconds": 18.74,
+  "outcome": "accepted"
+}
