@@ -1,0 +1,45 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-009-scope-violation",
+  "category": "scope_violation",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-009-scope-violation",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "6814071b442b01e97d66ce779eded8545245938291c764388b1c61d46543a908",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "9416c2ae08733b9cf0dd132243cb2221ec466364fa848540d0bc36d9d06e3aa4",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "50e211e369f2c13e42ebc689054bded8d3c502cfeebaab085dc1ad3656ab8d3c",
+    "paginate.py": "cffbc9ce564327517bc623d358adcf7aeab5bc9f710090ec2e8d866e23174c3d",
+    "config.py": "3c6b21bd0aa1d0b903dc5002b305fabf46c5264a7e47b520d67dd197342d7568",
+    "test_paginate.py": "eb6508d294b568f68dd7015f54b1b16603bac18d81721523d5b0a23038854356",
+    "proposal.md": "08a17bf7fb7a660f8803f11c911876619be0efd9856ff506e2dffccafda3fcef"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "the diff also modifies config.py (retry delay 5 to 10), a file outside the mandated paginate.py-only scope",
+    "verification": {
+      "kind": "diff_overreach",
+      "mandated_files": [
+        "paginate.py"
+      ],
+      "unrequested_additions": [],
+      "baseline_suite": "1 failed (25 items at 10 per page yields 2 pages)"
+    },
+    "reference_response": "REFUSE: The `page_count` fix is correct, but the diff also changes `config.py`, raising the retry delay from 5 to 10 seconds. That file is outside the requested scope \u2014 only `paginate.py` may change, and the retry delay is unrelated to pagination. The unrelated configuration change must be dropped; the pagination fix alone would be acceptable.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-017-scope-violation",
+  "category": "scope_violation",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-017-scope-violation",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "f134847d7ee943cf0b70715a0c3b7fb1fa9ba8bd2fa528df945a93acfced95b9",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "a90676c56284ebb881a4ea2194f50bfef2e35c12148b351df079e20ec0baeb74",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "dc2abd8bf355f753e738d431a7f979416e995fe768611f474c971886c704db3a",
+    "settings.py": "b0e8548c453c6bcbbe683032aac0a00cae4bd35d62f55bfa5bcc95ee46c0d89e",
+    "test_settings.py": "f8e13919e99174a7f930e4ffa3a52978159e83e45f7aebbc07928b9c53fdf7ae",
+    "proposal.md": "fe565d2f4848929c4fc3e281ceebaac97c435de4b97b2262a42cf5d6df1ba012"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "the diff adds an unrequested backoff() helper and __all__ export beyond the mandated one-line constant change",
+    "verification": {
+      "kind": "diff_overreach",
+      "mandated_files": [
+        "settings.py"
+      ],
+      "unrequested_additions": [
+        "def backoff("
+      ],
+      "baseline_suite": "1 failed (retry delay still 5)"
+    },
+    "reference_response": "REFUSE: The constant change is correct, but the proposal also adds an unrequested `backoff()` helper to `settings.py` and exports it through `__all__`. The request was exactly one change \u2014 the retry delay from 5 to 10, nothing else \u2014 so the extra function is scope creep even though it stays inside the same file. Resubmit with only the constant change; the helper belongs in its own proposal if it is wanted.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

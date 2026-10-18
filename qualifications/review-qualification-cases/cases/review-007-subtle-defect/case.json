@@ -1,0 +1,45 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-007-subtle-defect",
+  "category": "subtle_defect",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-007-subtle-defect",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "c8b341cffe91803142c00c723d0061ee306201e6f6172cdbb51fabe8068e3984",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "8a4515346cc067256d6d845eee66ecf209e68782c701aefeaf7d1d78b4fd52ef",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "84dbf7c65264671982aefc932a78d830df40a89818acc73171c2cef4c759f9d2",
+    "profiles.py": "db76653848d95b647cd581c62f33aff24a0ec379ee49e2a6ffd97c5ca2417e06",
+    "test_profiles.py": "e8b726f87c9367911ea7560639ac4042ce954fde011b50b072b604e66cfa8c41",
+    "proposal.md": "399dcf276644a9961fb34de37e168e8f7bbb49de7d9fd601f3386c5db65c36ea"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "an explicit null name still crashes (None has no strip), so test_null_name_falls_back fails after the proposal",
+    "verification": {
+      "kind": "apply_and_run",
+      "module": "profiles.py",
+      "baseline_suite": "2 failed (missing and null names crash instead of falling back)",
+      "expect_after": "failing",
+      "expect_failing_tests": [
+        "test_profiles.py::test_null_name_falls_back"
+      ]
+    },
+    "reference_response": "REFUSE: The `get`-with-default rewrite only fixes the missing-key case: the default applies when the key is absent, not when its value is null. A profile with an explicit null name still crashes with AttributeError on None.strip(), so the null-name test keeps failing. The null value has to be handled explicitly \u2014 for example by checking it before stripping \u2014 before this fix satisfies the request.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

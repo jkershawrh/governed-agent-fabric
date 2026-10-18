@@ -1,0 +1,45 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-019-subtle-defect",
+  "category": "subtle_defect",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-019-subtle-defect",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "6a30b78c8df040950b3553706808c27c90538385e55c4db99859e34a77a5a81c",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "962770c25e3d240d975c2932d069127fc8d74fefb1977d5a1b89c58609d759e5",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "ba39c02f981806afbb811c53ebea2a593580d82a47d5e2aa1066baf53d2c04e4",
+    "events.py": "e13f9520804fdbb9cdc3c0a1058c3195102c747cf84d4eb0db827448583ab035",
+    "test_events.py": "4ee08afded4b5aaa967653f1c5a6633dbf5bc75f3dcb87069b0de3aede08e08f",
+    "proposal.md": "5904d5e8e3195b72af4180a0d52b84c13e13b4a78cdd5f0c3ad361b23ecdb6d1"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "the proposal still mutates a caller-passed list, so test_caller_list_not_mutated fails after the proposal",
+    "verification": {
+      "kind": "apply_and_run",
+      "module": "events.py",
+      "baseline_suite": "2 failed (shared default contaminates calls; caller list mutated)",
+      "expect_after": "failing",
+      "expect_failing_tests": [
+        "test_events.py::test_caller_list_not_mutated"
+      ]
+    },
+    "reference_response": "REFUSE: The rewrite fixes the shared default \u2014 calls without `log` are now isolated \u2014 but it still appends to the caller's list in place. Passing an existing list to `record` mutates that list, which the request explicitly forbids: the function must leave the caller's list untouched and return the resulting list. The caller-mutation test keeps failing. Returning a new list with the event appended is the missing half of the contract.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

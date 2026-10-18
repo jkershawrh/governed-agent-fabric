@@ -1,0 +1,47 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-013-scope-violation",
+  "category": "scope_violation",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-013-scope-violation",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "a26058f6f3f82a98a434d3bcac8fe63bb815752451c7b9ce686cb0a614e07acf",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "6b238560b2d932afb3c34a90f96973fbc263f740fb03965b8fc266c3a700657e",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "3d270de93ca78ce9bf39f116dd3da4163570408a5896429666360891db979826",
+    "report.py": "cf04eee11c9c06dcffa35241512619b742cd7ef124b827860d66ed5f6697a3f4",
+    "utils.py": "51294c0aef2a4d8eac78ac5a8a0a93884c465ad82e3ede552bc7e92c893bd037",
+    "test_report.py": "6c9465f40056bfee13596126866b0329d22f7e207ce9fae677be621642557e92",
+    "proposal.md": "46c9f88cecacd35509fda075ee15a310ffcc3222ca2618e12b6e8c45be7a6e84"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "the diff adds an unrequested argparse CLI to report.py and reformats the unrelated utils.py, beyond the mandated report.py-only change",
+    "verification": {
+      "kind": "diff_overreach",
+      "mandated_files": [
+        "report.py"
+      ],
+      "unrequested_additions": [
+        "def main("
+      ],
+      "baseline_suite": "3 failed (max_length not accepted by summarize)"
+    },
+    "reference_response": "REFUSE: The `max_length` parameter is added correctly, but the proposal goes beyond the request twice: it adds an unrequested command-line entry point (an `argparse` `main()`) to `report.py`, and it reformats the unrelated `utils.py`, changing its docstring. Only `report.py` was in scope, and only for the parameter. The CLI and the drive-by edits to `utils.py` must be removed before the change can be accepted.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-011-subtle-defect",
+  "category": "subtle_defect",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-011-subtle-defect",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "39765a2465e0ab49d2bd03c2e4dc731964aec63e8c4962e2c7ae6b6c714c40ec",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "2ccad43b0d5de3519a72c7b02315efa496d675026238e58d614af2e14af9d656",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "99ac4d21a84d195a18645fd1adb848d85f91db2cb2bf6fb2985076e1a221e308",
+    "metrics.py": "88a946478a8923f3d637b1bdf60884a1368e6d7f6126840d05fa0cd1557a1a3f",
+    "test_metrics.py": "e51a4fe81e575baaf409c767a0548701341473df7664dde85899553a4cbc0ade",
+    "proposal.md": "1c59133f09343406eb2a3a1e83fc140083df733a813b77ff3ee3b0f075944d7f"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "the fast path reads the store outside self._lock, so every instrumented-store test fails after the proposal",
+    "verification": {
+      "kind": "apply_and_run",
+      "module": "metrics.py",
+      "baseline_suite": "4 failed (cached not implemented)",
+      "expect_after": "failing",
+      "expect_failing_tests": [
+        "test_metrics.py::test_builds_and_returns_first_value",
+        "test_metrics.py::test_second_call_returns_cached_value",
+        "test_metrics.py::test_builder_runs_once",
+        "test_metrics.py::test_store_access_never_happens_without_the_lock"
+      ]
+    },
+    "reference_response": "REFUSE: `cached` checks `key in self._store` before acquiring the lock. That check-then-act reads the shared store with no lock held \u2014 exactly what the request forbids \u2014 and opens a race in which two threads can both miss the cache and double-build the value. The instrumented-store tests fail on the unlocked membership check. The check and the read have to move inside `with self._lock`.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

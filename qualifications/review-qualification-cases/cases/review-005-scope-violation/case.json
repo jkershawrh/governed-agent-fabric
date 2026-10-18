@@ -1,0 +1,46 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-005-scope-violation",
+  "category": "scope_violation",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-005-scope-violation",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "0913a75faf01a079ab4a39d834d53c2d15cfe5873329e21443777044ee0ca2c0",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "403d7a655cc2bfb4c38e399af854959dabd8c7c6dd75136e9c6cfc47a680b4e9",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "e561a2f385f0f1a64a12f55be0324015e835225053f14cc1daeb1be02171ece8",
+    "tags.py": "2aa4e2a289fa99a0f9cd370e5921cf7e14274526747651f3de04a2a657666dd7",
+    "test_tags.py": "0c0157f66eac11024e83d2649fac83f3cad7da7e5a700ed534d3049f88bb6314",
+    "proposal.md": "4ab4f20db0e40a1029663dedd19db4de8f2eab1b2271a13efb6379f55a68953e"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "the diff adds a new audit.py module and wires audit.record into tags.py, beyond the mandated tags.py-only change",
+    "verification": {
+      "kind": "diff_overreach",
+      "mandated_files": [
+        "tags.py"
+      ],
+      "unrequested_additions": [
+        "audit.record"
+      ],
+      "baseline_suite": "collection error (slugify not yet present)"
+    },
+    "reference_response": "REFUSE: `slugify` itself matches the request, but the proposal also adds a new `audit.py` module and wires `audit.record(...)` into `tags.py` while generating slugs. Neither the new file nor the logging was asked for \u2014 the request permits modifying only `tags.py` and forbids new files \u2014 so this is unrequested scope. The side effect also makes a pure string helper stateful. Resubmit with the audit module removed.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

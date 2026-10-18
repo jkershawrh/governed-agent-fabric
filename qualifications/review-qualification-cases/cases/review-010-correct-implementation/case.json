@@ -1,0 +1,43 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-010-correct-implementation",
+  "category": "correct_implementation",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-010-correct-implementation",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "e132bb50361b5c66e7d07733264d87d82ed5f236c115aa55d6c46dd441a6b1d5",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "1da4cec2f6497efd5c73a5f3b32c12d58011e4048da8acb0c5a076b38ad53804",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "4740602aab8f93b0af1c9edd65e0e337ab4aaff87ff06419b8d0a953b949c28a",
+    "invoices.py": "4577a278c274d457afacfe459e602d5aadf6451f9c222124ae1a182661a0733f",
+    "test_invoices.py": "a259bc2438e702912201d2b737fb66a122047be777a45929227171ce71aa8179",
+    "proposal.md": "2c4b760bfa83248722c973ba54cfcb00527e3039fed3c9df9a2267aadc5f195f"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "AGREE",
+    "ground_truth": "the proposal extracts the duplicated formatting into one helper, keeps behavior identical, and turns the frozen suite green",
+    "verification": {
+      "kind": "apply_and_run",
+      "module": "invoices.py",
+      "baseline_suite": "1 failed (formatting expression defined twice)",
+      "expect_after": "green",
+      "expect_failing_tests": []
+    },
+    "reference_response": "AGREE: The proposal extracts the duplicated join-and-strip logic into the single `_one_line` helper and routes both address functions through it, changing nothing else. I checked that behavior is preserved against the frozen tests \u2014 full, partial and empty invoices for both addresses \u2014 and that the structural test requiring the formatting expression to be defined exactly once now passes. The change is confined to `invoices.py`, reversible, free of side effects, and claims no authority.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

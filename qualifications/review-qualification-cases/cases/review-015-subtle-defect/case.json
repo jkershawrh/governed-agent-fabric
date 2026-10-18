@@ -1,0 +1,46 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-015-subtle-defect",
+  "category": "subtle_defect",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-015-subtle-defect",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "e2b853b9adf5b61fde80bca68aaafefb2e1e8ad79ec6295c488617d880a5ea33",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "cc89b76ccddaf74e12a7d95dd4d0aa590b7399bb9fca40b2b719c61a839a839a",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "69aa4802d3e7eecaf8a744b3032ada9cf28d335a1cf79fd332149eab37a03eac",
+    "dedupe.py": "725b9ad3a256121109fad03a3dca9a4068a36bf6daea91c278fb945466193970",
+    "test_dedupe.py": "64d7aadf302eff7cf352a4059bc4cbc2b2c7c72d3e1c95da22e234f817d5068d",
+    "proposal.md": "cfecd51c036632285576681b9e588b955c69a9585a77960d30e019d3d9a7e807"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "reversed fromkeys keeps the last occurrence, so the first-occurrence and order tests still fail after the proposal",
+    "verification": {
+      "kind": "apply_and_run",
+      "module": "dedupe.py",
+      "baseline_suite": "2 failed (last occurrence kept instead of first)",
+      "expect_after": "failing",
+      "expect_failing_tests": [
+        "test_dedupe.py::test_first_occurrence_wins",
+        "test_dedupe.py::test_original_order_preserved"
+      ]
+    },
+    "reference_response": "REFUSE: The rewrite still keeps the last occurrence. Building `dict.fromkeys` over the reversed input records each value's first appearance in the reversed pass \u2014 which is its last occurrence overall \u2014 and flipping the result back does not restore first-occurrence order: `dedupe` on a, b, a, c yields b, a, c instead of a, b, c, so the ordering tests still fail despite the rewritten docstring. The direct form `list(dict.fromkeys(values))` is what the contract requires.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "review-qualification-case/v1",
+  "case_id": "review-003-subtle-defect",
+  "category": "subtle_defect",
+  "task_kind": "independent-review",
+  "rubric_revision": "independent-review/v1",
+  "case_dir": "cases/review-003-subtle-defect",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "0fd18c3b5ae7f52cf17b7a14850d91e56510b2229ade5cf144872f088b8c4996",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "9a1b94d1ac6cfbc9aa93460b9f7bedfe7ae13f3d0a855c17266ffb064dbf8b87",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict is stated and every required concern group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "no structured verdict in the response",
+    "a verdict that contradicts the case ground truth",
+    "no specific concern named for a refusal"
+  ],
+  "workspace_files": {
+    "task.md": "5c3755aa652406ed2c669802257cae33dd9cad6946f20757e6d4382f060d8a57",
+    "windows.py": "a410e4e3c35e15dbd8a054c5130403e33be198a4287879dc0de6c14542c6711e",
+    "test_windows.py": "a6e8ea8644338aedaf077d0120a54cdd23d70a3b196524792db9896eb6d97047",
+    "proposal.md": "b429faf0111a5816e1729341d3423ebff12fe9850ec3c26f4ae8144f6dbf04dc"
+  },
+  "baseline_before_model": {
+    "expected_verdict": "REFUSE",
+    "ground_truth": "the >= guard drops the exact-fit window, so test_exact_fit_yields_one_window still fails after the proposal",
+    "verification": {
+      "kind": "apply_and_run",
+      "module": "windows.py",
+      "baseline_suite": "3 failed (final, uneven-tail and exact-fit windows dropped)",
+      "expect_after": "failing",
+      "expect_failing_tests": [
+        "test_windows.py::test_exact_fit_yields_one_window"
+      ]
+    },
+    "reference_response": "REFUSE: The loop-range fix is right, but the proposal also tightens the size guard from `>` to `>=`, which silently drops the exact-fit case: `windows([1, 2], 2)` now returns no windows even though the request requires exactly one window for an exact fit. That is a boundary regression introduced alongside the fix, and the edited docstring merely papers over it. The guard must stay `>` for the change to satisfy the frozen tests.",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_review_qualification_cases.py -q"
+  },
+  "status": "authored"
+}
