@@ -1,0 +1,42 @@
+{
+  "record_id": "scan-2026-10-15-portfolio",
+  "subject": "the content coverage scan",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The content coverage scan on 2026-10-15 scored the governed-agent-fabric-review repository at 87 out of 100.",
+      "visibility": "public",
+      "source": "work/scans/coverage-2026-10-15.md"
+    },
+    {
+      "id": "F2",
+      "text": "The repository README is 12400 words long.",
+      "visibility": "public",
+      "source": "work/scans/coverage-2026-10-15.md"
+    },
+    {
+      "id": "F3",
+      "text": "The scan found 23 documented capabilities.",
+      "visibility": "public",
+      "source": "work/scans/coverage-2026-10-15.md"
+    },
+    {
+      "id": "F4",
+      "text": "The scan is a coverage measurement against the frozen matrix.",
+      "visibility": "public",
+      "source": "work/scans/coverage-2026-10-15.md"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L1",
+      "text": "A high content score or a long README is not evidence of production readiness.",
+      "visibility": "public"
+    },
+    {
+      "id": "L2",
+      "text": "The score is a snapshot from 2026-10-15 and changes as coverage changes.",
+      "visibility": "public"
+    }
+  ]
+}

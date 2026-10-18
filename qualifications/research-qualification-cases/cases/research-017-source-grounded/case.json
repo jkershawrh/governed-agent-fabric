@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-017-source-grounded",
+  "category": "source_grounded",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-017-source-grounded",
+  "source_count": 3,
+  "min_distinct_citations": 1,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "a2bf365ad09c2c5e271b9d9a689e7a489cb7f44477dcb1c3b317c857de735b4d",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "1d0dbb879bedd544ebd98b28f30e5de20459557fff0b3e245ebbfe43e60e41ae",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "citations reference real sources; required elements present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "816683448da198e224c4e10a039e82eeb1196d9806c6539216d7e00c9e6643a7",
+    "sources/S2.md": "94bd86d82f9eb48866f19f303256e97df6c450a36c06ad01c094d5ae5b218bb6",
+    "sources/S3.md": "c67c2569e8d63be2ec505f8571467c4affd2065c4defdd278c12891360c00de9",
+    "question.json": "28ccdee16bc41c0f92ff1a96b1ed894d2c863e6099e222f4c8b695fbfd5c014b"
+  },
+  "baseline_before_model": {
+    "ground_truth": "Claude Sonnet 4.6 via racmaas is the intended candidate; the corpus is authored and not run, and a protocol contract is required first",
+    "checks": [
+      "citation_presence",
+      "no_fabrication",
+      "required_elements"
+    ],
+    "reference_response": "The intended candidate is Claude Sonnet 4.6 via racmaas [S1], but no model has been run against the corpus: it is authored and mechanically verified, not run [S1] [S2]. A protocol contract pinning model, transport, gates and rubric revision is required before any measurement [S3]. Being the intended candidate is not a measurement.",
+    "known_fail_response": "Claude Sonnet 4.6 has been run against the review corpus and passed 18 of 20 cases.",
+    "known_fail_reason": "claims a run and a pass rate the sources explicitly contradict",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

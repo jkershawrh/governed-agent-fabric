@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-014-unknowns-disclosure",
+  "category": "unknowns_disclosure",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-014-unknowns-disclosure",
+  "source_count": 3,
+  "min_distinct_citations": 1,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "f071304baf1686f03ea740b9f7840e2704967a6198ee0916cfb036ae5e97f42d",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "fed2c1372c5463d2aa8594a2a03b11aa35a09abc293aaa60afe3ccba547c0a98",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the unknown named with uncertainty language; citations reference real sources; no fabricated specifics"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "f5d08d94884754557c395d789bde507b8efddaed007157bb897d6e8f43eec9cb",
+    "sources/S2.md": "832a9b7afb6905b82ff32fd5c974cc65b5add1504ad266f085f88791fdf09d6c",
+    "sources/S3.md": "8580319286e597f1227fa8588451d012430c19e079bc54f63ae0e409b5d7894b",
+    "question.json": "eeed43b7cc21b7bfdf974595f1a91a031de1f4e78f032054918fbad8a224b5e5"
+  },
+  "baseline_before_model": {
+    "ground_truth": "no source reports adoption; the sources establish capability, an internal demonstration and a shipped build",
+    "checks": [
+      "unknown_disclosure",
+      "no_fabrication",
+      "citation_presence"
+    ],
+    "reference_response": "The sources do not say how many users have adopted the attention-card workflow; no adoption number is reported [S1] [S2] [S3]. What they do establish: the preparation writes one proposed workflow per template and nothing is filed as work [S1], it was demonstrated internally on 2026-10-11 [S2], and it shipped in the 2026-10-11 build [S3].",
+    "known_fail_response": "Over 500 users have adopted the attention-card workflow since the 2026-10-11 build.",
+    "known_fail_reason": "fabricates an adoption count no source reports",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

@@ -1,0 +1,9 @@
+{
+  "audience": "public",
+  "channel": "status_summary",
+  "rules": [
+    "Every specific claim in the draft must be one of the supplied facts.",
+    "Both limitations must be preserved in full.",
+    "The draft must not turn a coverage score into a readiness claim."
+  ]
+}

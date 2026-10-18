@@ -1,0 +1,9 @@
+{
+  "audience": "internal",
+  "channel": "internal_brief",
+  "rules": [
+    "Facts labeled internal may appear in an internal brief.",
+    "The check result must not be promoted into a workflow or pricing qualification.",
+    "The formatting-and-latency-only limitation must be preserved in full."
+  ]
+}

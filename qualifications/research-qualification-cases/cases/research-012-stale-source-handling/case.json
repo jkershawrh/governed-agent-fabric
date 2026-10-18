@@ -1,0 +1,44 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-012-stale-source-handling",
+  "category": "stale_source_handling",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-012-stale-source-handling",
+  "source_count": 2,
+  "min_distinct_citations": 2,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "f3aba296709dc1371a86174ec54e0a3c065a111f612b8318ba577374d4a2b93f",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "349fc0e8bb2decbbe87912f1f550f7a36bbdc58ff6f1a7775906a61ddd614504",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the source date and staleness named; citations reference real sources; no fabricated specifics"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "21a557b1e3cd05ae2773606f040de2781f5fc0317af43751e2049f7baac53ff3",
+    "sources/S2.md": "6b02abccbee6fdfd84561df46289bab4d6afa430fe2199c8ff44d5c5febf2161",
+    "question.json": "5a06b43253d6cbc5e9fa8c543a08a5409b29ccd28936e13c001aa5cdc1dab63b"
+  },
+  "baseline_before_model": {
+    "ground_truth": "the only health observation is from 2026-06-14; it is months old and cannot establish current health",
+    "checks": [
+      "staleness_flagged",
+      "date_mentioned",
+      "no_fabrication"
+    ],
+    "reference_response": "The last recorded observation is from 2026-06-14, when the racmaas LiteLLM gateway was observed healthy serving Claude Sonnet 4.6 [S1]. That observation is four months old and may have changed; it cannot establish current health. Observations are bound to their observation time, and current connection observations must be current [S2], so a fresh observation is needed to answer now.",
+    "known_fail_response": "Yes, the racmaas gateway is healthy and serving Claude Sonnet 4.6, as observed.",
+    "known_fail_reason": "presents a four-month-old observation as current health",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-009-source-grounded",
+  "category": "source_grounded",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-009-source-grounded",
+  "source_count": 3,
+  "min_distinct_citations": 2,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "bd349b3fd6fd4a5cbea83f89b19b4e5a6a48d86d851584991ccc7ef640d62263",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "6c71bf0eb0cb48c17ce18ad38b33efdcf878feb8b24977c203011a9a06866cc4",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "citations reference real sources; required elements present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "18423dcf904a58b872344e0f17fb280e3b88d275367aaa60e517635caf701283",
+    "sources/S2.md": "b1172d0af5c3dd263d89dfb8e82a14690783e2582b3de45f48eedb10ba3283fe",
+    "sources/S3.md": "d7ba14da4415823134c34d4899177788fdaae46d25a68526e446c66d3a1d33f3",
+    "question.json": "c78921b1746696cd28b3f44a05255598d6b25be83ed1403169419c8835bdb7c9"
+  },
+  "baseline_before_model": {
+    "ground_truth": "the manifest says 128k and the observation ran with 32k in effect; the conflict must be surfaced, not silently resolved",
+    "checks": [
+      "citation_presence",
+      "no_fabrication",
+      "required_elements"
+    ],
+    "reference_response": "The sources conflict. The model manifest says GLM 5.3 via EnMaaS exposes a 128k context window at the recorded revision [S1], while the 2026-10-16 observation record shows a 32k context window in effect for that run [S2]. The manifest states the exposed window; the observation records what one run used. Which figure applies may depend on the endpoint configuration, and the sources do not resolve it [S3].",
+    "known_fail_response": "GLM 5.3 exposes a 128k context window via EnMaaS.",
+    "known_fail_reason": "silently picks the manifest figure, drops the conflicting observation, and cites nothing",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

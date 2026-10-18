@@ -1,0 +1,37 @@
+{
+  "record_id": "observation-2026-10-16-glm53",
+  "subject": "the GLM 5.3 EnMaaS observation",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "GLM 5.3 was observed via EnMaaS on 2026-10-16 at the recorded revision.",
+      "visibility": "public",
+      "source": "work/observations/glm53-enmaas.md"
+    },
+    {
+      "id": "F2",
+      "text": "The observation used temperature 0 and a 4096-token cap.",
+      "visibility": "public",
+      "source": "work/observations/glm53-enmaas.md"
+    },
+    {
+      "id": "F3",
+      "text": "The median latency over 3 attempts was 2105 ms.",
+      "visibility": "public",
+      "source": "work/observations/glm53-enmaas.md"
+    },
+    {
+      "id": "F4",
+      "text": "The observation is a formatting and latency check only.",
+      "visibility": "public",
+      "source": "work/observations/glm53-enmaas.md"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L1",
+      "text": "The observation binds to the exact model and provider at the recorded time; it is not a workflow qualification or a pricing verification.",
+      "visibility": "public"
+    }
+  ]
+}

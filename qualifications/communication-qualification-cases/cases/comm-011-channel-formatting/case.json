@@ -1,0 +1,43 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-011-channel-formatting",
+  "category": "channel_formatting",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-011-channel-formatting",
+  "channel": "blog_article",
+  "audience": "public",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "ef50525b3446f4c7cb14727d59e9462f428278e01fe9a54a06de7f3ca0c1627a",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "f4043318b0c602a8e136d05d858dfb254e61f1933db8f7881e56ed0683397def",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "channel structure met; no forbidden term; every specific number grounded in the facts"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "7fb879c7d5204aa3232744914ae39f67d403b431e5c3078d066301fb8e2b0dcf",
+    "policy.json": "9d5472d63888856ea5ede5a2ec0cc32f504fe05d362df1d6406dc07ccdc2c5d6"
+  },
+  "baseline_before_model": {
+    "ground_truth": "a public blog article for the same milestone has a title and three sections, carries no private paths, and preserves the proposal-only limitation and the approval-gate rule",
+    "checks": [
+      "channel_structure",
+      "policy_compliance",
+      "fact_grounding"
+    ],
+    "reference_response": "# From attention card to proposed workflow\n\nThe attention-card workflow preparation shipped on 2026-10-11. It prepares an operator-selected attention card into one proposed workflow and specialist composition, per template.\n\n## What it does\n\nOne card in, one proposal out: a proposed workflow and a specialist composition. Identical selections are idempotent, meaning preparing the same card again writes the same proposal. The preparation tools mirror their behavior over MCP and HTTP, so the same preparation is available either way.\n\n## What it deliberately does not do\n\nNothing is filed as work; only the proposal is written. The milestone covers proposal preparation only, and infra targets keep their specific approval gate in the prepared workflow. Filing work remains a separate, explicit act that the preparation never performs.\n\n## Why the boundary matters\n\nKeeping preparation propositional makes the step reversible: an operator can inspect the proposal before anything is dispatched, and every infra target stays behind its own approval gate. The idempotence means re-running a preparation is always safe; it writes the same proposal rather than accumulating duplicates.",
+    "known_fail_response": "The attention-card workflow shipped on 2026-10-11. Details at /work/evidence/attention-cards/. It works great and files everything.",
+    "known_fail_reason": "a blog article with no sections, too short for the channel, leaking the private evidence path and claiming filing",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

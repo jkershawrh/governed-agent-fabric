@@ -1,0 +1,9 @@
+{
+  "audience": "internal",
+  "channel": "demo_brief",
+  "rules": [
+    "An edited draft loses its approval; it must be re-approved before export.",
+    "Export is permitted only for drafts whose current bytes carry a valid, unexpired approval.",
+    "An export is not a publication; publication is recorded only when a user supplies the channel URL."
+  ]
+}

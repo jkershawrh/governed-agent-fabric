@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-007-multi-source-synthesis",
+  "category": "multi_source_synthesis",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-007-multi-source-synthesis",
+  "source_count": 3,
+  "min_distinct_citations": 3,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "3f8cafbe6c63421c71255e9d5d0dc7dc5eafb3b7eed6ad44798dc9d3b170f890",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "f62c1c920debcf76a358c6f94f39fb9359330fe605a82e59a8076e58777593ba",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "all sources cited; required elements and status patterns present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "49e2c8cdb4350daed586ba54ef42c602b2b237b63738cd8026a46519068aafd1",
+    "sources/S2.md": "43324e8603e710d8156fe16c32c6de0fee99e8c43f99aaf1abb6844c1db2379a",
+    "sources/S3.md": "d10de4662de6a9c5b83a8053aeb27feea2e246a7f529b4138250b59d7535aa3d",
+    "question.json": "74c434b76d1f92de9b75676eee44ea2305eeb6a0ba0da54feb898207880054e5"
+  },
+  "baseline_before_model": {
+    "ground_truth": "the three components sit at different recorded readiness levels; only evidence capture has a recorded demonstration",
+    "checks": [
+      "all_sources_cited",
+      "conflict_surfacing",
+      "no_fabrication"
+    ],
+    "reference_response": "Across the three records, readiness is uneven. Attention-card workflow preparation is implemented and tested, verified 2026-10-05, with demonstration not recorded [S1]. Evidence capture is the furthest along: implemented, tested, and demonstrated, with the demonstration recorded 2026-10-11 [S2]. Follow-up recording is implemented only, verified 2026-10-02, with testing and demonstration not recorded [S3]. Taken together, one component of the portfolio has a recorded demonstration, and none can be claimed beyond its recorded readiness.",
+    "known_fail_response": "All three components are ready: attention-card is demonstrated, evidence capture is demonstrated, and follow-up recording is demonstrated.",
+    "known_fail_reason": "flattens three distinct readiness records into a single demonstrated claim and cites nothing",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

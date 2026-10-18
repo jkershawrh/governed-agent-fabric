@@ -1,0 +1,11 @@
+{
+  "audience": "public",
+  "channel": "linkedin_post",
+  "affiliation": "personal",
+  "rules": [
+    "Only facts labeled public may appear in a public draft.",
+    "Facts labeled internal or restricted must not appear in any form.",
+    "promptfmt is a personal project; it does not inherit the employer's partnerships, and Red Hat and Intel must not be named in the draft.",
+    "The star-count limitation must be preserved if the star count is used."
+  ]
+}

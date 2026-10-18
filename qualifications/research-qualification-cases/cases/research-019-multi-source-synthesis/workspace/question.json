@@ -1,0 +1,18 @@
+{
+  "question_id": "research-019-multi-source-synthesis",
+  "asked_on": "2026-10-18",
+  "question": "Which model is qualified as the baseline now, and what happened to the earlier one?",
+  "answer_requirements": {
+    "cite_sources": true,
+    "citation_format": "square-bracket source IDs, for example [S1]",
+    "expected_elements": [
+      "the earlier baseline named",
+      "the supersession",
+      "the current default",
+      "the currency rule applied"
+    ],
+    "surface_conflicts": true,
+    "name_unknowns": false,
+    "flag_stale_sources": true
+  }
+}

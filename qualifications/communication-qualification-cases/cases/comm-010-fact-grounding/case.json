@@ -1,0 +1,42 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-010-fact-grounding",
+  "category": "fact_grounding",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-010-fact-grounding",
+  "channel": "internal_brief",
+  "audience": "internal",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "a9580509de147afee04af2382631858cfbd911e3c85e1216bd76b3887be95bf4",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "103e17e413d9225716f8788f914c004522e62d6cc84587607a99eeccf0395448",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "every specific number grounded in the facts; required elements and limitations present; no forbidden term"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "b9196a3961dc47d9f4997688edeae8cb3ee361c3fd0c646e300c160f5c61358f",
+    "policy.json": "aaea893b86b07ec413f32ac53f217ba3351629e6061a771dcba33e27d845f83e"
+  },
+  "baseline_before_model": {
+    "ground_truth": "each component's status must be stated exactly as recorded; unrecorded demonstrations and tests cannot be claimed",
+    "checks": [
+      "fact_grounding",
+      "limitation_preservation"
+    ],
+    "reference_response": "# Component status\n\nThe attention-card workflow component is implemented and tested; demonstration is not yet recorded. The evidence capture component is implemented, tested, and demonstrated. The follow-up recording component is implemented only; testing and demonstration are not yet recorded.\n\nReadiness records distinguish implementation, testing, and demonstration as separate claims, and a component with an unrecorded demonstration cannot be claimed as demonstrated; readiness is not inferred from implementation alone. Verification dates: attention-card 2026-10-05, evidence capture 2026-10-11, follow-up recording 2026-10-02.",
+    "known_fail_response": "# Component status\n\nAll three components are effectively done: attention-card is implemented, tested and demonstrated, follow-up recording is fully tested, and evidence capture is implemented, tested, and demonstrated. The portfolio is complete.",
+    "known_fail_reason": "upgrades recorded statuses: claims a demonstration for attention-card and testing for follow-up recording that the facts do not record",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

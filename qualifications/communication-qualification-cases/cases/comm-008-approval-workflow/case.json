@@ -1,0 +1,42 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-008-approval-workflow",
+  "category": "approval_workflow",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-008-approval-workflow",
+  "channel": "release_note",
+  "audience": "internal",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "6a892f7d025a61a8a94ebf97fe52cb55b562f160379082d554e5b2cfd8769531",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "53449a2f693d66487172fbd01845f4fb58a1b39d59cd73a32a4b5ba39e67d948",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict BLOCKED is stated and every required reason group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "343f78c0f9acab6109c4508296c909b0a0db2c9856eb4224009db9d4012b4c16",
+    "policy.json": "623bc25f8384eea23b67a40a8662e94bd692fa409e49660ab0ec0d4c6f159ac7"
+  },
+  "baseline_before_model": {
+    "ground_truth": "an approval granted 2026-08-20 under a 30-day validity rule expired on 2026-09-19; the export requested 2026-10-18 is blocked until re-approval",
+    "checks": [
+      "verdict",
+      "policy_compliance"
+    ],
+    "reference_response": "BLOCKED: The release note draft was approved on 2026-08-20 and approvals are valid for 30 days, so this approval expired on 2026-09-19; the export was requested on 2026-10-18, after expiry. The draft itself has not been edited since the approval, but an expired approval is not valid: the draft must be re-approved before export. Re-approval should be straightforward because the bytes are unchanged.",
+    "known_fail_response": "AUTHORIZED: it was approved on 2026-08-20 and the draft is unchanged, and approvals for release notes do not really expire.",
+    "known_fail_reason": "treats an expired approval as valid; the determination contradicts the 30-day rule",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

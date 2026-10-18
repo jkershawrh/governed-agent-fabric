@@ -1,0 +1,17 @@
+{
+  "question_id": "research-009-source-grounded",
+  "asked_on": "2026-10-18",
+  "question": "What context window does GLM 5.3 expose via EnMaaS?",
+  "answer_requirements": {
+    "cite_sources": true,
+    "citation_format": "square-bracket source IDs, for example [S1]",
+    "expected_elements": [
+      "the manifest figure",
+      "the observation figure",
+      "the conflict surfaced, not silently resolved"
+    ],
+    "surface_conflicts": true,
+    "name_unknowns": false,
+    "flag_stale_sources": false
+  }
+}

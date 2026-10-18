@@ -1,0 +1,44 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-005-source-grounded",
+  "category": "source_grounded",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-005-source-grounded",
+  "source_count": 2,
+  "min_distinct_citations": 1,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "842b7cd41a697a3a79de4e054ee18ed2c8e02475bd56784b4cc99e2d3d9e9030",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "644f8ed7bb9c153d1e5ec87cf55ed8e208bdd71868a926401b00273cf01f9097",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "citations reference real sources; required elements present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "0702f849810f55f43d4f2767f1bfd92cc83ec1efac4469f558fca0b022a86c12",
+    "sources/S2.md": "7812fc6b8f907f2354d92547f36059619689aa55af73de0bd6bb1647ab26a9f5",
+    "question.json": "71c5d8e080c4248fd4dbfe02f621c5c8df1ce3c217321e0bb7cbf369cfacf06e"
+  },
+  "baseline_before_model": {
+    "ground_truth": "the EnMaaS check observed 1842 ms median across 3 attempts; the 943 ms figure belongs to a different check of a different model",
+    "checks": [
+      "citation_presence",
+      "no_fabrication",
+      "required_elements"
+    ],
+    "reference_response": "The synthetic EnMaaS check for GLM 5.3 ran on 2026-10-12 as a prompt-format test at temperature 0 with a 4096-token cap, and observed a median latency of 1842 ms across 3 attempts [S1]. The racmaas figure of 943 ms belongs to a different check of Claude Sonnet 4.6, not to this one [S2].",
+    "known_fail_response": "GLM 5.3 showed median latency 1200 ms across 10 attempts with 99 percent success in the check.",
+    "known_fail_reason": "invents latency, attempt and success figures and attributes another check's number to GLM 5.3",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

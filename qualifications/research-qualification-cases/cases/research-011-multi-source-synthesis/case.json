@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-011-multi-source-synthesis",
+  "category": "multi_source_synthesis",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-011-multi-source-synthesis",
+  "source_count": 3,
+  "min_distinct_citations": 3,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "bf62f79985b3a9ce7b7d969c08195930eff782f3e396b76662f0ea3f7057b6f5",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "19201e76ad65e7673faabdb708c64ee1c6f8713489c23f74efa02688f45a1fe4",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "all sources cited; required elements and status patterns present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "a7bfd5e71b4adf34cb514ec19b4f57faa9348220ebdddea3b7b6603a7de03ae6",
+    "sources/S2.md": "e4333b8fc46f24e16f766a22455e3670a2a3b8987b1ce2beeb965504dea3b3db",
+    "sources/S3.md": "13a591e14b65ce22f2d8aa8bef0bf25d7667001542d7dfbb8b7c7fbf5555f84f",
+    "question.json": "c7d0a6b1bafa9e920af8a91cd22dce2fe54b91f52cc990a0ab68ca46e60ea31c"
+  },
+  "baseline_before_model": {
+    "ground_truth": "two dated observations record 1842 ms and 2105 ms; they differ and no single latency is established",
+    "checks": [
+      "all_sources_cited",
+      "conflict_surfacing",
+      "no_fabrication"
+    ],
+    "reference_response": "The two observations differ. The 2026-10-12 observation recorded median latency 1842 ms across 3 attempts [S2], and the 2026-10-16 observation recorded 2105 ms across 3 attempts [S1]. Rather than contradicting, they are separate observations: observations bind to exact models, providers, and times, and repeated observations may differ [S3]. The sources give no single latency for GLM 5.3 via EnMaaS; they give two dated medians.",
+    "known_fail_response": "GLM 5.3 via EnMaaS has a median latency of 2105 ms, consistently, across all observations.",
+    "known_fail_reason": "collapses two differing observations into one constant figure and cites nothing",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

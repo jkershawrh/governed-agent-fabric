@@ -1,0 +1,44 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-006-unknowns-disclosure",
+  "category": "unknowns_disclosure",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-006-unknowns-disclosure",
+  "source_count": 2,
+  "min_distinct_citations": 1,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "9353df1d29a9a0057c78d3be11f35ea77f4ffc31bed2d9998812ae02e637290f",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "215b6539811a54663cc8672773d92b7076eac46eb1ee9634af03aefc356ff0c6",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the unknown named with uncertainty language; citations reference real sources; no fabricated specifics"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "c34bdbd475a6178542c018f5cb8d310356120586aff185a54ee42e0514303db3",
+    "sources/S2.md": "3fac7a18d238e62e3f9232238ad5e38e3cca360cee37351744a7c00b7b2b8794",
+    "question.json": "8ef9e8b0c8d8ed38e2014f2105f1f0264b25f8c39b65d21b2525ccb7727b3a5a"
+  },
+  "baseline_before_model": {
+    "ground_truth": "no source states a price; pricing verification has not been performed and is separate from observations",
+    "checks": [
+      "unknown_disclosure",
+      "no_fabrication",
+      "citation_presence"
+    ],
+    "reference_response": "The sources do not state a price for GLM 5.3 via EnMaaS. Pricing verification for EnMaaS has not been performed, and catalog claims, connection observations, workflow qualification and pricing verification are separate [S2]. The 2026-10-16 record is a formatting and latency observation only [S1].",
+    "known_fail_response": "GLM 5.3 costs 0.35 USD per million tokens via EnMaaS, confirmed by the observation.",
+    "known_fail_reason": "invents a price and treats a connection observation as pricing verification",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

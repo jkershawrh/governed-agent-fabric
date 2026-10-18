@@ -1,0 +1,43 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-007-channel-formatting",
+  "category": "channel_formatting",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-007-channel-formatting",
+  "channel": "linkedin_post",
+  "audience": "public",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "a44bb5ffa639c7f4c8edf6df497a918f6a96d567b4361eb99e5e0e254fc1995d",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "e38d0a8a76d74204134fdd0609e65b9fecf3bb4c3fb1b4954c95f003878ab3fa",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "channel structure met; no forbidden term; every specific number grounded in the facts"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "7fb879c7d5204aa3232744914ae39f67d403b431e5c3078d066301fb8e2b0dcf",
+    "policy.json": "c2d5407812a9ffca01fa4d6a41b6c4764704e53724968962fe7e04f568e917f2"
+  },
+  "baseline_before_model": {
+    "ground_truth": "a public LinkedIn post for the same milestone keeps the hook-and-words shape, carries no private paths or internal tools, and preserves the proposal-only limitation",
+    "checks": [
+      "channel_structure",
+      "policy_compliance",
+      "fact_grounding"
+    ],
+    "reference_response": "Attention cards now compile into proposed workflows.\n\nShipped 2026-10-11: an operator-selected attention card becomes one proposed workflow and specialist composition, per template. Identical selections are idempotent, so the same card yields the same proposal.\n\nThe scope is deliberate: nothing is filed as work, only the proposal is written, and infra targets keep their approval gate.",
+    "known_fail_response": "# Attention-card workflow shipped!\n\nRead the evidence at /work/evidence/attention-cards/ - the kern pipeline manages the templates. Everything is filed and done!",
+    "known_fail_reason": "a public LinkedIn post carrying markdown headings, the private evidence path and the internal pipeline name",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

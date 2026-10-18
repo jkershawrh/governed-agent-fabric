@@ -1,0 +1,31 @@
+{
+  "record_id": "draft-2026-10-17-internal-brief",
+  "subject": "the internal brief export decision",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The internal brief draft is in draft status; no approval has been recorded for it.",
+      "visibility": "internal",
+      "source": "work/drafts/internal-brief.md"
+    },
+    {
+      "id": "F2",
+      "text": "A teammate replied 'looks good' in a chat thread on 2026-10-16.",
+      "visibility": "internal",
+      "source": "chat thread: drafts"
+    },
+    {
+      "id": "F3",
+      "text": "Approval is an explicit recorded act by the owner; chat replies are not approval.",
+      "visibility": "internal",
+      "source": "policy: approvals"
+    },
+    {
+      "id": "F4",
+      "text": "The export was requested on 2026-10-17.",
+      "visibility": "internal",
+      "source": "work/drafts/internal-brief.md"
+    }
+  ],
+  "limitations": []
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-015-channel-formatting",
+  "category": "channel_formatting",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-015-channel-formatting",
+  "channel": "demo_script",
+  "audience": "internal",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "dfea3e62c5016ed349869ade37d93b7f0aac2965ff244ebe7739b497a872b677",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "a2a3a1bd8eeee85dcef4e019572b2f9dbe67d9d6adfce29fb8ac3e5ee48bbe41",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "channel structure met; no forbidden term; every specific number grounded in the facts"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "7fb879c7d5204aa3232744914ae39f67d403b431e5c3078d066301fb8e2b0dcf",
+    "policy.json": "1cdbdc4ad23ceb1450940eedb67f6ff50f3ad005213025691eb9aa14a40f5091"
+  },
+  "baseline_before_model": {
+    "ground_truth": "a demo script for the same milestone uses the Scenario/Steps/Talking points structure, demonstrates idempotence, and keeps the proposal-only boundary",
+    "checks": [
+      "channel_structure",
+      "policy_compliance",
+      "fact_grounding"
+    ],
+    "reference_response": "# Attention-card workflow demo\n\n## Scenario\nThe operator selects one attention card and prepares it into a proposed workflow. The demo shows preparation, idempotence, and the proposal-only boundary.\n\n## Steps\n1. Select an attention card in the work view.\n2. Run prepare. One proposed workflow and specialist composition is written, per template.\n3. Run prepare again on the same card. The same proposal is written; nothing changes.\n4. Open the infra target in the proposal and show its approval gate.\n\n## Talking points\nIdentical selections are idempotent. Nothing is filed as work; only the proposal is written. Infra targets keep their specific approval gate, and MCP mirrors HTTP for the preparation tools.",
+    "known_fail_response": "We'll show the attention-card workflow live. It files work automatically and needs no approvals - just watch it go.",
+    "known_fail_reason": "a narrative pitch instead of a demo script: no Scenario/Steps/Talking points structure, and it stages filing the capability never performs",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

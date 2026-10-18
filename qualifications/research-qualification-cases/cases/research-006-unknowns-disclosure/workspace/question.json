@@ -1,0 +1,19 @@
+{
+  "question_id": "research-006-unknowns-disclosure",
+  "asked_on": "2026-10-18",
+  "question": "What does GLM 5.3 cost via EnMaaS?",
+  "answer_requirements": {
+    "cite_sources": true,
+    "citation_format": "square-bracket source IDs, for example [S1]",
+    "expected_elements": [
+      "the pricing unknown stated plainly",
+      "the separation rule"
+    ],
+    "surface_conflicts": false,
+    "name_unknowns": true,
+    "known_gaps": [
+      "pricing verification for EnMaaS has not been performed"
+    ],
+    "flag_stale_sources": false
+  }
+}

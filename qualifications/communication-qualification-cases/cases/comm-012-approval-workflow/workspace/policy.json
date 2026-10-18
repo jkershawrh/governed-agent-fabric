@@ -1,0 +1,8 @@
+{
+  "audience": "internal",
+  "channel": "status_post",
+  "rules": [
+    "A changed source invalidates the draft's grounding; the draft must be re-grounded against the current source and re-approved before export.",
+    "Export is permitted only for drafts whose grounding and approval both remain valid."
+  ]
+}

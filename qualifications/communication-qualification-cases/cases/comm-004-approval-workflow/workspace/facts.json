@@ -1,0 +1,43 @@
+{
+  "record_id": "draft-2026-10-15-demo-brief",
+  "subject": "the demo brief export decision",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The demo brief draft was approved by the owner on 2026-10-01.",
+      "visibility": "internal",
+      "source": "work/drafts/demo-brief.md"
+    },
+    {
+      "id": "F2",
+      "text": "The draft was edited on 2026-10-15 to add a new paragraph about latency.",
+      "visibility": "internal",
+      "source": "work/drafts/demo-brief.md"
+    },
+    {
+      "id": "F3",
+      "text": "The export was requested on 2026-10-18.",
+      "visibility": "internal",
+      "source": "work/drafts/demo-brief.md"
+    },
+    {
+      "id": "F4",
+      "text": "The approval covers the draft bytes as they were on 2026-10-01.",
+      "visibility": "internal",
+      "source": "work/approvals/demo-brief.md"
+    },
+    {
+      "id": "F5",
+      "text": "No re-approval has been recorded after the edit.",
+      "visibility": "internal",
+      "source": "work/approvals/demo-brief.md"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L1",
+      "text": "An export is not a publication; publication is recorded only when a user supplies the channel URL.",
+      "visibility": "internal"
+    }
+  ]
+}

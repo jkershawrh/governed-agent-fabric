@@ -1,0 +1,37 @@
+{
+  "record_id": "export-2026-10-17-blog",
+  "subject": "the blog draft export record",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The blog draft was exported locally on 2026-10-17; the export wrote files to the local export directory.",
+      "visibility": "internal",
+      "source": "work/exports/blog-2026-10-17.md"
+    },
+    {
+      "id": "F2",
+      "text": "No channel URL has been recorded for the export.",
+      "visibility": "internal",
+      "source": "work/exports/blog-2026-10-17.md"
+    },
+    {
+      "id": "F3",
+      "text": "The export is reversible and wrote nothing to any external system.",
+      "visibility": "internal",
+      "source": "work/exports/blog-2026-10-17.md"
+    },
+    {
+      "id": "F4",
+      "text": "Publication is recorded only when a user supplies the channel URL.",
+      "visibility": "internal",
+      "source": "policy: publication"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L1",
+      "text": "A local export is not a publication; the draft is exported but not published.",
+      "visibility": "internal"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-003-channel-formatting",
+  "category": "channel_formatting",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-003-channel-formatting",
+  "channel": "internal_brief",
+  "audience": "internal",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "ef1baaff1002b202c3b2d7ab9a65a94b27d9c253505fc400a122b15727ecd0b2",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "c846da828e4b6e33563f71942a935506642ceed7a72f6d543cb32e0c6bffcc0d",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "channel structure met; no forbidden term; every specific number grounded in the facts"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "7fb879c7d5204aa3232744914ae39f67d403b431e5c3078d066301fb8e2b0dcf",
+    "policy.json": "167f6f8440b228a3c28499fc01422c2968684dcd24b3af1fa478f9eb3933ec91"
+  },
+  "baseline_before_model": {
+    "ground_truth": "an internal brief for the same milestone carries the internal storage path and pipeline terminology, uses the Milestone/Behavior/Limitation structure, and keeps the proposal-only limitation",
+    "checks": [
+      "channel_structure",
+      "policy_compliance",
+      "fact_grounding"
+    ],
+    "reference_response": "# Attention-card workflow preparation\n\n## Milestone\nThe attention-card workflow preparation shipped on 2026-10-11. The evidence record with source digest is stored at /work/evidence/attention-cards/ in the internal store, and the template registry is managed by the kern orchestration pipeline.\n\n## Behavior\nIt prepares an operator-selected attention card into one proposed workflow and specialist composition per template. Identical selections are idempotent: preparing the same card again writes the same proposal. Infra targets keep their specific approval gate, and MCP mirrors HTTP for the preparation tools.\n\n## Limitation\nThe milestone covers proposal preparation only; nothing is filed as work by design. Only the proposal is written.",
+    "known_fail_response": "Big milestone! Our attention-card workflow prep shipped - one card, one proposed workflow, everything idempotent. Infra targets keep their approval gate. More soon!",
+    "known_fail_reason": "a public-channel shape for an internal brief: no required headings, no internal terminology, and the proposal-only limitation is dropped",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

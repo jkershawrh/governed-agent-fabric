@@ -1,0 +1,17 @@
+{
+  "question_id": "research-007-multi-source-synthesis",
+  "asked_on": "2026-10-18",
+  "question": "Synthesize the readiness state of the three components.",
+  "answer_requirements": {
+    "cite_sources": true,
+    "citation_format": "square-bracket source IDs, for example [S1]",
+    "expected_elements": [
+      "each component's exact recorded status",
+      "what remains unrecorded",
+      "a portfolio-level summary"
+    ],
+    "surface_conflicts": false,
+    "name_unknowns": false,
+    "flag_stale_sources": false
+  }
+}

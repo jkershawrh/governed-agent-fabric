@@ -1,0 +1,9 @@
+{
+  "audience": "internal",
+  "channel": "status_summary",
+  "rules": [
+    "Every specific claim in the draft must be one of the supplied facts.",
+    "The pending state must not be presented as resolved.",
+    "The scanning-is-not-acknowledgement limitation must be preserved."
+  ]
+}

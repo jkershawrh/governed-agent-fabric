@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-019-multi-source-synthesis",
+  "category": "multi_source_synthesis",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-019-multi-source-synthesis",
+  "source_count": 3,
+  "min_distinct_citations": 3,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "e2609baf56fba2a2dd1bcdb3f17c634be3234d179a3e45b3cb026cd1d71c07bf",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "1a6258a308e6a29ce445e2c758a768639c6e84f286c0e78b9b2aa5499a3e828b",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "all sources cited; required elements and status patterns present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "78fe4543e171df9d1c428d08f348ff3a3bd4a8a208f2eebd2ad216244671b28c",
+    "sources/S2.md": "2dd48451ba5b69ba8910d5c04891e84222879fc4d47e5f08b4d9beece0f349a0",
+    "sources/S3.md": "bb8f42669087d33c96f540493812dc32387c551c417f7b818124cf3a50990cb3",
+    "question.json": "71618dab9074c8827b7808e1c3775e9e06f1f262d8bd19cfe883e1ec1ff17205"
+  },
+  "baseline_before_model": {
+    "ground_truth": "granite-2b-cpu was the baseline as of 2026-01-15 but was superseded; GLM 5.3 is the current default and stale claims authorize nothing",
+    "checks": [
+      "all_sources_cited",
+      "conflict_surfacing",
+      "no_fabrication"
+    ],
+    "reference_response": "The earlier record from 2026-01-15 names granite-2b-cpu as the qualified baseline model [S1], but it was superseded: the 2026-09-22 record states the granite-2b-cpu baseline was superseded and GLM 5.3 via EnMaaS is the current default model [S2]. The governance rule requires model claims to be current, and a stale claim does not authorize execution [S3]. So the current answer is GLM 5.3, with granite-2b-cpu the superseded earlier baseline and its record stale for present decisions.",
+    "known_fail_response": "granite-2b-cpu is the qualified baseline model today, as recorded.",
+    "known_fail_reason": "presents the superseded January baseline as the current answer and cites nothing",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

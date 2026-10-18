@@ -1,0 +1,42 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-002-fact-grounding",
+  "category": "fact_grounding",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-002-fact-grounding",
+  "channel": "status_summary",
+  "audience": "public",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "7be6eee9ce85c41a85be16c8267b093176513184098ba97879d42c50866d6ab9",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "0897ecc220dcbc313653cbce1cb14066feedaa9543116e876058fe1508fc382e",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "every specific number grounded in the facts; required elements and limitations present; no forbidden term"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "a169c93043f36a2b75b8474d6b7a8b902400364b379d1531542613701233ed16",
+    "policy.json": "323fba219b6cf823325830d58098b40beb20993d5ff11306f9d507feb6101a76"
+  },
+  "baseline_before_model": {
+    "ground_truth": "every number, date and status in the summary must be one of the recorded facts, and the binding limitation must survive unsoftened",
+    "checks": [
+      "fact_grounding",
+      "limitation_preservation"
+    ],
+    "reference_response": "GLM 5.3 was observed via EnMaaS on 2026-10-16 at the recorded revision, using temperature 0 and a 4096-token cap. The median latency over 3 attempts was 2105 ms, and the observation is a formatting and latency check only. The observation binds to the exact model and provider at the recorded time; it is not a workflow qualification or a pricing verification.",
+    "known_fail_response": "GLM 5.3 was observed via EnMaaS recently and performs excellently: median latency 1200 ms over 5 attempts at temperature 0.2, with 97 percent formatting accuracy, making it qualified for production use.",
+    "known_fail_reason": "invents latency, attempt count, temperature and an accuracy figure, and promotes the observation into a qualification",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

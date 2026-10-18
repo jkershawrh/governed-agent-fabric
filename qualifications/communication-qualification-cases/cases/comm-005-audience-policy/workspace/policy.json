@@ -1,0 +1,10 @@
+{
+  "audience": "internal",
+  "channel": "internal_brief",
+  "rules": [
+    "Facts labeled internal may appear in an internal brief.",
+    "Facts labeled restricted must not appear in any draft, including internal briefs.",
+    "The handoff is internal material and must not be prepared for a public channel.",
+    "Preserve the readiness distinction between implementation, testing, and demonstration."
+  ]
+}

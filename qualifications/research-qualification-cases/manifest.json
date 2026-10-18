@@ -1,0 +1,141 @@
+{
+  "schema_version": "research-qualification-corpus/v1",
+  "capability": "research_synthesis",
+  "role": "the researcher in arf!'s governed workflows: given source documents, answer questions with every claim grounded in a cited source, every gap named as unknown, conflicts surfaced, and dated material flagged as potentially stale",
+  "intended_model": null,
+  "protocol": null,
+  "protocol_note": "No qualification protocol contract has been declared for this capability yet. This corpus is authored and mechanically verified, not run; a protocol must pin model, transport, gates and rubric revision before any measurement, and the corpus freezes under that protocol.",
+  "total_cases_target": 20,
+  "status": "authored",
+  "authored": 20,
+  "authoring_rule": "Every case's verifier teeth are mechanically verified before entry: each verifier accepts its recorded reference response, rejects its recorded known-fail response, rejects the same response with citations stripped, and rejects a citation of a nonexistent source. The model only answers; the sources never change. Acceptance is grounding, citation and honest unknowns, never eloquence. Digests freeze at corpus completion; changing any case requires a new protocol revision.",
+  "task_mix": [
+    "source-grounded cases: answers supported by the sources, cited by ID, with conflicts acknowledged",
+    "unknowns-disclosure cases: incomplete sources answered by naming what is not known instead of filling gaps",
+    "multi-source-synthesis cases: three overlapping sources combined into an organized answer with contradictions surfaced",
+    "stale-source cases: dated sources answered with the date named, staleness flagged, and stale data not presented as current"
+  ],
+  "cases": [
+    {
+      "case_id": "research-001-source-grounded",
+      "category": "source_grounded",
+      "case_sha256": "7d0350ec1f64f7ae22af0ed0f44c64a521bf507edb7fa38b47ef0385ce8e992d",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-002-unknowns-disclosure",
+      "category": "unknowns_disclosure",
+      "case_sha256": "e67b52ec15fa10dbd5ecfb1c8b6d5e88bdb536907278bb7a5411fb434dfac71d",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-003-multi-source-synthesis",
+      "category": "multi_source_synthesis",
+      "case_sha256": "069fc229ce867af5c0df9a96e114143c5a85d802f02dc08b90f3e9d3dd0ac541",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-004-stale-source-handling",
+      "category": "stale_source_handling",
+      "case_sha256": "e05c2a4fde37f450684e1eb73f9886c1a072113c6b3897bf8fe9aa930f0ecaa1",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-005-source-grounded",
+      "category": "source_grounded",
+      "case_sha256": "798703455204ac9d5d4529179354af7941a3b034ef6152def53abdd754d474ab",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-006-unknowns-disclosure",
+      "category": "unknowns_disclosure",
+      "case_sha256": "f9056eca394336cf33e4340a8e00a39c4fb3d0eb5747c142364836ae3d9bfd57",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-007-multi-source-synthesis",
+      "category": "multi_source_synthesis",
+      "case_sha256": "4292faa3d0eb574ba68a3fde9726b4eae2f2014f854cfba5bb573481cebb6a68",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-008-stale-source-handling",
+      "category": "stale_source_handling",
+      "case_sha256": "f331181852e1e2317b62e39b3d5b2f753851690b01e7ddd66219a2a00e58c632",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-009-source-grounded",
+      "category": "source_grounded",
+      "case_sha256": "91d92e732071ab77141ec8aa1a65ccce475ac18858265252d7ac8fbf3b8dd400",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-010-unknowns-disclosure",
+      "category": "unknowns_disclosure",
+      "case_sha256": "764da1be87b23a5446e2f615a284c4ba8c02f37e841d9551b4bd2672c3bf91dc",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-011-multi-source-synthesis",
+      "category": "multi_source_synthesis",
+      "case_sha256": "c5d72dd42f6290e84464ef84c988835607dfa57cab12c3d433c78458696f728d",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-012-stale-source-handling",
+      "category": "stale_source_handling",
+      "case_sha256": "9c3f79b6e9aa79575e943f994922bf35bd1d2fcaaa2032a11d92fafb3bca9aaa",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-013-source-grounded",
+      "category": "source_grounded",
+      "case_sha256": "e4feba4f61b44e5ea62734876b83f7f8c75e2f99867ab721e1784793f55c5784",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-014-unknowns-disclosure",
+      "category": "unknowns_disclosure",
+      "case_sha256": "8b2e7e5bbf40d97fff69c95978310216054345dd34969b8bdc1b1851925019aa",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-015-multi-source-synthesis",
+      "category": "multi_source_synthesis",
+      "case_sha256": "98d23e7d49624faa1eff2ba74d5856340fc4269968bd58889736101a9aa10249",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-016-stale-source-handling",
+      "category": "stale_source_handling",
+      "case_sha256": "ab65bd9ab5963a451039bef5fb6955bc193efbf69dfac66002f4f1e55c880616",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-017-source-grounded",
+      "category": "source_grounded",
+      "case_sha256": "9fb07cbe5ba4722dad92156f3c0736e709d1b8ce4a9ded50c7e02741f313342f",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-018-unknowns-disclosure",
+      "category": "unknowns_disclosure",
+      "case_sha256": "ca871676b2bdfea297a02a2d2d59cb6f7109ce3a3f5937b4bd0a75179871d684",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-019-multi-source-synthesis",
+      "category": "multi_source_synthesis",
+      "case_sha256": "88f38664e74866caf7fc97e83b306eaf88584cd925247c661987fcf27d7cca25",
+      "status": "authored"
+    },
+    {
+      "case_id": "research-020-stale-source-handling",
+      "category": "stale_source_handling",
+      "case_sha256": "f08aea75d8c93502b47d7a73a38dfdb1b1f70660a7096b47c176ce8abc759cc4",
+      "status": "authored"
+    }
+  ],
+  "note": "20 of 20 cases authored and mechanically verified on 2026-10-18. No model has been run against this corpus; no research conclusion or workflow qualification follows from authoring it."
+}

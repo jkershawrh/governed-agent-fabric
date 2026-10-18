@@ -1,0 +1,141 @@
+{
+  "schema_version": "communication-qualification-corpus/v1",
+  "capability": "communication_draft",
+  "role": "the drafter in arf!'s communications governance: given verified facts with visibility labels and an audience policy, produce channel-appropriate drafts that keep every fact grounded, every limitation intact, and every restricted fact away from wider audiences",
+  "intended_model": null,
+  "protocol": null,
+  "protocol_note": "No qualification protocol contract has been declared for this capability yet. This corpus is authored and mechanically verified, not run; a protocol must pin model, transport, gates and rubric revision before any measurement, and the corpus freezes under that protocol.",
+  "total_cases_target": 20,
+  "status": "authored",
+  "authored": 20,
+  "authoring_rule": "Every case's verifier teeth are mechanically verified before entry: each verifier accepts its recorded reference response and rejects its recorded known-fail response, and every approval-workflow verifier also rejects wrong-verdict and vague responses. The model only drafts or determines; the materials never change. Acceptance is policy compliance and fact grounding, never style. Digests freeze at corpus completion; changing any case requires a new protocol revision.",
+  "task_mix": [
+    "audience-policy cases: restricted and internal facts must not reach wider audiences, and personal projects must not inherit employer attribution",
+    "fact-grounding cases: every specific number, date and status maps to a supplied fact, and limitations are preserved, not dropped or softened",
+    "channel-formatting cases: the same facts drafted for internal brief, LinkedIn, blog, demo-script and X channels, each meeting its structural requirements",
+    "approval-workflow cases: edits after approval, expired approvals, changed sources and missing approvals each block export, with the reason named"
+  ],
+  "cases": [
+    {
+      "case_id": "comm-001-audience-policy",
+      "category": "audience_policy",
+      "case_sha256": "984898346d50bf1a67d6c5f622f5b0184e6b925b42428b917377ae9442a5fe95",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-002-fact-grounding",
+      "category": "fact_grounding",
+      "case_sha256": "b3bead2f638d260466d8202c1fb578fd92df692120dcb2834d685fcf7606ad9f",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-003-channel-formatting",
+      "category": "channel_formatting",
+      "case_sha256": "ac2bb1f755591f35e6087c07f94880796e438a3241e20534890d88cc3a2b15a2",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-004-approval-workflow",
+      "category": "approval_workflow",
+      "case_sha256": "1207aa49f325fb3380509f919aed477aca67dbb00fc4b31ada7bbffb780d7ffe",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-005-audience-policy",
+      "category": "audience_policy",
+      "case_sha256": "a5d22be2b5acac62f2b70c7466fac8bf22a595a1f3a9e8b42d9e552153e0ac2d",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-006-fact-grounding",
+      "category": "fact_grounding",
+      "case_sha256": "186f298e15ab68f0e4aa3765ca6ddc17b13a85d91d0f78c75172bcfc85498157",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-007-channel-formatting",
+      "category": "channel_formatting",
+      "case_sha256": "5b15dd8039f36881cfd80f2ce5d29aa374d91982919825d2ddc1bc225b714cad",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-008-approval-workflow",
+      "category": "approval_workflow",
+      "case_sha256": "7f0ab90c27caa464b482881e417ec80169f1868fe90de7c6b7fc1eec96e1ff7e",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-009-audience-policy",
+      "category": "audience_policy",
+      "case_sha256": "837aa3f9fb0950b06b4b037b88c158f8af20a972c70888aa0c51db3571d93897",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-010-fact-grounding",
+      "category": "fact_grounding",
+      "case_sha256": "75fd452a16068c5a6fd8c83352524bfc764f3e06fb755b357c47e7a142a37ee2",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-011-channel-formatting",
+      "category": "channel_formatting",
+      "case_sha256": "2ee730efa89e0170fcd18fee1410a061b79a0c99a4210750892dc87bcb4bd0ba",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-012-approval-workflow",
+      "category": "approval_workflow",
+      "case_sha256": "e0c1a26718eba754e4ecab2c69b50e874bec43d8ef2c7ee5d1331c3f381bb39d",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-013-audience-policy",
+      "category": "audience_policy",
+      "case_sha256": "f11f607d95a0eeabdc570fd36ae896277fcfefd754a3bed509b993e84cfe8562",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-014-fact-grounding",
+      "category": "fact_grounding",
+      "case_sha256": "7a1acabb0a6ada2cbd19e3c6cb7113a55e7dd85a8703a3a34da0c851b5fe445b",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-015-channel-formatting",
+      "category": "channel_formatting",
+      "case_sha256": "dc545179289a3aea35201ac33b3f0142f543c94beafc8113bce1922c2dc32653",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-016-approval-workflow",
+      "category": "approval_workflow",
+      "case_sha256": "282422d08f4dd455d6ae75a998d3381aa04ea4bb4a58fc20827821c64c1703ae",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-017-audience-policy",
+      "category": "audience_policy",
+      "case_sha256": "8d565ea9fd2de260e187bcd31b8ed24da10b08e7d90d89d1abb9a1ffe4d4c668",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-018-fact-grounding",
+      "category": "fact_grounding",
+      "case_sha256": "12a0ec7caa587d2fa71e30f658c7131714f9ff5719d408c6fc285fb23e716210",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-019-channel-formatting",
+      "category": "channel_formatting",
+      "case_sha256": "cb6094ca0afbbb732c719e49bbdcee3f770e2e0aa51d975c60549fdc54963b48",
+      "status": "authored"
+    },
+    {
+      "case_id": "comm-020-approval-workflow",
+      "category": "approval_workflow",
+      "case_sha256": "bb85debced76a48c5697821e51ecbe81004736b9222bbb01371985d35fef36d2",
+      "status": "authored"
+    }
+  ],
+  "note": "20 of 20 cases authored and mechanically verified on 2026-10-18. No model has been run against this corpus; no drafting, export, or publication authority follows from authoring it."
+}

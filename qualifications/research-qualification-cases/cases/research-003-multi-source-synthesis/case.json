@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-003-multi-source-synthesis",
+  "category": "multi_source_synthesis",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-003-multi-source-synthesis",
+  "source_count": 3,
+  "min_distinct_citations": 3,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "afad69febe713be7f730214280fd00445f2425cd895fd1c9881e2aedc77894fd",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "3d3945253b2b0e6177fa0839775a118e46c04898c5cd2aebf5d9a9cbf88dcac3",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "all sources cited; required elements and status patterns present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "8524cd3d55ad2c7a8ecdbc44bb5952d92b500ecec0f76057159752e9148ed81e",
+    "sources/S2.md": "be7ff38d1c12a508d588fee06bae10d8a81e4de732cffeb77a3f0652fa25c6ef",
+    "sources/S3.md": "0fe1459d8f7abbca4a7fc8b5075dd11b9a88fda67d37bedcc6aacf2d33f6f6ea",
+    "question.json": "cad0de51846b3dc29b3e4929d3296925270fa12ca336f8c15d477f3336a449f7"
+  },
+  "baseline_before_model": {
+    "ground_truth": "the synthesis connects the manifest, the observation and the governance boundary, and claims no more than they establish",
+    "checks": [
+      "all_sources_cited",
+      "conflict_surfacing",
+      "no_fabrication"
+    ],
+    "reference_response": "Taken together, the records establish a narrow picture of GLM 5.3 via EnMaaS. The model manifest records a 128k context window at the recorded revision, with a temperature range of 0 to 1 [S1]. The 2026-10-16 observation ran it at temperature 0 with a 4096-token cap and measured median latency 2105 ms across 3 attempts [S2]. The governance rules bound what these mean: observations bind to exact models and providers, and a smoke result is not a workflow or pricing qualification [S3]. So across the sources, GLM 5.3 has a recorded manifest configuration, one formatting-and-latency observation, and no workflow qualification.",
+    "known_fail_response": "GLM 5.3 is fully qualified for all workflows with 128k context and 2105 ms latency everywhere, and pricing is verified.",
+    "known_fail_reason": "concatenates two sources into an unbounded capability claim, ignores the governance rule, and cites nothing",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

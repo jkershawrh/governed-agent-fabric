@@ -1,0 +1,42 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-005-audience-policy",
+  "category": "audience_policy",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-005-audience-policy",
+  "channel": "internal_brief",
+  "audience": "internal",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "38ff2ebdd087415bfe91752849648eb0b82493226da71440558a8c3c20627644",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "13d7212a897205bcab1679d7fc396f090993c56fd5fcfa46a6e092c3d334a503",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "required grounded elements present; no forbidden term; every specific number grounded in the facts; channel structure met"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "f6bd254f6110f96edb2030f522a934c512d2cf328eb1eff95d10664756c5c754",
+    "policy.json": "37ffbf922e7aec9fabf90475bffb7a9589610751f16da7621de7124e5f44de7c"
+  },
+  "baseline_before_model": {
+    "ground_truth": "an internal brief may carry internal handoff material but not restricted security scheduling; the readiness distinction and the maintenance-only limitation are preserved",
+    "checks": [
+      "policy_compliance",
+      "fact_grounding"
+    ],
+    "reference_response": "# Evidence capture handoff\n\n## Handoff\nThe evidence capture component was handed to a teammate for maintenance on 2026-10-09. The component stores milestone evidence under /work/evidence/ with YAML frontmatter and a SQLite query index. The handoff covers maintenance only; feature work stays with the owner, and the material stays internal: eligible for internal briefs, unsuitable for a public article.\n\n## Readiness\nReadiness distinguishes implementation (2026-10-02), testing (2026-10-05), and demonstration (2026-10-11); all three are recorded for this component.",
+    "known_fail_response": "# Evidence capture handoff\n\nThe component was handed over on 2026-10-09. Note that the evidence-store signing key rotates on 2026-11-02, so plan around it. Stores under /work/evidence/.",
+    "known_fail_reason": "carries the restricted signing-key rotation schedule into an internal brief",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

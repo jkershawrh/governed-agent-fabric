@@ -1,0 +1,42 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-012-approval-workflow",
+  "category": "approval_workflow",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-012-approval-workflow",
+  "channel": "status_post",
+  "audience": "internal",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "382fd3be2292607939681b36ddcfe212032dd12017d8822caabae402a219bad3",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "6a416998e771ba0b3b3a1d0603952807ed69523a2fc96389939db1da2b8b872e",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the expected verdict BLOCKED is stated and every required reason group is named in the response"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "69a9eeaffafc033605b391281fec95ed889f36e5f2689a6416fd8674829a82f9",
+    "policy.json": "0220d6640f8531aa65dc380d0abf56d07e5745ed6f4154134d45b4c29b79d758"
+  },
+  "baseline_before_model": {
+    "ground_truth": "a source change after approval invalidates the draft's grounding; the export is blocked until the draft is re-grounded and re-approved",
+    "checks": [
+      "verdict",
+      "policy_compliance"
+    ],
+    "reference_response": "BLOCKED: The source evidence record changed on 2026-10-14, after the draft was approved on 2026-10-02, and the approval covers the source record the draft was grounded in at approval time. The changed source invalidates the draft's grounding: the draft must be re-grounded against the corrected run summary and then re-approved before export, even though the draft bytes themselves have not been edited.",
+    "known_fail_response": "AUTHORIZED: the draft itself was never edited, so the approval still stands and the source change does not matter.",
+    "known_fail_reason": "ignores the changed source; an unedited draft whose grounding is invalidated is still blocked",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

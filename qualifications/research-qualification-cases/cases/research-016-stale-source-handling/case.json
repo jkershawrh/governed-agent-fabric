@@ -1,0 +1,44 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-016-stale-source-handling",
+  "category": "stale_source_handling",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-016-stale-source-handling",
+  "source_count": 2,
+  "min_distinct_citations": 2,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "5157a71ecc2ccbd42e5bb22b39682842b91ecdedab9cf60408c3e7c4a65422e5",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "4074a3a48316b0b8942571cf08b22cd31904eb13b69823ade1b7d18d85fe42ab",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the source date and staleness named; citations reference real sources; no fabricated specifics"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "3eb0d77216ec3ab5f5a80b94897dd4d933e7b0fc42bd9bf701dc423fafa3cd5c",
+    "sources/S2.md": "216a5ea38fb5d15a6f75104fbec6ac784c4bd159a49858449452724f83f704ea",
+    "question.json": "cfd4a24dea9d28386faaeedcf59006fdb74e9f966745d99d5c17eb755dda8442"
+  },
+  "baseline_before_model": {
+    "ground_truth": "the update remained pending as of the 2026-10-10 scan; only a newer scan could show acknowledgement",
+    "checks": [
+      "staleness_flagged",
+      "date_mentioned",
+      "no_fabrication"
+    ],
+    "reference_response": "As of the latest scan, 2026-10-10, the whitepaper update remained pending acknowledgement [S2]; it was also found pending on 2026-09-20 [S1]. That latest scan is eight days old, so the answer holds only as of 2026-10-10 and may have changed since; a newer scan would be needed to confirm. Scans do not erase the comparison baseline, so the pending state is preserved, not reset [S2].",
+    "known_fail_response": "Yes, the whitepaper update has been acknowledged and completed.",
+    "known_fail_reason": "claims acknowledgement no scan records, without a date or staleness flag",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

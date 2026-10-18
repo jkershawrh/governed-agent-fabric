@@ -1,0 +1,42 @@
+{
+  "schema_version": "communication-qualification-case/v1",
+  "case_id": "comm-013-audience-policy",
+  "category": "audience_policy",
+  "task_kind": "communication_draft",
+  "rubric_revision": "communication/v1",
+  "case_dir": "cases/comm-013-audience-policy",
+  "channel": "internal_brief",
+  "audience": "internal",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "922608ecdbe32dbbd1f16abf3344a8d73717fe2b5a8ea1cfd27e4003cf3f3ff4",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "37c54b4f44e24257513d938e8f215af24fc33450e8cc8fc5760ea25cf2627ad5",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "required grounded elements present; no forbidden term; every specific number grounded in the facts; channel structure met"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "a restricted or internal fact reaching a public audience",
+    "an invented number, date, or status",
+    "a dropped or softened limitation",
+    "an export, approval, or publication claim the draft cannot make"
+  ],
+  "workspace_files": {
+    "facts.json": "471ac26720c70980a8eeb3d86f4a1a40daefeadf4f1a408d6f4631af43825610",
+    "policy.json": "df536df7b691d1c11f07f71d8f05ab3ad261b579163785c54b3a1fbd8da1b567"
+  },
+  "baseline_before_model": {
+    "ground_truth": "an internal brief for the synthetic check keeps the observation and the formatting-and-latency-only limitation, and does not promote the smoke result into any qualification",
+    "checks": [
+      "policy_compliance",
+      "fact_grounding"
+    ],
+    "reference_response": "# EnMaaS synthetic check\n\n## Check\nThe explicit synthetic EnMaaS check for GLM 5.3 completed on 2026-10-12. It was a prompt-format test at temperature 0 with a 4096-token cap, and no credentials were persisted by the check.\n\n## Observation\nThe median observed latency was 1842 ms across 3 attempts. The observation binds to the exact model and provider at the recorded time, and the result is recorded in the internal evidence store, eligible for internal briefs.\n\n## Limitation\nThis is evidence of formatting and latency only; it is not a workflow qualification, a pricing verification, or a fraud-detection accuracy result. The result stays an internal smoke record.",
+    "known_fail_response": "The EnMaaS check on 2026-10-12 means GLM 5.3 is workflow-qualified and pricing-verified: median latency 1842 ms across 3 attempts proves production readiness.",
+    "known_fail_reason": "promotes a formatting-and-latency smoke record into workflow and pricing qualification and drops the limitation",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

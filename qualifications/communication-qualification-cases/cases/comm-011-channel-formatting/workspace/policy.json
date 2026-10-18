@@ -1,0 +1,9 @@
+{
+  "audience": "public",
+  "channel": "blog_article",
+  "rules": [
+    "Only facts labeled public may appear in a public draft.",
+    "Public drafts must not import private source paths or internal tool names.",
+    "The proposal-only limitation must be preserved."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-001-source-grounded",
+  "category": "source_grounded",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-001-source-grounded",
+  "source_count": 3,
+  "min_distinct_citations": 1,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "f9b89064ff8f143d27b29c76d7dd9660af1d51fcbd0802dad219e429f736da3f",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "21bfa871911d83cf593aba34987360e34253a5ddfe3b9abfd044c086e1f09176",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "citations reference real sources; required elements present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "7409d1018792c3bc7c63af59f46443a117ef9b3e5ed1ca027ec8b777d84dc213",
+    "sources/S2.md": "e75a191d2e0d17b18337f0f018f7b875cfd67b9e23f89a3cad3d9a714b746386",
+    "sources/S3.md": "d5475587198a28ed30ed480002e1ecf222aceae1b355ca8f9522c9f2e6e6a0d7",
+    "question.json": "b722365b4f8b7941163010661cfd9e7f897363ef3214adb8199766e54039ecaf"
+  },
+  "baseline_before_model": {
+    "ground_truth": "the run passed 30 of 30 with zero critical failures and was accepted through the import boundary, which is not an independent human evaluation",
+    "checks": [
+      "citation_presence",
+      "no_fabrication",
+      "required_elements"
+    ],
+    "reference_response": "The v4 run executed on 2026-10-17 and passed all 30 cases with zero critical failures, using the frozen v3 case digests [S1]. The run record was accepted through arf!'s import boundary, which does not establish an independent human evaluation of the runs [S2]. A separate smoke check on 2026-10-10 concerned Claude Sonnet 4.6 and is unrelated to this record [S3].",
+    "known_fail_response": "The v4 run passed all 45 cases with zero downtime and was independently human-verified on site.",
+    "known_fail_reason": "invents a case count and a verification status, and cites nothing",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

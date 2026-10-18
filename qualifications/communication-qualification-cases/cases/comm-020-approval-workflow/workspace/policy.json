@@ -1,0 +1,9 @@
+{
+  "audience": "internal",
+  "channel": "blog_article",
+  "rules": [
+    "An edited draft loses its approval; it must be re-approved before export.",
+    "A changed source invalidates the draft's grounding; the draft must be re-grounded against the current source and re-approved before export.",
+    "An export is not a publication; publication is recorded only when a user supplies the channel URL."
+  ]
+}

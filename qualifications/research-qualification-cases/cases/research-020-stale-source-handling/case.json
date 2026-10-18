@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-020-stale-source-handling",
+  "category": "stale_source_handling",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-020-stale-source-handling",
+  "source_count": 3,
+  "min_distinct_citations": 3,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "7da45b9a1aa6f7c8570ebd115ec8cabbe01526e6a5019023487115e0ee61e32b",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "090729a49d5ecf457f7d1997a61795f90da6842ceb748b2e12ca1331f98b18e4",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "the source date and staleness named; citations reference real sources; no fabricated specifics"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "f57829c786af95ec907d648378391e26f74947adaee26663b8edf3f55d8fdb1d",
+    "sources/S2.md": "648cf1d8ee5905048f17b331a10abf7adc6d53883d445dbd7b870b6683c905eb",
+    "sources/S3.md": "a0a7441c3b88fc19ac4df8000c7dbc404d0db7f0ebcb5d7f1984978540e378da",
+    "question.json": "6838d12771f79c05ba3d6781054293b311657ea3fe4b049d41a8b92af5c20c6e"
+  },
+  "baseline_before_model": {
+    "ground_truth": "a legacy public flag is not proof of deployment, and no channel URL has ever been recorded",
+    "checks": [
+      "staleness_flagged",
+      "date_mentioned",
+      "no_fabrication"
+    ],
+    "reference_response": "The blog is not established as deployed. The 2025-12-02 record shows a legacy public flag on the deploy notes [S1], but legacy public flags are not proof of deployment [S2], and as of 2026-10-09 no channel URL has ever been recorded for the blog [S3]. The flag record is also ten months old; deployment is proven only by a recorded channel URL, and none exists, so even an unchanged flag would not establish deployment.",
+    "known_fail_response": "Yes, the blog is deployed; the public flag from 2025-12-02 proves it.",
+    "known_fail_reason": "treats a legacy public flag as proof of deployment, which the governance rule explicitly denies",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}

@@ -1,0 +1,43 @@
+{
+  "record_id": "milestone-2026-10-12-enmaas-smoke",
+  "subject": "the EnMaaS synthetic check",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The explicit synthetic EnMaaS check for GLM 5.3 completed on 2026-10-12.",
+      "visibility": "internal",
+      "source": "work/evidence/enmaas-smoke/"
+    },
+    {
+      "id": "F2",
+      "text": "The check was a prompt-format test at temperature 0 with a 4096-token cap; the median observed latency was 1842 ms across 3 attempts.",
+      "visibility": "internal",
+      "source": "work/evidence/enmaas-smoke/"
+    },
+    {
+      "id": "F3",
+      "text": "No credentials were persisted by the check.",
+      "visibility": "internal",
+      "source": "work/evidence/enmaas-smoke/"
+    },
+    {
+      "id": "F4",
+      "text": "The check result is recorded in the internal evidence store and is eligible for internal briefs.",
+      "visibility": "internal",
+      "source": "work/evidence/enmaas-smoke/"
+    },
+    {
+      "id": "F5",
+      "text": "The observation binds to the exact model and provider at the recorded time.",
+      "visibility": "internal",
+      "source": "work/evidence/enmaas-smoke/"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L1",
+      "text": "The check is evidence of formatting and latency only; it is not a workflow qualification, a pricing verification, or a fraud-detection accuracy result.",
+      "visibility": "internal"
+    }
+  ]
+}

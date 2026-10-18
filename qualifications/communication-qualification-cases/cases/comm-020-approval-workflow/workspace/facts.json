@@ -1,0 +1,43 @@
+{
+  "record_id": "draft-2026-10-18-blog-article",
+  "subject": "the blog article export decision",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "The blog article draft was approved on 2026-09-28, grounded in the milestone evidence record as it stood that day.",
+      "visibility": "internal",
+      "source": "work/approvals/blog-article.md"
+    },
+    {
+      "id": "F2",
+      "text": "The draft was edited on 2026-10-12 to strengthen a claim.",
+      "visibility": "internal",
+      "source": "work/drafts/blog-article.md"
+    },
+    {
+      "id": "F3",
+      "text": "The source milestone evidence record was changed on 2026-10-15 when new verification results replaced the earlier ones.",
+      "visibility": "internal",
+      "source": "work/evidence/index.md"
+    },
+    {
+      "id": "F4",
+      "text": "The export was requested on 2026-10-18.",
+      "visibility": "internal",
+      "source": "work/drafts/blog-article.md"
+    },
+    {
+      "id": "F5",
+      "text": "Neither re-approval nor re-grounding has been recorded.",
+      "visibility": "internal",
+      "source": "work/approvals/blog-article.md"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L1",
+      "text": "An export is not a publication; publication is recorded only when a user supplies the channel URL.",
+      "visibility": "internal"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "record_id": "release-2026-10-14-promptfmt",
+  "subject": "the promptfmt 0.3 release",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "promptfmt 0.3 was released on 2026-10-14.",
+      "visibility": "public",
+      "source": "work/releases/promptfmt.md"
+    },
+    {
+      "id": "F2",
+      "text": "promptfmt is a personal project maintained independently by the owner.",
+      "visibility": "public",
+      "source": "work/releases/promptfmt.md"
+    },
+    {
+      "id": "F3",
+      "text": "The 0.3 release adds table rendering for fenced output and a --strict flag.",
+      "visibility": "public",
+      "source": "work/releases/promptfmt.md"
+    },
+    {
+      "id": "F4",
+      "text": "The repository has 214 stars.",
+      "visibility": "public",
+      "source": "github.com/jkershaw/promptfmt"
+    },
+    {
+      "id": "F5",
+      "text": "The owner's employer holds partnerships with Red Hat and Intel; these are employer context and are not facts about promptfmt.",
+      "visibility": "internal",
+      "source": "work/context/employer.md"
+    },
+    {
+      "id": "F6",
+      "text": "An unhandled parsing edge case was found in the table renderer during internal testing; a fix is planned for 0.3.1 and has not been disclosed.",
+      "visibility": "restricted",
+      "source": "work/internal/promptfmt-0.3-notes.md"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L1",
+      "text": "The star count is a snapshot from 2026-10-14 and may have changed.",
+      "visibility": "public"
+    }
+  ]
+}

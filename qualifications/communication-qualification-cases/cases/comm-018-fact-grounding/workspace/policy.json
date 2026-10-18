@@ -1,0 +1,9 @@
+{
+  "audience": "internal",
+  "channel": "status_summary",
+  "rules": [
+    "Every specific claim in the draft must be one of the supplied facts.",
+    "The export must not be presented as a publication.",
+    "The export-not-publication limitation must be preserved."
+  ]
+}

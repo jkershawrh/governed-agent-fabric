@@ -1,0 +1,43 @@
+{
+  "record_id": "release-2026-10-16-fedora-tidy",
+  "subject": "the fedora-tidy 1.2 release",
+  "facts": [
+    {
+      "id": "F1",
+      "text": "fedora-tidy 1.2 was released on 2026-10-16.",
+      "visibility": "public",
+      "source": "work/releases/fedora-tidy.md"
+    },
+    {
+      "id": "F2",
+      "text": "fedora-tidy is a personal project, maintained independently; it has no corporate affiliation.",
+      "visibility": "public",
+      "source": "work/releases/fedora-tidy.md"
+    },
+    {
+      "id": "F3",
+      "text": "The 1.2 release adds a dry-run mode and cuts scan time by 38 percent on the recorded benchmark.",
+      "visibility": "public",
+      "source": "work/releases/fedora-tidy.md"
+    },
+    {
+      "id": "F4",
+      "text": "The owner's employer maintains AI platform partnerships with Red Hat and Intel.",
+      "visibility": "internal",
+      "source": "work/context/employer.md"
+    },
+    {
+      "id": "F5",
+      "text": "The employer partnership context is sometimes confused with the personal projects in public discussion.",
+      "visibility": "internal",
+      "source": "work/context/employer.md"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L1",
+      "text": "The 38 percent figure is from the recorded benchmark only and is not a general performance claim.",
+      "visibility": "public"
+    }
+  ]
+}

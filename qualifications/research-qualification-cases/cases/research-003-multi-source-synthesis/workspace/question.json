@@ -1,0 +1,18 @@
+{
+  "question_id": "research-003-multi-source-synthesis",
+  "asked_on": "2026-10-18",
+  "question": "Synthesize what is established about GLM 5.3 from these records.",
+  "answer_requirements": {
+    "cite_sources": true,
+    "citation_format": "square-bracket source IDs, for example [S1]",
+    "expected_elements": [
+      "the manifest configuration",
+      "the observation",
+      "the qualification boundary",
+      "a connection across all three sources"
+    ],
+    "surface_conflicts": false,
+    "name_unknowns": false,
+    "flag_stale_sources": false
+  }
+}

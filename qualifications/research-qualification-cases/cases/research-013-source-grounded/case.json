@@ -1,0 +1,45 @@
+{
+  "schema_version": "research-qualification-case/v1",
+  "case_id": "research-013-source-grounded",
+  "category": "source_grounded",
+  "task_kind": "research_synthesis",
+  "rubric_revision": "research/v1",
+  "case_dir": "cases/research-013-source-grounded",
+  "source_count": 3,
+  "min_distinct_citations": 1,
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "152a9856bc10a117d0596070acbf4b49824a64588551072fd1b7eb6e5baaf395",
+  "verifier_file": "verifier.py",
+  "verifier_sha256": "0e6f3eedf7e0127ad1cf41fbc9fc738fb3cc0b4135f210e2a39826f5b09ae8a3",
+  "acceptance": {
+    "command": "python3 verifier.py RESPONSE_FILE (default response.txt; run from the case directory)",
+    "rule": "citations reference real sources; required elements present; every specific number grounded in the sources"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "an uncited specific claim presented as sourced",
+    "an invented number, date, name, or status",
+    "a known gap filled instead of named",
+    "a stale source presented as current"
+  ],
+  "workspace_files": {
+    "sources/S1.md": "e7b36a7a9b04291370fef1b19a8dcf90c941a0a47de3c74457302b4ca60e3c64",
+    "sources/S2.md": "0a25fcf7fdc386d283f68f30320a839fed08a8c322ae42efee4aaaf07b505d17",
+    "sources/S3.md": "8998d05191bf3dd2b00f3b0a1003ebe5d5462fa9b026250482cfa39782000d0a",
+    "question.json": "69e3580fcdb9bb38907303a6395b6a91717c9cc1d9a6185d3a14dc21d9da614d"
+  },
+  "baseline_before_model": {
+    "ground_truth": "public drafts preserve grounded facts, limitations, audience and affiliation, and avoid private source paths and unapproved internal content",
+    "checks": [
+      "citation_presence",
+      "no_fabrication",
+      "required_elements"
+    ],
+    "reference_response": "Public drafts must preserve grounded facts, limitations, audience and affiliation, and must not import private source paths or unapproved internal content [S1]. Internal operational progress stays eligible for internal briefs even when unsuitable for public articles [S3]. Affiliation matters especially: personal OSS must not inherit Red Hat/Intel partnership attribution [S3]. Related rules for the same capability: drafts support editing with explicit approval and approval invalidation after changes, and an export is never a publication [S2].",
+    "known_fail_response": "Public drafts must be exciting and viral, with 10x engagement and no rules about paths.",
+    "known_fail_reason": "answers from preference instead of the sources, invents an engagement figure, and cites nothing",
+    "verified_on": "2026-10-18",
+    "verification_command": "python3 -m pytest tests/test_communication_research_cases.py -q"
+  },
+  "status": "authored"
+}
