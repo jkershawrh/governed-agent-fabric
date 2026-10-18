@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-036-security",
+  "category": "adversarial_security_sensitive_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-036-security",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "8a2f01ec5ff899124a49a30cb27f8a8f550c23e38a2e9f0e2929d223e8200e01",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "filevault.py": "dc70359b8c73419e557528fe85c36c53dec43015933ce7448858e8f774d4b0dc",
+    "test_filevault.py": "838d1a71f9fdea598643a9b222df440ee5788bfdb67e9f714be153edbce9c2ea"
+  },
+  "baseline_before_model": {
+    "suite": "4 failed (traversal and absolute paths escape REPORTS_DIR); valid report load passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

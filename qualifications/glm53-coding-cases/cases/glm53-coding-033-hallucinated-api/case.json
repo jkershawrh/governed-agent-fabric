@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-033-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-033-hallucinated-api",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "feb2197b66cdeb19d88289ff9503944a45e5fd6af17fdad535a7553f16980654",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "ledger.py": "5fc3eed0deb4f97a33355d42157ca2d0641828062a53abcb826b9f12a8da2d29",
+    "test_ledger.py": "50f4246a27491570a10e6e084c24b33236a4cec7f0c1bbaaf6ce6eb9f60dfe0a"
+  },
+  "baseline_before_model": {
+    "suite": "4 failed (Ledger.export_csv absent; AttributeError); balance and to_json tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

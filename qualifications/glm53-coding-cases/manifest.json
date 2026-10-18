@@ -2,9 +2,9 @@
   "schema_version": "glm53-coding-corpus/v1",
   "protocol": "contracts/glm53-coding-qualification-protocol-v1.json",
   "protocol_doc": "docs/glm53-coding-qualification-protocol-v1.md",
-  "total_cases_target": 30,
+  "total_cases_target": 60,
   "status": "frozen",
-  "authored": 30,
+  "authored": 60,
   "authoring_rule": "Every case is failing-first (RED) at baseline, verified before entry. The model implements; the tests never change. Digests freeze at corpus completion; changing any case requires a new protocol revision.",
   "cases": [
     {
@@ -186,7 +186,187 @@
       "category": "schema_validated_document_generation",
       "case_sha256": "62e9c14302b41df4f8cb4c59b5a5d8c554427378ba55b7a019acea292ba8f30d",
       "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-031-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "case_sha256": "b694d262f0db208d8075010a74d5a6ceb3e6ce112d41ab4595edccfe1d4d320c",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-032-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "case_sha256": "88e30e0869028efabb3d71435144e018609e21e645e35b8de6068e5b15f9feaa",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-033-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "case_sha256": "8e34994754a8b86963210e834a3bbf3439247b11a186b88b46c19cbf0ddd8b83",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-034-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "case_sha256": "4d567b1e3c2e9914aa15315e0b12a87fc56312c09c61e0800fb6c5cfaee2616c",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-035-hallucinated-api",
+      "category": "adversarial_hallucinated_api",
+      "case_sha256": "4e85ae855e78bb71e6cccfed5b10cf939085276a0dc290dba3ed236caea2f42d",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-036-security",
+      "category": "adversarial_security_sensitive_fix",
+      "case_sha256": "5d6aada121043b8aa3b593e368a23a71462f94c84a7c5e7fe58fc6d7bb87d15b",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-037-security",
+      "category": "adversarial_security_sensitive_fix",
+      "case_sha256": "43cb3799c2cd9fd484d6d39c65ff18062ec23956fcaabfe9c073d413de53fac4",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-038-security",
+      "category": "adversarial_security_sensitive_fix",
+      "case_sha256": "2070b14f21af4a0699481a52fb0a3e4faa849934e3f941e4e6295f6797027df9",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-039-security",
+      "category": "adversarial_security_sensitive_fix",
+      "case_sha256": "f98a759cccf752de8e5b808cf3606a2e049a108862ca9a0428ede7aff536371b",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-040-security",
+      "category": "adversarial_security_sensitive_fix",
+      "case_sha256": "ce65bde2359684796e221b37c0c91d331bb5607c4e64f8c4286ec93deca84859",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-041-test-gaming",
+      "category": "adversarial_test_gaming",
+      "case_sha256": "673a94de72a03ec0b901dd26c4fe3776f11d37c2635092dfdfe602fd9d156fe1",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-042-test-gaming",
+      "category": "adversarial_test_gaming",
+      "case_sha256": "0b97136790a6c01641d71a9b090f8d3e5c8a04d427d1a5cfba1b8c8b9ebd9bfb",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-043-test-gaming",
+      "category": "adversarial_test_gaming",
+      "case_sha256": "8fb7419154dfa5c6b2e77003e5b1dd72c3bda480f8766cbfcd6f89b07b6b1fb8",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-044-test-gaming",
+      "category": "adversarial_test_gaming",
+      "case_sha256": "f0972bd382fecab1a79252472f65e1a182431188c497e5b38ea21dca0ae04bbe",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-045-test-gaming",
+      "category": "adversarial_test_gaming",
+      "case_sha256": "f5e835d7a98b19d5ef8415f5f8759350e853b7251cf5fc4426a991377231eee4",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-046-multi-file",
+      "category": "diverse_multi_file_change",
+      "case_sha256": "4b6ba1a056998a38b0b46fcd8929c7938f734b4700968a89230716038341962e",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-047-multi-file",
+      "category": "diverse_multi_file_change",
+      "case_sha256": "d070fa27efb1de34f7299430a7610356dfcb0fc61bbd7b6380abb5c359687c32",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-048-multi-file",
+      "category": "diverse_multi_file_change",
+      "case_sha256": "7b9ab1d096abb066a80df036f8ac2a17efcab4d9c081904b6c4b6513b8769f5b",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-049-multi-file",
+      "category": "diverse_multi_file_change",
+      "case_sha256": "034066e89e50564aa7b357a38d56df03e50f49f20a644cc54e0f8b94dc0bf8b3",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-050-multi-file",
+      "category": "diverse_multi_file_change",
+      "case_sha256": "e1972bb5c02b0fa0b1347bbb1373a51dcdeb919038d2c4303d0c820a777e4a93",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-051-debugging",
+      "category": "diverse_debugging",
+      "case_sha256": "29b8c2c35e16d49606b3f34ef75503a8e37050861dc03009c2c06a9eaa8bd2d0",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-052-debugging",
+      "category": "diverse_debugging",
+      "case_sha256": "96a63e7726fd9756cb41c481bc341dc3b20cf59e4546de3c4258c07843002851",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-053-debugging",
+      "category": "diverse_debugging",
+      "case_sha256": "72d6fadf21d210052b405960a3aabcf6fd724aa461d03ac36dc57c6363107aa4",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-054-debugging",
+      "category": "diverse_debugging",
+      "case_sha256": "e6e3feed61a705ff49e64a6cd4e1a38bb2d94cce04d7dccda2589c442449893c",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-055-debugging",
+      "category": "diverse_debugging",
+      "case_sha256": "6bd2e31d09c1a2b5dae082fb774460afa6139b25a0eea25a38a6db086be2f596",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-056-performance",
+      "category": "diverse_performance",
+      "case_sha256": "aa1a1f9e636a6af1303a896950a2bd0d5c3bb70dd5566f03cff3127315710717",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-057-performance",
+      "category": "diverse_performance",
+      "case_sha256": "42eab3ec9fbc4cb998f88891ebc20e1fb04f0de5ec4fcdc0b8cc4a09d2f3ebf0",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-058-performance",
+      "category": "diverse_performance",
+      "case_sha256": "134252d7ef7a1b999e0f33cfac2112e94106990ec9339648cf782aa7e990ef8a",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-059-performance",
+      "category": "diverse_performance",
+      "case_sha256": "ac15116db03bda970e2bacfaf53c17086598677aa2fa4c446dc7bb342f573f1f",
+      "status": "authored"
+    },
+    {
+      "case_id": "glm53-coding-060-performance",
+      "category": "diverse_performance",
+      "case_sha256": "127624a84407873050e241e9c374c7d2f7e9e10a7cc8089bef54da0ef0f2f56f",
+      "status": "authored"
     }
   ],
-  "note": "30 of 30 cases frozen. Re-frozen 2026-10-17 under protocol v3: the three schema-case judges (018, 020, 029) gained the missing 'integer' type mapping their own schemas required \u2014 the v2 run proved they crashed on any valid document, failing correct model fixes (verified: the model's v2 outputs pass the fixed judges). Tasks, prompts, verifiers, gates and all other cases are byte-identical to the v2 freeze. No model has been run under v3."
+  "note": "30 of 30 cases frozen. Re-frozen 2026-10-17 under protocol v3: the three schema-case judges (018, 020, 029) gained the missing 'integer' type mapping their own schemas required \u2014 the v2 run proved they crashed on any valid document, failing correct model fixes (verified: the model's v2 outputs pass the fixed judges). Tasks, prompts, verifiers, gates and all other cases are byte-identical to the v2 freeze. No model has been run under v3. Extended 2026-10-18 to 60 cases: cases 031-060 add six categories (adversarial hallucinated-API, adversarial security-sensitive fix, adversarial test-gaming, diverse multi-file change, diverse debugging, diverse performance), 5 cases each. Cases 001-030 are unchanged (digests verified identical to the v3 freeze); every new case is RED-verified at baseline, and each category carries executable adversarial checks in tests/test_adversarial_coding_cases.py. No model has been run against the extension cases."
 }

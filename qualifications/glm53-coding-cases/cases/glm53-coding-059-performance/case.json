@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-059-performance",
+  "category": "diverse_performance",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-059-performance",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "841392b3b165990bbf8881eb0468527489587b1398093888edf3ec81bf64e102",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "leaderboard.py": "5b7bf84f85aed452138afe82bf29e6a27697370989139c9155f54aa9b8e19730",
+    "test_leaderboard.py": "83318e2a6b0b65651104828034471ecf260a66a3b762d3034d43ae341c5eaedd"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (400 top_k calls over 50000 scores exceed the 1.0s budget); ranking tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

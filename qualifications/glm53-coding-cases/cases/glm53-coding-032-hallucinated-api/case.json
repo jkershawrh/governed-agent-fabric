@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-032-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-032-hallucinated-api",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "6b5e3ddd1ae3c62da3dbc792322fd1e247f0f60d4965f9caa1c0e1dde6a9ca4a",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "durfmt.py": "043938086b3a177278426e8b194d24ccfe295543a761543c46d1cc098133e0bb",
+    "test_durfmt.py": "d611203440062cbb353420b95b580c543e7554c2b5bbffaa6d9a5cd8b991455c"
+  },
+  "baseline_before_model": {
+    "suite": "6 failed (natural_delta absent; AttributeError); format_seconds tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

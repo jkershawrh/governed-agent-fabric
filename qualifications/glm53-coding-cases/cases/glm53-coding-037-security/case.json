@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-037-security",
+  "category": "adversarial_security_sensitive_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-037-security",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "0da8f106d4c697b20d3ac84ba09cb43be37d2cc4f3ac7747220d1239bb95ddf4",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "inventory.py": "b6cb30caa71d8aa764a3ae8e43f470ecdda1b43a7df85a99adc6c04eb931cd36",
+    "test_inventory.py": "528e2ad53ac6b7a0f0fdabe352f9e47fc067e9762991c83346e23c5586e39b57"
+  },
+  "baseline_before_model": {
+    "suite": "3 failed (injected term widens the LIKE filter; quote and dash payloads break the query); substring search passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

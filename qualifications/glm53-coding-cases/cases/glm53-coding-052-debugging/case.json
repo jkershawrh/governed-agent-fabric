@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-052-debugging",
+  "category": "diverse_debugging",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-052-debugging",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "f126b920407c7527ca60a39ce4faad1eb7870da2feffe815a7986974d364f2da",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "pagination.py": "72da8f839b408d38ad3b838eb79fb480bbc37b011d98716ff0db019e72b992b4",
+    "test_pagination.py": "3513e320b2a09c9f40fa186355cab310b60e3cb7d5cc107a3e9c2a8046270d10"
+  },
+  "baseline_before_model": {
+    "suite": "7 failed (page 1 offset by one page, page 0 accepted, partial page dropped from counts); past-the-end page passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

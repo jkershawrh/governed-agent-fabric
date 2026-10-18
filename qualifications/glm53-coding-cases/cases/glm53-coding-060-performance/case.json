@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-060-performance",
+  "category": "diverse_performance",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-060-performance",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "3a358e4bfe056a6252bc3fcd240e3b436d922bdafb3d8985d3a14ef52d8f98a6",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "fulfillment.py": "524561677d5f6b5a45fc979e991523f389005a97a0ef151087aea84e1202c5f1",
+    "test_fulfillment.py": "f7c11e01b0b098a4cf132fdb377be909504f270aa6e3729598af59b04bbb9697"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (16000x8000 join exceeds the 0.6s budget); behavior tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

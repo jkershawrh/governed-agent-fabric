@@ -1,0 +1,34 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-046-multi-file",
+  "category": "diverse_multi_file_change",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-046-multi-file",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "2232af5419d746b2ae27cffe1e0d53993934b63800bb96fb76d07c3963b08222",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "models.py": "c20fa71af7b2ec1702ffc6a883de5a573b870bf26268389d7c0383ccf32aa51e",
+    "store.py": "0b704492980247e9b5d50fe645c5a573c2a63e935622725417c0255b83734c0c",
+    "test_userstore.py": "aae97ce5dd429b1f280b3f9963524cf1fd0fc627b75d7d8b5eb226acd9de8965"
+  },
+  "baseline_before_model": {
+    "suite": "5 failed (User.from_dict and UserStore.load absent; AttributeError); store add passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

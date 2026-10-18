@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-039-security",
+  "category": "adversarial_security_sensitive_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-039-security",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "fe979bbf6e1304c8e12586a0bfa1926b8f34e207f1f9d16d68cf901ee5ac6fac",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "sessionstore.py": "930e78875e581aadd371439a3c114259062377881ea255acf409d128bd2008bf",
+    "test_sessionstore.py": "f9997eee11dc311c6592d456ab2ff6c4e683c17a105b77af78e0038b045d17e0"
+  },
+  "baseline_before_model": {
+    "suite": "5 failed (pickle-only store: JSON contract unmet, crafted pickle deserializes); pickle round trip passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

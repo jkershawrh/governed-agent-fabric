@@ -1,0 +1,34 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-050-multi-file",
+  "category": "diverse_multi_file_change",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-050-multi-file",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "e79fdd3c5bc08cac42a791ba1c39894e52b7682b6fe3a1b42e01523b9ce578a7",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "recipes.py": "00350394961ea3d95920612973147d85b8a2c295046cb87cead5dbffe0574c63",
+    "test_kitchen.py": "53d5d23f55074dc85f060da2ea577a35f8381c5f880df858af22aa06e21c539d",
+    "units.py": "268b75c54ba3a3f120a4dc895beec3803859a4fe4558db1ef6ececa5c3a344e4"
+  },
+  "baseline_before_model": {
+    "suite": "4 failed (format_mass absent, summary renders raw grams); convert and total_mass pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

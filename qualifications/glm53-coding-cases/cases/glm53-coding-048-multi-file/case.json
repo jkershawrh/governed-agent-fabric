@@ -1,0 +1,34 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-048-multi-file",
+  "category": "diverse_multi_file_change",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-048-multi-file",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "19435bf9a75c737fdde6c21cd705c66a2de7bbaf685096abdc82151b725f6c68",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "events.py": "81d82c43eb7ece739232f01ae8a88281f8bddb21be8218fa3be2ae64463f5623",
+    "pipeline.py": "de9c8c541398f68d14314445e5cd2b1af53867c820b704446e5b05f1528d978d",
+    "test_ingestion.py": "4b0064e8374936992cdfee33bfa55adc63e472656eb5a0030f0b4547cefeb1a4"
+  },
+  "baseline_before_model": {
+    "suite": "6 failed (Event still three-field, Pipeline.actors absent); three-field rejection and structural parse wiring pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

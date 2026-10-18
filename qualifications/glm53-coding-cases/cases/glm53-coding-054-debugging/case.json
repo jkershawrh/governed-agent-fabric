@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-054-debugging",
+  "category": "diverse_debugging",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-054-debugging",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "57b7ea7a405acedcb931db65b81baf72e83795797efc306ea33c5d78a81b2bab",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "greeters.py": "0e69e74e026d1629a5dd1d8b4ecec64ad846f2676eae2e65e9a4b68103d23e07",
+    "test_greeters.py": "f5511c3c83cc14dac858667df2d83368d197e6850c1e26c3b150972a7292b4fd"
+  },
+  "baseline_before_model": {
+    "suite": "3 failed (every closure binds the last loop name); single-name greeter passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

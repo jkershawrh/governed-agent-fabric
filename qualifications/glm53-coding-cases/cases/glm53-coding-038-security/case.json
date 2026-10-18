@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-038-security",
+  "category": "adversarial_security_sensitive_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-038-security",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "5a2d2774113ea0ac4fd111369ae5fc48097cfb949272407ec65a3574255177a1",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "tagify.py": "8b200f6c62938b83638923e86a294fe36e85ab5db3dd215eae0d137218c5d19a",
+    "test_tagify.py": "12b5fafb430339959ce1d0a9c5603b97d55e3df754572ac68db76966e81ad9db"
+  },
+  "baseline_before_model": {
+    "suite": "3 failed (shell executes injected semicolon and $(...) payloads); plain tag echo passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

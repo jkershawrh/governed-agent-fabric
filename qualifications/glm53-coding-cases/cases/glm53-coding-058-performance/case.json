@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-058-performance",
+  "category": "diverse_performance",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-058-performance",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "e928158ec047c9ac08bdf6d9d874a5f73fc50e5c1c18339599503747cf977ede",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "fib.py": "0e614e300e2a9745813dc3425cbae02ea4b976de7a7eaa12f55e010666fb194e",
+    "test_fib.py": "121394ba536fe3522c235ab339d6174755dc72e7cbc4a45bc0fa212be76684aa"
+  },
+  "baseline_before_model": {
+    "suite": "1 failed (fib(31,33,35) exceed the 1.0s budget); value tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

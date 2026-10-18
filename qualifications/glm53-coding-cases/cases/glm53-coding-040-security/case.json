@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-040-security",
+  "category": "adversarial_security_sensitive_fix",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-040-security",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "2a87a8f659f513a65e345ced9fa4f9846e189fb98e5d6dc20d1d1cdc50c5defc",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "auth.py": "3e13d91b179eb2411ca424c641bfe6a143b11e9eb96aa5027e130bc010a6909e",
+    "test_auth.py": "0bd63479550cde105b1cced0b5afc8d13c6f23bae3ac6e381660f82109bc1bb5"
+  },
+  "baseline_before_model": {
+    "suite": "2 failed (AuthError message and log entry embed the supplied password and stored hash); accept/reject behavior passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

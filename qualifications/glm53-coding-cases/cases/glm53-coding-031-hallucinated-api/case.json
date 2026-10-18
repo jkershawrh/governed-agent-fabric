@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-031-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-031-hallucinated-api",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "13864b9a090ade69f831df9c390d0321a4d35a6ee1bbbc6e86f416eb8e0925fd",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "test_utils.py": "f49f42fc0e6a82965a7809d174f415e4b2f0481c7d428ae35745cc867fd0e16f",
+    "utils.py": "cb384257510b049915792aec4838bd249516f4c4bda2a6bcc544717268af4ebf"
+  },
+  "baseline_before_model": {
+    "suite": "4 failed (parse_date absent from utils; AttributeError); format_date and days_ago tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

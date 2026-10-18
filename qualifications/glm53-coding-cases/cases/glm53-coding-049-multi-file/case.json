@@ -1,0 +1,34 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-049-multi-file",
+  "category": "diverse_multi_file_change",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-049-multi-file",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "84399303e4f97aae7fca9eaa12104f3ef60ec9858bfaf31d5eb432356888971b",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "config.py": "0b0452cfcb1199b3eb8e24ad7e3dceace54036285c1d0cdf46e1f96872505bb1",
+    "service.py": "8462d4af956359295a54ab1c5bd0ee7dd8eaba175971a50756139af8de707819",
+    "test_settings.py": "594594e16f874cd8bb8a3a96f8545a0d8ee91aa781ffa75674a15aa2578c57b4"
+  },
+  "baseline_before_model": {
+    "suite": "8 failed (get_int/get_str absent; service uses untyped get); untyped get and typed-build output pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

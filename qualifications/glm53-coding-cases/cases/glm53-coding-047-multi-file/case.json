@@ -1,0 +1,34 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-047-multi-file",
+  "category": "diverse_multi_file_change",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-047-multi-file",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "5559fc348f67955b8e326fadc8de2702578133c1bd7e0570f2ee05cb42976db0",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "cart.py": "2e87d07cdd95dc25aea539159d9ff1fb820cf258e6a70e918980327e51a657a6",
+    "pricing.py": "1e04736772f98782f6a1b62818577d4a96210c8bd119593d7711cd27e25e3322",
+    "test_checkout.py": "8179bd3cd090ac2f3e1d10ef19ab412d48246b4e309e3bfc36f744799d61eb60"
+  },
+  "baseline_before_model": {
+    "suite": "7 failed (Price arithmetic absent, Cart.total absent, describe returns raw cents); cents/add contract passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

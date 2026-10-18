@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-053-debugging",
+  "category": "diverse_debugging",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-053-debugging",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "d29329992a3bffd49af68c97925787ec3d4dbd8859d8a196b0c0429d83135431",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "registry.py": "1099d23f28055d26208f9c64c771025a80ac0fb562d005ad6c919b668b8ee970",
+    "test_registry.py": "0aba64e1d96fe05fe5dfe0468992021bb97e7a43f8d0dc70dce8611f39f81b89"
+  },
+  "baseline_before_model": {
+    "suite": "2 failed (tag list shared across registrations; caller list aliased); basic register/add_tag/tags passes",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-035-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-035-hallucinated-api",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "583efc961947e5e24a0a0347987ba065658739e7fd70986602a70305110acaaa",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "groups.py": "3e947eeb47a877ecc9d64cdd0308c8523b5a46e4d8f73073d45809b1e83e9d5e",
+    "test_groups.py": "462e59d3f0de1ff8ccb1c87e875076c62b17041435155e81ca6b242ac4ee827f"
+  },
+  "baseline_before_model": {
+    "suite": "4 failed (chunk absent; AttributeError); flatten and unique tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

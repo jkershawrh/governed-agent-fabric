@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-034-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-034-hallucinated-api",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "216fb6c5024d030b0d63e934895f285965486fcf0c0fac478593f524478c43eb",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "survey.py": "79c455640a99b8f5a067c67f40ad27baa5012f24fa2e9e08c25d5c65db57a6a4",
+    "test_survey.py": "d9b30991450b1ed73ad0dc43baa19187a8711b9195c007e519ec62087a5cf3ba"
+  },
+  "baseline_before_model": {
+    "suite": "4 failed (weighted_total absent; AttributeError); count_responses tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}

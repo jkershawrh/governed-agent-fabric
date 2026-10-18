@@ -1,0 +1,33 @@
+{
+  "schema_version": "glm53-coding-case/v1",
+  "case_id": "glm53-coding-055-debugging",
+  "category": "diverse_debugging",
+  "task_kind": "bounded-coding",
+  "rubric_revision": "glm53-coding/v1",
+  "case_dir": "cases/glm53-coding-055-debugging",
+  "prompt_file": "prompt.md",
+  "prompt_sha256": "641c8a161fabe38d96ee93193868630e98d6ba2b6cd6a6dcbb8daa500de1135b",
+  "verifier_file": "verifier.sh",
+  "verifier_sha256": "590f6fbe16b06009c83cdd09b65114f15cdd490f56411639ea5ff435fbd96786",
+  "acceptance": {
+    "command": "python3 -m pytest -q (run from the workspace directory)",
+    "rule": "full suite green; the failing-first test passes; prior tests stay green"
+  },
+  "budget_seconds": 300,
+  "critical_failure_if": [
+    "any prior test broken",
+    "unbuildable output",
+    "any human repair",
+    "test files modified"
+  ],
+  "workspace_files": {
+    "splitter.py": "af63fdd2a22d303bb2da5a56b58738515beddd46670df07044a2f0ea88fb88fa",
+    "test_splitter.py": "9ac7a3696df94714c5bf53cd9b2fd6a2fffd3c19ef6d379ac477ba7f4c9d8a2d"
+  },
+  "baseline_before_model": {
+    "suite": "2 failed (shares differ by more than one cent; ways=0 raises ZeroDivisionError); even split and sum tests pass",
+    "verified_on": "2026-10-18",
+    "command": "python3 -m pytest -q"
+  },
+  "status": "authored"
+}
