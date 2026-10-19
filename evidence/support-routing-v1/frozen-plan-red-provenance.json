@@ -1,0 +1,8 @@
+{
+  "failure": "An unsigned, uncommitted, self-consistent fabricated plan was scored without verifying the frozen producer source.",
+  "sha256": {
+    "tests/test_support_routing.py": "ef94a518c1dffc94c129b28ab6e61cab91f81eb8da75d3a5095465460353bca5",
+    "support_routing.py": "f89463ec1189347eeff32f5c70a4247da3f8d42db732c77d7e9a695f337d92ac",
+    "evidence/support-routing-v1/frozen-plan-red.txt": "a8e3f0a048223dd7e09af10ba99179b2f64583f385c816c8ba291dbc97d7bb27"
+  }
+}

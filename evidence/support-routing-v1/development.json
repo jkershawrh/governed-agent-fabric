@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-10-19T17:46:14.082325+00:00",
+  "baseline_revision": "a5e1a73c2828fc2d67594b1d4da4450fad492224",
+  "scope": "Final complete development suite before selecting or measuring the actual cohort",
+  "TDD": {
+    "initial_red": "component-red.txt",
+    "initial_red_scope": "New interface absent; not a behavioral regression claim",
+    "behavioral_red": "frozen-plan-red.txt",
+    "behavioral_red_provenance": "frozen-plan-red-provenance.json",
+    "regression": "Fabricated unsigned, uncommitted self-consistent plans previously scored; now refused",
+    "component_green": "frozen-plan-green.txt",
+    "full_green": "full-suite-final.txt",
+    "tests_passed": 826,
+    "intermediate_run": "full-suite.txt",
+    "intermediate_scope": "825 passing tests before final scorer repair; not used as final source evidence"
+  },
+  "EDD": "Prospective independent original labels, 72 cases, three baselines and unchanged gates",
+  "CDD": "Committed signed research plan and exact source/profile/reference hashes; no capability qualification or action authority",
+  "BDD": "Selection disjointness; invalid/fabricated plans; denominator refusal; quality success cannot hide baseline loss",
+  "CBT": "Producer selection and scoring tested independently from consumer classifier/retrieval/transport",
+  "engineering_gate": "GREEN",
+  "product_gate": "AMBER",
+  "model_calls": 0,
+  "workload_actions": 0,
+  "source_sha256": {
+    "support_routing.py": "34b6c1caaad08321638ce3d025fd407db62e8483665cc8ebe34fdd52162340c6",
+    "tests/test_support_routing.py": "ef94a518c1dffc94c129b28ab6e61cab91f81eb8da75d3a5095465460353bca5",
+    "contracts/support-routing-v1.json": "52a3e46d05918885a5685f1084122948ffd3003837b9222b429fb8b4707150f3"
+  },
+  "artifact_sha256": {
+    "full-suite-final.txt": "ed75e46f38ec2f7f03bfd8b5061eeb271ba30294ae72a0914f041bb0ff827ee6",
+    "audit.py": "95c56c91c5679eb057c9dd75b55b6a3b282186613dbc600884780af1acd7d405",
+    "frozen-plan-green.txt": "3eb2232b9104e25e5f3f2b3f75dc819b3b5c3c41fdab4b85332620c0950a0494",
+    "component-red.txt": "d423213173b3d894ae885b7fbdae547abfad25a0a22d0cf9465e48c410a4fcf4",
+    "red-provenance.json": "ff98f98dff539c3fea6604c4c8a6616242d37cedf344ec1d6822981062513e75",
+    "component-green.txt": "fe4af48c6ca04ae1c5d1c3b81c35bb50697f4c5647cb5f89aee2eb525bc60e07",
+    "frozen-plan-red.txt": "a8e3f0a048223dd7e09af10ba99179b2f64583f385c816c8ba291dbc97d7bb27",
+    "full-suite.txt": "4eef428585d2a4c664ed6df8b6822c2c309bc212f039786da48128c4fd1c87db",
+    "frozen-plan-red-provenance.json": "af83f5520ccd1222089cd3eacd071e62b88e3f00cc82710f8727c08f8e72b744"
+  }
+}

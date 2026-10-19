@@ -1,0 +1,21 @@
+test_support_routing (unittest.loader._FailedTest.test_support_routing) ... ERROR
+
+======================================================================
+ERROR: test_support_routing (unittest.loader._FailedTest.test_support_routing)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_support_routing
+Traceback (most recent call last):
+  File "/Users/jkershaw/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_support_routing.py", line 6, in <module>
+    import support_routing as routing
+ModuleNotFoundError: No module named 'support_routing'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
