@@ -20,13 +20,13 @@ from jsonschema import validate, ValidationError
 import proxy_inference
 
 ROOT = Path(__file__).resolve().parent
-PROCEDURE_PATH = ROOT / 'contracts/document-intake-procedure-v1.json'
-CASES_PATH = ROOT / 'contracts/document-intake-cases-v1.json'
-ACCEPTANCE_PATH = ROOT / 'contracts/portable-document-pilot-v1.json'
+PROCEDURE_PATH = ROOT / 'contracts/document-intake-procedure-v2.json'
+CASES_PATH = ROOT / 'contracts/document-intake-cases-v2.json'
+ACCEPTANCE_PATH = ROOT / 'contracts/portable-document-pilot-v2.json'
 PROCEDURE = json.loads(PROCEDURE_PATH.read_text())
 SOURCE_NAMES = ['portable_workflow.py', 'proxy_inference.py', 'requirements.txt',
-                'contracts/document-intake-procedure-v1.json', 'contracts/document-intake-cases-v1.json',
-                'contracts/portable-document-pilot-v1.json', 'contracts/workload-capability-v1.schema.json',
+                'contracts/document-intake-procedure-v2.json', 'contracts/document-intake-cases-v2.json',
+                'contracts/portable-document-pilot-v2.json', 'contracts/workload-capability-v1.schema.json',
                 'contracts/portable-pilot-issuer-v1.json']
 
 
@@ -103,11 +103,13 @@ def freeze(profile, output):
         for case in pack[stage]:
             if baseline(case['document']) != case['expected']:
                 raise ValueError('Declared reference conflicts with input grammar')
+            if stage == 'qualification' and case['expected']['status'] != 'extract':
+                raise ValueError('Model qualification requires validated-input scope')
     if {input_digest(c['document']) for c in pack['qualification']} & {input_digest(c['document']) for c in pack['confirmation']}:
         raise ValueError('Qualification and confirmation inputs overlap')
     protocol = {'schema_version': 'workload-measurement-protocol/v1',
                 'task_kind': PROCEDURE['task_kind'], 'rubric_revision': PROCEDURE['rubric_revision'],
-                'environment': 'portable-document-pilot/v1', 'input_unit': 'characters',
+                'environment': 'portable-document-pilot/v2', 'input_unit': 'characters',
                 'sensitivities': ['public'], 'procedure_sha256': digest(PROCEDURE),
                 'case_manifest': {c['id']: {'input_sha256': input_digest(c['document']),
                                           'reference_sha256': digest(c['expected']), 'input_size': len(c['document'])}
@@ -280,7 +282,7 @@ def run(frozen, output, key):
     write_new(output / 'packet.json', packet)
     write_new(output / 'public-key.json', trust)
     write_new(output / 'baseline.json', baseline_rows)
-    summary = {'schema_version': 'portable-document-qualification/v1', 'freeze_sha256': frozen['freeze_sha256'],
+    summary = {'schema_version': 'portable-document-qualification/v2', 'freeze_sha256': frozen['freeze_sha256'],
                'planned_model_calls': 24, 'observed_model_calls': len(rows), 'retries': 0,
                'quality': packet['record']['quality'], 'load_points': packet['record']['load_points'],
                'correct': sum(r['accepted'] for r in rows), 'baseline_correct': sum(r['correct'] for r in baseline_rows),

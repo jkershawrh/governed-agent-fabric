@@ -1,5 +1,7 @@
 # Portable document qualification pilot v1
 
+Historical v1 protocol. Its [live result is RED](portable-workflow-v1-results.md); use the pinned revisions in that result to reproduce the historical implementation. The current runner implements the separately versioned [v2 workflow](portable-workflow-v2.md).
+
 This iteration measures one bounded document workflow and exports evidence through `workload-capability/v1`. The separate Workload-Side Inference repository verifies the signature, measurements and scope before selection and independently checks the answer. No application host is contacted or required. The existing application-specific records and old results remain unchanged.
 
 The [prospective protocol](../contracts/portable-document-pilot-v1.json), [procedure](../contracts/document-intake-procedure-v1.json), [authored cases](../contracts/document-intake-cases-v1.json) and [record schema](../contracts/workload-capability-v1.schema.json) are versioned inputs. The workflow is intake → classify/extract → verify → accepted or review. It uses a small purchase-order field grammar with explicit duplicate/missing/invalid-field rules. All documents are fictional; no production data is accessed.

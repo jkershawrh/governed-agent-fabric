@@ -1,0 +1,25 @@
+{
+  "schema_version": "portable-workflow-v2-development/v1",
+  "base_revision": "a7576f43c2d8e475f74634f2328722e877d2a338",
+  "TDD": "Scope regression failed before implementation: producer allowed a malformed qualification input. It now refuses before freezing or model access. All seven component tests pass.",
+  "EDD": "Evaluation-driven: new authored documents, narrower explicit valid-input scope, unchanged full-correctness and deadline requirements. V1 failure remains 18/24, not regraded.",
+  "CDD": "Signed workload-capability/v1 remains unchanged; new task rubric and procedure digest bind the narrower scope.",
+  "BDD": "Malformed inputs cannot enter v2 model qualification; all actual model outcomes remain in the denominator. Consumer routes malformed inputs to deterministic review.",
+  "CBT": "Independent producer parser/transport/freeze tests and consumer contract/routing components; full regression suite includes real isolated-worker checks.",
+  "full_suite_tests": 821,
+  "full_suite_failures": 0,
+  "live_v2_model_calls": 0,
+  "v1_live_model_calls": 24,
+  "source_sha256": {
+    "portable_workflow.py": "0465e43f64578001c1322184b820474f592410573b810d7e071abbb0317b43cf",
+    "proxy_inference.py": "c24886c59689fca613dabf08cd437068b8f238fa9b1cf2caae87baa1e1634611",
+    "requirements.txt": "2ecaf02c17ff544771f49ed3299bd5e1dc5101ba1c7a0e0d215bf8232c706c43",
+    "contracts/document-intake-procedure-v2.json": "ea0babaff599c56970e112cecc5fb18849fe799c8d08f9acfee31105bd03b5c1",
+    "contracts/document-intake-cases-v2.json": "fa5ca0b6db1467d329e2d8dd35b1321c8e66c25bfe55130bf9147607086509fb",
+    "contracts/portable-document-pilot-v2.json": "2aa6f7859b12498a19d908e824980fce412a07d1694ae88c3f1ec4f284965ff8",
+    "contracts/workload-capability-v1.schema.json": "aef934d76db0cc54b6c54e8eacf9c419140e40508fa877a8fede9da952e5be75",
+    "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+    "tests/test_portable_workflow.py": "1f61b06582cb0c070bd2993d606659f2abdecdb2c5ec8ead63a2d5bb0995962c"
+  },
+  "production_qualified": false
+}

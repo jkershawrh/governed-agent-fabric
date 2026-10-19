@@ -1,0 +1,7 @@
+{
+  "test_source": "tests/test_portable_workflow.py",
+  "test_source_sha256": "1f61b06582cb0c070bd2993d606659f2abdecdb2c5ec8ead63a2d5bb0995962c",
+  "red_output": "scope-red.txt",
+  "red_sha256": "d4c0c0a6114713445033adaed0a95b3004cce935e57598a1ab654c143ed7e263",
+  "interpretation": "Behavioral failure before v2: invalid source reaches model; producer accepts invalid qualification scope. Consumer also records missing v2 case file as interface absence, not a behavioral failure."
+}

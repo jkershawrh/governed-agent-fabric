@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import portable_workflow as workflow
 
@@ -10,6 +11,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PortableWorkflowTests(unittest.TestCase):
+    def test_v2_qualification_cannot_include_inputs_requiring_review(self):
+        pack = json.loads(workflow.CASES_PATH.read_text())
+        pack['qualification'][0]['document'] = 'Document: Purchase order\n'
+        pack['qualification'][0]['expected'] = workflow.baseline(pack['qualification'][0]['document'])
+        profile = {'id': 'example', 'api_base': 'https://example.invalid/v1', 'model': 'model',
+                   'system_fingerprint': 'revision', 'max_tokens': 128, 'timeout_seconds': 30}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'cases.json'
+            path.write_text(json.dumps(pack))
+            with patch.object(workflow, 'CASES_PATH', path):
+                with self.assertRaisesRegex(ValueError, 'validated-input'):
+                    workflow.freeze(profile, Path(temp) / 'freeze.json')
+
     def test_all_declared_references_match_the_published_grammar(self):
         pack = json.loads((ROOT / 'contracts/document-intake-cases-v1.json').read_text())
         for stage in ('qualification', 'confirmation'):
