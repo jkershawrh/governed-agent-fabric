@@ -1,0 +1,295 @@
+{
+  "schema_version": "support-routing-audit/v1",
+  "audited_at": "2026-10-19T17:49:04.595378+00:00",
+  "all_checks_passed": true,
+  "checks": {
+    "identical_protocols": true,
+    "signature_verified": true,
+    "reference_digest": true,
+    "packet_binding": true,
+    "source_bytes": true,
+    "committed_plan": true,
+    "artifact_hashes": true,
+    "upstream_data_hashes": true,
+    "all_986_training_examples": true,
+    "original_independent_labels": true,
+    "unique_disjoint_inputs": true,
+    "no_test_answers_in_inputs": true,
+    "twelve_per_original_label": true,
+    "prospective_selection": true,
+    "complete_denominator": true,
+    "single_attempt_zero_actions": true,
+    "exact_intents_and_prompts": true,
+    "timestamps_and_identity": true,
+    "score_word_char_tfidf_linear_svc": true,
+    "score_word_char_tfidf_nearest_neighbor": true,
+    "score_keyword_rules": true,
+    "model_correct": true,
+    "all_receipts_present": true
+  },
+  "model_correct": 72,
+  "comparisons": {
+    "word_char_tfidf_linear_svc": {
+      "correct": 72,
+      "model_only_correct": 0,
+      "baseline_only_correct": 0,
+      "net_correct_gain": 0,
+      "one_sided_p": 1.0
+    },
+    "word_char_tfidf_nearest_neighbor": {
+      "correct": 70,
+      "model_only_correct": 2,
+      "baseline_only_correct": 0,
+      "net_correct_gain": 2,
+      "one_sided_p": 0.25
+    },
+    "keyword_rules": {
+      "correct": 44,
+      "model_only_correct": 28,
+      "baseline_only_correct": 0,
+      "net_correct_gain": 28,
+      "one_sided_p": 3.725290298461914e-09
+    }
+  },
+  "confusion": {
+    "model": [
+      {
+        "expected": "Refund_not_showing_up",
+        "proposed": "Refund_not_showing_up",
+        "count": 12
+      },
+      {
+        "expected": "card_payment_not_recognised",
+        "proposed": "card_payment_not_recognised",
+        "count": 12
+      },
+      {
+        "expected": "declined_card_payment",
+        "proposed": "declined_card_payment",
+        "count": 12
+      },
+      {
+        "expected": "pending_card_payment",
+        "proposed": "pending_card_payment",
+        "count": 12
+      },
+      {
+        "expected": "request_refund",
+        "proposed": "request_refund",
+        "count": 12
+      },
+      {
+        "expected": "transaction_charged_twice",
+        "proposed": "transaction_charged_twice",
+        "count": 12
+      }
+    ],
+    "word_char_tfidf_linear_svc": [
+      {
+        "expected": "Refund_not_showing_up",
+        "proposed": "Refund_not_showing_up",
+        "count": 12
+      },
+      {
+        "expected": "card_payment_not_recognised",
+        "proposed": "card_payment_not_recognised",
+        "count": 12
+      },
+      {
+        "expected": "declined_card_payment",
+        "proposed": "declined_card_payment",
+        "count": 12
+      },
+      {
+        "expected": "pending_card_payment",
+        "proposed": "pending_card_payment",
+        "count": 12
+      },
+      {
+        "expected": "request_refund",
+        "proposed": "request_refund",
+        "count": 12
+      },
+      {
+        "expected": "transaction_charged_twice",
+        "proposed": "transaction_charged_twice",
+        "count": 12
+      }
+    ],
+    "word_char_tfidf_nearest_neighbor": [
+      {
+        "expected": "Refund_not_showing_up",
+        "proposed": "Refund_not_showing_up",
+        "count": 12
+      },
+      {
+        "expected": "card_payment_not_recognised",
+        "proposed": "card_payment_not_recognised",
+        "count": 11
+      },
+      {
+        "expected": "card_payment_not_recognised",
+        "proposed": "declined_card_payment",
+        "count": 1
+      },
+      {
+        "expected": "declined_card_payment",
+        "proposed": "declined_card_payment",
+        "count": 11
+      },
+      {
+        "expected": "declined_card_payment",
+        "proposed": "pending_card_payment",
+        "count": 1
+      },
+      {
+        "expected": "pending_card_payment",
+        "proposed": "pending_card_payment",
+        "count": 12
+      },
+      {
+        "expected": "request_refund",
+        "proposed": "request_refund",
+        "count": 12
+      },
+      {
+        "expected": "transaction_charged_twice",
+        "proposed": "transaction_charged_twice",
+        "count": 12
+      }
+    ],
+    "keyword_rules": [
+      {
+        "expected": "Refund_not_showing_up",
+        "proposed": "Refund_not_showing_up",
+        "count": 6
+      },
+      {
+        "expected": "Refund_not_showing_up",
+        "proposed": "request_refund",
+        "count": 6
+      },
+      {
+        "expected": "card_payment_not_recognised",
+        "proposed": "card_payment_not_recognised",
+        "count": 6
+      },
+      {
+        "expected": "card_payment_not_recognised",
+        "proposed": "review",
+        "count": 6
+      },
+      {
+        "expected": "declined_card_payment",
+        "proposed": "declined_card_payment",
+        "count": 9
+      },
+      {
+        "expected": "declined_card_payment",
+        "proposed": "review",
+        "count": 3
+      },
+      {
+        "expected": "pending_card_payment",
+        "proposed": "pending_card_payment",
+        "count": 7
+      },
+      {
+        "expected": "pending_card_payment",
+        "proposed": "review",
+        "count": 5
+      },
+      {
+        "expected": "request_refund",
+        "proposed": "Refund_not_showing_up",
+        "count": 2
+      },
+      {
+        "expected": "request_refund",
+        "proposed": "request_refund",
+        "count": 7
+      },
+      {
+        "expected": "request_refund",
+        "proposed": "review",
+        "count": 3
+      },
+      {
+        "expected": "transaction_charged_twice",
+        "proposed": "review",
+        "count": 3
+      },
+      {
+        "expected": "transaction_charged_twice",
+        "proposed": "transaction_charged_twice",
+        "count": 9
+      }
+    ]
+  },
+  "disagreements": {
+    "word_char_tfidf_linear_svc": {
+      "model_only_correct": [],
+      "baseline_only_correct": []
+    },
+    "word_char_tfidf_nearest_neighbor": {
+      "model_only_correct": [
+        "banking-0f543d3560fc77cecfd4",
+        "banking-23082ee727959facd6db"
+      ],
+      "baseline_only_correct": []
+    },
+    "keyword_rules": {
+      "model_only_correct": [
+        "banking-095a8ba037a5991cd33d",
+        "banking-0f543d3560fc77cecfd4",
+        "banking-199c8b0b79b04351ea75",
+        "banking-1a06e70f6b8b03802241",
+        "banking-1b19f2876d2998674cca",
+        "banking-1c9bbf4721cc16ea7362",
+        "banking-223a70bcfbd9915a118c",
+        "banking-23082ee727959facd6db",
+        "banking-2af8308c78f486a930b3",
+        "banking-3b8054663f78696d3439",
+        "banking-3bbec7a2bb13114ffb60",
+        "banking-3d7ccc05463efe6bc962",
+        "banking-4f64f6e9116335670b26",
+        "banking-5bb6e30d8c8484530b20",
+        "banking-848e19d060b8fe891a41",
+        "banking-9584251524940582e620",
+        "banking-9a4a1c4b8251c1720619",
+        "banking-a2f82bbf805e78017959",
+        "banking-a3997ef7728295c53724",
+        "banking-ab7caef7c6e11d25b05d",
+        "banking-b06f4f71acc7cc67f955",
+        "banking-b300d12c54213cd03c9a",
+        "banking-c440635e99d5e35f5f31",
+        "banking-d14e1129c9ad0d230422",
+        "banking-d4b9e02ad0acdb889f77",
+        "banking-edffccb8b85627e4372c",
+        "banking-f26e534a47b8da6b7b69",
+        "banking-fad7b26d3e88893bf927"
+      ],
+      "baseline_only_correct": []
+    }
+  },
+  "resources": {
+    "baseline_fit_ms": 118,
+    "model_workflow_p95_ms": 2732,
+    "baseline_p95_ms": {
+      "word_char_tfidf_linear_svc": 8.273166,
+      "word_char_tfidf_nearest_neighbor": 9.418209,
+      "keyword_rules": 0.118042
+    },
+    "tokens": {
+      "prompt_tokens": 25316,
+      "completion_tokens": 756,
+      "total_tokens": 26072
+    },
+    "resource_limitations": "Baseline runs locally, model remotely. Equal hardware, provider utilization, monetary cost and reviewer effort are not measured."
+  },
+  "source_script_sha256": "95c56c91c5679eb057c9dd75b55b6a3b282186613dbc600884780af1acd7d405",
+  "inference_calls": 0,
+  "workload_actions": 0,
+  "production_qualified": false,
+  "boundary": "Independent offline recomputation from locally retained evidence; no independent provider attestation or fresh production confirmation."
+}

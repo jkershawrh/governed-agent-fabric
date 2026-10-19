@@ -10,11 +10,13 @@ Fabric freezes the task, candidate configuration, references and acceptance crit
 
 This repository contains a runnable qualification pipeline and optional inference adapters. It supports deterministic controls, retained-response replay, local model execution and explicitly enabled remote endpoints. Source/input/profile bindings, bounded workers, exact-output grading and trial journals make an experiment reconstructable.
 
-Implemented experiments include operational evidence classification, synthetic industry contracts and public-document clause classification. Each has its own contract, verifier and evidence limits. Supporting another workload requires its own definition of success and evaluation cases; JSON validity alone cannot establish task quality.
+Implemented experiments include operational evidence classification, synthetic industry contracts, public-document clause classification, document extraction and payment-support routing. Each has its own contract, verifier and evidence limits. Supporting another workload requires its own definition of success and evaluation cases; JSON validity alone cannot establish task quality.
 
 **Current stage: engineering prototype; product qualification remains incomplete.** The latest fresh clause evaluation failed at 37/40, while development replay repairs and the 73/73 development pass remain scoped evidence. The latest coding run accepted 51 of all 60 planned cases and failed its quality gate. Review repairs now isolate executable verification, reject incomplete test evidence and prevent unsafe resume; coding qualification/export remains blocked where evaluator trust or adapter support is missing.
 
 The [current status](docs/status.md) records the latest results and remaining gates. The [review repairs](docs/review-repairs-v1.md) distinguish corrected software from unavailable qualification features. Historical protocols and results retain their original bytes.
+
+The latest [fresh payment-support evaluation](docs/support-routing-results-v1.md) scored **72/72 for both the model and the strongest trained deterministic classifier**. Model quality passed for that cohort, but incremental value remains AMBER. The separate repositories completed the research handoff without an application dependency; the result favors retaining the deterministic classifier for this bounded task. General workload sizing, business value and production qualification remain unproved.
 
 ## Two separate responsibilities
 
