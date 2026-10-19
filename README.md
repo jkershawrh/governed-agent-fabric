@@ -22,7 +22,7 @@ Fabric asks: **what has this capability demonstrated, under exactly which condit
 
 [Workload-Side Inference](https://github.com/jkershawrh/sdavl-inference-pool) asks: **which evidenced capability fits this task now, and did its answer satisfy the task?**
 
-The repositories remain separate. An opt-in [portable document pilot](docs/portable-workflow-v1.md) now implements a signed measured-record exporter and an explicit consumer boundary; its live result is tracked in current status. The original synthetic interfaces remain separate. Qualification does not establish present availability, reserve capacity or grant execution authority. See the [product definition](docs/product-definition.md).
+The repositories remain separate. An opt-in [portable document pilot](docs/portable-workflow-v2.md) now implements a signed measured-record exporter and an explicit consumer boundary; its [bounded live result](docs/portable-workflow-v2-results.md) passed 24/24 qualification calls and 12/12 separate consumer workflow outcomes. The original synthetic interfaces remain separate. Qualification does not establish present availability, reserve capacity or grant execution authority. See the [product definition](docs/product-definition.md).
 
 ## Agnostic contracts, explicit adapters
 

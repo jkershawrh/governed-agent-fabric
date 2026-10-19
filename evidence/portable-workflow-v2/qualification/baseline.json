@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "v2-q01",
+    "correct": true,
+    "latency_ns": 271916,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4501",
+      "quantity": 1,
+      "delivery_date": "2029-01-17"
+    }
+  },
+  {
+    "case_id": "v2-q02",
+    "correct": true,
+    "latency_ns": 16500,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4502",
+      "quantity": 10000,
+      "delivery_date": "2029-02-17"
+    }
+  },
+  {
+    "case_id": "v2-q03",
+    "correct": true,
+    "latency_ns": 9166,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4503",
+      "quantity": 13,
+      "delivery_date": "2029-03-17"
+    }
+  },
+  {
+    "case_id": "v2-q04",
+    "correct": true,
+    "latency_ns": 7084,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4504",
+      "quantity": 87,
+      "delivery_date": "2029-04-17"
+    }
+  },
+  {
+    "case_id": "v2-q05",
+    "correct": true,
+    "latency_ns": 6584,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4505",
+      "quantity": 5,
+      "delivery_date": "2029-05-17"
+    }
+  },
+  {
+    "case_id": "v2-q06",
+    "correct": true,
+    "latency_ns": 6291,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4506",
+      "quantity": 91,
+      "delivery_date": "2029-06-17"
+    }
+  },
+  {
+    "case_id": "v2-q07",
+    "correct": true,
+    "latency_ns": 5792,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4507",
+      "quantity": 250,
+      "delivery_date": "2029-07-17"
+    }
+  },
+  {
+    "case_id": "v2-q08",
+    "correct": true,
+    "latency_ns": 8625,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4508",
+      "quantity": 8,
+      "delivery_date": "2029-08-17"
+    }
+  },
+  {
+    "case_id": "v2-q09",
+    "correct": true,
+    "latency_ns": 6000,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4509",
+      "quantity": 600,
+      "delivery_date": "2029-09-17"
+    }
+  },
+  {
+    "case_id": "v2-q10",
+    "correct": true,
+    "latency_ns": 5584,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4510",
+      "quantity": 34,
+      "delivery_date": "2029-10-17"
+    }
+  },
+  {
+    "case_id": "v2-q11",
+    "correct": true,
+    "latency_ns": 5583,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4511",
+      "quantity": 112,
+      "delivery_date": "2029-11-17"
+    }
+  },
+  {
+    "case_id": "v2-q12",
+    "correct": true,
+    "latency_ns": 5667,
+    "answer": {
+      "status": "extract",
+      "order_id": "QA-4512",
+      "quantity": 29,
+      "delivery_date": "2029-12-17"
+    }
+  }
+]

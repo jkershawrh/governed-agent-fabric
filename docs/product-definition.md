@@ -12,13 +12,13 @@ The product question is: **what has this capability demonstrated, under exactly 
 
 Fabric freezes evaluation inputs and configurations, compares candidates with deterministic/operator baselines, binds results and grades to exact artifacts, preserves failed and inconclusive trials, and reports scoped qualification gates. The [current status](status.md) and qualification standards distinguish implemented behavior, retained evidence and remaining gaps.
 
-The opt-in [portable pilot](portable-workflow-v1.md) implements a versioned signed capability record that preserves workload/rubric identity, configuration binding, source evidence, quality status, measured load conditions, observation time and expiry or revocation. Missing measurements remain unknown. Historical results never become current availability, a synthetic example never becomes a measured qualification, and a favorable grade never grants permission to execute.
+The opt-in [portable pilot](portable-workflow-v2.md) implements a versioned signed capability record that preserves workload/rubric identity, configuration binding, source evidence, quality status, measured load conditions, observation time and expiry or revocation. Missing measurements remain unknown. Historical results never become current availability, a synthetic example never becomes a measured qualification, and a favorable grade never grants permission to execute.
 
 ## Boundary with Workload-Side Inference
 
 [Workload-Side Inference](https://github.com/jkershawrh/sdavl-inference-pool) consumes qualification evidence to select a capability for a current task and check the resulting answer. It owns that consumer experiment. Fabric owns the evaluation meaning and provenance of exported records. The repositories remain separate; neither imports the other's runner or shares mutable runtime state.
 
-The portable pilot establishes explicit consumer requirements, a measured-record schema, prospectively pinned issuer and compatibility tests before its new measurement. It exports only the declared authored-pilot scope. Current Fabric reports deliberately retain AMBER/RED gates and false operational eligibility. A new export must preserve those distinctions rather than turn a local development pass into an operational endorsement.
+The portable pilot established explicit consumer requirements, a measured-record schema, prospectively pinned issuer and compatibility tests before measurement. Its [v2 result](portable-workflow-v2-results.md) demonstrates bounded qualification and consumer execution. It exports only the declared authored-pilot scope. Current Fabric reports deliberately retain AMBER/RED gates and false operational eligibility. A new export must preserve those distinctions rather than turn a local development pass into an operational endorsement.
 
 The OCTO demo is one possible source of evaluation results, not a required dependency. Fabric must remain independently runnable and accept other appropriately bound benchmark/workload evidence. Demo transport, framework names and hardware-specific deployment assumptions belong in optional adapters. The consumer should depend on a versioned record contract, never on the demo's internal report layout or mutable service state.
 
@@ -43,7 +43,7 @@ RHPDS is the intended operational validation target after all required current g
 
 Fabric will own the separate RHPDS qualification protocol and evidence: declared data and task scope, independent reference provenance, exact configuration, credible baseline, frozen thresholds, all case outcomes and measured operating conditions. Previously exposed operational captures are development data. Current prototype passes cannot qualify unseen RHPDS workloads, and an observed error does not establish a root cause or verified fix. Production actions require a separate release and authorization decision after the intended environment's own gates are satisfied.
 
-StarGate access and RHPDS input mappings belong in optional adapters. Qualification remains portable across evidence sources and workload families; the repositories stay separate and communicate through the proposed versioned record boundary. This roadmap adds no runtime dependency or operational eligibility.
+StarGate access and RHPDS input mappings belong in optional adapters. Qualification remains portable across evidence sources and workload families; the repositories stay separate and communicate through the versioned record boundary. This roadmap adds no runtime dependency or operational eligibility.
 
 ## Build on the OCTO effort
 

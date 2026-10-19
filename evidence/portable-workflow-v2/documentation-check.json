@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-10-19T16:38:04.533278+00:00",
+  "scope": "file existence for relative and main-branch links within these two local repositories; other URLs and anchors not validated",
+  "files_sha256": {
+    "README.md": "af564558fba6aadfb18e553a4c12232dc6d9a448d624b67e78022ffe788673df",
+    "docs/index.md": "71f6ca9f0953c5732c2aff65635dad7c779812bc839d3a39be0bc3d04b5bb975",
+    "docs/product-definition.md": "2a60dc70466fe77825fa76e02714151ccfa1bf82869db6469c08ebf8a22d0ebb",
+    "docs/portable-workflow-v1.md": "48aa2a0181e9905b3c831753a6de5dfe4ea9403516384a845bb03a71ce34ef89",
+    "docs/portable-workflow-v1-results.md": "05dfbedd9b1883b3724a405b0b12c5f73ce4c73ef67191953b6cc155694d2001",
+    "docs/portable-workflow-v2.md": "7d92fd27c511b3eb3e02ebe94c5585ad8e9ab0d3b9fc3c4960833e5465524294",
+    "docs/portable-workflow-v2-results.md": "7bca79175f40ba3b5f3b71c94733b2910e940676de396fb79db06ae1ec1abe9e",
+    "docs/status.md": "13dcd84ef7c25d11525b22268f107c1d6bbb0a413359bd4bdf76ecfde26fa84c"
+  },
+  "checked_links": 197,
+  "external_links_not_checked": [
+    {
+      "file": "README.md",
+      "url": "https://github.com/jkershawrh/sdavl-inference-pool"
+    },
+    {
+      "file": "docs/product-definition.md",
+      "url": "https://github.com/jkershawrh/sdavl-inference-pool"
+    },
+    {
+      "file": "docs/status.md",
+      "url": "https://github.com/jkershawrh/sdavl-inference-pool"
+    }
+  ],
+  "broken_links": [],
+  "claims_checked": "Maintained status distinguishes v1 failure, v2 narrow proof, local tests, remote CI and unknown product gates."
+}

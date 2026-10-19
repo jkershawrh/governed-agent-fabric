@@ -6,7 +6,7 @@ Updated October 19, 2026. This is the maintained source for current status; vers
 
 The [October review repairs](review-repairs-v1.md) address execution isolation, test-completion integrity, unsafe resume, denominator drift, CI dependencies, unsupported case layouts and documentation drift. Code qualification remains explicitly AMBER because in-process pytest cannot independently attest resistance to candidate tampering. Multi-file coding measurement is blocked before model access. No historical result is regraded and no external application is updated.
 
-The [portable document pilot v1](portable-workflow-v1-results.md) failed live qualification: **18/24 correct**, with 9/12 correct at each client load. The independent consumer refused the failed record with zero model calls. Local software validation passed 820 tests. A separately versioned v2 will test deterministic input validation before model extraction; v1 stays RED. This work is independent of application hosts and establishes no production or general workload-sizing claim.
+The [standalone document workflow v2](portable-workflow-v2-results.md) passed its bounded engineering pilot: **24/24 qualification calls**, followed by **12/12 consumer outcomes** (eight verified model extractions and four deterministic reviews with no model call). [V1 remains RED at 18/24](portable-workflow-v1-results.md), and its failed record was refused. V2 has a narrower valid-input model scope and separately declared input constraints, prompt and cases. The complete local Fabric suite passes 821 tests. The [iteration pin](../evidence/portable-workflow-v2/iteration-pin.json) preserves both repositories' source and evidence without an application-host dependency. General workload sizing, business value and production gates remain unproven.
 
 ## What the evidence establishes
 
@@ -17,7 +17,7 @@ The [portable document pilot v1](portable-workflow-v1-results.md) failed live qu
 
 ## Product boundaries and next gates
 
-Fabric freezes and measures capability/task/configuration scope. [Workload-Side Inference](https://github.com/jkershawrh/sdavl-inference-pool) selects eligible capabilities and verifies task outcomes. Keep repositories and adapters separate. The proposed portable pilot interface must preserve provenance, exact load conditions, unknowns and failures; it must not reinterpret old application-specific records as compatible evidence.
+Fabric freezes and measures capability/task/configuration scope. [Workload-Side Inference](https://github.com/jkershawrh/sdavl-inference-pool) selects eligible capabilities and verifies task outcomes. Keep repositories and adapters separate. The portable pilot interface preserves provenance, exact load conditions, unknowns and failures; it does not reinterpret old application-specific records as compatible evidence.
 
 Fresh independent quality, provider capacity and connected recovery, business value and learning transfer remain unestablished. A serial observation cannot size a fleet. A capability record cannot authorize execution. The first independent workflow is a scoped engineering and measurement proof, not a production admission gate.
 
