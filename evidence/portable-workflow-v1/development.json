@@ -1,0 +1,28 @@
+{
+  "schema_version": "portable-pilot-development/v1",
+  "baseline_revision": "5c2232aca0b6995f0b63f24f9ee85eabe5a7567d",
+  "TDD": {
+    "red": "new module absent; interface-absence evidence only",
+    "red_test_source_sha256": "36f9011c800e0f97b47368d8afbd46027ea7f7ff3025c8dfe39f966e5a83a1f3",
+    "green_component_tests": 6
+  },
+  "EDD": "Prospective 12-case/two-load qualification and 12 separate execution cases; complete denominators, strict deadline/correctness, deterministic baseline, no retries.",
+  "CDD": "Signed workload-capability/v1 packet; exact receipt/protocol/profile/source/case binding, prospectively pinned public key, no execution authority.",
+  "BDD": "Freeze, refuse drift/reuse, extract, review, reject fabrication and wrong identity.",
+  "CBT": "Parser/reference checks, independent verifier, bounded transport, freeze and export/import tested separately; compatibility fixture has zero real calls.",
+  "full_suite_tests": 820,
+  "full_suite_failures": 0,
+  "source_sha256": {
+    "portable_workflow.py": "986ccfa2cba04a6fcab73f439740a3ee4b2dbf8c1180e3ba05b2c0564f3b7817",
+    "proxy_inference.py": "c24886c59689fca613dabf08cd437068b8f238fa9b1cf2caae87baa1e1634611",
+    "tests/test_portable_workflow.py": "36f9011c800e0f97b47368d8afbd46027ea7f7ff3025c8dfe39f966e5a83a1f3",
+    "contracts/document-intake-procedure-v1.json": "fabc8ed3d192c9a2e288bda8a7b014c5fd680a39015d68a1cda95f66ded1145e",
+    "contracts/document-intake-cases-v1.json": "6348fd95cfdf0964a7497ee47f9a2100cd437294210f2a3c0a9500b7ec78d5df",
+    "contracts/portable-document-pilot-v1.json": "d2c838281543003179496b820060f76694c667e35886d33f885411fb7062b2a9",
+    "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+    "contracts/workload-capability-v1.schema.json": "aef934d76db0cc54b6c54e8eacf9c419140e40508fa877a8fede9da952e5be75"
+  },
+  "measurement_status": "not run at this development snapshot",
+  "model_calls": 0,
+  "authorizes_execution": false
+}

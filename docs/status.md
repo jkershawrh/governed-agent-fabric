@@ -6,7 +6,7 @@ Updated October 19, 2026. This is the maintained source for current status; vers
 
 The [October review repairs](review-repairs-v1.md) address execution isolation, test-completion integrity, unsafe resume, denominator drift, CI dependencies, unsupported case layouts and documentation drift. Code qualification remains explicitly AMBER because in-process pytest cannot independently attest resistance to candidate tampering. Multi-file coding measurement is blocked before model access. No historical result is regraded and no external application is updated.
 
-The next authorized milestone is one bounded document workflow measured end to end through Fabric and the separate Workload-Side Inference repository. It will use a versioned portable evidence contract and its own frozen protocol, adapters, references and fresh execution cases. It is independent of any application host; no production release, general workload-sizing claim or cross-workload qualification follows from a pilot.
+The next authorized milestone is the [portable document pilot](portable-workflow-v1.md). Its producer, versioned evidence contract, adapters, authored references and separate execution cases are implemented. The complete local suite passes 820 tests; live measurement is pending at this preparation stage. It is independent of any application host; no production release, general workload-sizing claim or cross-workload qualification follows from a pilot.
 
 ## What the evidence establishes
 
