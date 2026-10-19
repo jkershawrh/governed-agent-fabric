@@ -1,0 +1,37 @@
+{
+  "measurement": {
+    "case_id": "q04",
+    "concurrency": 2,
+    "input_sha256": "2bc263dfd2e5e6365d3e7e6b3ad837c9bc6dfe9f4d7378e002a214e790f879d6",
+    "reference_sha256": "9c8810e89dc02aefb8d78ae7778237d07e92aa6819e2c54a7c02342c4548629a",
+    "latency_ms": 7374,
+    "accepted": true,
+    "status": "completed",
+    "model_calls": 1,
+    "output_sha256": "b1dc47ac7d01f8e2c33b9ffd42dfb352ed9acf9bd318346dc67cb2a6b5ad634c",
+    "batch_id": "load-2-batch-1",
+    "started_ns": 1010815734590375,
+    "ended_ns": 1010823107834916
+  },
+  "response": {
+    "case_id": "q04",
+    "concurrency": 2,
+    "answer": {
+      "status": "extract",
+      "order_id": "GH-4204",
+      "quantity": 2,
+      "delivery_date": "2027-04-09"
+    },
+    "usage": {
+      "completion_tokens": 47,
+      "prompt_tokens": 260,
+      "total_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 214
+      }
+    },
+    "reported_model": "qwen3-4b-instruct-2507-cpu",
+    "reported_system_fingerprint": "b11610-091b6a7fc",
+    "request_sha256": "6d01291223b82bdfa82ede90ee2f40632b63b6d60af3bff1afbd130585668cf3"
+  }
+}

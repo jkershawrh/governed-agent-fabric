@@ -160,3 +160,5 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [October 19 review repairs and isolated verification](review-repairs-v1.md)
 
 - [Portable document qualification and measured evidence contract v1](portable-workflow-v1.md)
+
+- [Portable document pilot v1: failed qualification](portable-workflow-v1-results.md)

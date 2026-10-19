@@ -6,7 +6,7 @@ Updated October 19, 2026. This is the maintained source for current status; vers
 
 The [October review repairs](review-repairs-v1.md) address execution isolation, test-completion integrity, unsafe resume, denominator drift, CI dependencies, unsupported case layouts and documentation drift. Code qualification remains explicitly AMBER because in-process pytest cannot independently attest resistance to candidate tampering. Multi-file coding measurement is blocked before model access. No historical result is regraded and no external application is updated.
 
-The next authorized milestone is the [portable document pilot](portable-workflow-v1.md). Its producer, versioned evidence contract, adapters, authored references and separate execution cases are implemented. The complete local suite passes 820 tests; live measurement is pending at this preparation stage. It is independent of any application host; no production release, general workload-sizing claim or cross-workload qualification follows from a pilot.
+The [portable document pilot v1](portable-workflow-v1-results.md) failed live qualification: **18/24 correct**, with 9/12 correct at each client load. The independent consumer refused the failed record with zero model calls. Local software validation passed 820 tests. A separately versioned v2 will test deterministic input validation before model extraction; v1 stays RED. This work is independent of application hosts and establishes no production or general workload-sizing claim.
 
 ## What the evidence establishes
 

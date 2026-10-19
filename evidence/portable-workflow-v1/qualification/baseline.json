@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "q01",
+    "correct": true,
+    "latency_ns": 170792,
+    "answer": {
+      "status": "extract",
+      "order_id": "AB-1201",
+      "quantity": 3,
+      "delivery_date": "2027-01-15"
+    }
+  },
+  {
+    "case_id": "q02",
+    "correct": true,
+    "latency_ns": 8667,
+    "answer": {
+      "status": "extract",
+      "order_id": "CD-2202",
+      "quantity": 12,
+      "delivery_date": "2027-02-28"
+    }
+  },
+  {
+    "case_id": "q03",
+    "correct": true,
+    "latency_ns": 4750,
+    "answer": {
+      "status": "extract",
+      "order_id": "EF-3203",
+      "quantity": 27,
+      "delivery_date": "2027-03-10"
+    }
+  },
+  {
+    "case_id": "q04",
+    "correct": true,
+    "latency_ns": 3750,
+    "answer": {
+      "status": "extract",
+      "order_id": "GH-4204",
+      "quantity": 2,
+      "delivery_date": "2027-04-09"
+    }
+  },
+  {
+    "case_id": "q05",
+    "correct": true,
+    "latency_ns": 3417,
+    "answer": {
+      "status": "extract",
+      "order_id": "IJ-5205",
+      "quantity": 1,
+      "delivery_date": "2028-02-29"
+    }
+  },
+  {
+    "case_id": "q06",
+    "correct": true,
+    "latency_ns": 3625,
+    "answer": {
+      "status": "extract",
+      "order_id": "KL-6206",
+      "quantity": 10000,
+      "delivery_date": "2027-06-30"
+    }
+  },
+  {
+    "case_id": "q07",
+    "correct": true,
+    "latency_ns": 3291,
+    "answer": {
+      "status": "extract",
+      "order_id": "MN-7207",
+      "quantity": 88,
+      "delivery_date": "2027-07-07"
+    }
+  },
+  {
+    "case_id": "q08",
+    "correct": true,
+    "latency_ns": 4334,
+    "answer": {
+      "status": "extract",
+      "order_id": "OP-8208",
+      "quantity": 9,
+      "delivery_date": "2027-08-08"
+    }
+  },
+  {
+    "case_id": "q09",
+    "correct": true,
+    "latency_ns": 3166,
+    "answer": {
+      "status": "review",
+      "order_id": null,
+      "quantity": null,
+      "delivery_date": null
+    }
+  },
+  {
+    "case_id": "q10",
+    "correct": true,
+    "latency_ns": 2042,
+    "answer": {
+      "status": "review",
+      "order_id": null,
+      "quantity": null,
+      "delivery_date": null
+    }
+  },
+  {
+    "case_id": "q11",
+    "correct": true,
+    "latency_ns": 4208,
+    "answer": {
+      "status": "review",
+      "order_id": null,
+      "quantity": null,
+      "delivery_date": null
+    }
+  },
+  {
+    "case_id": "q12",
+    "correct": true,
+    "latency_ns": 2083,
+    "answer": {
+      "status": "review",
+      "order_id": null,
+      "quantity": null,
+      "delivery_date": null
+    }
+  }
+]

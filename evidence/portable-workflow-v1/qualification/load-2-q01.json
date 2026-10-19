@@ -1,0 +1,37 @@
+{
+  "measurement": {
+    "case_id": "q01",
+    "concurrency": 2,
+    "input_sha256": "eff8d758c6e37516f8f7c3a696959cfff3e8351a3b0d9ce3963ea043f9c2f684",
+    "reference_sha256": "454d6ae13e269a12f3e8544e41168533f13700b68294eb7610e4ebbc6b3997b3",
+    "latency_ms": 7202,
+    "accepted": true,
+    "status": "completed",
+    "model_calls": 1,
+    "output_sha256": "9069d3c676b2e1a5c81ff11b6223bc2d6fcef03c6a578a51017dd28799f1db1a",
+    "batch_id": "load-2-batch-0",
+    "started_ns": 1010808531333875,
+    "ended_ns": 1010815733188750
+  },
+  "response": {
+    "case_id": "q01",
+    "concurrency": 2,
+    "answer": {
+      "status": "extract",
+      "order_id": "AB-1201",
+      "quantity": 3,
+      "delivery_date": "2027-01-15"
+    },
+    "usage": {
+      "completion_tokens": 47,
+      "prompt_tokens": 256,
+      "total_tokens": 303,
+      "prompt_tokens_details": {
+        "cached_tokens": 214
+      }
+    },
+    "reported_model": "qwen3-4b-instruct-2507-cpu",
+    "reported_system_fingerprint": "b11610-091b6a7fc",
+    "request_sha256": "d4a841b401ff30fe92cf50c32e1556481499dd48d55fedb0d8b613257abd52e8"
+  }
+}
