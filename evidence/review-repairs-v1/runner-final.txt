@@ -1,0 +1,35 @@
+test_applying_candidate_is_a_static_operation (test_qualification_runner_integrity.RunnerIntegrity.test_applying_candidate_is_a_static_operation) ... ok
+test_existing_case_artifacts_cannot_be_overwritten (test_qualification_runner_integrity.RunnerIntegrity.test_existing_case_artifacts_cannot_be_overwritten) ... ok
+test_expanded_corpus_does_not_reuse_27_of_30_gate (test_qualification_runner_integrity.RunnerIntegrity.test_expanded_corpus_does_not_reuse_27_of_30_gate) ... ok
+test_reconstruction_cannot_relabel_retained_observations (test_qualification_runner_integrity.RunnerIntegrity.test_reconstruction_cannot_relabel_retained_observations) ... ok
+test_resume_is_refused_before_credentials_or_model_access (test_qualification_runner_integrity.RunnerIntegrity.test_resume_is_refused_before_credentials_or_model_access) ... ok
+test_successful_exit_without_tests_is_not_acceptance (test_qualification_runner_integrity.RunnerIntegrity.test_successful_exit_without_tests_is_not_acceptance) ... ok
+test_successful_experiment_retains_immutable_scope_without_external_import (test_qualification_runner_integrity.RunnerIntegrity.test_successful_experiment_retains_immutable_scope_without_external_import) ... ok
+test_unregistered_response_threshold_is_rejected (test_qualification_runner_integrity.RunnerIntegrity.test_unregistered_response_threshold_is_rejected) ... ok
+test_unsupported_multifile_cases_fail_before_measurement (test_qualification_runner_integrity.RunnerIntegrity.test_unsupported_multifile_cases_fail_before_measurement) ... ok
+test_runner_scenarios_without_model_calls (test_qualification_runner_selftest.QualificationRunnerScenarios.test_runner_scenarios_without_model_calls) ... usage: python -m unittest [-h] [--self-test] [--resume DIR]
+                          [--hidden-tests | --visible-tests] [--corpus DIR]
+                          [--verifier-mode {auto,code,response}]
+                          [--credential-source {enmaas,racmaas}]
+                          [--transport URL] [--model ID]
+python -m unittest: error: argument --visible-tests: not allowed with argument --hidden-tests
+usage: python -m unittest [-h] [--self-test] [--resume DIR]
+                          [--hidden-tests | --visible-tests] [--corpus DIR]
+                          [--verifier-mode {auto,code,response}]
+                          [--credential-source {enmaas,racmaas}]
+                          [--transport URL] [--model ID]
+python -m unittest: error: argument --verifier-mode: invalid choice: 'bogus' (choose from auto, code, response)
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.030s
+
+OK
+resume is disabled: preserve the original run; no reclassification, retry or refreshed expiry
+preflight: 1 cases, ok=True (tmpu5rnr7ms)
+[01/1] one: ACCEPTED (0.43s, 1ms)
+
+run complete: 1 accepted, 0 failed, 0 critical -> quality=passed (p95 1ms)
+experiment retained locally; no capability promotion or external import is performed
+resume is disabled: preserve the original run; no reclassification, retry or refreshed expiry
+self-test: 24/24 checks passed (7 merge/application, 5 hidden-test mode, 3 transport/CLI, 9 response mode + multi-corpus + credentials)

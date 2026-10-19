@@ -1,0 +1,81 @@
+test_applying_candidate_is_a_static_operation (test_qualification_runner_integrity.RunnerIntegrity) ... FAIL
+test_existing_case_artifacts_cannot_be_overwritten (test_qualification_runner_integrity.RunnerIntegrity) ... FAIL
+test_expanded_corpus_does_not_reuse_27_of_30_gate (test_qualification_runner_integrity.RunnerIntegrity) ... FAIL
+test_reconstruction_cannot_relabel_retained_observations (test_qualification_runner_integrity.RunnerIntegrity) ... FAIL
+test_resume_is_refused_before_credentials_or_model_access (test_qualification_runner_integrity.RunnerIntegrity) ... FAIL
+test_successful_exit_without_tests_is_not_acceptance (test_qualification_runner_integrity.RunnerIntegrity) ... FAIL
+test_unregistered_response_threshold_is_rejected (test_qualification_runner_integrity.RunnerIntegrity) ... FAIL
+test_unsupported_multifile_cases_fail_before_measurement (test_qualification_runner_integrity.RunnerIntegrity) ... FAIL
+
+======================================================================
+FAIL: test_applying_candidate_is_a_static_operation (test_qualification_runner_integrity.RunnerIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_qualification_runner_integrity.py", line 27, in test_applying_candidate_is_a_static_operation
+    self.assertFalse(marker.exists(), 'response application must never execute model code')
+AssertionError: True is not false : response application must never execute model code
+
+======================================================================
+FAIL: test_existing_case_artifacts_cannot_be_overwritten (test_qualification_runner_integrity.RunnerIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_qualification_runner_integrity.py", line 74, in test_existing_case_artifacts_cannot_be_overwritten
+    runner._execute_case(runner.ROOT / 'cases' / row['case_id'], row,
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_expanded_corpus_does_not_reuse_27_of_30_gate (test_qualification_runner_integrity.RunnerIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_qualification_runner_integrity.py", line 44, in test_expanded_corpus_does_not_reuse_27_of_30_gate
+    self.assertEqual(54, runner._minimum_accepted(manifest, True))
+AssertionError: 54 != 27
+
+======================================================================
+FAIL: test_reconstruction_cannot_relabel_retained_observations (test_qualification_runner_integrity.RunnerIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_qualification_runner_integrity.py", line 64, in test_reconstruction_cannot_relabel_retained_observations
+    runner._reconstruct(artifact, hide_tests=True)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_resume_is_refused_before_credentials_or_model_access (test_qualification_runner_integrity.RunnerIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_qualification_runner_integrity.py", line 55, in test_resume_is_refused_before_credentials_or_model_access
+    transport.assert_not_called()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 868, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected '_resolve_transport' to not have been called. Called 1 times.
+Calls: [call('https://api.enmaas.devshift.net/v1', 'rits/zai-org/glm-5-3', credential_source='enmaas')].
+
+======================================================================
+FAIL: test_successful_exit_without_tests_is_not_acceptance (test_qualification_runner_integrity.RunnerIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_qualification_runner_integrity.py", line 35, in test_successful_exit_without_tests_is_not_acceptance
+    self.assertNotEqual(0, code, 'zero completed tests must fail closed')
+AssertionError: 0 == 0 : zero completed tests must fail closed
+
+======================================================================
+FAIL: test_unregistered_response_threshold_is_rejected (test_qualification_runner_integrity.RunnerIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_qualification_runner_integrity.py", line 50, in test_unregistered_response_threshold_is_rejected
+    runner._minimum_accepted({'cases': ['a'] * 20}, False)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unsupported_multifile_cases_fail_before_measurement (test_qualification_runner_integrity.RunnerIntegrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_qualification_runner_integrity.py", line 39, in test_unsupported_multifile_cases_fail_before_measurement
+    self.assertFalse(check['ok'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.417s
+
+FAILED (failures=8)
+resume dir not found: /nonexistent/old-run

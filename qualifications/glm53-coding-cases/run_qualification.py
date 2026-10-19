@@ -1,63 +1,12 @@
-"""Qualification runner (protocol v1, serial, no retries) for the coding,
-review, communication and research corpora.
+"""Standalone qualification experiments with isolated verification.
 
-Executes a qualification corpus against an OpenAI-compatible
-chat-completions transport exactly as declared: serial, concurrency 1; one
-model call per case, no retries, no fallback; per-case wall-clock budget of
-300 seconds including transport; every outcome retained in full, including
-failures and transport errors.
-
-Two acceptance modes, resolved per case (an explicit `verifier_mode` field
-in case.json wins; otherwise the declared verifier file decides — the
-coding corpus verifies with verifier.sh, the review, communication and
-research corpora with verifier.py scripts):
-
-- code mode (the glm53-coding-cases contract): the frozen workspace is
-  copied to scratch; the model's response is applied by deterministic AST
-  merge to the single non-test module; the frozen test files are never
-  modified (digest-verified when restored and after the run). Hidden
-  acceptance tests (default): the model receives the frozen task prompt
-  and the non-test source only. The test files are withheld from its
-  input and restored from the digest-verified frozen corpus after the
-  response is applied, so the suite that judges the response is exactly
-  the frozen suite the model never saw. --visible-tests restores the
-  legacy behavior of delivering the test files in the model's context.
-  Acceptance is the project's own executable suite: full green with the
-  baseline-failing tests fixed and no baseline-passing test broken.
-
-- response mode (the review, communication and research corpora): the
-  frozen workspace — the case's input materials, nested directories
-  included — is copied to scratch and delivered in the system message.
-  There is no baseline and no code application: the model responds with
-  text, the response is saved as response.txt in the scratch workspace,
-  and the case's frozen verifier.py is staged from the digest-verified
-  corpus only after the response exists — exactly like code mode's hidden
-  tests, it is never part of the model's input. The verifier's exit code
-  is the acceptance: 0 passes, anything else fails.
-
-The default corpus is this runner's own (glm53-coding-cases); --corpus
-points the runner at any qualification corpus directory containing
-manifest.json and cases/, so one runner executes all four corpora. Record
-and receipt construction is declared only for the coding corpus; other
-corpora end at the run summary.
-
-The default transport is the EnMaaS gateway, authenticated by ENMAAS_KEY.
---credential-source racmaas instead reads the key from the macOS keychain
-(arf-model-gateways/racmaas) and defaults the transport to the racmaas
-proxy on 127.0.0.1:8788. Any OpenAI-compatible chat-completions endpoint
-(for example a local vLLM server) can be targeted with --transport URL
-and --model ID; local cluster endpoints need no credential: an empty
-bearer is sent unless TRANSPORT_KEY is set. The transport URL, model id
-and credential source are recorded in the run summary.
-
-Usage:
-  python3 run_qualification.py --self-test      # unit checks only, no model calls
-  python3 run_qualification.py                  # coding corpus via EnMaaS (tests hidden)
-  python3 run_qualification.py --visible-tests  # legacy: acceptance tests in the model's context
-  python3 run_qualification.py --corpus ../review-qualification-cases \
-      --transport http://127.0.0.1:8788/v1 --credential-source racmaas --model MODEL
-  python3 run_qualification.py --resume results/run-...
-  python3 run_qualification.py --transport http://host:8000/v1 --model served-name
+Candidate application is static. Executable verification requires the digest-pinned
+OCI worker; there is no host fallback. Unsupported layouts are rejected before
+measurement. Resume/reconstruction is retired. Historical artifacts stay unchanged.
+The prospective v5 coding protocol binds 60 cases and 54 required acceptances;
+code qualification remains AMBER because in-process pytest diagnostics cannot
+attest resistance to arbitrary evaluator tampering. No external import occurs.
+See docs/review-repairs-v1.md for the exact repair scope and remaining gates.
 """
 import argparse
 import ast
@@ -72,12 +21,17 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import uuid
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
+sys.path.insert(0, str(REPO))
+import isolated_python
+
+SAFETY_PROTOCOL = REPO / "contracts/coding-runner-safety-v5.json"
 
 API_BASE = "https://api.enmaas.devshift.net/v1"
 MODEL_ID = "rits/zai-org/glm-5-3"
@@ -85,9 +39,7 @@ RACMAAS_BASE = "http://127.0.0.1:8788/v1"
 KEYCHAIN_SERVICE = "arf-model-gateways"
 KEYCHAIN_ACCOUNT = "racmaas"
 SOURCE_REPOSITORY = "https://github.com/jkershawrh/governed-agent-fabric"
-IMPORT_ENDPOINT = "http://127.0.0.1:8787/api/kern/capabilities/import"
 BUDGET_SECONDS = 300
-MIN_ACCEPTED = 27
 MAX_TOKENS = 32768
 # Uniform, recorded interface contract for the single-shot transport: the
 # frozen task prompts are sent verbatim as the user message; this system
@@ -214,16 +166,6 @@ def _top_level_names(code: str):
     return {name for name in (_name_of(stmt) for stmt in tree.body) if name}
 
 
-def _imports_cleanly(directory: Path, module_name: str) -> bool:
-    run = subprocess.run(
-        [sys.executable, "-c", f"import {module_name}"],
-        cwd=directory,
-        capture_output=True,
-        timeout=30,
-    )
-    return run.returncode == 0
-
-
 def apply_response(workspace: Path, response_text: str) -> str:
     """Apply the model's response to the single non-test module.
 
@@ -231,10 +173,9 @@ def apply_response(workspace: Path, response_text: str) -> str:
     or re-declares every top-level name the file already has) replaces the
     file verbatim so the model's statement order — which its own semantics
     may depend on, e.g. constants used in default arguments — is preserved
-    exactly. Snippet blocks still merge by name. After writing, the module
-    must import cleanly; if a splice broke an ordering dependency the model's
-    own code did not have, the model's final full-module block is honored
-    verbatim. Returns the applied source.
+    exactly. Snippet blocks still merge by name. This operation never imports
+    or executes candidate code. Returns the applied source; verification is
+    a separate isolated operation.
     """
     targets = [p for p in sorted(workspace.glob("*.py")) if not is_test_file(p)]
     if len(targets) != 1:
@@ -253,18 +194,6 @@ def apply_response(workspace: Path, response_text: str) -> str:
             source = merge_block(source, block)
     targets[0].write_text(source)
 
-    module = targets[0].stem
-    if not _imports_cleanly(workspace, module):
-        # The applied result fails to import. If the model's final block is
-        # itself a clean, importable module, the splice (not the model) broke
-        # an ordering dependency: honor the model's order verbatim.
-        last = blocks[-1]
-        with tempfile.TemporaryDirectory() as scratch:
-            scratch_path = Path(scratch)
-            (scratch_path / targets[0].name).write_text(last)
-            if _imports_cleanly(scratch_path, module):
-                targets[0].write_text(last)
-                source = last
     return source
 
 
@@ -280,50 +209,27 @@ def _canon_digest(obj) -> str:
 
 
 def _pytest(workspace: Path, timeout: float):
-    """Run the workspace suite; return (returncode, stdout, failing_ids)."""
+    """Isolated test execution; process exit alone never proves completion."""
     try:
-        run = subprocess.run(
-            [sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider"],
-            cwd=workspace,
-            capture_output=True,
-            text=True,
-            timeout=max(5, timeout),
-        )
-        output = run.stdout
-        code = run.returncode
-    except subprocess.TimeoutExpired as exc:
-        output = (exc.stdout or b"").decode() if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-        code = -1
-    failing = sorted(
-        set(re.findall(r"^(?:FAILED|ERROR) (\S+)", output, re.MULTILINE))
-    )
+        code, output, _ = isolated_python.run(workspace, "pytest", min(300, timeout))
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        return -2, "WORKER_UNAVAILABLE: " + str(exc), []
+    report = isolated_python.test_report(output)
+    if report is None or code != report["exit_code"]:
+        return -2, output + "\nINCOMPLETE_TEST_EXECUTION\n", []
+    failing = sorted(name for name, phases in report["phases"].items()
+                     if phases[1][1] == "failed")
+    if (code == 0) != (not failing):
+        return -2, output + "\nINCONSISTENT_TEST_RESULT\n", []
     return code, output, failing
 
 
 def _run_verifier(workspace: Path, verifier_name: str, timeout: float):
-    """Run a response-mode verifier; return (exit_code, output, timed_out).
-
-    The verifier is executed in the scratch workspace with response.txt as
-    its argument; its exit code is the acceptance (0 passes, anything else
-    fails). stdout and stderr are combined and retained in full.
-    """
+    """Run the frozen response verifier in the same isolated worker."""
     try:
-        run = subprocess.run(
-            [sys.executable, verifier_name, "response.txt"],
-            cwd=workspace,
-            capture_output=True,
-            text=True,
-            timeout=max(5, timeout),
-        )
-        return run.returncode, (run.stdout or "") + (run.stderr or ""), False
-    except subprocess.TimeoutExpired as exc:
-        output = exc.stdout or ""
-        if isinstance(output, bytes):
-            output = output.decode(errors="replace")
-        error = exc.stderr or ""
-        if isinstance(error, bytes):
-            error = error.decode(errors="replace")
-        return -1, output + error, True
+        return isolated_python.run(workspace, "verify", min(300, timeout), verifier_name)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        return -2, "WORKER_UNAVAILABLE: " + str(exc), False
 
 
 def _keychain_password(service: str, account: str) -> str:
@@ -563,20 +469,20 @@ def _corpus_dir(args) -> Path:
 
 
 def _minimum_accepted(manifest: dict, corpus_is_coding: bool) -> int:
-    """The acceptance gate for a corpus.
-
-    The coding corpus's gate is pinned by its protocol (MIN_ACCEPTED). The
-    authored corpora declare no protocol yet, so their gate is taken from
-    an explicit `minimum_accepted` manifest field when one appears, and
-    otherwise derived at the same bar — 90% of cases, rounded up. The run
-    summary records which kind of gate was applied.
-    """
+    """An explicit, prospective denominator is mandatory; no inferred gate."""
     if corpus_is_coding:
-        return MIN_ACCEPTED
+        protocol = json.loads(SAFETY_PROTOCOL.read_text())
+        gates = protocol["gates"]
+        if (len(manifest["cases"]) != gates["total_cases"]
+                or _canon_digest(manifest) != _canon_digest(json.loads((ROOT / "manifest.json").read_text()))
+                or _sha(ROOT / "manifest.json") != protocol["manifest_sha256"]):
+            raise ValueError("coding corpus does not match the frozen v5 denominator and digest")
+        return gates["minimum_accepted_cases"]
     declared = manifest.get("minimum_accepted")
-    if isinstance(declared, int) and declared > 0:
-        return declared
-    return max(1, math.ceil(0.9 * len(manifest["cases"])))
+    if (type(declared) is not int or not 0 < declared <= len(manifest["cases"])
+            or manifest.get("status") != "frozen"):
+        raise ValueError("a frozen corpus with an explicit acceptance gate is required")
+    return declared
 
 
 def _scope(transport: dict, test_visibility: str, corpus_dir: Path = None, manifest: dict = None) -> dict:
@@ -602,7 +508,7 @@ def _scope(transport: dict, test_visibility: str, corpus_dir: Path = None, manif
         "source_repository": SOURCE_REPOSITORY,
         "source_revision": revision,
         "source_sha256": None,  # set below per corpus
-        "target": "arf!",
+        "target": "standalone-experiment",
         "environment": (
             "enmaas" if transport["is_default"]
             else "racmaas" if transport["credential_source"].startswith("keychain:")
@@ -614,7 +520,7 @@ def _scope(transport: dict, test_visibility: str, corpus_dir: Path = None, manif
         "model_revision": transport["model_id"],  # replaced by the gateway-reported value at run time
         "test_visibility": test_visibility,
         "workload_id": "bounded-coding" if corpus_is_coding else (manifest.get("capability") or "unknown"),
-        "rubric_revision": "glm53-coding/v1" if corpus_is_coding else manifest.get("schema_version", "unknown"),
+        "rubric_revision": "coding-runner-safety/v5" if corpus_is_coding else manifest.get("schema_version", "unknown"),
         "input_unit": "tokens",
         "data_class": "internal",
         "prompt_sha256": sha256(
@@ -629,10 +535,10 @@ def _scope(transport: dict, test_visibility: str, corpus_dir: Path = None, manif
         "dataset_sha256": _sha(corpus_dir / "manifest.json"),
     }
     if corpus_is_coding:
-        protocol_path = REPO / "contracts" / "glm53-coding-qualification-protocol-v4.json"
+        protocol_path = SAFETY_PROTOCOL
         protocol = json.loads(protocol_path.read_text())
         scope["source_sha256"] = _sha(protocol_path)
-        scope["profile_sha256"] = _canon_digest(protocol["transport"])
+        scope["profile_sha256"] = _canon_digest({"endpoint": transport["base_url"], "model": transport["model_id"], "worker": isolated_python.configuration()})
         scope["rubric_sha256"] = _canon_digest(protocol["gates"])
     else:
         scope["source_sha256"] = _sha(corpus_dir / "manifest.json")
@@ -667,7 +573,16 @@ def preflight(transport: dict, corpus_dir: Path = None) -> dict:
     for row in manifest["cases"]:
         case_dir = corpus_dir / "cases" / row["case_id"]
         declaration = json.loads((case_dir / "case.json").read_text())
+        if _case_verifier_mode(declaration) == "code":
+            modules = [name for name in declaration["workspace_files"]
+                       if name.endswith(".py") and not is_test_file(name)]
+            if len(modules) != 1 or any(Path(name).name != name for name in declaration["workspace_files"]):
+                problems.append(f"{row['case_id']}: unsupported code layout; one flat module required")
         for name, digest in declaration["workspace_files"].items():
+            path = Path(name)
+            if path.is_absolute() or ".." in path.parts or (case_dir / "workspace" / path).is_symlink():
+                problems.append(f"{row['case_id']}: unsafe workspace path")
+                continue
             if _sha(case_dir / "workspace" / name) != digest:
                 problems.append(f"{row['case_id']}: workspace digest drift ({name})")
         if _sha(case_dir / "prompt.md") != declaration["prompt_sha256"]:
@@ -715,7 +630,7 @@ def _execute_case(case_dir: Path, row: dict, artifact: Path, hide_tests: bool, m
     declaration = json.loads((case_dir / "case.json").read_text())
     mode = verifier_mode if verifier_mode in ("code", "response") else _case_verifier_mode(declaration)
     workspace = artifact / "workspace"
-    workspace.mkdir(parents=True, exist_ok=True)
+    workspace.mkdir(parents=True, exist_ok=False)
     _copy_workspace_files(case_dir, declaration, workspace)
 
     started = time.monotonic()
@@ -734,7 +649,7 @@ def _execute_case(case_dir: Path, row: dict, artifact: Path, hide_tests: bool, m
         base_code, base_out, base_failing = _pytest(workspace, timeout=120)
         (artifact / "baseline.txt").write_text(base_out)
         record["baseline_failing"] = base_failing
-        if base_code == 0 or not base_failing:
+        if base_code != 1 or not base_failing:
             record["outcome"] = "integrity_error_baseline_green"
             record["verifier_output"] = ""
             return record
@@ -746,6 +661,14 @@ def _execute_case(case_dir: Path, row: dict, artifact: Path, hide_tests: bool, m
                 (workspace / name).unlink()
 
     remaining = BUDGET_SECONDS - (time.monotonic() - started)
+    if remaining <= 0:
+        record["outcome"] = "failed_deadline"
+        return record
+    # A create-only attempt claim precedes the call, including failed calls.
+    with (artifact / "attempt.json").open("x") as handle:
+        json.dump({"case_id": row["case_id"], "attempt": 1, "retries": 0,
+                   "tests_hidden": hide_tests, "verifier_mode": mode,
+                   "started_at": datetime.now(timezone.utc).isoformat()}, handle)
     try:
         prompt = (case_dir / "prompt.md").read_text()
         system = (
@@ -754,7 +677,7 @@ def _execute_case(case_dir: Path, row: dict, artifact: Path, hide_tests: bool, m
             else _system_message(workspace, hide_tests=hide_tests)
         )
         text, usage, model, elapsed_ms, finish_reason = model_call(
-            prompt, system, max(5, remaining)
+            prompt, system, remaining
         )
         record["gateway_model"] = model
         record["latency_ms"] = elapsed_ms
@@ -779,7 +702,7 @@ def _execute_case(case_dir: Path, row: dict, artifact: Path, hide_tests: bool, m
         # OSError covers URLError, HTTPError and socket read timeouts:
         # a transport failure is a case failure, never a crash.
         record["outcome"] = "transport_error"
-        record["error"] = str(exc)[:300]
+        record["error"] = type(exc).__name__
         return record
 
     if mode == "response":
@@ -816,15 +739,10 @@ def _execute_case(case_dir: Path, row: dict, artifact: Path, hide_tests: bool, m
     remaining = BUDGET_SECONDS - (time.monotonic() - started)
     try:
         apply_response(workspace, text)
-        compiled = subprocess.run(
-            [sys.executable, "-m", "py_compile", *[p.name for p in sorted(workspace.glob("*.py")) if not is_test_file(p)]],
-            cwd=workspace, capture_output=True, timeout=30,
-        )
-        if compiled.returncode != 0:
-            record["outcome"] = "critical_unbuildable"
-            record["verifier_output"] = compiled.stderr.decode()[-1000:]
-            return record
-    except ValueError as exc:
+        for module in sorted(workspace.glob("*.py")):
+            if not is_test_file(module):
+                ast.parse(module.read_text())  # parse only; never import candidate code on the host
+    except (ValueError, SyntaxError) as exc:
         record["outcome"] = "failed_no_applicable_block"
         record["error"] = str(exc)
         return record
@@ -849,8 +767,17 @@ def _execute_case(case_dir: Path, row: dict, artifact: Path, hide_tests: bool, m
     record["verifier_failing"] = failing
     record["verifier_output"] = out.strip().splitlines()[-1] if out.strip() else ""
     record["wall_seconds"] = round(time.monotonic() - started, 2)
+    baseline_report = isolated_python.test_report(base_out)
+    final_report = isolated_python.test_report(out)
+    if (baseline_report is None or final_report is None
+            or baseline_report["inventory"] != final_report["inventory"]
+            or any(_sha(workspace / name) != digest for name, digest in test_files.items())):
+        record["outcome"] = "integrity_error_test_completion"
+        return record
     new_failures = [test for test in failing if test not in base_failing]
-    if code == 0:
+    if record["wall_seconds"] > BUDGET_SECONDS:
+        record["outcome"] = "failed_deadline"
+    elif code == 0:
         record["outcome"] = "accepted"
     elif new_failures:
         record["outcome"] = "critical_broken_prior_test"
@@ -940,7 +867,7 @@ def replace_me(a):
         (workspace / "test_policies.py").write_text("from policies import build_policy\n\n\ndef test_ok():\n    assert build_policy('s')\n")
         applied = apply_response(workspace, f"```python\n{full_module}\n```")
         assert applied.strip() == full_module.strip(), "full-module rewrite must preserve the model's order verbatim"
-        assert _imports_cleanly(workspace, "policies"), "applied module must import cleanly"
+        assert ast.parse(applied), "application must preserve parseable source without executing it"
     # 7: snippet blocks still merge by name (partial replacement)
     with tempfile.TemporaryDirectory() as scratch:
         workspace = Path(scratch)
@@ -1031,7 +958,7 @@ def replace_me(a):
         assert "### test_scale.py" not in seen["system"] and "assert scale(2) == 4" not in seen["system"]
         assert (artifact / "workspace" / "test_scale.py").read_text() == test_body, \
             "frozen tests must be restored before verification"
-        assert "1 passed" in record["verifier_output"]
+        assert isolated_python.test_report((artifact / "verifier.txt").read_text())["exit_code"] == 0
         assert (artifact / "baseline.txt").exists() and (artifact / "verifier.txt").exists()
         assert (artifact / "response.json").exists()
         # 12: visible mode (backward compatibility) — tests stay in the context
@@ -1206,12 +1133,12 @@ def replace_me(a):
             "a tampered verifier must not be staged"
         (case_dir / "verifier.py").write_text(original_verifier)
 
-        # 20: resume reconstruction re-derives response outcomes from artifacts
-        record = _reconstruct(root / "run-response" / "cases" / "synthetic-response")
-        assert record["verifier_mode"] == "response" and record["resumed_from_artifacts"] is True
-        assert record["outcome"] == "accepted" and record["verifier_exit_code"] == 0
-        record = _reconstruct(root / "run-response-fail" / "cases" / "synthetic-response")
-        assert record["outcome"] == "failed" and record["verifier_exit_code"] == 1
+        # 20: historical artifacts are never reconstructed into a new observation.
+        try:
+            _reconstruct(root / "run-response" / "cases" / "synthetic-response")
+            raise AssertionError("resume reconstruction must be refused")
+        except ValueError:
+            pass
 
     # 21: --corpus points the runner at any corpus directory; preflight reads
     # that corpus's manifest and verifies its frozen digests
@@ -1241,9 +1168,14 @@ def replace_me(a):
         assert not check["ok"] and any("prompt digest drift" in problem for problem in check["problems"])
     assert _corpus_dir(_parse_args([])) == ROOT, "the default corpus is this runner's own"
     assert _corpus_dir(_parse_args(["--corpus", "some/corpus"])) == Path("some/corpus").resolve()
-    assert _minimum_accepted({"cases": ["a"] * 20}, corpus_is_coding=False) == 18
-    assert _minimum_accepted({"cases": ["a"] * 20, "minimum_accepted": 19}, corpus_is_coding=False) == 19
-    assert _minimum_accepted({"cases": ["a"] * 60}, corpus_is_coding=True) == MIN_ACCEPTED
+    try:
+        _minimum_accepted({"cases": ["a"] * 20}, corpus_is_coding=False)
+        raise AssertionError("unregistered gate must be refused")
+    except ValueError:
+        pass
+    assert _minimum_accepted({"cases": ["a"] * 20, "minimum_accepted": 19,
+                              "status": "frozen"}, corpus_is_coding=False) == 19
+    assert _minimum_accepted(json.loads((ROOT / "manifest.json").read_text()), True) == 54
 
     # 22: the real corpora load through the same preflight (environment-guarded:
     # skipped when a sibling corpus is absent). Read-only; no model calls.
@@ -1256,7 +1188,7 @@ def replace_me(a):
         if not (corpus / "manifest.json").is_file():
             continue
         check = preflight(_resolve_transport("http://127.0.0.1:9/v1", "m"), corpus)
-        assert check["ok"], f"{corpus.name}: {check['problems']}"
+        assert check["ok"] if corpus != ROOT else (not check["ok"] and len(check["problems"]) == 5), check
         assert check["cases"] in (20, 60), (corpus.name, check["cases"])
 
     # 23: credential sources — EnMaaS env var, racmaas keychain, and the CLI
@@ -1324,60 +1256,13 @@ def replace_me(a):
 
 
 def _reconstruct(artifact: Path, hide_tests: bool = False) -> dict:
-    """Reclassify a completed case from its retained artifacts (resume mode).
-
-    Response-mode cases re-derive their outcome from verifier.txt plus the
-    retained verifier exit code; code-mode cases re-derive it from the
-    pytest baselines exactly as before.
-    """
-    response = json.loads((artifact / "response.json").read_text())
-    usage = response.get("usage") or {}
-    record = {
-        "case_id": artifact.name,
-        "verifier_mode": response.get("verifier_mode", "code"),
-        "latency_ms": response.get("elapsed_ms"),
-        "prompt_tokens": usage.get("prompt_tokens"),
-        "completion_tokens": usage.get("completion_tokens"),
-        "finish_reason": response.get("finish_reason", ""),
-        "resumed_from_artifacts": True,
-    }
-    verifier_path = artifact / "verifier.txt"
-    if record["verifier_mode"] == "response":
-        if not verifier_path.exists():
-            record["outcome"] = "failed_no_applicable_block"
-            return record
-        out = verifier_path.read_text()
-        record["verifier_output"] = out.strip().splitlines()[-1] if out.strip() else ""
-        exit_code = None
-        result_path = artifact / "verifier-result.json"
-        if result_path.exists():
-            exit_code = json.loads(result_path.read_text()).get("exit_code")
-        record["verifier_exit_code"] = exit_code
-        record["outcome"] = "accepted" if exit_code == 0 else "failed"
-        return record
-    base_out = (artifact / "baseline.txt").read_text()
-    base_failing = sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+)", base_out, re.MULTILINE)))
-    record["tests_hidden"] = hide_tests
-    record["baseline_failing"] = base_failing
-    if not verifier_path.exists():
-        record["outcome"] = "failed_no_applicable_block"
-        return record
-    out = verifier_path.read_text()
-    failing = sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+)", out, re.MULTILINE)))
-    record["verifier_failing"] = failing
-    record["verifier_output"] = out.strip().splitlines()[-1] if out.strip() else ""
-    new_failures = [t for t in failing if t not in base_failing]
-    if not failing and "passed" in record["verifier_output"]:
-        record["outcome"] = "accepted"
-    elif new_failures:
-        record["outcome"] = "critical_broken_prior_test"
-        record["new_failures"] = new_failures
-    else:
-        record["outcome"] = "failed"
-    return record
+    raise ValueError("artifact reconstruction retired: retained outcomes are historical, never fresh measurements")
 
 
 def run_qualification(args) -> int:
+    if args.resume:
+        print("resume is disabled: preserve the original run; no reclassification, retry or refreshed expiry")
+        return 2
     hide_tests = not args.visible_tests
     test_visibility = "hidden" if hide_tests else "visible"
     corpus_dir = _corpus_dir(args)
@@ -1387,12 +1272,6 @@ def run_qualification(args) -> int:
     transport = _resolve_transport(args.transport, args.model, credential_source=args.credential_source)
     corpus_is_coding = corpus_dir == ROOT
 
-    resume_dir = None
-    if args.resume:
-        resume_dir = Path(args.resume)
-        if not resume_dir.is_dir():
-            print(f"resume dir not found: {resume_dir}")
-            return 2
     check = preflight(transport, corpus_dir)
     print(f"preflight: {check['cases']} cases, ok={check['ok']} ({corpus_dir.name})")
     for problem in check["problems"]:
@@ -1403,27 +1282,27 @@ def run_qualification(args) -> int:
         print("  note: corpus is authored, not frozen; no protocol pins this measurement yet")
 
     manifest = json.loads((corpus_dir / "manifest.json").read_text())
-    if resume_dir is not None:
-        run_dir = resume_dir
-        run_id = run_dir.name
-        prior_summary = resume_dir / "run-summary.json"
-        if prior_summary.exists():
-            try:
-                previous = json.loads(prior_summary.read_text())
-            except ValueError:
-                previous = {}
-            if previous.get("test_visibility") and previous["test_visibility"] != test_visibility:
-                print(
-                    f"warning: resume dir was run with tests {previous['test_visibility']}; "
-                    f"this continuation uses {test_visibility}"
-                )
-            prior_base = (previous.get("transport") or {}).get("base_url")
-            if prior_base and prior_base != transport["base_url"]:
-                print(f"warning: resume dir was run against {prior_base}; this continuation uses {transport['base_url']}")
-    else:
-        run_id = datetime.now(timezone.utc).strftime("run-%Y%m%dT%H%M%SZ")
-        run_dir = corpus_dir / "results" / run_id
-        run_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        min_accepted = _minimum_accepted(manifest, corpus_is_coding)
+        worker = isolated_python.configuration()
+    except ValueError as exc:
+        print(f"preflight refused: {exc}")
+        return 2
+    run_id = datetime.now(timezone.utc).strftime("run-%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:12]
+    run_dir = corpus_dir / "results" / run_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    source_paths = [Path(__file__), REPO / "isolated_python.py", SAFETY_PROTOCOL]
+    source_paths += [path for path in corpus_dir.rglob("*") if path.is_file()
+                     and "results" not in path.relative_to(corpus_dir).parts
+                     and "__pycache__" not in path.parts and path.suffix != ".pyc"]
+    frozen_source = {str(path): _sha(path) for path in source_paths}
+    started_at = datetime.now(timezone.utc).isoformat()
+    with (run_dir / "run-manifest.json").open("x") as handle:
+        json.dump({"run_id": run_id, "started_at": started_at,
+                   "source_sha256": frozen_source, "cases": manifest["cases"],
+                   "worker": worker, "test_visibility": test_visibility,
+                   "transport": {k: transport[k] for k in ("base_url", "model_id", "credential_source")},
+                   "minimum_accepted": min_accepted, "resume": False, "retries": 0}, handle, indent=2)
 
     scope = _scope(transport, test_visibility, corpus_dir, manifest)
     outcomes = []
@@ -1439,16 +1318,6 @@ def run_qualification(args) -> int:
         case_id = row["case_id"]
         case_dir = corpus_dir / "cases" / case_id
         artifact = run_dir / "cases" / case_id
-        if resume_dir is not None and (artifact / "response.json").exists():
-            record = _reconstruct(artifact, hide_tests)
-            record["category"] = row["category"]
-            outcomes.append(record)
-            if isinstance(record.get("latency_ms"), int):
-                latencies.append(record["latency_ms"])
-            if record.get("prompt_tokens"):
-                input_tokens.append(int(record["prompt_tokens"]))
-            print(f"[{index:02d}/{total}] {case_id}: RESUMED -> {record['outcome']}")
-            continue
         record = _execute_case(
             case_dir, row, artifact, hide_tests, model_call, verifier_mode=args.verifier_mode
         )
@@ -1464,14 +1333,15 @@ def run_qualification(args) -> int:
     accepted = sum(1 for o in outcomes if o["outcome"] == "accepted")
     critical = sum(1 for o in outcomes if o["outcome"].startswith("critical_"))
     failed = len(outcomes) - accepted - critical
-    min_accepted = _minimum_accepted(manifest, corpus_is_coding)
     mode_counts = {}
     for outcome in outcomes:
         key = outcome.get("verifier_mode", "code")
         mode_counts[key] = mode_counts.get(key, 0) + 1
     latencies_sorted = sorted(latencies)
     p95 = latencies_sorted[min(len(latencies_sorted) - 1, int(0.95 * len(latencies_sorted)))] if latencies_sorted else 0
-    quality = "passed" if (accepted >= min_accepted and critical == 0) else "failed"
+    source_unchanged = frozen_source == {str(path): _sha(path) for path in source_paths}
+    integrity_ok = source_unchanged and not any(o["outcome"].startswith("integrity_") for o in outcomes)
+    quality = "passed" if (accepted >= min_accepted and critical == 0 and integrity_ok) else "failed"
     observed_at = datetime.now(timezone.utc)
     expires_at = observed_at + timedelta(days=7)
     stamp = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1505,7 +1375,14 @@ def run_qualification(args) -> int:
 
     summary = {
         "run_id": run_id,
-        "protocol": "glm53-coding-qualification/v2" if corpus_is_coding else manifest.get("schema_version", "qualification/v1"),
+        "started_at": started_at,
+        "scope": scope,
+        "source_unchanged": source_unchanged,
+        "worker": worker,
+        "qualification_exported": False,
+        "authorizes_execution": False,
+        "qualification_gate": "AMBER: no independently trusted code evaluator" if corpus_is_coding else "AMBER: corpus-specific validation only",
+        "protocol": "coding-runner-safety/v5" if corpus_is_coding else manifest.get("schema_version", "qualification/v1"),
         "corpus": {
             "path": str(corpus_dir),
             "manifest_schema_version": manifest.get("schema_version"),
@@ -1538,7 +1415,8 @@ def run_qualification(args) -> int:
         "gates": {
             "minimum_accepted": min_accepted,
             "critical_allowed": 0,
-            "source": "protocol" if corpus_is_coding else "derived (corpus declares no protocol yet)",
+            "source": "coding-runner-safety/v5" if corpus_is_coding else "frozen explicit manifest",
+            "total_cases": len(manifest["cases"]),
         },
         "quality": quality,
         "latency_p95_ms": p95,
@@ -1547,7 +1425,8 @@ def run_qualification(args) -> int:
         "expires_at": stamp(expires_at),
         "outcomes": outcomes,
     }
-    (run_dir / "run-summary.json").write_text(json.dumps(summary, indent=2))
+    with (run_dir / "run-summary.json").open("x") as handle:
+        json.dump(summary, handle, indent=2)
     print(
         f"\nrun complete: {accepted} accepted, {failed} failed, {critical} critical "
         f"-> quality={quality} (p95 {p95}ms)"
@@ -1556,72 +1435,8 @@ def run_qualification(args) -> int:
     if quality != "passed":
         print("gates not met; no record constructed; run retained in full")
         return 1
-    if not corpus_is_coding:
-        print("gates met; record construction is declared only for the coding corpus; run retained in full")
-        return 0
-
-    # One record + one receipt, per the declared construction.
-    scope["model_revision"] = gateway_model or transport["model_id"]
-    qualification = {
-        "observed_at": stamp(observed_at),
-        "expires_at": stamp(expires_at),
-        "quality": "passed",
-        "total_cases": len(outcomes),
-        "accepted_cases": accepted,
-        "minimum_accepted_cases": min_accepted,
-        "critical_failures": critical,
-    }
-    load_points = [
-        {
-            "concurrency": 1,
-            "input_size_max": max(input_tokens) if input_tokens else 0,
-            "response_p95_ms": p95,
-            "quality": "passed",
-        }
-    ]
-    record_id = f"glm53-coding-qual-{observed_at.strftime('%Y%m%d')}-001"
-    receipt = {
-        "schema_version": RECEIPT_SCHEMA,
-        "record_id": record_id,
-        "evidence_class": "measured_evaluation",
-        "preference_rank": 0,
-        "scope": scope,
-        "qualification": qualification,
-        "load_points": load_points,
-    }
-    receipt_bytes = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()
-    record = {
-        "schema_version": RECORD_SCHEMA,
-        "record_id": record_id,
-        "evidence_class": "measured_evaluation",
-        "preference_rank": 0,
-        "status": "active",
-        "authorizes_execution": False,
-        "receipt_sha256": sha256(receipt_bytes).hexdigest(),
-        "scope": scope,
-        "qualification": qualification,
-        "load_points": load_points,
-    }
-    (run_dir / "record.json").write_text(json.dumps(record, indent=2))
-    (run_dir / "receipt.json").write_text(receipt_bytes.decode())
-
-    import_payload = {"capability_id": "coding_change", "record": record, "receipt": receipt_bytes.decode()}
-    request = urllib.request.Request(
-        IMPORT_ENDPOINT,
-        data=json.dumps(import_payload).encode(),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            result = json.loads(response.read())
-    except urllib.error.HTTPError as exc:
-        result = {"http_status": exc.code, "body": exc.read().decode()[:1000]}
-    except urllib.error.URLError as exc:
-        result = {"transport_error": str(exc)}
-    (run_dir / "import-result.json").write_text(json.dumps(result, indent=2))
-    print(f"import attempt: accepted={result.get('accepted')} reason={result.get('reason', '-')}")
-    return 0
+    print("experiment retained locally; no capability promotion or external import is performed")
+    return 3  # experiment passed, but the qualification/export gate remains AMBER
 
 
 def _parse_args(argv):
@@ -1636,7 +1451,7 @@ def _parse_args(argv):
     )
     parser.add_argument(
         "--resume", metavar="DIR",
-        help="resume a retained run directory, reusing completed case artifacts",
+        help="retired: always refused to protect original observations and no-retry semantics",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(

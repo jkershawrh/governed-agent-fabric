@@ -1,5 +1,10 @@
 import json
 import subprocess
+import sys
+import re
+import shutil
+import tempfile
+import ast
 import unittest
 from hashlib import sha256
 from pathlib import Path
@@ -57,19 +62,38 @@ class Glm53CodingCaseChecks(unittest.TestCase):
         for case_dir in sorted((CORPUS / "cases").iterdir()):
             if not case_dir.is_dir():
                 continue
-            with self.subTest(case=case_dir.name):
+            with self.subTest(case=case_dir.name), tempfile.TemporaryDirectory() as temp:
+                workspace = Path(temp) / 'workspace'
+                shutil.copytree(case_dir / 'workspace', workspace)
                 result = subprocess.run(
-                    ["python3", "-m", "pytest", "-q"],
-                    cwd=case_dir / "workspace",
+                    [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"],
+                    cwd=workspace,
                     capture_output=True,
                     text=True,
                     timeout=120,
                 )
-                self.assertNotEqual(
-                    result.returncode,
-                    0,
-                    "corpus case must be RED at baseline; a green baseline case is not failing-first",
-                )
+                case = json.loads((case_dir / 'case.json').read_text())
+                expected_missing = re.search(r'1 error \((\w+) not implemented\)',
+                                             case['baseline_before_model']['suite'])
+                if expected_missing:
+                    # A declared missing local API is intentional test-first
+                    # evidence, unlike a missing verifier dependency. It does
+                    # not prove the other tests ran or passed.
+                    self.assertEqual(2, result.returncode, result.stdout + result.stderr)
+                    missing = re.findall(r"E   ImportError: cannot import name '(\w+)' from '(\w+)'", result.stdout)
+                    self.assertEqual(1, len(missing), result.stdout + result.stderr)
+                    name, module = missing[0]
+                    self.assertEqual(expected_missing.group(1), name)
+                    source = workspace / (module + '.py')
+                    self.assertTrue(source.is_file())
+                    self.assertNotIn(name, {getattr(node, 'name', None)
+                                            for node in ast.parse(source.read_text()).body})
+                    self.assertRegex(result.stdout, r'1 error in ')
+                else:
+                    self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+                    self.assertRegex(result.stdout, r'(?m)^FAILED \S+::',
+                                     'RED requires an actual failing test, not a missing verifier dependency')
+                    self.assertNotRegex(result.stdout, r'(?m)^ERROR \S+\.py(?:::| -|$)', result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

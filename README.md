@@ -12,11 +12,9 @@ This repository contains a runnable qualification pipeline and optional inferenc
 
 Implemented experiments include operational evidence classification, synthetic industry contracts and public-document clause classification. Each has its own contract, verifier and evidence limits. Supporting another workload requires its own definition of success and evaluation cases; JSON validity alone cannot establish task quality.
 
-**Current stage: engineering prototype; fresh qualification failed.** The latest forty-case evaluation completed all eighty model/baseline decisions, with **38/40 final decisions correct** against a fixed 40/40 requirement. Both audits matched. Confirmation remains unused; the two failures require further development. See the [complete v3 result](docs/fresh-clause-qualification-results-v3.md).
+**Current stage: engineering prototype; product qualification remains incomplete.** The latest fresh clause evaluation failed at 37/40, while development replay repairs and the 73/73 development pass remain scoped evidence. The latest coding run accepted 51 of all 60 planned cases and failed its quality gate. Review repairs now isolate executable verification, reject incomplete test evidence and prevent unsafe resume; coding qualification/export remains blocked where evaluator trust or adapter support is missing.
 
-The [current status and next gate](docs/status.md) is the maintained source for progress, test evidence and remaining gaps. The [documentation index](docs/index.md) separates current guides from frozen protocols and historical results.
-
-The latest [combined development evaluation](docs/clause-combined-results-v13.md) passed its complete 73/73 gate, preserving every previously correct outcome. It produced 57 correct automatic decisions and 16 correct reviews; the raw model scored 62/73. Both audits matched. This establishes a development-validated candidate for the bounded experiment. Fresh independent qualification, scale, business value and learning transfer remain unproven. No capability is qualified for deployment.
+The [current status](docs/status.md) records the latest results and remaining gates. The [review repairs](docs/review-repairs-v1.md) distinguish corrected software from unavailable qualification features. Historical protocols and results retain their original bytes.
 
 ## Two separate responsibilities
 
@@ -34,7 +32,7 @@ A model or hardware label is not proof of physical configuration. A serial exper
 
 ## Run locally
 
-Use Python 3.12 from the repository root:
+Use Python 3.12 from the repository root. The complete test suite also requires the [digest-pinned isolated worker](docs/review-repairs-v1.md#run-the-isolated-checks); build and configure it before running executable-verification tests:
 
 ```sh
 python3.12 -m venv .venv

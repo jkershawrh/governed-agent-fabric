@@ -1,0 +1,56 @@
+{
+  "schema_version": "review-repair-evidence/v1",
+  "baseline_revision": "0bb824cda5b474d4eea29df6a3537c6bad667978",
+  "declared_protocol": "contracts/coding-runner-safety-v5.json",
+  "red": {
+    "command": "python -m unittest discover -s tests -p test_qualification_runner_integrity.py -v",
+    "test_source_sha256": "84c30bc3d246d66540e63a176e554b792f04644c0be87291231bacbe42c62dc6",
+    "tests": 8,
+    "behavioral_failures": 8
+  },
+  "green": {
+    "runner_checks": 10,
+    "embedded_runner_scenarios": 24,
+    "real_isolation_checks": 4,
+    "corpus_integrity_checks": 4,
+    "full_suite_tests": 814,
+    "full_suite_failures": 0,
+    "python": "3.12.13"
+  },
+  "commands": {
+    "full": "FABRIC_SANDBOX_RUNTIME=podman FABRIC_SANDBOX_IMAGE=sha256:d311af056fc322ab7e62cae8994bd4aa032b1770ad9495ef0b6e638418408393 work/review-venv/bin/python -m unittest discover -s tests -v",
+    "targeted": "same environment; unittest discover -s tests -p test_qualification_runner*.py -v"
+  },
+  "source_sha256": {
+    "isolated_python.py": "1dc1469422ab4e46e4d96da3404282f435bc522dc4618aeeb62405c7b69693a9",
+    "tools/qualification-worker/worker.py": "f05c6ca15ccabd90f3fbdea56804a5d72c14857d499f0d001b6d28b3790a92f2",
+    "tools/qualification-worker/Containerfile": "b1f7f7fe18f272b82f02a511a6efa279007b13dbcfbaaa0a958d80710b5a1816",
+    "qualifications/glm53-coding-cases/run_qualification.py": "c92cf7d42d781536ff780e41f1128a165946260ce2fee42e510c9d0654def152",
+    "contracts/coding-runner-safety-v5.json": "a5c7c0c9c978fb1ab82835ecea1cec337e72d612cf1ecde511c48d8a7121319c",
+    "requirements.txt": "2ecaf02c17ff544771f49ed3299bd5e1dc5101ba1c7a0e0d215bf8232c706c43",
+    ".github/workflows/tests.yml": "05f910dba9f6660b2f66055715bdd770dcbb06bf57bda0a7631864e0919fd9a3",
+    "tests/test_glm53_coding_cases.py": "65faa9f3516871a551a16e7aed553deb5a7f34409c858c7a7c08d46c47b055c3",
+    "tests/test_qualification_runner_integrity.py": "fcc675542cfa70f95bec2db2ff2347d10543b7a4faa4d72918171666a3217561",
+    "tests/test_qualification_runner_selftest.py": "6b462c9477fc37dcc27dfdb0104e0316db3da502a3911057505148cb28fdb153",
+    "tests/test_isolated_python.py": "d3fa80fa412a8ccd2a60c6c9747e1a24a86d1fbc3b1cb2c7e3eb7cf7fdc0dd84"
+  },
+  "artifact_sha256": {
+    "full-suite-final.txt": "905da1cb01a394d31c582e072c726d44472e853779289f3ca4390b82915acff2",
+    "baselines-green.txt": "d7b760c3df30488f06b2be82567d9df6243ee7a9b22ab7cf6b543b1729289ab7",
+    "runner-green.txt": "baf0fcf9becfb1fb43501f2b129e65882b5c5311a63a071f2050615250fc5e21",
+    "runner-red.txt": "af13f4c789995b7fc957631a31c2b7035433db0753b97017fa49ba599e70c80f",
+    "isolation-green.txt": "946924b44a07e78e5e800b93aa50b7c8ad60d1c6a47c50037b6ea51559c615a3",
+    "full-suite.txt": "95233f243889765eea441c9b2b4fc4d384ae2e6721f26edd545cc6a6dd6b58ba",
+    "runner-final.txt": "120572ee75517d82861b2afd89b078c688442456d484878ee0d5555b8ee79cfc",
+    "red-test-source.py.txt": "84c30bc3d246d66540e63a176e554b792f04644c0be87291231bacbe42c62dc6"
+  },
+  "consumer_repair_revision": "38b5e2a73d69d5ee7ba8fed167c034c24e4ecf83",
+  "intermediate_failure": "The first 813-test local run retained nine failures from an over-strict baseline check: eight declared missing APIs and one captured ERROR log. Corrected to recognize only the exact declared local missing API; remaining tests are not claimed to have run at collection failure.",
+  "limits": [
+    "No model calls or workload side effects.",
+    "No arbitrary-code qualification export; in-process evaluator trust remains AMBER.",
+    "Unsupported multi-file cases and incomplete baseline inventories are refused before measurement.",
+    "The old 60-case result and all old protocols are unchanged."
+  ],
+  "authorizes_execution": false
+}

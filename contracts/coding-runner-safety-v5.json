@@ -1,0 +1,31 @@
+{
+  "schema_version": "coding-runner-safety/v5",
+  "declared_on": "2026-10-19",
+  "purpose": "Repair reviewed measurement integrity; no historical regrading or runtime integration.",
+  "manifest_sha256": "d59af86f4dd981cff4e5bff2d454badf343a81d5524a6005e137fa25e3830368",
+  "gates": {
+    "total_cases": 60,
+    "minimum_accepted_cases": 54,
+    "critical_failures_allowed": 0,
+    "per_case_budget_seconds": 300
+  },
+  "execution": {
+    "isolation": "digest-pinned disposable OCI worker",
+    "host_execution_fallback": false,
+    "network": "none",
+    "retries": 0,
+    "resume": false,
+    "test_completion": "exact baseline inventory and complete setup/call/teardown; no skipped tests",
+    "multi_file_application": "unsupported; preflight refusal before model access"
+  },
+  "qualification": {
+    "code_evaluator_attested": false,
+    "export_enabled": false,
+    "reason": "Pytest runs in the candidate process; completion diagnostics cannot attest resistance to arbitrary in-process evaluator tampering. New code qualification remains AMBER until a separate trusted verifier boundary is demonstrated."
+  },
+  "authority": {
+    "authorizes_execution": false,
+    "automatic_external_import": false
+  },
+  "historical_results": "Preserve all v1-v4 and 60-case results unchanged. This prospective 54/60 gate is never applied retroactively."
+}
