@@ -1,0 +1,7 @@
+{
+  "recorded_at": "2026-10-20T17:45:14.437702+00:00",
+  "source_sha256": "e022fab648101908c74d687c0145e8ded34d96a3c3a489f481a8a9795fa95642",
+  "test_sha256": "1afcd9b441354e9fcd2ed6701fe621f0cc23b15772b93d4fa112849a7a91957a",
+  "command": "work/review-venv/bin/python -m unittest discover -s tests -p test_conflicting_evidence_v4.py -v",
+  "observed": "Invalid string count raised TypeError instead of explicit ValueError. All invalid counts must be rejected predictably before admission."
+}

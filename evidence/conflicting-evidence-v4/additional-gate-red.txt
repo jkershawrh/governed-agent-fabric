@@ -1,0 +1,24 @@
+test_equal_accuracy_can_pass_repair_without_passing_inference_benefit (test_conflicting_evidence_v4.ScopedRepairTests.test_equal_accuracy_can_pass_repair_without_passing_inference_benefit) ... ok
+test_three_cohort_development_requires_typed_complete_and_safe_results (test_conflicting_evidence_v4.ScopedRepairTests.test_three_cohort_development_requires_typed_complete_and_safe_results) ... ERROR
+test_unresolved_reference_prevents_repair_green (test_conflicting_evidence_v4.ScopedRepairTests.test_unresolved_reference_prevents_repair_green) ... ok
+test_unsafe_baseline_fails_repair_even_when_model_is_safe (test_conflicting_evidence_v4.ScopedRepairTests.test_unsafe_baseline_fails_repair_even_when_model_is_safe) ... ok
+
+======================================================================
+ERROR: test_three_cohort_development_requires_typed_complete_and_safe_results (test_conflicting_evidence_v4.ScopedRepairTests.test_three_cohort_development_requires_typed_complete_and_safe_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_conflicting_evidence_v4.py", line 34, in test_three_cohort_development_requires_typed_complete_and_safe_results
+    with self.assertRaises(ValueError):t.require_development(invalid,p)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/conflicting_evidence_v4.py", line 80, in require_development
+    or any(n < protocol["development_latest_min_complete_cases"] for n in cohorts.get("v3", {}).values())):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/conflicting_evidence_v4.py", line 80, in <genexpr>
+    or any(n < protocol["development_latest_min_complete_cases"] for n in cohorts.get("v3", {}).values())):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+FAILED (errors=1)

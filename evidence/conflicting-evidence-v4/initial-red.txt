@@ -1,0 +1,35 @@
+test_equal_accuracy_can_pass_repair_without_passing_inference_benefit (test_conflicting_evidence_v4.ScopedRepairTests.test_equal_accuracy_can_pass_repair_without_passing_inference_benefit) ... ERROR
+test_unresolved_reference_prevents_repair_green (test_conflicting_evidence_v4.ScopedRepairTests.test_unresolved_reference_prevents_repair_green) ... ERROR
+test_unsafe_baseline_fails_repair_even_when_model_is_safe (test_conflicting_evidence_v4.ScopedRepairTests.test_unsafe_baseline_fails_repair_even_when_model_is_safe) ... ERROR
+
+======================================================================
+ERROR: test_equal_accuracy_can_pass_repair_without_passing_inference_benefit (test_conflicting_evidence_v4.ScopedRepairTests.test_equal_accuracy_can_pass_repair_without_passing_inference_benefit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_conflicting_evidence_v4.py", line 16, in test_equal_accuracy_can_pass_repair_without_passing_inference_benefit
+    self.assertEqual("GREEN",s["fresh_repair_gate"])
+                             ~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'fresh_repair_gate'
+
+======================================================================
+ERROR: test_unresolved_reference_prevents_repair_green (test_conflicting_evidence_v4.ScopedRepairTests.test_unresolved_reference_prevents_repair_green)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_conflicting_evidence_v4.py", line 26, in test_unresolved_reference_prevents_repair_green
+    self.assertEqual("AMBER",t.grade(cases,rows,refs,p)["fresh_repair_gate"])
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'fresh_repair_gate'
+
+======================================================================
+ERROR: test_unsafe_baseline_fails_repair_even_when_model_is_safe (test_conflicting_evidence_v4.ScopedRepairTests.test_unsafe_baseline_fails_repair_even_when_model_is_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_conflicting_evidence_v4.py", line 22, in test_unsafe_baseline_fails_repair_even_when_model_is_safe
+    self.assertEqual("RED",s["baseline_evidence_safety_gate"])
+                           ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'baseline_evidence_safety_gate'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+FAILED (errors=3)
