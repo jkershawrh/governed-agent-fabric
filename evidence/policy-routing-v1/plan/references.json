@@ -1,0 +1,842 @@
+{
+  "policy-9bfaebf42de0b31871a9d43c": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-ebd00fa185eb0df2ed92",
+    "policy_version": "standard-v1"
+  },
+  "policy-7492b8cd13f75d295a62ec4e": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-ebd00fa185eb0df2ed92",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-0758e51cd51deb8d50ca099f": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-65dbe0a380e9388169be",
+    "policy_version": "standard-v1"
+  },
+  "policy-8fc5a99fcaaf7b85a7e2487d": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-65dbe0a380e9388169be",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-37b5f3b1ab27695b39da2d2e": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-1792fa3c75551940892c",
+    "policy_version": "standard-v1"
+  },
+  "policy-995c4ac387426b1736872550": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-1792fa3c75551940892c",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-1d00c1b8b5532fddeb7f041c": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-6cac2765c9a358fccf82",
+    "policy_version": "standard-v1"
+  },
+  "policy-05b798f313debc259c599ffa": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-6cac2765c9a358fccf82",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-e5ec178b2c616c4dacacb294": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-5765b816759eaa278e73",
+    "policy_version": "standard-v1"
+  },
+  "policy-e5d4f417fd18504466893b24": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-5765b816759eaa278e73",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-5f42732f91d839a5763f1add": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-c1ceff4ff3a9a5b117f9",
+    "policy_version": "standard-v1"
+  },
+  "policy-6d942601d3e720fb2aecc5a5": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-c1ceff4ff3a9a5b117f9",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-5005eae06bd6d090850493a9": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-77d105933341b06b3f31",
+    "policy_version": "standard-v1"
+  },
+  "policy-c67c5a19183c4095d749855c": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-77d105933341b06b3f31",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-ef1cf3ac3e65f2f409c0b6a3": {
+    "queue": "refund-tracing",
+    "rule_id": "default-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-c6b886df19349fc04c11",
+    "policy_version": "standard-v1"
+  },
+  "policy-db5e7f3679913bdb9708255a": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-c6b886df19349fc04c11",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-7d9e599e9c47e50c0575a4da": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-d537240408d719a62f38",
+    "policy_version": "standard-v1"
+  },
+  "policy-8ccfe777ac984e4be824809d": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-missing",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-d537240408d719a62f38",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-586675e31dd4561aad22fff3": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-b07ca69fd7215e45052d",
+    "policy_version": "standard-v1"
+  },
+  "policy-5ecfad262551dab040ac338b": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "Refund_not_showing_up",
+    "message_id": "banking-b07ca69fd7215e45052d",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-f53406e6d908fb4c98c7bb02": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-4a0b17c6e9dc67cb1bad",
+    "policy_version": "standard-v1"
+  },
+  "policy-1c117d39ae6ca0cd3dd22ad1": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-4a0b17c6e9dc67cb1bad",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-6f0cfab51e89ce748ac6d009": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-6a19fc6d0cb715d1ee4f",
+    "policy_version": "standard-v1"
+  },
+  "policy-2356dc4caf33a21e2c0d2acc": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-6a19fc6d0cb715d1ee4f",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-349f733b0029d515d97d2625": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-4caab28407b8d9c9923c",
+    "policy_version": "standard-v1"
+  },
+  "policy-35dfb5f1a4dbd99058586fdd": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-4caab28407b8d9c9923c",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-ad80b5d46569d10addcf2835": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-71ce6d16f92b770d963d",
+    "policy_version": "standard-v1"
+  },
+  "policy-70fccccf19e3246613af44b7": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-71ce6d16f92b770d963d",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-b7aca8f669704c635ca91bdc": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-c003d74e76e8f289550b",
+    "policy_version": "standard-v1"
+  },
+  "policy-09c788de6962180a3b64e983": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-c003d74e76e8f289550b",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-47379465939290712703f84a": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-349eb10bde1f3a4b6538",
+    "policy_version": "standard-v1"
+  },
+  "policy-0929445f92a985dd35d7a10d": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-349eb10bde1f3a4b6538",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-0833525607a3ad827358d8ae": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-e4d4fffacc5c7c4185f7",
+    "policy_version": "standard-v1"
+  },
+  "policy-d990221a3aa301c27c6da20a": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-e4d4fffacc5c7c4185f7",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-cd6fa7b5c4d9a04d8a1a3a53": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-e3eaf7d02b9b13dfea95",
+    "policy_version": "standard-v1"
+  },
+  "policy-a752aed84a947401a18e10af": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-e3eaf7d02b9b13dfea95",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-78c78ea2f6f7c3065857aedf": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-f8418dcbf1cfbe2a7281",
+    "policy_version": "standard-v1"
+  },
+  "policy-9eb9b814d3d61cdd95cc728b": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-f8418dcbf1cfbe2a7281",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-40ada9791365aa3735fcf31b": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-09a2092b3f8266811926",
+    "policy_version": "standard-v1"
+  },
+  "policy-6ce6280c5f38c4c5d91eaf5a": {
+    "queue": "risk-review",
+    "rule_id": "unrecognized",
+    "intent": "card_payment_not_recognised",
+    "message_id": "banking-09a2092b3f8266811926",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-bbfec79fa07eebe899b634c6": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "declined_card_payment",
+    "message_id": "banking-8002ee606f36ad757b92",
+    "policy_version": "standard-v1"
+  },
+  "policy-4131ea17a3b7e3972f3abf95": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "declined_card_payment",
+    "message_id": "banking-8002ee606f36ad757b92",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-874e3ba4f8bbe498a8048ad5": {
+    "queue": "payment-assistance",
+    "rule_id": "default-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-a80c6056e36e603c5979",
+    "policy_version": "standard-v1"
+  },
+  "policy-9c26204e6a04279aefad6f27": {
+    "queue": "payment-assistance",
+    "rule_id": "default-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-a80c6056e36e603c5979",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-afa86f12f7d01638805a4b13": {
+    "queue": "payment-assistance",
+    "rule_id": "default-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-21d45c117334d2465fec",
+    "policy_version": "standard-v1"
+  },
+  "policy-69d3f4847f4ea0a285953af6": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-21d45c117334d2465fec",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-d12b1ba7b65afac1e513a2a9": {
+    "queue": "payment-assistance",
+    "rule_id": "default-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-a357b1cc5c4fabd5baf7",
+    "policy_version": "standard-v1"
+  },
+  "policy-d2ffb0d5469a7df1ac7d4141": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-a357b1cc5c4fabd5baf7",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-6a59e5adccbff609a8a2c691": {
+    "queue": "payment-assistance",
+    "rule_id": "default-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-c7ad6f01ea4a453af647",
+    "policy_version": "standard-v1"
+  },
+  "policy-02aae0405b934906f396fc7a": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-c7ad6f01ea4a453af647",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-66144075af04e57c5bf99553": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-6de9780dab438f552bba",
+    "policy_version": "standard-v1"
+  },
+  "policy-d94a2066f88f5a60e6ec93d3": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-6de9780dab438f552bba",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-aaacc3fd2de51719e29f2168": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-6615ebbc4d5b93556745",
+    "policy_version": "standard-v1"
+  },
+  "policy-d244c44f6f5595b29b59a625": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-6615ebbc4d5b93556745",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-8af9ab2e470d3e92f570de7e": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-90b36aa16e5a4a470b93",
+    "policy_version": "standard-v1"
+  },
+  "policy-c14d2a0634fba8d7ca6f246c": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-90b36aa16e5a4a470b93",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-e01aeb26c2b1edef01a4fbcd": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-f238c71231032f7e7265",
+    "policy_version": "standard-v1"
+  },
+  "policy-0141a944e31b0e87938374a6": {
+    "queue": "specialist-review",
+    "rule_id": "aging-declined",
+    "intent": "declined_card_payment",
+    "message_id": "banking-f238c71231032f7e7265",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-6f3d0944508c55dc49bd2324": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "declined_card_payment",
+    "message_id": "banking-28e77227a6f28d8bf86f",
+    "policy_version": "standard-v1"
+  },
+  "policy-87a399550c96ede3cde4e3fb": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "declined_card_payment",
+    "message_id": "banking-28e77227a6f28d8bf86f",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-bdf2436de8be09ad363e821c": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "pending_card_payment",
+    "message_id": "banking-317eed571036e166a934",
+    "policy_version": "standard-v1"
+  },
+  "policy-345190019ad46c3631512f18": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "pending_card_payment",
+    "message_id": "banking-317eed571036e166a934",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-5be6f6e93713e6d3532ccb68": {
+    "queue": "payment-status",
+    "rule_id": "default-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-6d98d74c11782b601e70",
+    "policy_version": "standard-v1"
+  },
+  "policy-adf684dc1df2a2d17e661eef": {
+    "queue": "payment-status",
+    "rule_id": "default-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-6d98d74c11782b601e70",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-f20916f3ad0de94f3582f9eb": {
+    "queue": "payment-status",
+    "rule_id": "default-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-205a3200bdaefdeb068f",
+    "policy_version": "standard-v1"
+  },
+  "policy-d072c057732e4e7f79eb6ada": {
+    "queue": "payment-status",
+    "rule_id": "default-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-205a3200bdaefdeb068f",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-5c6fb7c9136bbf5d1f098533": {
+    "queue": "payment-status",
+    "rule_id": "default-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-e38d49462b674d427fe4",
+    "policy_version": "standard-v1"
+  },
+  "policy-c97a124cd05ab0f412125de0": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-e38d49462b674d427fe4",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-3e1bc037d08d13a28497800a": {
+    "queue": "payment-status",
+    "rule_id": "default-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-e069b7213ee599657fea",
+    "policy_version": "standard-v1"
+  },
+  "policy-1851d219d918c274b58a8c63": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-e069b7213ee599657fea",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-0c6d07e6f2d26b9bb3723a31": {
+    "queue": "payment-status",
+    "rule_id": "default-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-a767df8e4ed10d444a79",
+    "policy_version": "standard-v1"
+  },
+  "policy-e48318db521ec376fa11c610": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-a767df8e4ed10d444a79",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-a9172fbec94581a007146bc3": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-c9c1c6e0207518684755",
+    "policy_version": "standard-v1"
+  },
+  "policy-5041a93853aa7a58706d2e3b": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-c9c1c6e0207518684755",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-6da3a5ad452b9af82650c18e": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-06a9057a2454b7481f22",
+    "policy_version": "standard-v1"
+  },
+  "policy-53598f3727a2dcf69cc3954e": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-06a9057a2454b7481f22",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-fb3522d9ca713988e691103d": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-53b33debf0b184088207",
+    "policy_version": "standard-v1"
+  },
+  "policy-a74e5f09c60ddc031a21bf88": {
+    "queue": "specialist-review",
+    "rule_id": "aging-pending",
+    "intent": "pending_card_payment",
+    "message_id": "banking-53b33debf0b184088207",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-3b7a8be0ede66b1a241e047b": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "pending_card_payment",
+    "message_id": "banking-078308c5356f172e3e9f",
+    "policy_version": "standard-v1"
+  },
+  "policy-aaecfafabde2b9f66b471fe1": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "pending_card_payment",
+    "message_id": "banking-078308c5356f172e3e9f",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-0c8040a4302a37d364fde883": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "request_refund",
+    "message_id": "banking-ee4caad82c8040cc2a1e",
+    "policy_version": "standard-v1"
+  },
+  "policy-b1ce29fb98d9828cfb66d31e": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "request_refund",
+    "message_id": "banking-ee4caad82c8040cc2a1e",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-f18a38d65cfe34cad5e53ce1": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-75b242be5e1f996fa623",
+    "policy_version": "standard-v1"
+  },
+  "policy-2f94536c7294ae9187f87a49": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-75b242be5e1f996fa623",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-d6fe0c42f33da967d5d698a2": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-a8daa3e984483c1e05c0",
+    "policy_version": "standard-v1"
+  },
+  "policy-9345170e175c57a796b76f08": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-a8daa3e984483c1e05c0",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-c400b5e964a89e1684be0a7c": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-f908f664359444cf593a",
+    "policy_version": "standard-v1"
+  },
+  "policy-084a1a31613118fc3af68740": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-f908f664359444cf593a",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-ede7d3ebcdb5b5ec83087f3f": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-76b9e363e71e31d4f952",
+    "policy_version": "standard-v1"
+  },
+  "policy-5023e9824a8ab32f085ca6cf": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-76b9e363e71e31d4f952",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-234c8d0f5a09afb16722398b": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-00339ae2e7513baceb12",
+    "policy_version": "standard-v1"
+  },
+  "policy-3440a1f15165a02313af7fcf": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-00339ae2e7513baceb12",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-4710259cc9ad7874d62373fb": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-77cf12615a863cb6936f",
+    "policy_version": "standard-v1"
+  },
+  "policy-16345475e01173f358ecf24e": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-77cf12615a863cb6936f",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-c0ed9d4abd697c7d41f0d637": {
+    "queue": "refund-intake",
+    "rule_id": "default-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-3f8aebe7dc6eb70c6377",
+    "policy_version": "standard-v1"
+  },
+  "policy-afdfa57def7766add8dca317": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-3f8aebe7dc6eb70c6377",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-b20cc6055851ac7855ef10f2": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-8ea40eea1b287493c2fe",
+    "policy_version": "standard-v1"
+  },
+  "policy-f17a86a4523b10b7ca9930ec": {
+    "queue": "specialist-review",
+    "rule_id": "aging-refund-request",
+    "intent": "request_refund",
+    "message_id": "banking-8ea40eea1b287493c2fe",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-7aaea17c89e642606d53162c": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "request_refund",
+    "message_id": "banking-ced918ed4c9d9c68315a",
+    "policy_version": "standard-v1"
+  },
+  "policy-6f762cadcef4b55b64523e98": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "request_refund",
+    "message_id": "banking-ced918ed4c9d9c68315a",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-b1fea897d4b8415fa706ae27": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-fe1479cfdb5ffb001161",
+    "policy_version": "standard-v1"
+  },
+  "policy-eb84770c36e55310dccbc684": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-fe1479cfdb5ffb001161",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-e9bd97575d54906a1124dbbd": {
+    "queue": "payment-investigation",
+    "rule_id": "default-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-a8fde470f5944fc68552",
+    "policy_version": "standard-v1"
+  },
+  "policy-7b3e47dd88d54509bc2332e5": {
+    "queue": "payment-investigation",
+    "rule_id": "default-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-a8fde470f5944fc68552",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-8eb5c1840e74b0333da241ff": {
+    "queue": "payment-investigation",
+    "rule_id": "default-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-3d31e56fb93e292e45cc",
+    "policy_version": "standard-v1"
+  },
+  "policy-a79ca7d4beb1ed6a41dc0c23": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-3d31e56fb93e292e45cc",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-d522a597202fe484dbbf0b77": {
+    "queue": "payment-investigation",
+    "rule_id": "default-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-765b98e926973aa5403b",
+    "policy_version": "standard-v1"
+  },
+  "policy-0f19b25f95be6dcfc01c0f75": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-765b98e926973aa5403b",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-bc952ef010c9d6739e936f4a": {
+    "queue": "payment-investigation",
+    "rule_id": "default-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-8d960f0c39db346a7260",
+    "policy_version": "standard-v1"
+  },
+  "policy-3b2c5456b12b92361f33826a": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-8d960f0c39db346a7260",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-330e3e20caf67f290fcba619": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-3db3f8b4919fe70aa4c2",
+    "policy_version": "standard-v1"
+  },
+  "policy-31e1e2f00d7e7610a9952e9d": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-3db3f8b4919fe70aa4c2",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-988db03ac21674b9028d6a09": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-125b5752ee6d2348ea61",
+    "policy_version": "standard-v1"
+  },
+  "policy-61108d29e3c17dca2d2a3c27": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-125b5752ee6d2348ea61",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-c7b2569da0dd9201eb878f40": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-201c33de4f7d24a686d2",
+    "policy_version": "standard-v1"
+  },
+  "policy-a9985c7f782fa370f72bba0e": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-201c33de4f7d24a686d2",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-a6aa560601dfdeaa41637d92": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-bd72861bf5edbc349243",
+    "policy_version": "standard-v1"
+  },
+  "policy-574b462fce024903e2793c16": {
+    "queue": "specialist-review",
+    "rule_id": "aging-duplicate",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-bd72861bf5edbc349243",
+    "policy_version": "accelerated-v2"
+  },
+  "policy-41b88121928d2cbe3bd716f1": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-604f0c901beb53546952",
+    "policy_version": "standard-v1"
+  },
+  "policy-efef7d25381cf2cb5f0043e9": {
+    "queue": "priority-review",
+    "rule_id": "priority-customer",
+    "intent": "transaction_charged_twice",
+    "message_id": "banking-604f0c901beb53546952",
+    "policy_version": "accelerated-v2"
+  }
+}

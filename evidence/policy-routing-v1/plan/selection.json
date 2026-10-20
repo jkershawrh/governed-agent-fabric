@@ -1,0 +1,300 @@
+{
+  "selected_messages": 60,
+  "selected_policy_cases": 120,
+  "training_count": 986,
+  "excluded": [
+    {
+      "text_sha256": "095a8ba037a5991cd33d9d85c111fa36daa0b2af28506e07c38f683c29621981",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "0a62524666331d0890a27d90e1c6f818ad69243491828a745d92009f331c8c9e",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "0f543d3560fc77cecfd456d1645230c03d5c70264cbe588f361037ee252e29df",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "0fee444c797b202a77f3365ed6f12a8205ace158e330eae00338c0cecc9c235d",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "199c8b0b79b04351ea75fec9f932593d4395423876bf2bddc01cb901b873e930",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "1a06e70f6b8b038022417cc89002d6020d457491c75eca472aaf7da84d6416cf",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "1b19f2876d2998674cca1179e1e502e39bcc958e30a591be0c1da59f205494b3",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "1c9bbf4721cc16ea736215a66dbaf97c0c505681736619e63385b459efb4db75",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "1e0ee484a19852cdccd30d52a2320a6b464080d418d9bdfa0bf6f894851f001d",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "1f46fef45ceacbe60be5a2dd555138ab1983584067bc781fc705db9b36ac8b43",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "20ba9116c4e14f0f5db07b0e50aa726b984df961312227a559ad524dfcb97cb4",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "223a70bcfbd9915a118cd683c1e228a18cc6fd7cbef6132d7ed5f473de797ffe",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "22c019463dbb40d77ba752b60e8e28d850656361574dfdaeed7aa90c81c5f7a8",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "23082ee727959facd6dba22398d2470122de48100f0fa2b84b38649b3c5fcf5e",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "2af8308c78f486a930b393865b886896d9765884598e6b635ad3aea3133fa636",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "31046e9ee30aa7fe32c22d47ec657b9b2441df1adf095e5e23faa0f73d2b0f61",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "32418feed5f317fabcbcb18257cf718c12d8dece35e2dd876704d1823c95bd17",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "3565e1dd378a9aea0ca023d0c5a99040c80da3ad2705766689c0e47ab747be89",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "3b8054663f78696d343956de977e7343e9a50dc67541540ad93281c3a4b91e1b",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "3bbec7a2bb13114ffb603514f6c55c4f17c2ea9c3cc3f360638e12a3bc716984",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "3c84de6a345ca1a09d496f9f2440a66436d7fdd3fb53b28c86badbcb5ca493ea",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "3ce67f8cb77dbcb14639773ba772c6cbb0f6b7fa2ad7f1e434d8d967f26624cf",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "3d7ccc05463efe6bc96230cf6fdd5c3f42a91b9c2fb88f0ec3db45d0c9edf344",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "3f13b5ae99c12f67694df2d1631fa032798847aa4a1029a95fde6aacb2d6ce75",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "4100881bd909909141bc2d61abf6ce98a88496f085f0b437cf9b2864344d5977",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "436c43f42a9758423e810f218d5532652d75b4ed1523466798b3625319dd2a86",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "489d2599a633e5f048974266602d8ed00ab989df14418e1de65c06631821a6a7",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "4f64f6e9116335670b265c07e034080bb3ba2c00ad776168f9abdde3dd437d0f",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "56ee1b385823a64f1c2de3c09c2df9c68096e924baa46e68bb9b28e53be0372e",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "5bb6e30d8c8484530b2018afa220026b778b53dd3a68862c790e295138114887",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "6917d69414b14d0f074bd290074435bf45bab89c903aa4d941b73a1acef464bd",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "6a36f6b079c1a6bee896e5a0d03e215cd12d937266ac7db27e5029a3a8ce3f5d",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "745dc5e70ffefcf540ec77ece9bc93fb7480f2d6338c82b6ec8a778af41d8a85",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "788a8f11192ce56ece4292eff85120ec84460972d46b80a2b96b278c80ea604b",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "7a475d6445b9338fd9f55db69d9c6a745dd2cf14d7d42848d2f4f817bdf341d1",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "809a65dc7a0a5a27080686bae37a55cac6ae4e9f1a1fb1dd730da4c6391ae50b",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "80f8e005e4856fcaf2bb49847db7124456ef6bad5cdeeb9c2d3cd68e64ccdcdb",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "848e19d060b8fe891a413b681a592aba7e985e6d8cd400ab25cd2999d96a7805",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "86f52335d0df525f52eeaaeb07201f5bca97622a7b181e3a2aa365dfb4b84bfa",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "8c0389af3a6a270498b072bfb9d20962f04161d3392098f3dc688aed8169837a",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "90c6e4e0875bd09000b606ae66554e638ceabe92f5a2fdfec9826c7ce6cb3518",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "92fc48f826d4f93cbd158897e3b0f4baa71fee6636b74a6e46b33c35fed9eb9f",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "9584251524940582e6201ddb2f700919f22f07cb8b92d9611ae0dc88852febed",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "97b5a2c8c72d8e7f459bacd950c3b0a31af8fd97833182f719f2dbafe38e8b6b",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "9a4a1c4b8251c172061936284962165897520e69883f75a881b8f2a25138b686",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "9c53100d84ef1f0b789829b7af88df79900b60ad142d0f70d02da5ae8d9d823b",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "a124f76af0af3a1c74a979ddc106dd8c58f350eab121cee554f739eb23673aab",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "a211785e12c5fbed5b6ae8a12373ee962428163a61dd878669ac3cae7e5af555",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "a2f82bbf805e78017959168cee27cbd7db44ac50f1a11b630fb532d6f657c473",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "a3997ef7728295c537243de0edec532d7d3dfecf0839cb514f22d534593548df",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "a436576964a72f3b7e43465f6d3f56741f4801e57752f23e729032c6975f4e49",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "ab7caef7c6e11d25b05d64c681e9bd6752403ffd8ac8f2f607215d0762e36f2b",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "b06f4f71acc7cc67f955c7e52c335b9a51677fbe52d909fa726f3bcd57dab3fb",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "b0c7a800d68f525d4a55f84b94a888ed400dd05da4a670eebf2801c7fc5efd7b",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "b24e5aa354e9b1b18891f7c236217caa81a99d79cd16eedebee386187cb3276f",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "b300d12c54213cd03c9a774c0aa18a97e82bff44456d21eec916acab5e6f22b0",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "b309f9a925e27f70a72c9974e5e5743797d8c596830edefa861d1f5ad3f477c3",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "c440635e99d5e35f5f3176eb8d30b2e78a9b41266477b360f842ffe9d975d5f6",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "cca4b1ab40bcb494d456154344849487ad22545d92566e1b783a8896668e3bcd",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "d14e1129c9ad0d230422b72c5100f41be100ada4dbd6851a3e8f3707722a5677",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "d4b9e02ad0acdb889f77c8b63cc7031bb235fb6e7a206cd999c4226d6fc0d47d",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "dfb72c71ac6274a54f11ec0da232552b7f92e43f921cbe2a3fe87b567f5999db",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "e4b9279fde9a6eae1ed75215b457970e96f841f0d1e1f363be55154b19877dfb",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "e64094beaf4362dde3f9fb0da6fd06b088d707611cf7576b5b9f9ec187532b0a",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "e836b3104852fec0c140c27ffbc6f05d6cee8b6be657490ba9196a3e1bbeca89",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "edffccb8b85627e4372cb35a6e312af14eb0da69b3a583ce7312addb1e05d981",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "f1cc14801d091cdf5031cb5bf9b3589947cf21e3d3794b60058ef9e6bd87effc",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "f24fb0a4841fe7143c221ae6b58d6b2724c163bb02349d8feff241fdb18e5e3f",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "f26e534a47b8da6b7b69a472cf98440ed137db4416ec921fe8aad07b9dfc7957",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "f3f803eea88e32e6abd6fccfe3811cd58ad151e635940e577a447124d31b6627",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "fad7b26d3e88893bf9277dcc9c10a50daa2e5fe00b619cca8b79f2f6dd095849",
+      "reason": "prior_cohort"
+    },
+    {
+      "text_sha256": "fcdb81f982957043f07de055123d1a971e5e8027db84506d5f402be9bed06ad8",
+      "reason": "prior_cohort"
+    }
+  ],
+  "changed_policy_pairs": 15,
+  "unchanged_policy_pairs": 45,
+  "policy_grid_cases": 744,
+  "reference_sha256": "0625bea56b9f76254afc9627269d9b3af19fea4f0f31656999b10520d4c7cc37",
+  "freshness": "60 public test messages previously unused by this project; model pretraining exposure unknown. Real public messages plus authored policy/context conditions. Original intent labels are independent upstream annotations; final routing references are derived from the authored policy and are not independent production outcome labels."
+}
