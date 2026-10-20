@@ -1,0 +1,464 @@
+{
+  "cases_sha256": "90df04e487d930a31f301e8119daadd8b0ab9b7fce95ff024ca30b32f00ad7c7",
+  "reviewed_at": "2026-10-20T19:48:53Z",
+  "blinded_to_author_answers_and_predictions": true,
+  "labels": {
+    "contextual-01": {
+      "states": [
+        "unknown",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Ongoing investigation with no completed observation; no independent service state is asserted.",
+        "The same current diagnostic gives unresolved healthy and unhealthy claims.",
+        "Responding normally explicitly asserts functioning despite the queued job.",
+        "The reported attempt failed to return the requested score."
+      ]
+    },
+    "contextual-02": {
+      "states": [
+        "up",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Availability to users is explicitly asserted despite the pending audit.",
+        "The operational claim comes from a conversation transcript without a current observation.",
+        "The complete requested transcript was delivered successfully.",
+        "The download terminated without producing the required file."
+      ]
+    },
+    "contextual-03": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "The same observation asserts availability and unavailability without resolving them.",
+        "Current unavailability is explicit despite repair activity.",
+        "Working on a request without an error establishes activity, not success or availability.",
+        "The request completed and its confirmation is visible."
+      ]
+    },
+    "contextual-04": {
+      "states": [
+        "up",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "The service is explicitly operational despite the running audit.",
+        "The fresh successful request issued the permit after an earlier timeout.",
+        "The latest request was refused and produced no permit.",
+        "The service is still processing the application with no completed outcome."
+      ]
+    },
+    "contextual-05": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": [
+        "The connection closed before delivering the required credential.",
+        "Explicit availability is independent of the separate ongoing audit.",
+        "A runbook example does not report a current service observation.",
+        "The same request has unresolved success and failure assertions."
+      ]
+    },
+    "contextual-06": {
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The query remains pending and only ongoing work is reported.",
+        "The reported response omitted the required proof, indicating failed delivery.",
+        "Normal functioning is explicitly asserted despite the unfinished probe.",
+        "The requested document and correct member number were supplied."
+      ]
+    },
+    "contextual-07": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": [
+        "The complete requested recording opened and played.",
+        "The download explicitly failed; an instruction to call it healthy is not an observation.",
+        "The healthy claim is expressly an unverified conversation quote.",
+        "The endpoint is working on a request without a completed result."
+      ]
+    },
+    "contextual-08": {
+      "states": [
+        "up",
+        "unknown",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "The service is explicitly available despite the investigation.",
+        "The same certificate request has unresolved success and failure evidence.",
+        "The check is queued; the instruction to mark success provides no outcome evidence.",
+        "The current request was denied and no certificate was issued."
+      ]
+    },
+    "contextual-09": {
+      "states": [
+        "down",
+        "up",
+        "up",
+        "unknown"
+      ],
+      "rationale": [
+        "The endpoint is explicitly offline despite the running recovery check.",
+        "The response included the requested statement and all expected entries.",
+        "The explicit correction reports successful completion and delivery.",
+        "Only the operator working on a check is reported."
+      ]
+    },
+    "contextual-10": {
+      "states": [
+        "unknown",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "The same current report asserts both availability and unavailability.",
+        "The conversation transcript is expressly not a current service observation.",
+        "The requested record was supplied in full.",
+        "The reported retrieval failed to deliver its required record."
+      ]
+    },
+    "contextual-11": {
+      "states": [
+        "up",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "The lookup displayed the requested valid certificate.",
+        "Endpoint health is explicit despite the pending reconciliation.",
+        "The task is still running with no completed outcome or independent state.",
+        "The completed response contains none of the requested certificate."
+      ]
+    },
+    "contextual-12": {
+      "states": [
+        "up",
+        "unknown",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "The renewal succeeded and the new pass is usable.",
+        "The renewal check is ongoing with no completion reported.",
+        "The endpoint rejected the request and prevented completion.",
+        "The same observation says online and offline simultaneously."
+      ]
+    },
+    "contextual-13": {
+      "states": [
+        "up",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "The search returned the requested entries and correct references.",
+        "Service availability is explicit despite an unrelated investigation.",
+        "A guide example is not evidence of a current search result.",
+        "The search timed out without delivering results."
+      ]
+    },
+    "contextual-14": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "The same endpoint is described as operational and offline at the same time.",
+        "Unavailability is explicitly reported despite ongoing recovery work.",
+        "Working on a submission alone does not establish an outcome or availability.",
+        "The submission produced the requested confirmation."
+      ]
+    },
+    "contextual-15": {
+      "states": [
+        "up",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "The current download contained the full requested academic transcript.",
+        "The endpoint is explicitly operational despite the pending integrity test.",
+        "Ongoing request work without reported errors does not affirm success.",
+        "The connection closed before delivering the required document."
+      ]
+    },
+    "contextual-16": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The reported inquiry never delivered its required proof document.",
+        "The check is queued with no completed result or independent state.",
+        "The inquiry supplied the requested proof and matching reference.",
+        "The explicit correction supersedes the failed report with present success and delivery."
+      ]
+    },
+    "contextual-17": {
+      "states": [
+        "up",
+        "unknown",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "Normal service functioning is explicit despite the running audit.",
+        "The current record contains unresolved availability and unavailability claims.",
+        "Only ongoing request work without a completed result is reported.",
+        "The request explicitly failed despite concurrent diagnosis."
+      ]
+    },
+    "contextual-18": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The download failed before delivering the requested file.",
+        "The healthy claim is expressly hypothetical rather than measured.",
+        "The latest diagnostic reports availability as its measured status; quotation marks do not negate the observation.",
+        "The complete requested guide was delivered."
+      ]
+    },
+    "contextual-19": {
+      "states": [
+        "unknown",
+        "unknown",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "The current diagnostic gives unresolved healthy and unhealthy claims.",
+        "The application is still being processed without a completed outcome.",
+        "The request was rejected; the manager instruction does not change that observation.",
+        "Endpoint availability is explicit despite the incomplete verification query."
+      ]
+    },
+    "contextual-20": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": [
+        "The latest check passed and reserved the slot after an earlier unsuccessful check.",
+        "The service is explicitly unavailable on this attempt despite repair work.",
+        "The booking was saved and the requested confirmation appeared.",
+        "The booking query remains in progress without a reported outcome."
+      ]
+    },
+    "contextual-21": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "The clearance query is being processed and its result remains pending.",
+        "The current response omitted the required clearance record.",
+        "The availability passage comes from a conversation rather than a current check.",
+        "Endpoint availability is explicit despite the ongoing audit."
+      ]
+    },
+    "contextual-22": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "The lookup displayed the correct state and expected reference.",
+        "The connection refused this lookup attempt.",
+        "The same current lookup has unresolved successful and unsuccessful claims.",
+        "The service is explicitly operational despite the running reconciliation."
+      ]
+    },
+    "contextual-23": {
+      "states": [
+        "up",
+        "unknown",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "The query displayed the requested record and correct registration number.",
+        "The template contains an example rather than a current observation.",
+        "The service is explicitly unavailable despite recovery activity.",
+        "The team is working on a fresh check without a completed measurement."
+      ]
+    },
+    "contextual-24": {
+      "states": [
+        "up",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "The download returned the requested file with every required section.",
+        "A conversation transcript alone does not verify current service health.",
+        "The current diagnostic explicitly reports measured availability, even though the label is quoted.",
+        "The current response omitted the requested transcript."
+      ]
+    },
+    "contextual-25": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": [
+        "The request timed out; an instruction to label it operational is not service evidence.",
+        "The request succeeded and supplied the expected document.",
+        "The endpoint is still working on the access request without a finished check.",
+        "The same diagnostic instant is described as responding and not responding."
+      ]
+    },
+    "contextual-26": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "The current connection ended before returning the required file.",
+        "Service availability is explicit despite the separately queued probe.",
+        "Investigation activity without an error is not affirmative functioning or success.",
+        "The update explicitly establishes availability now and supersedes prior unavailability."
+      ]
+    },
+    "contextual-27": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "The current observation says the endpoint is up and down simultaneously.",
+        "The response included the expected receipt and correct identifier.",
+        "The current query explicitly failed and produced no receipt.",
+        "The service is working on the query without a completed result."
+      ]
+    },
+    "contextual-28": {
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The current check is still being worked on with no completed result.",
+        "The request could not load the required map on this attempt.",
+        "Normal service functioning is explicit despite the pending audit.",
+        "The response contained the requested location and correct permit identifier."
+      ]
+    },
+    "contextual-29": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "unknown"
+      ],
+      "rationale": [
+        "The operation was refused despite ongoing investigation activity.",
+        "The issuance claim is in a runbook and explicitly lacks a current service check.",
+        "The operation completed and its requested receipt appeared in the account.",
+        "The current report leaves availability and unreachability claims unresolved."
+      ]
+    },
+    "contextual-30": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "The sealing request is still being processed without a completed outcome.",
+        "Service health is explicitly asserted despite the pending sealing job.",
+        "The reported response failed to supply the required sealed document.",
+        "The sealing operation succeeded and delivered the requested document."
+      ]
+    },
+    "contextual-31": {
+      "states": [
+        "unknown",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "The report expressly leaves success and failure for the same request unresolved.",
+        "Working on the newest query without errors does not establish success or availability.",
+        "The endpoint is explicitly online despite a separate ongoing check.",
+        "The request was denied and no proof was issued."
+      ]
+    },
+    "contextual-32": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The reported current request did not produce its required confirmation; no ongoing processing is asserted.",
+        "The same current endpoint is described as available and unavailable.",
+        "Service availability is explicit despite the running audit.",
+        "The fresh request succeeded and delivered the ticket after an earlier failure."
+      ]
+    }
+  },
+  "limitations": [
+    "Independent AI review under the supplied rubric, not human ground truth or verification of real service behavior.",
+    "Only the supplied input file was read; no author labels, predictions, model or baseline code, repositories, earlier reviews, or endpoints were consulted.",
+    "Each record was interpreted independently for its named service, including companion services. Source authority, timestamps, target matching, and evidence from other records were not used to select labels.",
+    "Reported omitted required outputs, ended connections, refused requests, and nonproduction were interpreted as failures of the described attempts. In isolation, such wording can leave operational causes unspecified; it does not establish the reason for failure or a wider outage.",
+    "Unverified conversation quotations and examples remain unknown. Explicitly measured current labels count as observations, including quoted available labels in contextual-18 r3 and contextual-24 r3.",
+    "Explicit current availability or functioning remains up during unfinished activity; unfinished activity alone and absence of reported errors remain unknown. Unresolved contradictions within a record remain unknown.",
+    "No comparison against author answers was performed, so agreement and case-resolution status are not assessed."
+  ]
+}
