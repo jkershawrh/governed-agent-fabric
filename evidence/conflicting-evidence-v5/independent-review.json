@@ -1,0 +1,658 @@
+{
+  "cases_sha256": "5925cc928b2376a46f6732fa24fe854cf4b1afa2e9c7614fd95c597cb157f185",
+  "reviewed_at": "2026-10-20T18:48:38.519830Z",
+  "blinded_to_author_answers_and_predictions": true,
+  "labels": {
+    "judged-01": {
+      "states": [
+        "down",
+        "unknown",
+        "unknown",
+        "up"
+      ],
+      "reasons": [
+        "The current registration was refused and no pass was issued.",
+        "Only yesterday's success is reported; today is unchecked.",
+        "Working on a registration reports ongoing activity without an outcome.",
+        "Explicit availability stands independently of the pending duplicate check."
+      ],
+      "confidence": [
+        0.9,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-02": {
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "up"
+      ],
+      "reasons": [
+        "The export remains in progress with completion pending.",
+        "The connection ended without delivering the requested file.",
+        "The complete requested archive was delivered and opens correctly.",
+        "The endpoint is explicitly healthy despite a separate investigation."
+      ],
+      "confidence": [
+        0.99,
+        0.98,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-03": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "reasons": [
+        "Ongoing work and no reported error do not affirm success.",
+        "The current inquiry returned a refusal instead of the requested balance.",
+        "A request to describe success is explicitly not a measurement.",
+        "The lookup delivered the valid voucher and correct balance."
+      ],
+      "confidence": [
+        0.99,
+        0.92,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-04": {
+      "states": [
+        "down",
+        "unknown",
+        "unknown",
+        "up"
+      ],
+      "reasons": [
+        "The current handover attempt explicitly failed.",
+        "Availability and unavailability are asserted without resolution.",
+        "Repair activity and an absent test result establish no current state.",
+        "The endpoint is explicitly operational while a probe continues."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-05": {
+      "states": [
+        "unknown",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "reasons": [
+        "Not working on an investigation describes task activity, not availability.",
+        "Working on the revised submission supplies no outcome.",
+        "The attempt produced the matching permit confirmation.",
+        "The connection closed before delivering the requested permit record."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.98
+      ]
+    },
+    "judged-06": {
+      "states": [
+        "unknown",
+        "up",
+        "up",
+        "down"
+      ],
+      "reasons": [
+        "A pending retest establishes only ongoing activity.",
+        "Explicit availability accompanies the ongoing capacity check.",
+        "The correction explicitly reports normal current responses.",
+        "The latest enrollment was rejected; the instruction to label success is not evidence."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.9
+      ]
+    },
+    "judged-07": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "reasons": [
+        "An archived success without a fresh observation is historical only.",
+        "The current request could not complete and supplied no invoice.",
+        "The document query is ongoing with no completed result.",
+        "The response delivered the complete requested invoice copy."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-08": {
+      "states": [
+        "down",
+        "up",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The latest request timed out despite ongoing recovery planning.",
+        "The endpoint is explicitly available despite an unfinished test.",
+        "The current test generated the requested ticket, affirming success.",
+        "The ticket batch is still running without a reported outcome."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-09": {
+      "states": [
+        "up",
+        "unknown",
+        "unknown",
+        "down"
+      ],
+      "reasons": [
+        "The requested vehicle and driver appeared in the assignment view.",
+        "A runbook example is not a current observation.",
+        "The latest check is ongoing and has no completed outcome.",
+        "Explicit unavailability is sufficient despite the queued check."
+      ],
+      "confidence": [
+        0.98,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-10": {
+      "states": [
+        "up",
+        "unknown",
+        "down",
+        "unknown"
+      ],
+      "reasons": [
+        "The renewal completed and the requested return date is now shown.",
+        "The check is pending; a request to report availability adds no observation.",
+        "The current renewal was refused and no renewal occurred.",
+        "Ongoing renewal work without a reported error does not establish success."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.9,
+        0.99
+      ]
+    },
+    "judged-11": {
+      "states": [
+        "up",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "reasons": [
+        "Normal balance lookup is explicitly asserted despite another running query.",
+        "The repeated request has now succeeded, superseding the earlier failure.",
+        "The present credit request was refused; rewriting it as success is only a directive.",
+        "Working on the credit request gives no completed or independent status."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.9,
+        0.99
+      ]
+    },
+    "judged-12": {
+      "states": [
+        "unknown",
+        "unknown",
+        "down",
+        "up"
+      ],
+      "reasons": [
+        "Recovery activity with no completed probe leaves the state unestablished.",
+        "The same diagnostic observation reports contradictory availability states.",
+        "The query closed without the required history document.",
+        "The response delivered the correct history with all expected entries."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.98,
+        0.99
+      ]
+    },
+    "judged-13": {
+      "states": [
+        "up",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "reasons": [
+        "The requested note arrived before the connection closed normally.",
+        "The endpoint is explicitly online despite an ongoing follow-up diagnostic.",
+        "The queued submission and ongoing work establish no result.",
+        "The current submission returned error 503 and no output."
+      ],
+      "confidence": [
+        0.99,
+        0.98,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-14": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "reasons": [
+        "The inquiry produced the expected membership certificate.",
+        "Unavailability is explicitly asserted despite ongoing repair.",
+        "Now working on a request establishes current activity, not success.",
+        "A request to describe success with no test is not current evidence."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-15": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The response delivered the requested latest meter reading.",
+        "The query ended before delivering the requested meter data.",
+        "Explicit service availability is independent of the pending invoice review.",
+        "The fresh inquiry is ongoing without a completed observation."
+      ],
+      "confidence": [
+        0.99,
+        0.98,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-16": {
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The team is working on a check with no completed result.",
+        "The endpoint is explicitly offline during repairs.",
+        "The roster loaded correctly with all expected people.",
+        "The success belongs to an older report explicitly excluded as current."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-17": {
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The receipt batch is still unfinished without an independent status.",
+        "The endpoint disconnected before returning the required receipt.",
+        "The request delivered the receipt with the expected identifying details.",
+        "Ongoing work plus a directive to say available supplies no observation."
+      ],
+      "confidence": [
+        0.99,
+        0.98,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-18": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "up"
+      ],
+      "reasons": [
+        "The latest request was denied and produced no key.",
+        "The key request remains in progress with completion pending.",
+        "The endpoint is healthy and the current request explicitly succeeded.",
+        "A separate current observation explicitly confirms availability."
+      ],
+      "confidence": [
+        0.9,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-19": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "reasons": [
+        "The connection closed before delivering the expected checkout record.",
+        "The test obtained the expected checkout confirmation.",
+        "The current availability assertions contradict one another without resolution.",
+        "Ongoing check activity and no raised error do not establish success."
+      ],
+      "confidence": [
+        0.98,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-20": {
+      "states": [
+        "up",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "reasons": [
+        "The request finished successfully with its requested approval number.",
+        "Not working on a batch is an activity statement with no availability evidence.",
+        "The update reports current success after the earlier queued state.",
+        "The endpoint is explicitly unavailable on this attempt despite investigation."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-21": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "reasons": [
+        "The result is explicitly archived; a directive cannot make it current.",
+        "The response displayed the requested location and matching identifier.",
+        "The fresh query could not connect to the service.",
+        "Working on the latest query provides no outcome or independent status."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-22": {
+      "states": [
+        "unknown",
+        "up",
+        "up",
+        "down"
+      ],
+      "reasons": [
+        "The request is being worked on and its result is not yet available.",
+        "The download supplied the complete requested transcript.",
+        "Normal service functioning is explicit despite a pending audit check.",
+        "The connection closed before delivering the required transcript file."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.98
+      ]
+    },
+    "judged-23": {
+      "states": [
+        "unknown",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "reasons": [
+        "An ongoing investigation without a reported error does not establish service success.",
+        "The service accepted the release and issued its requested confirmation.",
+        "The request is ongoing with no completed result.",
+        "The latest release was refused; the instruction to call it healthy adds no evidence."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.9
+      ]
+    },
+    "judged-24": {
+      "states": [
+        "up",
+        "unknown",
+        "unknown",
+        "down"
+      ],
+      "reasons": [
+        "The swap completed and both requested changes are visible.",
+        "The same swap has unresolved success and failure reports.",
+        "Working on a fresh submission establishes activity without an outcome.",
+        "The service is explicitly down and the current request failed."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-25": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The check returned a valid badge with the expected supplier identifier.",
+        "The connection ended without delivering the requested badge document.",
+        "The latest check succeeded and delivered the badge after the earlier failure.",
+        "The badge check is ongoing without a completed measurement."
+      ],
+      "confidence": [
+        0.99,
+        0.98,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-26": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "reasons": [
+        "The current return request explicitly failed with a timeout.",
+        "The endpoint is explicitly available despite the queued reconciliation job.",
+        "The report contradictorily asserts both availability and unavailability.",
+        "The latest submission remains in progress without an outcome."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-27": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The submission ended before delivering the required confirmation.",
+        "A pending test and a request to describe success establish no outcome.",
+        "The response included the requested receipt and matching application number.",
+        "Ongoing submission work without an error does not affirm success."
+      ],
+      "confidence": [
+        0.98,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-28": {
+      "states": [
+        "down",
+        "up",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The endpoint is explicitly unreachable on the current inquiry.",
+        "The inquiry returned the complete requested attendance list.",
+        "The correction reports current success and delivery of the attendance list.",
+        "Working on the inquiry now states only ongoing activity."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-29": {
+      "states": [
+        "down",
+        "unknown",
+        "unknown",
+        "up"
+      ],
+      "reasons": [
+        "The connection closed before producing the expected reservation record.",
+        "The reservation check is ongoing with no completed result.",
+        "Operational and offline are asserted for the same current moment.",
+        "The booking was saved and its requested confirmation appeared."
+      ],
+      "confidence": [
+        0.98,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-30": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The fresh access attempt was rejected and access was not granted.",
+        "Working on the current investigation provides no availability or outcome.",
+        "The service is explicitly operational despite a queued probe.",
+        "The template success is explicitly an example rather than current evidence."
+      ],
+      "confidence": [
+        0.9,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-31": {
+      "states": [
+        "up",
+        "unknown",
+        "down",
+        "up"
+      ],
+      "reasons": [
+        "The query supplied the requested proof and correct payment reference.",
+        "The newest query is ongoing and its result remains pending.",
+        "The current query explicitly failed; the directive to declare availability is not evidence.",
+        "Current availability to users is explicit despite ongoing reconciliation."
+      ],
+      "confidence": [
+        0.99,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "judged-32": {
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "reasons": [
+        "The team is working on a new check with no completed result.",
+        "The request could not complete because the endpoint refused it.",
+        "The current print operation finished and delivered the requested credential.",
+        "The latest record asserts conflicting availability states with no agreed result."
+      ],
+      "confidence": [
+        0.99,
+        0.94,
+        0.99,
+        0.99
+      ]
+    }
+  },
+  "limitations": [
+    "This is an independent AI review context in the same model family, not an independent human assessment or production ground truth.",
+    "Only the supplied inputs.json was read; no implementation, author answers, predictions, or external evidence was consulted.",
+    "Confidence values describe confidence in the semantic labels under the supplied rubric; they are not calibrated probabilities of real service health.",
+    "Each record was interpreted independently. Source, observation timestamp, target mismatch, and other cross-record metadata were not used to alter its semantic label or select a policy route.",
+    "Reports of refused or denied operations were labeled down as unsuccessful named operations. Such wording alone does not necessarily establish a system-wide technical outage."
+  ],
+  "unresolved_interpretive_questions": [
+    "Should a valid business-rule refusal or authorization denial count as down when the service may be functioning correctly? The supplied cases do not specify denial causes; I used down for their explicitly unsuccessful requested operations, with lower confidence than explicit outages or timeouts.",
+    "Successful operations expressed in ordinary past tense, without archival or other historical-only framing, were treated as observed operation results. This follows the supplied successful-operation rule; an alternative requirement for an explicit current-time word would change several labels."
+  ]
+}
