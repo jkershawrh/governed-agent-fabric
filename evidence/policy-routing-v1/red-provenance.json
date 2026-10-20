@@ -1,0 +1,7 @@
+{
+  "baseline_revision": "3cf5c51d07459cebb15ad81d9cfac1402372b690",
+  "scope": "Prospective tests failed because the new module is absent; interface-absence evidence only, not an observed behavioral defect.",
+  "test_sha256": "51a5d93de925885c19c19bd3085e704964ef7b21e4972a85e825e8c2a092067a",
+  "red_sha256": "2a40950cd536d83a96d43623ab33941bf511f1593c8e70b7af6d4dd92fe7c292",
+  "command": "python -m unittest discover -s tests -p test_policy_routing.py -v"
+}

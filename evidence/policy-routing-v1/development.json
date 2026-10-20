@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-10-20T15:14:12.812719+00:00",
+  "baseline_revision": "3cf5c51d07459cebb15ad81d9cfac1402372b690",
+  "scope": "Before selecting fresh policy cases or making model calls",
+  "TDD": {
+    "initial_red": "component-red.txt",
+    "red_scope": "New interface absent; not a behavioral defect claim",
+    "green": "component-green.txt",
+    "full_green": "full-suite.txt",
+    "tests_passed": 831
+  },
+  "reference_oracle": "Direct policy specification, checked against independently implemented consumer interpreter across 744 allowed states",
+  "policy_grid": "policy-grid-check.json",
+  "source_sha256": {
+    "policy_routing.py": "7b40fa52658838b416c9ec945f30c66b2539073f6fe6682b7707c5e7d9b5f03e",
+    "tests/test_policy_routing.py": "51a5d93de925885c19c19bd3085e704964ef7b21e4972a85e825e8c2a092067a",
+    "contracts/policy-routing-v1.json": "49ca07e472b7308a07bdefe3756b1cf510672ff6b971114c2728ce4b8d5c4d63"
+  },
+  "artifact_sha256": {
+    "policy-grid-check.json": "a23aa8e9c6d98a099001e3bba311f43b69c5a6024ca8ec14c87ba051b4d7c547",
+    "audit.py": "bbf75b0696e2d3c30bc79e70f4c67d48ffb27c9756aba85e628ec3f26cd19ec1",
+    "prior-ci-closure.json": "3cdb59878b7520df321ad0c3bf7ffab479c2263f4a7d965df87dd327d7c37078",
+    "component-red.txt": "2a40950cd536d83a96d43623ab33941bf511f1593c8e70b7af6d4dd92fe7c292",
+    "red-provenance.json": "004e0dc316511899b6c71beaf30d329fb8257260b8b42766f7eab8ddfe032847",
+    "component-green.txt": "657781d904bba1c284488d3d93b981b13788d5aa26fa2cdc14f6ee2645d31cfb",
+    "full-suite.txt": "e06a7931465020fcc4e15a12eda3adc105818769a7748034a1cbf5d8cc26a546"
+  },
+  "engineering_gate": "GREEN",
+  "product_gate": "AMBER",
+  "model_calls": 0,
+  "workload_actions": 0
+}

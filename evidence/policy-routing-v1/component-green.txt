@@ -1,0 +1,10 @@
+test_missing_duplicate_or_misgrouped_outcome_never_shrinks_denominator (test_policy_routing.PolicyRoutingTests.test_missing_duplicate_or_misgrouped_outcome_never_shrinks_denominator) ... ok
+test_paired_unit_is_message_not_call_and_late_outcome_fails_pair (test_policy_routing.PolicyRoutingTests.test_paired_unit_is_message_not_call_and_late_outcome_fails_pair) ... ok
+test_reference_priority_and_aging_threshold_are_separate_from_interpreter (test_policy_routing.PolicyRoutingTests.test_reference_priority_and_aging_threshold_are_separate_from_interpreter) ... ok
+test_selection_excludes_training_and_prior_cohort_and_keeps_labels_separate (test_policy_routing.PolicyRoutingTests.test_selection_excludes_training_and_prior_cohort_and_keeps_labels_separate) ... ok
+test_uncommitted_or_fabricated_plan_is_refused (test_policy_routing.PolicyRoutingTests.test_uncommitted_or_fabricated_plan_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
