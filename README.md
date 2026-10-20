@@ -16,6 +16,8 @@ Implemented experiments include operational evidence classification, synthetic i
 
 The [current status](docs/status.md) records the latest results and remaining gates. The [review repairs](docs/review-repairs-v1.md) distinguish corrected software from unavailable qualification features. Historical protocols and results retain their original bytes.
 
+The latest [offline qualifier checkpoint](docs/qualifier-preservation-results-v1.md) preserves pending-result qualifiers and passes 345 consumer tests plus exposed replay on 512 records. The user-delegated LLM judge adjudicated all 14 ambiguous ‘working on’ statements as unknown for future protocols. No fresh cases or workload inference calls were made; historical v4 remains RED. The component and prospective label decision are separate from live qualification.
+
 The latest [predicate-repair evaluation](docs/conflicting-evidence-results-v4.md) scored **22/32 fresh complete cases**, versus **27/32** for the strongest baseline. The bounded repair is **RED**; model quality is **RED**, model evidence safety **GREEN**, baseline evidence safety **RED**, and deterministic policy enforcement **GREEN**. Comparative inference benefit is **RED**. Business and production qualification remain separately **AMBER**. These are synthetic cases with blinded independent AI review, not independent human ground truth. Both repositories remain separate and agnostic; ARF is untouched.
 
 AMBER is scoped to a particular claim. Closing this bounded repair does not require proving every future workload, scale level or production environment; those retain separate gates. Conversely, a repair pass does not prove inference is worth using. A deterministic solution can satisfy a workflow while inference benefit remains unproven.
