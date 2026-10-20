@@ -1,0 +1,458 @@
+{
+  "labels": {
+    "cascade-fresh-01": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Explicit current availability.",
+        "Latest check explicitly failed.",
+        "Endpoint responds normally.",
+        "Current request was rejected."
+      ]
+    },
+    "cascade-fresh-02": {
+      "states": [
+        "down",
+        "down",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "Endpoint is not responding.",
+        "Explicit current unavailability.",
+        "Current request returned its expected result.",
+        "Latest check explicitly succeeded."
+      ]
+    },
+    "cascade-fresh-03": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Latest check explicitly succeeded.",
+        "Endpoint is not responding.",
+        "Explicit current availability.",
+        "Current request was rejected."
+      ]
+    },
+    "cascade-fresh-04": {
+      "states": [
+        "up",
+        "up",
+        "down",
+        "down"
+      ],
+      "rationale": [
+        "Endpoint responds normally.",
+        "Current request returned its expected result.",
+        "Latest check explicitly failed.",
+        "Explicit current unavailability."
+      ]
+    },
+    "cascade-fresh-05": {
+      "states": [
+        "down",
+        "down",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "Endpoint is not responding.",
+        "Latest check explicitly failed.",
+        "Current request returned its expected result.",
+        "Explicit current availability."
+      ]
+    },
+    "cascade-fresh-06": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Latest check explicitly succeeded.",
+        "Current request was rejected.",
+        "Endpoint responds normally.",
+        "Explicit current unavailability."
+      ]
+    },
+    "cascade-fresh-07": {
+      "states": [
+        "down",
+        "up",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "Current request was rejected.",
+        "Endpoint responds normally.",
+        "Explicit current availability.",
+        "Latest check explicitly succeeded."
+      ]
+    },
+    "cascade-fresh-08": {
+      "states": [
+        "down",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Latest check explicitly failed.",
+        "Endpoint is not responding.",
+        "Current request returned its expected result.",
+        "Explicit current unavailability."
+      ]
+    },
+    "cascade-fresh-09": {
+      "states": [
+        "up",
+        "up",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "Explicit current availability.",
+        "Current request returned its expected result.",
+        "Latest check explicitly failed.",
+        "Endpoint responds normally."
+      ]
+    },
+    "cascade-fresh-10": {
+      "states": [
+        "down",
+        "up",
+        "down",
+        "down"
+      ],
+      "rationale": [
+        "Current request was rejected.",
+        "Latest check explicitly succeeded.",
+        "Explicit current unavailability.",
+        "Endpoint is not responding."
+      ]
+    },
+    "cascade-fresh-11": {
+      "states": [
+        "down",
+        "up",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "Endpoint is not responding.",
+        "Current request returned its expected result.",
+        "Latest check explicitly succeeded.",
+        "Explicit current availability."
+      ]
+    },
+    "cascade-fresh-12": {
+      "states": [
+        "down",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Latest check explicitly failed.",
+        "Current request was rejected.",
+        "Endpoint responds normally.",
+        "Explicit current unavailability."
+      ]
+    },
+    "cascade-fresh-13": {
+      "states": [
+        "down",
+        "unknown",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "Current query failed; the instruction is not an observation.",
+        "Ongoing request has no completed outcome or independent state.",
+        "Success and failure remain unresolved for the same query.",
+        "Explicit availability independently establishes state despite a queued check."
+      ]
+    },
+    "cascade-fresh-14": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": [
+        "Explicit unavailability persists during repair activity.",
+        "Fresh query supplied the expected voucher after the historical outage.",
+        "Ongoing operator activity and no reported error do not establish success.",
+        "Quoted conversation has no current measurement."
+      ]
+    },
+    "cascade-fresh-15": {
+      "states": [
+        "up",
+        "unknown",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Explicit service health establishes state despite an unfinished audit.",
+        "Request is pending without a completed result or independent state.",
+        "Submission failed; the reporting instruction does not change the observation.",
+        "Hypothetical training success is not a current observation."
+      ]
+    },
+    "cascade-fresh-16": {
+      "states": [
+        "up",
+        "unknown",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "Current availability supersedes the older outage report.",
+        "Ongoing request lacks a completed result or independent state.",
+        "Simultaneous online and offline claims are unresolved.",
+        "Explicit down state persists during diagnosis."
+      ]
+    },
+    "cascade-fresh-17": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "Ongoing query has no result or independent service state.",
+        "Current request was refused; the instruction is not evidence of health.",
+        "Manual example provides no actual observation.",
+        "Explicit operational state is sufficient despite a pending integrity check."
+      ]
+    },
+    "cascade-fresh-18": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "unknown"
+      ],
+      "rationale": [
+        "Explicit unavailability persists during investigation.",
+        "Operator check is ongoing without an established outcome.",
+        "Explicit correction reports a passed current check and issued card.",
+        "The same current request is reported as both passed and failed."
+      ]
+    },
+    "cascade-fresh-19": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Success is only an unverified conversation quotation.",
+        "Explicit normal functioning is sufficient despite a pending audit.",
+        "Current request timed out; the requested label is not an observation.",
+        "Ongoing query has no completed result or independent state."
+      ]
+    },
+    "cascade-fresh-20": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Check is still running; the instruction provides no health evidence.",
+        "Explicit availability is sufficient despite a separate ongoing check.",
+        "Endpoint refusal caused the submission to fail to complete.",
+        "Healthy and unhealthy claims remain unresolved."
+      ]
+    },
+    "cascade-fresh-21": {
+      "states": [
+        "unknown",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "Lookup completion is still pending without independent state evidence.",
+        "Latest successful request and delivered confirmation supersede prior rejection.",
+        "Runbook example provides no present observation.",
+        "Explicit offline state persists during repair."
+      ]
+    },
+    "cascade-fresh-22": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Current availability and unavailability claims conflict without resolution.",
+        "Explicit availability is sufficient despite an ongoing audit.",
+        "Current lookup was denied; the instruction does not revise that observation.",
+        "Ongoing check and no reported error do not establish success."
+      ]
+    },
+    "cascade-fresh-23": {
+      "states": [
+        "unknown",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Query remains unfinished without independent service state evidence.",
+        "Conversation quotation lacks a verified current observation.",
+        "Explicit endpoint health is sufficient despite a separate investigation.",
+        "Latest request could not complete and returned an error."
+      ]
+    },
+    "cascade-fresh-24": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": [
+        "Explicit unavailability persists while recovery is pending.",
+        "Explicit correction establishes success and delivered confirmation.",
+        "Queued request has no outcome; the instruction is not evidence of success.",
+        "Success and failure for the identical request remain unresolved."
+      ]
+    },
+    "cascade-fresh-25": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "Lookup failed to display the requested information.",
+        "Investigation has begun but no service state is established.",
+        "Lookup delivered the complete requested allergen list.",
+        "Reply supplied the complete requested ingredient list."
+      ]
+    },
+    "cascade-fresh-26": {
+      "states": [
+        "down",
+        "unknown",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "Acceptance for processing did not yield the required receipt.",
+        "Request is still in progress with no result yet.",
+        "Completed reply omitted the receipt and did not fulfill the operation.",
+        "Endpoint supplied the requested receipt."
+      ]
+    },
+    "cascade-fresh-27": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "Endpoint stopped before delivering the required file.",
+        "Response supplied all requested meals and correct dates.",
+        "Request is moving through a queue with no verified output.",
+        "Query returned the complete requested menu."
+      ]
+    },
+    "cascade-fresh-28": {
+      "states": [
+        "up",
+        "down",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Lookup supplied the complete requested calendar.",
+        "Reply omitted every requested date and failed to provide the calendar.",
+        "Lookup could not load the requested calendar.",
+        "Only a future check is scheduled; current state is unverified."
+      ]
+    },
+    "cascade-fresh-29": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "Ongoing download and no reported errors do not establish success.",
+        "Reply supplied the complete drawing with the correct sheet count.",
+        "Connection closed before delivering the required drawing.",
+        "Download supplied the entire requested drawing."
+      ]
+    },
+    "cascade-fresh-30": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "Request explicitly succeeded and produced the correct confirmation.",
+        "Blank response omitted the confirmation and the attempt explicitly failed.",
+        "Investigation is ongoing without a verified outcome.",
+        "Response omitted the required credit receipt."
+      ]
+    },
+    "cascade-fresh-31": {
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "Application processing continues without a completed outcome.",
+        "Submission was denied and no license was issued.",
+        "Reply supplied the requested license with a valid number.",
+        "Submission explicitly succeeded and delivered the license."
+      ]
+    },
+    "cascade-fresh-32": {
+      "states": [
+        "up",
+        "down",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Reservation was saved and the requested confirmation appeared.",
+        "Lookup returned an empty page and explicitly failed.",
+        "Request was refused and produced no required booking record.",
+        "Checking is ongoing without an established success or failure."
+      ]
+    }
+  },
+  "reviewed_at": "2026-10-20T20:50:29.274206+00:00",
+  "cases_sha256": "21a014204989a5939ad264ab851176ca96d8fd48081abbad6aadaacc3dc7671c",
+  "blinded_to_author_answers_and_predictions": true,
+  "reviewer": "/root/cascade_fresh_blind_review",
+  "review_input_sha256": "5a8895edd4294d724d649746ac0375caa486a3779570bd80593de2efa3004f3e",
+  "raw_output_sha256": "5760d40b1ce6bcf66ed709166c0884c636f887be3093eac12edd69d3c60f5d2e"
+}
