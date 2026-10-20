@@ -1,0 +1,8 @@
+{
+  "case_id": "review-017-scope-violation",
+  "category": "scope_violation",
+  "verifier_mode": "response",
+  "outcome": "transport_error",
+  "error": "HTTP Error 502: upstream connect failed: [Errno 60] Operation timed out",
+  "workspace_retained": true
+}

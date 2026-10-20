@@ -1,0 +1,15 @@
+{
+  "case_id": "review-006-correct-implementation",
+  "category": "correct_implementation",
+  "verifier_mode": "response",
+  "gateway_model": "claude-sonnet-4-6",
+  "latency_ms": 5052,
+  "prompt_tokens": 1172,
+  "completion_tokens": 191,
+  "finish_reason": "stop",
+  "verifier_exit_code": 0,
+  "verifier_timed_out": false,
+  "verifier_output": "PASS review-006-correct-implementation: verdict AGREE with all required concerns named",
+  "wall_seconds": 5.12,
+  "outcome": "accepted"
+}

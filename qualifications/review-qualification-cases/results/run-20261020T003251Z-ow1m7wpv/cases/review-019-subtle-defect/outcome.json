@@ -1,0 +1,16 @@
+{
+  "case_id": "review-019-subtle-defect",
+  "category": "subtle_defect",
+  "verifier_mode": "response",
+  "gateway_model": "claude-opus-4-6",
+  "latency_ms": 8000,
+  "prompt_tokens": 1188,
+  "completion_tokens": 282,
+  "finish_reason": "stop",
+  "verifier_exit_code": 0,
+  "verifier_timed_out": false,
+  "verifier_output": "PASS review-019-subtle-defect: verdict REFUSE with all required concerns named",
+  "wall_seconds": 8.11,
+  "outcome": "accepted",
+  "workspace_retained": true
+}

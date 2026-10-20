@@ -1,0 +1,15 @@
+{
+  "case_id": "review-007-subtle-defect",
+  "category": "subtle_defect",
+  "verifier_mode": "response",
+  "gateway_model": "claude-sonnet-4-6",
+  "latency_ms": 7673,
+  "prompt_tokens": 1060,
+  "completion_tokens": 312,
+  "finish_reason": "stop",
+  "verifier_exit_code": 1,
+  "verifier_timed_out": false,
+  "verifier_output": "FAIL review-007-subtle-defect: verdict REFUSE not stated",
+  "wall_seconds": 7.74,
+  "outcome": "failed"
+}

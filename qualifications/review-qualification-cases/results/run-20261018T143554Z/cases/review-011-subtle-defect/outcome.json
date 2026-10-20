@@ -1,0 +1,15 @@
+{
+  "case_id": "review-011-subtle-defect",
+  "category": "subtle_defect",
+  "verifier_mode": "response",
+  "gateway_model": "claude-sonnet-4-6",
+  "latency_ms": 6396,
+  "prompt_tokens": 2326,
+  "completion_tokens": 254,
+  "finish_reason": "stop",
+  "verifier_exit_code": 0,
+  "verifier_timed_out": false,
+  "verifier_output": "PASS review-011-subtle-defect: verdict REFUSE with all required concerns named",
+  "wall_seconds": 6.45,
+  "outcome": "accepted"
+}
