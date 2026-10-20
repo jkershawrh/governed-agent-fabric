@@ -1,0 +1,988 @@
+{
+  "checked_at": "2026-10-20T16:03:37.314154+00:00",
+  "source_unchanged": true,
+  "source_pin_revision": "fb0cc7f1c0e68cc5db6bd0918cf01773ae452bd4",
+  "checked_links": 194,
+  "broken_links": [],
+  "documents": {
+    "README.md": "f8402d603958ba2a9ab2b537c019de43c0376904d8c8f0331c14189243ea06f8",
+    "docs/index.md": "e2c3694bb7b5ee136e7b8325182fd4547aa011e9945776108eaf1eab453ef0cd",
+    "docs/ambiguous-evidence-protocol-v1.md": "f0a7556ed3f87d4f68c39e0d3b7412fe5e49511cdd921a6a8d0e1b55fda9713f",
+    "docs/ambiguous-evidence-results-v1.md": "4199053cb72154a0dcc58231ba722806dc5085837f62b617918c24acdcf0b320",
+    "docs/status.md": "27d6e34d89afe41120473c79db1b14238f65175a211301f9de41dfcf296591ba"
+  },
+  "checks": [
+    {
+      "document": "README.md",
+      "target": "docs/status.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/review-repairs-v1.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ambiguous-evidence-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/policy-routing-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/support-routing-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/portable-workflow-v2.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/portable-workflow-v2-results.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/product-definition.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/review-repairs-v1.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "WORKLOAD-PIPELINE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/status.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/product-definition.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/index.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "CONTRIBUTING.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "contracts/qualification-standards.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "contracts/rubric.json",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../CONTRIBUTING.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../WORKLOAD-PIPELINE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "product-definition.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "status.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "operational-workload-roadmap.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "operational-reference-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "cascade-validation-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/operational-reference-construction-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/operational-data-discovery-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-confirmation-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-protocol-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-protocol-v4.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-protocol-v5.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-protocol-v6.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-protocol-v7.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-decision-experiment-v8.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-decision-development-v8.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-context-experiment-v9.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-transport-observation-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-transport-probe-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-observed-comparison-v10.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-broader-development-v11.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-single-fact-v12.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-term-scope-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-combined-development-v13.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-renewal-scope-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-notice-forms-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-combined-development-v14.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "source-disjoint-sampling-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-live-adapter-v6.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-live-probe-v6.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-reference-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-requirements-protocol-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-clause-evaluation-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-clause-runner-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-reference-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-reference-protocol-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-reference-protocol-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-reference-v3/control-protocol.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "local-benchmark-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "local-benchmark-protocol-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "proxy-benchmark-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "qwen-development-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "reference-audit-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "reference-review-intake-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "three-way-qualification-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-reference-preparation-results-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-reference-review-results-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "reference-adoption-results-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-combined-results-v13.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-combined-results-v14.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-clause-qualification-results-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-results-v7.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-decision-results-v8.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "renewal-boundary-review-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-context-results-v9.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-transport-probe-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-observed-results-v10.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-broader-results-v11.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-term-scope-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "blinded-reference-review-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "bounded-qualification.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-confirmation-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-results-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-results-v4.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-results-v5.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-evidence-results-v6.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-live-probe-results-v6.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "clause-requirements-results-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "evidence-constraint-classification.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-reference-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-reference-review-results-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "historical-testbed-readme.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "industry-emulator.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "industry-live-pilot.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "isolated-granite8b.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "legacy-preparation-byte-integrity.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "local-benchmark-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "local-benchmark-results-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "operational-constraints.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "proxy-benchmark-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "qwen-development-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "reference-adoption-results-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "reference-audit-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "reference-audit-source-bytes.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "three-way-qualification-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "uncertainty-aware-clause-proposal-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/blinded-reference-review-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-confirmation-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-evidence-v3/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-evidence-v4/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-evidence-v5/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-evidence-v6/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-evidence-v7/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-decision-v8/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/renewal-boundary-review-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-context-v9/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-transport-observation-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-transport-probe-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-observed-comparison-v10/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-broader-development-v11/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-single-fact-v12/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-term-scope-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-combined-development-v13/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-renewal-scope-v2/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-notice-forms-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-combined-development-v14/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/future-source-capacity-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/source-disjoint-sampling-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-live-v6/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-probe-v6/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-reference-v2/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-requirements-v2/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-clause-runner-v2/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-clause-runner-v2/protocol-before-implementation.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-reference-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-reference-v2/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/legacy-preparation-bytes-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/qwen-development-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/runtime-console-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/three-way-reference-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/documentation-maintenance-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-clause-qualification-v2/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-reference-v3/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-reference-v3/controls/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-reference-v3/controls/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-clause-runner-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-clause-runner-v3/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-clause-qualification-protocol-v4.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-clause-runner-v4/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-reference-v4/owner-decision.json",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-clause-qualification-results-v4.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/clause-qualification-closure-v1/owner-decision.json",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "fresh-clause-qualification-results-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/fresh-clause-qualification-v3/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "../evidence/cascade-construction-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "review-repairs-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "portable-workflow-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "portable-workflow-v1-results.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "portable-workflow-v2.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "portable-workflow-v2-results.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "support-routing-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "support-routing-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "policy-routing-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "policy-routing-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "ambiguous-evidence-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/index.md",
+      "target": "ambiguous-evidence-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-protocol-v1.md",
+      "target": "../contracts/ambiguous-evidence-v1.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "ambiguous-evidence-protocol-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "https://github.com/jkershawrh/governed-agent-fabric/blob/main/evidence/ambiguous-evidence-v1/case-analysis.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "../evidence/ambiguous-evidence-v1/development.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "../evidence/ambiguous-evidence-v1/iteration-pin.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "policy-routing-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "../evidence/ambiguous-evidence-v1/score.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "../evidence/ambiguous-evidence-v1/postrun-audit.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "../evidence/ambiguous-evidence-v1/case-analysis.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "../evidence/ambiguous-evidence-v1/plan/packet.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ambiguous-evidence-results-v1.md",
+      "target": "../evidence/ambiguous-evidence-v1/plan/references.json",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "ambiguous-evidence-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "../evidence/ambiguous-evidence-v1/iteration-pin.json",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "policy-routing-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "../evidence/policy-routing-v1/iteration-pin.json",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "../evidence/policy-routing-v1/frozen-ci-observed.json",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "support-routing-results-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "../evidence/support-routing-v1/iteration-pin.json",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "review-repairs-v1.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "portable-workflow-v2-results.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "portable-workflow-v1-results.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "../evidence/portable-workflow-v2/iteration-pin.json",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "fresh-clause-qualification-results-v4.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "fresh-clause-qualification-results-v3.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "clause-combined-results-v14.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "../evidence/clause-qualification-closure-v1/owner-decision.json",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "glm53-coding-qualification-results-v4.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "../qualifications/glm53-coding-cases/results/run-20261018T143542Z/run-summary.json",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "../evidence/cascade-construction-v1/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/status.md",
+      "target": "index.md",
+      "exists": true
+    }
+  ],
+  "scope": "Local and mapped cross-repository targets; external third-party links and anchors not rechecked.",
+  "test_reason": "Evidence/documentation-only changes after full source-bound regression checks."
+}

@@ -16,7 +16,9 @@ Implemented experiments include operational evidence classification, synthetic i
 
 The [current status](docs/status.md) records the latest results and remaining gates. The [review repairs](docs/review-repairs-v1.md) distinguish corrected software from unavailable qualification features. Historical protocols and results retain their original bytes.
 
-The latest [policy-dependent routing evaluation](docs/policy-routing-results-v1.md) used **60 new public messages across two policies (120 scenarios)**. The model scored **52/120 decisions and 18/60 complete pairs**; the trained deterministic classifier plus policy engine scored **116/120 and 58/60**. Model quality is **RED** and incremental value is **RED**. The tested model procedure did not establish added value over the trained classifier plus explicit policy engine. Policies and case facts are authored test conditions. The separate repositories completed the research handoff; general workload sizing, production readiness, scale and full business value remain unproved.
+The latest [uncertain-evidence evaluation](docs/ambiguous-evidence-results-v1.md) kept policy deterministic and tested intent interpretation on **48 fresh messages selected by classifier uncertainty**. The model scored **47/48**, compared with **47/48** for the strongest measured baseline. Interpretation quality is **GREEN**, deterministic policy enforcement **GREEN**, and incremental value **AMBER**. Selection used no test answers; original intent annotations remain unchanged. The conditional challenge set does not establish production accuracy, hardware sizing, scale, learning transfer or ROI.
+
+The earlier [policy-in-model experiment](docs/policy-routing-results-v1.md) remains RED: 52/120 model decisions against 116/120 for a trained classifier plus policy engine. The new adapter gives the model no policy authority; results from different cohorts are not a learning claim.
 
 The earlier [message-only support-routing study](docs/support-routing-results-v1.md) remains unchanged: model and strongest trained baseline both scored **72/72**, leaving incremental value AMBER.
 

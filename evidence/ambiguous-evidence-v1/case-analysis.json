@@ -1,0 +1,966 @@
+{
+  "schema_version": "ambiguity-posthoc-case-analysis/v1",
+  "recorded_at": "2026-10-20T16:01:54.677324+00:00",
+  "scope": "Descriptive, post-hoc case analysis against unchanged upstream annotations. Individual wins do not establish aggregate value or human-adjudicated ambiguity; no tuning, reference correction or fresh inference.",
+  "score_sha256": "017e35c6df3125db03b34890e249e97c0fb79fe31c5d622ee0795e6e376af1bf",
+  "script_sha256": "d8866b6fbd9cd2372858bf8df7160c1e7e6af6b55c978976348fc177ce53a32b",
+  "confusions": [
+    {
+      "expected": "Refund_not_showing_up",
+      "proposed": "Refund_not_showing_up",
+      "count": 8
+    },
+    {
+      "expected": "card_payment_not_recognised",
+      "proposed": "card_payment_not_recognised",
+      "count": 13
+    },
+    {
+      "expected": "declined_card_payment",
+      "proposed": "declined_card_payment",
+      "count": 5
+    },
+    {
+      "expected": "pending_card_payment",
+      "proposed": "pending_card_payment",
+      "count": 7
+    },
+    {
+      "expected": "pending_card_payment",
+      "proposed": "transaction_charged_twice",
+      "count": 1
+    },
+    {
+      "expected": "request_refund",
+      "proposed": "request_refund",
+      "count": 8
+    },
+    {
+      "expected": "transaction_charged_twice",
+      "proposed": "transaction_charged_twice",
+      "count": 6
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "ambiguous-5098e32f29b9cddb77f1",
+      "text": "I bought something and returned it and the money from the return isn't in my account.",
+      "classifier_uncertainty_margin": 0.117763368269,
+      "original_reference_intent": "Refund_not_showing_up",
+      "model_status": "completed",
+      "model_intent": "Refund_not_showing_up",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "Refund_not_showing_up",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "review",
+        "tuned_svc": "Refund_not_showing_up",
+        "tuned_logistic": "Refund_not_showing_up"
+      },
+      "model_only_wins_against": [
+        "nearest_neighbor",
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-1c5ca73bfbcc5a53fcdb",
+      "text": "I want this amount reversed out of my account.",
+      "classifier_uncertainty_margin": 0.254548028822,
+      "original_reference_intent": "request_refund",
+      "model_status": "completed",
+      "model_intent": "request_refund",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "request_refund",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "review",
+        "tuned_svc": "request_refund",
+        "tuned_logistic": "request_refund"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-57bde949679de09b4a52",
+      "text": "Some of my card payments look different than where I purchased products from. Why is that?",
+      "classifier_uncertainty_margin": 0.466056134954,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "nearest_neighbor",
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-e0f1c61dab75a76b304a",
+      "text": "I found an unauthorized card payment",
+      "classifier_uncertainty_margin": 0.663600547934,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "card_payment_not_recognised",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-8b1bc605dfe9f7a479c7",
+      "text": "I am chatting about an order from a long while back.  I never got it to this day and am deeply upset by this!  I want all of my money back!  I just can not accept paying for something I never got.",
+      "classifier_uncertainty_margin": 0.705031945699,
+      "original_reference_intent": "request_refund",
+      "model_status": "completed",
+      "model_intent": "request_refund",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "request_refund",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "request_refund",
+        "tuned_svc": "request_refund",
+        "tuned_logistic": "request_refund"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-afe7604f603f73962163",
+      "text": "How do you fix  my card payment?",
+      "classifier_uncertainty_margin": 0.773106966691,
+      "original_reference_intent": "declined_card_payment",
+      "model_status": "completed",
+      "model_intent": "declined_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "declined_card_payment",
+        "nearest_neighbor": "declined_card_payment",
+        "keyword_rules": "review",
+        "tuned_svc": "declined_card_payment",
+        "tuned_logistic": "declined_card_payment"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-60bc9f306ba2cfd89306",
+      "text": "I bought this item and was charged the wrong amount can I get a refund?",
+      "classifier_uncertainty_margin": 0.774287654267,
+      "original_reference_intent": "request_refund",
+      "model_status": "completed",
+      "model_intent": "request_refund",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "request_refund",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "request_refund",
+        "tuned_svc": "request_refund",
+        "tuned_logistic": "request_refund"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-6b8264058805a9bbead6",
+      "text": "I'm not familiar with a card payment.",
+      "classifier_uncertainty_margin": 0.825200889553,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-54a2fc77a7b1628fec81",
+      "text": "I'm concerned about a payment that has recently been made on my card.  I do not recognize the name that the transaction went to, can you help me?",
+      "classifier_uncertainty_margin": 0.842300935326,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-4698668cdff2c9045a30",
+      "text": "I have an unauthorized transaction on my statement",
+      "classifier_uncertainty_margin": 0.862842274465,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "card_payment_not_recognised",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-3f8c6e37b74ea44914f2",
+      "text": "Hello- It is urgent I get a refund on this product. The merchant has not been helpful, what can I do now to get this resolved ASAP?",
+      "classifier_uncertainty_margin": 0.877204887948,
+      "original_reference_intent": "request_refund",
+      "model_status": "completed",
+      "model_intent": "request_refund",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "request_refund",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "Refund_not_showing_up",
+        "tuned_svc": "request_refund",
+        "tuned_logistic": "request_refund"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-62b2d30902c712f865a7",
+      "text": "I need a refund?",
+      "classifier_uncertainty_margin": 0.89023479605,
+      "original_reference_intent": "request_refund",
+      "model_status": "completed",
+      "model_intent": "request_refund",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "request_refund",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "request_refund",
+        "tuned_svc": "request_refund",
+        "tuned_logistic": "request_refund"
+      },
+      "model_only_wins_against": [
+        "nearest_neighbor"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-e9053257be5d09d3d136",
+      "text": "I was wondering how I could have two charges for the same item happen more than once in a 7 day period. Is there anyway I could get this corrected asap.",
+      "classifier_uncertainty_margin": 0.917729514144,
+      "original_reference_intent": "transaction_charged_twice",
+      "model_status": "completed",
+      "model_intent": "transaction_charged_twice",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "transaction_charged_twice",
+        "nearest_neighbor": "transaction_charged_twice",
+        "keyword_rules": "transaction_charged_twice",
+        "tuned_svc": "transaction_charged_twice",
+        "tuned_logistic": "transaction_charged_twice"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-7fb0d2655d71eb74a74e",
+      "text": "I see a charge on my account that I don't recall making. I feel like my account may have been compromised.",
+      "classifier_uncertainty_margin": 0.972549257718,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-bfe0e24e63b49f590469",
+      "text": "How long does it take to authorise a payment?",
+      "classifier_uncertainty_margin": 0.973238471372,
+      "original_reference_intent": "pending_card_payment",
+      "model_status": "completed",
+      "model_intent": "pending_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "pending_card_payment",
+        "nearest_neighbor": "pending_card_payment",
+        "keyword_rules": "review",
+        "tuned_svc": "pending_card_payment",
+        "tuned_logistic": "pending_card_payment"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-dac1924181061c6f4dc1",
+      "text": "I saw a payment i did not do",
+      "classifier_uncertainty_margin": 1.007384908708,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-e990947e10d892b34e84",
+      "text": "How do I apply for a refund?",
+      "classifier_uncertainty_margin": 1.011087558809,
+      "original_reference_intent": "request_refund",
+      "model_status": "completed",
+      "model_intent": "request_refund",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "request_refund",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "request_refund",
+        "tuned_svc": "request_refund",
+        "tuned_logistic": "request_refund"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-4ab7d3bfd1c61db443e5",
+      "text": "I was double charged, and the second charge is showing as \"pending\". How long will it be before I get my money back once the second charge has been refunded?",
+      "classifier_uncertainty_margin": 1.038192429197,
+      "original_reference_intent": "pending_card_payment",
+      "model_status": "completed",
+      "model_intent": "transaction_charged_twice",
+      "model_correct": false,
+      "baseline_intents": {
+        "original_svc": "transaction_charged_twice",
+        "nearest_neighbor": "transaction_charged_twice",
+        "keyword_rules": "transaction_charged_twice",
+        "tuned_svc": "transaction_charged_twice",
+        "tuned_logistic": "transaction_charged_twice"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-8db3a43252d213224aa3",
+      "text": "I would like to know why I was charged twice for my purchase.",
+      "classifier_uncertainty_margin": 1.073033356005,
+      "original_reference_intent": "transaction_charged_twice",
+      "model_status": "completed",
+      "model_intent": "transaction_charged_twice",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "transaction_charged_twice",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "transaction_charged_twice",
+        "tuned_svc": "transaction_charged_twice",
+        "tuned_logistic": "transaction_charged_twice"
+      },
+      "model_only_wins_against": [
+        "nearest_neighbor"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-6853e272ed93838a1852",
+      "text": "I did what you told me earlier and contacted the seller for a refund directly, but nothing is happening! It's been a week and I still haven't got anything. Please just give me back my money",
+      "classifier_uncertainty_margin": 1.077231897146,
+      "original_reference_intent": "Refund_not_showing_up",
+      "model_status": "completed",
+      "model_intent": "Refund_not_showing_up",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "Refund_not_showing_up",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "Refund_not_showing_up",
+        "tuned_svc": "Refund_not_showing_up",
+        "tuned_logistic": "Refund_not_showing_up"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-18383de02ef364eabcce",
+      "text": "Can you explain why there is a payment showing twice?",
+      "classifier_uncertainty_margin": 1.115712390273,
+      "original_reference_intent": "transaction_charged_twice",
+      "model_status": "completed",
+      "model_intent": "transaction_charged_twice",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "transaction_charged_twice",
+        "nearest_neighbor": "transaction_charged_twice",
+        "keyword_rules": "transaction_charged_twice",
+        "tuned_svc": "transaction_charged_twice",
+        "tuned_logistic": "transaction_charged_twice"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-cfd4ca0b4e698029b7b2",
+      "text": "Do you have any idea on when I will receive my refund? I got my statement and it was not there.",
+      "classifier_uncertainty_margin": 1.126844780422,
+      "original_reference_intent": "Refund_not_showing_up",
+      "model_status": "completed",
+      "model_intent": "Refund_not_showing_up",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "Refund_not_showing_up",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "Refund_not_showing_up",
+        "tuned_svc": "Refund_not_showing_up",
+        "tuned_logistic": "Refund_not_showing_up"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-cc4d47cb6282024dd20c",
+      "text": "I did not make this card payment.",
+      "classifier_uncertainty_margin": 1.133493002956,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-efdd14ad1b7db520d8ac",
+      "text": "What is the payment in my account that I did not do?",
+      "classifier_uncertainty_margin": 1.143052334947,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-7ffad05b17dac71e1e14",
+      "text": "I am seeing pending from the card payment I made.",
+      "classifier_uncertainty_margin": 1.143327432409,
+      "original_reference_intent": "pending_card_payment",
+      "model_status": "completed",
+      "model_intent": "pending_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "pending_card_payment",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "pending_card_payment",
+        "tuned_svc": "pending_card_payment",
+        "tuned_logistic": "pending_card_payment"
+      },
+      "model_only_wins_against": [
+        "nearest_neighbor"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-e03adafe67a289377fb8",
+      "text": "My card didn't work in one of the shops.",
+      "classifier_uncertainty_margin": 1.17437504085,
+      "original_reference_intent": "declined_card_payment",
+      "model_status": "completed",
+      "model_intent": "declined_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "declined_card_payment",
+        "nearest_neighbor": "declined_card_payment",
+        "keyword_rules": "review",
+        "tuned_svc": "declined_card_payment",
+        "tuned_logistic": "declined_card_payment"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-a941077fecc5a825f5b9",
+      "text": "I made a purchase and it says it's pending. What does that mean?",
+      "classifier_uncertainty_margin": 1.203116856723,
+      "original_reference_intent": "pending_card_payment",
+      "model_status": "completed",
+      "model_intent": "pending_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "pending_card_payment",
+        "nearest_neighbor": "pending_card_payment",
+        "keyword_rules": "pending_card_payment",
+        "tuned_svc": "pending_card_payment",
+        "tuned_logistic": "pending_card_payment"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-30c1dac4065534516d34",
+      "text": "I have paid by my card but payment is still its coming as pending. I think there is some issue please check and let me know when the status will complete.",
+      "classifier_uncertainty_margin": 1.211474098406,
+      "original_reference_intent": "pending_card_payment",
+      "model_status": "completed",
+      "model_intent": "pending_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "pending_card_payment",
+        "nearest_neighbor": "pending_card_payment",
+        "keyword_rules": "pending_card_payment",
+        "tuned_svc": "pending_card_payment",
+        "tuned_logistic": "pending_card_payment"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-963c65c388204869692f",
+      "text": "It appears that I am being double charged for some items that I have purchased this past week.  Please review and correct.",
+      "classifier_uncertainty_margin": 1.216056570438,
+      "original_reference_intent": "transaction_charged_twice",
+      "model_status": "completed",
+      "model_intent": "transaction_charged_twice",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "transaction_charged_twice",
+        "nearest_neighbor": "transaction_charged_twice",
+        "keyword_rules": "transaction_charged_twice",
+        "tuned_svc": "transaction_charged_twice",
+        "tuned_logistic": "transaction_charged_twice"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-e616dac41ac6f51f3d1f",
+      "text": "i was supposed to get a refund but my balance hasn't changed, why not?",
+      "classifier_uncertainty_margin": 1.222063842076,
+      "original_reference_intent": "Refund_not_showing_up",
+      "model_status": "completed",
+      "model_intent": "Refund_not_showing_up",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "Refund_not_showing_up",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "Refund_not_showing_up",
+        "tuned_svc": "Refund_not_showing_up",
+        "tuned_logistic": "Refund_not_showing_up"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-5510584e8b901b598d07",
+      "text": "Please help me to know the status of my card payment as its pending since a while.",
+      "classifier_uncertainty_margin": 1.286738350579,
+      "original_reference_intent": "pending_card_payment",
+      "model_status": "completed",
+      "model_intent": "pending_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "pending_card_payment",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "pending_card_payment",
+        "tuned_svc": "pending_card_payment",
+        "tuned_logistic": "pending_card_payment"
+      },
+      "model_only_wins_against": [
+        "nearest_neighbor"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-9f0b5e657dd33dcebecf",
+      "text": "Why is my debit card being declined when I have money?",
+      "classifier_uncertainty_margin": 1.288602524152,
+      "original_reference_intent": "declined_card_payment",
+      "model_status": "completed",
+      "model_intent": "declined_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "declined_card_payment",
+        "nearest_neighbor": "declined_card_payment",
+        "keyword_rules": "declined_card_payment",
+        "tuned_svc": "declined_card_payment",
+        "tuned_logistic": "declined_card_payment"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-3acc2925144c61ecfcd6",
+      "text": "I was supposed to get a purchase refunded but I don't see the money in my account",
+      "classifier_uncertainty_margin": 1.294499420422,
+      "original_reference_intent": "Refund_not_showing_up",
+      "model_status": "completed",
+      "model_intent": "Refund_not_showing_up",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "Refund_not_showing_up",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "request_refund",
+        "tuned_svc": "Refund_not_showing_up",
+        "tuned_logistic": "Refund_not_showing_up"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-4025664e8472ae218e6c",
+      "text": "How long will it take to get my refund",
+      "classifier_uncertainty_margin": 1.301826714775,
+      "original_reference_intent": "Refund_not_showing_up",
+      "model_status": "completed",
+      "model_intent": "Refund_not_showing_up",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "Refund_not_showing_up",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "request_refund",
+        "tuned_svc": "Refund_not_showing_up",
+        "tuned_logistic": "Refund_not_showing_up"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-5ac453ef37f186aea180",
+      "text": "Hi there! I need to cancel an order I recently made and start processing a refund. Can you please help me with this and set up the refund as soon as possible? It's very urgent.",
+      "classifier_uncertainty_margin": 1.332719655853,
+      "original_reference_intent": "request_refund",
+      "model_status": "completed",
+      "model_intent": "request_refund",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "request_refund",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "pending_card_payment",
+        "tuned_svc": "request_refund",
+        "tuned_logistic": "request_refund"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-a93e28d67641c9362185",
+      "text": "Why is there a pending transaction on my card?",
+      "classifier_uncertainty_margin": 1.364600175197,
+      "original_reference_intent": "pending_card_payment",
+      "model_status": "completed",
+      "model_intent": "pending_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "pending_card_payment",
+        "nearest_neighbor": "pending_card_payment",
+        "keyword_rules": "pending_card_payment",
+        "tuned_svc": "pending_card_payment",
+        "tuned_logistic": "pending_card_payment"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-7e466a41c9b087cda82c",
+      "text": "Can you freeze my account?  I just saw there are transactions on my account that I don't recognize.  How can I fix this?",
+      "classifier_uncertainty_margin": 1.371311159347,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "transaction_charged_twice",
+        "keyword_rules": "card_payment_not_recognised",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "nearest_neighbor"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-a16ea274e53d5bf0ea83",
+      "text": "Can I receive a refund for my item?",
+      "classifier_uncertainty_margin": 1.374230265901,
+      "original_reference_intent": "request_refund",
+      "model_status": "completed",
+      "model_intent": "request_refund",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "request_refund",
+        "nearest_neighbor": "request_refund",
+        "keyword_rules": "request_refund",
+        "tuned_svc": "request_refund",
+        "tuned_logistic": "request_refund"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-7c26612d1ddc5976e835",
+      "text": "What should I do if I see a payment I didn't make?",
+      "classifier_uncertainty_margin": 1.393299732468,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "card_payment_not_recognised",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-6971ab5c21519974fd68",
+      "text": "I have a card payment that was declined, but why?",
+      "classifier_uncertainty_margin": 1.395793187509,
+      "original_reference_intent": "declined_card_payment",
+      "model_status": "completed",
+      "model_intent": "declined_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "declined_card_payment",
+        "nearest_neighbor": "declined_card_payment",
+        "keyword_rules": "declined_card_payment",
+        "tuned_svc": "declined_card_payment",
+        "tuned_logistic": "declined_card_payment"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-3dbbbcf561833809dca5",
+      "text": "I am not seeing a refund in my statement.",
+      "classifier_uncertainty_margin": 1.460912355084,
+      "original_reference_intent": "Refund_not_showing_up",
+      "model_status": "completed",
+      "model_intent": "Refund_not_showing_up",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "Refund_not_showing_up",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "Refund_not_showing_up",
+        "tuned_svc": "Refund_not_showing_up",
+        "tuned_logistic": "Refund_not_showing_up"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-5d278a14ba71ea89e0c9",
+      "text": "Where is my refund? I have been checking my account all day.",
+      "classifier_uncertainty_margin": 1.461494410917,
+      "original_reference_intent": "Refund_not_showing_up",
+      "model_status": "completed",
+      "model_intent": "Refund_not_showing_up",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "Refund_not_showing_up",
+        "nearest_neighbor": "Refund_not_showing_up",
+        "keyword_rules": "Refund_not_showing_up",
+        "tuned_svc": "Refund_not_showing_up",
+        "tuned_logistic": "Refund_not_showing_up"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-6f1fde494a1eccae4551",
+      "text": "I don't recall making that payment?",
+      "classifier_uncertainty_margin": 1.479462102532,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-5815872837fdd3c2ae85",
+      "text": "Why is there a transaction that shows multiple times?",
+      "classifier_uncertainty_margin": 1.480111438676,
+      "original_reference_intent": "transaction_charged_twice",
+      "model_status": "completed",
+      "model_intent": "transaction_charged_twice",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "transaction_charged_twice",
+        "nearest_neighbor": "transaction_charged_twice",
+        "keyword_rules": "review",
+        "tuned_svc": "transaction_charged_twice",
+        "tuned_logistic": "transaction_charged_twice"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-c43f4f1be9988dff88e2",
+      "text": "My card has been charged two separate times for a single transaction.",
+      "classifier_uncertainty_margin": 1.484316148213,
+      "original_reference_intent": "transaction_charged_twice",
+      "model_status": "completed",
+      "model_intent": "transaction_charged_twice",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "transaction_charged_twice",
+        "nearest_neighbor": "transaction_charged_twice",
+        "keyword_rules": "review",
+        "tuned_svc": "transaction_charged_twice",
+        "tuned_logistic": "transaction_charged_twice"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-92ea15d2d9b810d74c38",
+      "text": "Why are you declining my payment? Everything was fine.",
+      "classifier_uncertainty_margin": 1.488063494095,
+      "original_reference_intent": "declined_card_payment",
+      "model_status": "completed",
+      "model_intent": "declined_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "declined_card_payment",
+        "nearest_neighbor": "declined_card_payment",
+        "keyword_rules": "declined_card_payment",
+        "tuned_svc": "declined_card_payment",
+        "tuned_logistic": "declined_card_payment"
+      },
+      "model_only_wins_against": [],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-1fbe04e156bd6a354efb",
+      "text": "Explain what the pending payment means?",
+      "classifier_uncertainty_margin": 1.513777462399,
+      "original_reference_intent": "pending_card_payment",
+      "model_status": "completed",
+      "model_intent": "pending_card_payment",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "pending_card_payment",
+        "nearest_neighbor": "declined_card_payment",
+        "keyword_rules": "pending_card_payment",
+        "tuned_svc": "pending_card_payment",
+        "tuned_logistic": "pending_card_payment"
+      },
+      "model_only_wins_against": [
+        "nearest_neighbor"
+      ],
+      "model_losses_against": []
+    },
+    {
+      "case_id": "ambiguous-bd408f6f9a8f88cdcbf2",
+      "text": "There is a strange payment on my statement. What should I do?",
+      "classifier_uncertainty_margin": 1.532534527632,
+      "original_reference_intent": "card_payment_not_recognised",
+      "model_status": "completed",
+      "model_intent": "card_payment_not_recognised",
+      "model_correct": true,
+      "baseline_intents": {
+        "original_svc": "card_payment_not_recognised",
+        "nearest_neighbor": "card_payment_not_recognised",
+        "keyword_rules": "review",
+        "tuned_svc": "card_payment_not_recognised",
+        "tuned_logistic": "card_payment_not_recognised"
+      },
+      "model_only_wins_against": [
+        "keyword_rules"
+      ],
+      "model_losses_against": []
+    }
+  ],
+  "inference_calls": 0,
+  "workload_actions": 0
+}
