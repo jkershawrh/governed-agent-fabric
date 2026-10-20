@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-20T17:28:11.259425+00:00",
+  "base_commit": "e1d2190e63064c27a6d8cf8df89e5957b1e2617e",
+  "method": "One git ls-tree batch, then exact raw bytes recomputed as Git blob objects; no clean filters",
+  "checked_file_count": 4144,
+  "changed": [],
+  "scope": "Both repositories checked independently; no ARF files accessed or changed.",
+  "all_preexisting_files_except_declared_maintenance_unchanged": true,
+  "excluded_maintained_paths": [
+    "README.md",
+    "docs/gap-closure.md",
+    "docs/index.md",
+    "docs/status.md"
+  ]
+}
