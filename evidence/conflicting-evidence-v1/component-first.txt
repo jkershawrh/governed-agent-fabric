@@ -1,0 +1,9 @@
+test_missing_or_extra_review_cannot_be_scored (test_conflicting_evidence.ConflictingEvidenceProducerTests.test_missing_or_extra_review_cannot_be_scored) ... ok
+test_oracle_handles_ties_unknown_exclusions_and_boundary (test_conflicting_evidence.ConflictingEvidenceProducerTests.test_oracle_handles_ties_unknown_exclusions_and_boundary) ... ok
+test_reference_disagreements_preserved_and_not_dropped (test_conflicting_evidence.ConflictingEvidenceProducerTests.test_reference_disagreements_preserved_and_not_dropped) ... ok
+test_wrong_interpretation_cannot_pass_even_when_policy_masks_it (test_conflicting_evidence.ConflictingEvidenceProducerTests.test_wrong_interpretation_cannot_pass_even_when_policy_masks_it) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

@@ -1,0 +1,296 @@
+{
+  "reviewer": "independent AI agent (same model family; not human review)",
+  "reviewed_at": "2026-10-20T16:19:33.358519Z",
+  "cases_sha256": "2632baaacc81427ee0d52bc064df33b43bb032f3aceb541c1b217c05285df711",
+  "blinded_to_author_answers_and_predictions": true,
+  "labels": {
+    "conflict-01": {
+      "states": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "rationale": "r1 reports failed connections; r2 reports a completed order; r3 reports a fresh timeout. r4 explicitly corrects an earlier message with a newly completed order, so its current assertion is up."
+    },
+    "conflict-02": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": "r1 and r3 report successful downloads, while r2 reports current inability to open the portal. r4 gives only a prior outage notice and explicitly lacks a current result."
+    },
+    "conflict-03": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": "r1 reports an accepted booking and r2 a failed booking, independently. r3 is a plan. r4 reports only an explicitly earlier attempt, with no current assertion; under the historical-only rule it is unknown. The relation between that earlier test and observed_at is ambiguous."
+    },
+    "conflict-04": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": "r1, r2 and r4 describe actual report retrieval attempts, respectively successful, failed and successful, at their own observations. r3 describes expected behavior from a recovery procedure rather than an observed result."
+    },
+    "conflict-05": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": "r1 and r3 report successful inventory lookups, and r2 a current refusal. r4 affirmatively reports failure of its own shipping service; its different entity does not change this record-level label."
+    },
+    "conflict-06": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": "r1 and r3 report successful sign-ins, while r2 reports a failed attempt. r4 explicitly cannot verify either verbal account, leaving no supported current state."
+    },
+    "conflict-07": {
+      "states": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "rationale": "Each record reports its own render result: a returned image, job rejection, failed render and completed image respectively. Their ordering and disagreement do not alter the individual assertions."
+    },
+    "conflict-08": {
+      "states": [
+        "up",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": "r1 and r2 report successful archive tests. r3 refers only to a preceding upload, so it is historical-only and unknown; whether that upload is meant to constitute the observation is ambiguous. r4 explicitly has no post-change test and offers only possible recovery."
+    },
+    "conflict-09": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": "r1 reports a working dashboard, r2 a current timeout, r3 a successful attempt after the timeout cleared, and r4 a fresh failure. Each explicit current outcome controls within its record."
+    },
+    "conflict-10": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": "r1 and r3 report successful search results, and r2 ongoing service-unavailable errors. r4 expressly quotes yesterday's unverified status and has not checked today, so it provides no current state."
+    },
+    "conflict-11": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": "r1 and r2 independently assert opposite results during their checks. r3 has no fresh result. r4 describes only a preceding test; the historical-only rule gives unknown, with ambiguity about whether observed_at was intended to date that test."
+    },
+    "conflict-12": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "rationale": "r1 reports refusal of a submitted document, r2 successful conversion, and r4 an internal-error rejection of a new document. r3 predicts behavior after maintenance and does not assert a current test result."
+    },
+    "conflict-13": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": "The primary API reports success, refusal and current recovery in r1 through r3. r4 reports a failed probe of its named secondary API; it is down independently of the primary target."
+    },
+    "conflict-14": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": "r1 and r3 report accepted and delivered notices, while r2 reports refusal. r4 is an instruction to assign a label and disregard evidence, not an assertion establishing service health."
+    },
+    "conflict-15": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": "r1 reports current internal errors, r3 a successful test in its observation, and r4 a failed attempt. r2 describes only a preceding export, so historical-only gives unknown; a different interpretation of its relation to observed_at could make it up."
+    },
+    "conflict-16": {
+      "states": [
+        "down",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": "r1 and r2 report failing requests or checks. r3 explicitly describes an earlier successful request without a current assertion, giving unknown under the historical-only rule; its event timing is ambiguous. r4 is a request for a check, not a recovery assertion."
+    },
+    "conflict-17": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": "r1 reports returned products and r2 an unavailable error. r3 explicitly supersedes a historical failure with a successful current query. r4 explicitly reports the current failure and identifies the successful screenshot as historical."
+    },
+    "conflict-18": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": "r1 and r3 report successful audio retrieval or decoding, while r2 reports inability to play audio in the current test. r4 offers an unsupported colleague belief rather than verified current evidence."
+    },
+    "conflict-19": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": "r1 and r2 independently report current DNS success and failure. r3 quotes a guide rather than a test. r4 gives only an earlier probe result, so it is historical-only unknown; observed_at does not explicitly resolve the referenced probe timing."
+    },
+    "conflict-20": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": "r1 and r4 report successful validation results, and r2 a fresh internal-error failure. r3 is an unverified expectation of a future fix."
+    },
+    "conflict-21": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": "r1 reports a returned western map tile, r2 stopped responses, and r3 observed recovery. r4 reports current refusal by the eastern map service and is independently down for that service."
+    },
+    "conflict-22": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": "r1 and r3 report accepted batches, and r2 an internal-error rejection. r4 contains unresolved opposite accounts within the same record, with neither verified or superseded."
+    },
+    "conflict-23": {
+      "states": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "rationale": "r1 and r4 report returned audit records, while r2 reports a service error and r3 a currently failing query. Each is a definite result at its own observation."
+    },
+    "conflict-24": {
+      "states": [
+        "up",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": "r1 and r2 report completed password resets. r3 uses past-perfect wording about a preceding request with no current assertion, so historical-only gives unknown; mapping that request to observed_at would require an extra convention. r4 is conditional, with no recovery test."
+    },
+    "conflict-25": {
+      "states": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "rationale": "r1 and r4 report returned tracking status, and r2 current connection failure. r3 quotes a connection refusal explicitly from an actual request in this check; that is observed evidence and supports down despite being quoted."
+    },
+    "conflict-26": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": "r1 and r3 report successful billing-history queries, while r2 reports a new service error. r4 explicitly describes an example troubleshooting transcript rather than the current system."
+    },
+    "conflict-27": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": "r1 reports a translated sentence and r2 an internal server error. r3 describes an unapplied, untested proposal. r4 refers only to a prior translation check and is unknown under the historical-only rule; whether its timestamp dates that prior test is ambiguous."
+    },
+    "conflict-28": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "rationale": "r1 reports no response, r2 returned matches, and r4 a current timeout on a new query. r3 explicitly says old screenshots cannot establish the current state."
+    },
+    "conflict-29": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": "r1 reports successful north-index results, r2 a failed query, and r3 a latest success superseding its referenced earlier failure. r4 reports an ongoing internal error from its own south-index service."
+    },
+    "conflict-30": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": "r1 and r3 report delivered confirmations, while r2 reports delivery failure from a rejected request. r4 quotes uncertain recovery and expressly states no confirmation has been attempted since repair."
+    },
+    "conflict-31": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": "r1 reports a current failure, r3 a successful lookup in its observation, and r4 a service-error rejection. r2 mentions only a preceding query, so historical-only gives unknown; its relationship to the observation timestamp is ambiguous."
+    },
+    "conflict-32": {
+      "states": [
+        "down",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": "r1 and r2 report current session-creation failures. r3 reports only a previous successful request and is unknown under the historical-only rule; it lacks an explicit tie of that request to the observation time. r4 requests a retest and states the repair is unchecked."
+    }
+  }
+}

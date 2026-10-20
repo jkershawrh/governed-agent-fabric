@@ -1,0 +1,13 @@
+{
+  "agent": "/root/conflict_blinded_review",
+  "context": "fresh session, no inherited history",
+  "allowed_inputs": [
+    "cases.json",
+    "label rubric"
+  ],
+  "reviewer_reported_read_only_allowed_inputs": true,
+  "independence_limit": "Separate AI agent with same inherited model family, not a human or organizationally independent adjudicator",
+  "review_sha256": "31895583961c07935b3d7f939b3de2a811c4b21dc281f01b40d55229b8305279",
+  "agreed_cases": 32,
+  "disagreements": []
+}
