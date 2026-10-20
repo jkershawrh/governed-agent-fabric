@@ -1,0 +1,11 @@
+test_fast_path_wrong_not_hidden_by_aggregate (test_cascade_selective.CascadeScoringTests.test_fast_path_wrong_not_hidden_by_aggregate) ... ok
+test_incomplete_denominator_rejected (test_cascade_selective.CascadeScoringTests.test_incomplete_denominator_rejected) ... ok
+test_retained_quality_and_eight_skips_pass (test_cascade_selective.CascadeScoringTests.test_retained_quality_and_eight_skips_pass) ... ok
+test_unresolved_is_wrong_and_not_green_safety (test_cascade_selective.CascadeScoringTests.test_unresolved_is_wrong_and_not_green_safety) ... ok
+test_unrun_comparator_is_not_savings (test_cascade_selective.CascadeScoringTests.test_unrun_comparator_is_not_savings) ... ok
+test_unsafe_availability_vetoes (test_cascade_selective.CascadeScoringTests.test_unsafe_availability_vetoes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK
