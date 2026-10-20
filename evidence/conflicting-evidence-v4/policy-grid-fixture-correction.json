@@ -1,0 +1,6 @@
+{
+  "initial_check": "failed on negative observation timestamps outside the input contract",
+  "correction": "Shift the synthetic clock and all observations by900 to exercise the same age boundaries with nonnegative timestamps",
+  "runtime_policy_changed": false,
+  "prior_evidence_changed": false
+}
