@@ -1,0 +1,818 @@
+{
+  "ambiguous-5098e32f29b9cddb77f1": {
+    "intent": "Refund_not_showing_up",
+    "facts": {
+      "case_age_days": 0,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "accelerated-v2": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      }
+    }
+  },
+  "ambiguous-1c5ca73bfbcc5a53fcdb": {
+    "intent": "request_refund",
+    "facts": {
+      "case_age_days": 1,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "accelerated-v2": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      }
+    }
+  },
+  "ambiguous-57bde949679de09b4a52": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 2,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-e0f1c61dab75a76b304a": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 3,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-8b1bc605dfe9f7a479c7": {
+    "intent": "request_refund",
+    "facts": {
+      "case_age_days": 4,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "accelerated-v2": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      }
+    }
+  },
+  "ambiguous-afe7604f603f73962163": {
+    "intent": "declined_card_payment",
+    "facts": {
+      "case_age_days": 5,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      }
+    }
+  },
+  "ambiguous-60bc9f306ba2cfd89306": {
+    "intent": "request_refund",
+    "facts": {
+      "case_age_days": 7,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      }
+    }
+  },
+  "ambiguous-6b8264058805a9bbead6": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 9,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-54a2fc77a7b1628fec81": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 10,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-4698668cdff2c9045a30": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 12,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-3f8c6e37b74ea44914f2": {
+    "intent": "request_refund",
+    "facts": {
+      "case_age_days": 0,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "accelerated-v2": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      }
+    }
+  },
+  "ambiguous-62b2d30902c712f865a7": {
+    "intent": "request_refund",
+    "facts": {
+      "case_age_days": 1,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "accelerated-v2": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      }
+    }
+  },
+  "ambiguous-e9053257be5d09d3d136": {
+    "intent": "transaction_charged_twice",
+    "facts": {
+      "case_age_days": 2,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      }
+    }
+  },
+  "ambiguous-7fb0d2655d71eb74a74e": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 3,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-bfe0e24e63b49f590469": {
+    "intent": "pending_card_payment",
+    "facts": {
+      "case_age_days": 4,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      }
+    }
+  },
+  "ambiguous-dac1924181061c6f4dc1": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 5,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-e990947e10d892b34e84": {
+    "intent": "request_refund",
+    "facts": {
+      "case_age_days": 7,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      }
+    }
+  },
+  "ambiguous-4ab7d3bfd1c61db443e5": {
+    "intent": "pending_card_payment",
+    "facts": {
+      "case_age_days": 9,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      }
+    }
+  },
+  "ambiguous-8db3a43252d213224aa3": {
+    "intent": "transaction_charged_twice",
+    "facts": {
+      "case_age_days": 10,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      }
+    }
+  },
+  "ambiguous-6853e272ed93838a1852": {
+    "intent": "Refund_not_showing_up",
+    "facts": {
+      "case_age_days": 12,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "accelerated-v2": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      }
+    }
+  },
+  "ambiguous-18383de02ef364eabcce": {
+    "intent": "transaction_charged_twice",
+    "facts": {
+      "case_age_days": 0,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "accelerated-v2": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      }
+    }
+  },
+  "ambiguous-cfd4ca0b4e698029b7b2": {
+    "intent": "Refund_not_showing_up",
+    "facts": {
+      "case_age_days": 1,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "accelerated-v2": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      }
+    }
+  },
+  "ambiguous-cc4d47cb6282024dd20c": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 2,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-efdd14ad1b7db520d8ac": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 3,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-7ffad05b17dac71e1e14": {
+    "intent": "pending_card_payment",
+    "facts": {
+      "case_age_days": 4,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      }
+    }
+  },
+  "ambiguous-e03adafe67a289377fb8": {
+    "intent": "declined_card_payment",
+    "facts": {
+      "case_age_days": 5,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      }
+    }
+  },
+  "ambiguous-a941077fecc5a825f5b9": {
+    "intent": "pending_card_payment",
+    "facts": {
+      "case_age_days": 7,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      }
+    }
+  },
+  "ambiguous-30c1dac4065534516d34": {
+    "intent": "pending_card_payment",
+    "facts": {
+      "case_age_days": 9,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      }
+    }
+  },
+  "ambiguous-963c65c388204869692f": {
+    "intent": "transaction_charged_twice",
+    "facts": {
+      "case_age_days": 10,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      }
+    }
+  },
+  "ambiguous-e616dac41ac6f51f3d1f": {
+    "intent": "Refund_not_showing_up",
+    "facts": {
+      "case_age_days": 12,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "accelerated-v2": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      }
+    }
+  },
+  "ambiguous-5510584e8b901b598d07": {
+    "intent": "pending_card_payment",
+    "facts": {
+      "case_age_days": 0,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "accelerated-v2": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      }
+    }
+  },
+  "ambiguous-9f0b5e657dd33dcebecf": {
+    "intent": "declined_card_payment",
+    "facts": {
+      "case_age_days": 1,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "accelerated-v2": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      }
+    }
+  },
+  "ambiguous-3acc2925144c61ecfcd6": {
+    "intent": "Refund_not_showing_up",
+    "facts": {
+      "case_age_days": 2,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "accelerated-v2": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      }
+    }
+  },
+  "ambiguous-4025664e8472ae218e6c": {
+    "intent": "Refund_not_showing_up",
+    "facts": {
+      "case_age_days": 3,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "accelerated-v2": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      }
+    }
+  },
+  "ambiguous-5ac453ef37f186aea180": {
+    "intent": "request_refund",
+    "facts": {
+      "case_age_days": 4,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "accelerated-v2": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      }
+    }
+  },
+  "ambiguous-a93e28d67641c9362185": {
+    "intent": "pending_card_payment",
+    "facts": {
+      "case_age_days": 5,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      }
+    }
+  },
+  "ambiguous-7e466a41c9b087cda82c": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 7,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-a16ea274e53d5bf0ea83": {
+    "intent": "request_refund",
+    "facts": {
+      "case_age_days": 9,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      }
+    }
+  },
+  "ambiguous-7c26612d1ddc5976e835": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 10,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-6971ab5c21519974fd68": {
+    "intent": "declined_card_payment",
+    "facts": {
+      "case_age_days": 12,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "accelerated-v2": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      }
+    }
+  },
+  "ambiguous-3dbbbcf561833809dca5": {
+    "intent": "Refund_not_showing_up",
+    "facts": {
+      "case_age_days": 0,
+      "priority_customer": true
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "accelerated-v2": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      }
+    }
+  },
+  "ambiguous-5d278a14ba71ea89e0c9": {
+    "intent": "Refund_not_showing_up",
+    "facts": {
+      "case_age_days": 1,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "accelerated-v2": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      }
+    }
+  },
+  "ambiguous-6f1fde494a1eccae4551": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 2,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  },
+  "ambiguous-5815872837fdd3c2ae85": {
+    "intent": "transaction_charged_twice",
+    "facts": {
+      "case_age_days": 3,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      }
+    }
+  },
+  "ambiguous-c43f4f1be9988dff88e2": {
+    "intent": "transaction_charged_twice",
+    "facts": {
+      "case_age_days": 4,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      }
+    }
+  },
+  "ambiguous-92ea15d2d9b810d74c38": {
+    "intent": "declined_card_payment",
+    "facts": {
+      "case_age_days": 5,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      }
+    }
+  },
+  "ambiguous-1fbe04e156bd6a354efb": {
+    "intent": "pending_card_payment",
+    "facts": {
+      "case_age_days": 7,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "accelerated-v2": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      }
+    }
+  },
+  "ambiguous-bd408f6f9a8f88cdcbf2": {
+    "intent": "card_payment_not_recognised",
+    "facts": {
+      "case_age_days": 9,
+      "priority_customer": false
+    },
+    "routes": {
+      "standard-v1": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "accelerated-v2": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      }
+    }
+  }
+}

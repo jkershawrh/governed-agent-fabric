@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-10-20T15:57:15.397337+00:00",
+  "source_commit": "fb0cc7f1c0e68cc5db6bd0918cf01773ae452bd4",
+  "full_suite_tests": 836,
+  "full_suite_seconds": 761.387,
+  "full_suite_exit_code": 0,
+  "command": "FABRIC_SANDBOX_RUNTIME=/opt/podman/bin/podman FABRIC_SANDBOX_IMAGE=sha256:d311af056fc322ab7e62cae8994bd4aa032b1770ad9495ef0b6e638418408393 work/review-venv/bin/python -m unittest discover -s tests -v",
+  "sha256": {
+    "ambiguous_evidence.py": "8c96c0667fc333097675aa465194fde0dca52da1f46b2eda434b5acab59e2f7b",
+    "tests/test_ambiguous_evidence.py": "33b15ffefcbc494627a9ac7efd0df6ee9beb773fbf09c26c35f62fce6ce22626",
+    "contracts/ambiguous-evidence-v1.json": "2e3ab65ab8ea04db202cbb14881c793de747ef8fbedd129b069a3d0f3dd7b3a8",
+    "docs/ambiguous-evidence-protocol-v1.md": "f0a7556ed3f87d4f68c39e0d3b7412fe5e49511cdd921a6a8d0e1b55fda9713f",
+    "evidence/ambiguous-evidence-v1/full-suite.txt": "03d7724a5194cfc014c0fcc448df9d7ae86947ce881fad51776d538287eb5536",
+    "evidence/ambiguous-evidence-v1/component-development.json": "2a094e05dff8e33bbd8be92d7fc499caac78c151dd1dff5c9c3f86cf44b08f2d"
+  },
+  "process_note": "Source and protocol were committed before fresh ranking. Unlabeled pool, training-only CV, deterministic policy grid and signed-plan preparation proceeded while full regression checks ran. All inference remained blocked until both full suites and real-plan controls passed; references and case plan committed before calls.",
+  "methods": "TDD interface-absence RED and retained fixture correction; EDD frozen cohort selection, baselines, thresholds and no retries; CDD intent-only output and signed context; BDD observable refusal/stop; independent component checks.",
+  "scope": "Engineering only. No interpretation quality, business value, physical hardware, scale, production or learning claim."
+}
