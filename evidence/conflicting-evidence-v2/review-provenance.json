@@ -1,0 +1,13 @@
+{
+  "agent": "/root/evidence_v2_blind_review",
+  "context": "fresh session without inherited history",
+  "allowed_inputs": [
+    "cases.json",
+    "label rubric"
+  ],
+  "reviewer_reported_read_only_allowed_inputs": true,
+  "independence_limit": "Separate AI agent in the same model family, not human or organizationally independent ground truth",
+  "review_sha256": "ff31110c59239612218ec160d950e6b082eac987ecd8e442d083596d9fd2836f",
+  "agreed_cases": 32,
+  "disagreements": []
+}

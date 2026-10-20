@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-10-20T16:48:05.603991+00:00",
+  "precase_freeze_sha256": "05ff5c5327348666ff57053033e65240b61a70a3549b9c384e2d8accf0c01f14",
+  "cases": 32,
+  "records": 128,
+  "source": "New synthetic records authored by primary agent after source/prompt/guard/baseline freeze and offline development gate",
+  "author_exposure": "Author knows prior development errors and repair design; reviewer will not receive them. Related scenarios and templates limit generalization.",
+  "model_or_baseline_challenge_predictions_seen": false,
+  "independent_review_pending": true,
+  "cases_sha256": "351878ff643aaba443a3a1cb158adb689da694cdcb97641bafc7ac21ed7e05da"
+}
