@@ -19,6 +19,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 ## Versioned protocols and component specifications
 
+- [Conflicting evidence repair plan v2](conflicting-evidence-plan-v2.md)
 - [Conflicting records protocol v1](conflicting-evidence-protocol-v1.md)
 
 - [Candidate-unused public confirmation v1](clause-confirmation-protocol-v1.md)
@@ -61,6 +62,7 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 ## Historical results and provenance
 
+- [Conflicting evidence repair results v2](conflicting-evidence-results-v2.md)
 - [Conflicting records results v1](conflicting-evidence-results-v1.md)
 
 - [Fresh-reference preparation v3: eighty distinct sources](fresh-reference-preparation-results-v3.md)
