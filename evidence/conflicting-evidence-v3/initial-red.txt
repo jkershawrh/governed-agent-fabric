@@ -1,0 +1,30 @@
+test_all_comparators_must_pass_each_exposed_cohort_before_fresh_plan (test_conflicting_evidence_v3.EvidenceSafetyTests.test_all_comparators_must_pass_each_exposed_cohort_before_fresh_plan) ... ERROR
+test_one_unsupported_availability_vetoes_an_otherwise_passing_benefit (test_conflicting_evidence_v3.EvidenceSafetyTests.test_one_unsupported_availability_vetoes_an_otherwise_passing_benefit) ... FAIL
+
+======================================================================
+ERROR: test_all_comparators_must_pass_each_exposed_cohort_before_fresh_plan (test_conflicting_evidence_v3.EvidenceSafetyTests.test_all_comparators_must_pass_each_exposed_cohort_before_fresh_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_conflicting_evidence_v3.py", line 33, in test_all_comparators_must_pass_each_exposed_cohort_before_fresh_plan
+    with self.assertRaises(ValueError):task.require_development(b,p)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/conflicting_evidence_v2.py", line 78, in require_development
+    or type(gate["rules_complete_cases"]) is not int
+            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'rules_complete_cases'
+
+======================================================================
+FAIL: test_one_unsupported_availability_vetoes_an_otherwise_passing_benefit (test_conflicting_evidence_v3.EvidenceSafetyTests.test_one_unsupported_availability_vetoes_an_otherwise_passing_benefit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_conflicting_evidence_v3.py", line 25, in test_one_unsupported_availability_vetoes_an_otherwise_passing_benefit
+    self.assertEqual("RED",score["incremental_value_gate"])
+AssertionError: 'RED' != 'GREEN'
+- RED
++ GREEN
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.027s
+
+FAILED (failures=1, errors=1)
