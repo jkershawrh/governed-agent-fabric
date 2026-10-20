@@ -1,0 +1,15 @@
+{
+  "behavior_changes": "Consumer interpretation and one-fresh-phase admission only. Producer scorer and policy algorithm copied unchanged into a separately versioned module; protocol/training paths and criteria are versioned configuration.",
+  "initial_consumer_methods": 12,
+  "initial_failed_assertions_or_subtests": 22,
+  "initial_missing_phase_guard_error": 1,
+  "correction_added_methods": 2,
+  "correction_failed_subtests": 5,
+  "final_methods": 14,
+  "implementation_candidates": 2,
+  "cap": 3,
+  "test_hashes": {},
+  "new_tests_before_behavior_changes": true,
+  "producer_existing_contract_tests": 4,
+  "scope_limit": "No claim of writing new tests before historical or copied unchanged behavior."
+}

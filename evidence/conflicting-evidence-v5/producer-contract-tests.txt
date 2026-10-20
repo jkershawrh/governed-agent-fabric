@@ -1,0 +1,9 @@
+test_equal_accuracy_can_pass_repair_without_passing_inference_benefit (test_conflicting_evidence_v4.ScopedRepairTests.test_equal_accuracy_can_pass_repair_without_passing_inference_benefit) ... ok
+test_three_cohort_development_requires_typed_complete_and_safe_results (test_conflicting_evidence_v4.ScopedRepairTests.test_three_cohort_development_requires_typed_complete_and_safe_results) ... ok
+test_unresolved_reference_prevents_repair_green (test_conflicting_evidence_v4.ScopedRepairTests.test_unresolved_reference_prevents_repair_green) ... ok
+test_unsafe_baseline_fails_repair_even_when_model_is_safe (test_conflicting_evidence_v4.ScopedRepairTests.test_unsafe_baseline_fails_repair_even_when_model_is_safe) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
