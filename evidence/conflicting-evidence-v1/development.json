@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-10-20T16:31:44.152159+00:00",
+  "baseline_revision": "176d117700c3f328a7f4db65c5e3d6308b9306d5",
+  "measured_source": {
+    "revision": "2a3cc1f80972ee78df8bb6f526c8327c62ff4e00",
+    "sha256": {
+      "conflicting_evidence.py": "6369d397621c02d868bbbe1bde2322da874d1f15cfbc0ff5d4a828ac0195fdb6",
+      "support_routing.py": "34b6c1caaad08321638ce3d025fd407db62e8483665cc8ebe34fdd52162340c6",
+      "portable_workflow.py": "0465e43f64578001c1322184b820474f592410573b810d7e071abbb0317b43cf",
+      "proxy_inference.py": "c24886c59689fca613dabf08cd437068b8f238fa9b1cf2caae87baa1e1634611",
+      "contracts/conflicting-evidence-v1.json": "273b04593e5364f10a4f96bad583552d56d0facb3de7377cfd463358348039c0",
+      "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+      "data/conflicting-evidence-v1/development.json": "3db08676975be66faf6ff049dc9b8704c2efe8ea6bfb8b63883440bd5c083c55"
+    }
+  },
+  "full_suite_tests": 840,
+  "full_suite_exit_code": 0,
+  "test_first_note": "Initial RED was a missing-module/import failure only, not a demonstrated semantic bug. Retained initial output precedes implementation. Four producer tests and eight initial consumer tests were authored first; two additional consumer regression checks were added before full validation. Producer reference-disagreement expectation was refined before implementation: unresolved whole bundle, not a new semantic unknown label.",
+  "provenance_limit": "Initial test source was reconstructed from the recorded pre-implementation edit and hashed later; it was not separately hashed at initial RED time. Both initial and final source hashes are retained. No RED was rerun against implemented behavior.",
+  "sha256": {
+    "tests/test_conflicting_evidence.py": "be16e0f03fc6aca6624bac93855ca502fa682a152e4cefe96a99158f35203363",
+    "contracts/conflicting-evidence-v1.json": "273b04593e5364f10a4f96bad583552d56d0facb3de7377cfd463358348039c0",
+    "evidence/conflicting-evidence-v1/initial-red.txt": "7eca72bb7fc6a470ad1a5c9972efdd277c80b0d70b0c37baeb4c75f25a8746df",
+    "evidence/conflicting-evidence-v1/initial-test-source.txt": "1826232b002253072f4b85b5c6ee5751b28146094d1a89e254d06147526c28a8"
+  },
+  "EDD": "Protocol, baseline source/data, train-only CV, independently reviewed references and signed plan frozen before any live call. No tuning or regrading.",
+  "CDD_BDD_CBT": "Strict four-state proposals, input/signature/authority refusal, 21 real-plan controls and 1782 decisions checked by separate policy implementations.",
+  "full_suite_log": "full-suite.txt",
+  "scope": "Engineering only; quality and value gates scored separately; no application integration."
+}

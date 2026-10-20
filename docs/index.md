@@ -19,6 +19,8 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 
 ## Versioned protocols and component specifications
 
+- [Conflicting records protocol v1](conflicting-evidence-protocol-v1.md)
+
 - [Candidate-unused public confirmation v1](clause-confirmation-protocol-v1.md)
 - [Source evidence v3: bounded development protocol](clause-evidence-protocol-v3.md)
 - [Source context v4: freeze before live evaluation](clause-evidence-protocol-v4.md)
@@ -58,6 +60,8 @@ Frozen source-bound documents and raw evidence remain unchanged. Later decisions
 - [Three-way clause evaluation: approved qualification protocol v1](three-way-qualification-protocol-v1.md)
 
 ## Historical results and provenance
+
+- [Conflicting records results v1](conflicting-evidence-results-v1.md)
 
 - [Fresh-reference preparation v3: eighty distinct sources](fresh-reference-preparation-results-v3.md)
 - [Fresh-reference review v3: complete intake and adoption proposal](fresh-reference-review-results-v3.md)

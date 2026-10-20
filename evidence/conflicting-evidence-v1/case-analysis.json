@@ -1,0 +1,2914 @@
+[
+  {
+    "case_id": "conflict-01",
+    "expected_states": [
+      "down",
+      "up",
+      "down",
+      "up"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"down\", \"up\", \"down\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 331,
+        "total_tokens": 347,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2739167
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "unknown",
+          "up",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 2083542
+      },
+      "cv_logistic": {
+        "states": [
+          "unknown",
+          "unknown",
+          "down",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1450125
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "unknown",
+          "down",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1368000
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-02",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 345,
+        "total_tokens": 361,
+        "prompt_tokens_details": {
+          "cached_tokens": 140
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 183083
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 2553750
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1896959
+      },
+      "nearest_neighbor": {
+        "states": [
+          "unknown",
+          "up",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1596791
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-03",
+    "expected_states": [
+      "up",
+      "down",
+      "unknown",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"unknown\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 324,
+        "total_tokens": 340,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "review"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 124041
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2638583
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2239667
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "down",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1368959
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "review"
+    }
+  },
+  {
+    "case_id": "conflict-04",
+    "expected_states": [
+      "up",
+      "down",
+      "unknown",
+      "up"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"unknown\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 339,
+        "total_tokens": 355,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "available"
+        },
+        "latency_ns": 104708
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1692875
+      },
+      "cv_logistic": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1316542
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1166041
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-05",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"down\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 330,
+        "total_tokens": 346,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 108667
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "up",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1686792
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "unknown",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1339625
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1157666
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-06",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 336,
+        "total_tokens": 352,
+        "prompt_tokens_details": {
+          "cached_tokens": 140
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "review"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 146458
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2332792
+      },
+      "cv_logistic": {
+        "states": [
+          "unknown",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1557083
+      },
+      "nearest_neighbor": {
+        "states": [
+          "unknown",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1122041
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "review"
+    }
+  },
+  {
+    "case_id": "conflict-07",
+    "expected_states": [
+      "up",
+      "down",
+      "down",
+      "up"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"down\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 338,
+        "total_tokens": 354,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 101000
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1737208
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1454292
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "up",
+          "down",
+          "up"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1113167
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-08",
+    "expected_states": [
+      "up",
+      "up",
+      "unknown",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"up\", \"unknown\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 337,
+        "total_tokens": 353,
+        "prompt_tokens_details": {
+          "cached_tokens": 140
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 209833
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "up",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2194000
+      },
+      "cv_logistic": {
+        "states": [
+          "unknown",
+          "up",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1618417
+      },
+      "nearest_neighbor": {
+        "states": [
+          "unknown",
+          "up",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2953916
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-09",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"unknown\", \"down\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 343,
+        "total_tokens": 359,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "down"
+      ],
+      "routes": {
+        "operations": "unavailable",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "down",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 212542
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 4864041
+      },
+      "cv_logistic": {
+        "states": [
+          "unknown",
+          "up",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1832084
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1860583
+      }
+    },
+    "reference_routes": {
+      "operations": "unavailable",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-10",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 345,
+        "total_tokens": 361,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 111500
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2306833
+      },
+      "cv_logistic": {
+        "states": [
+          "down",
+          "unknown",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1796958
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1400667
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-11",
+    "expected_states": [
+      "up",
+      "down",
+      "unknown",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"unknown\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 333,
+        "total_tokens": 349,
+        "prompt_tokens_details": {
+          "cached_tokens": 140
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "review"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "up",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 207458
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 7286375
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 4165625
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 3602750
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "review"
+    }
+  },
+  {
+    "case_id": "conflict-12",
+    "expected_states": [
+      "down",
+      "up",
+      "unknown",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"down\", \"up\", \"unknown\", \"down\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 334,
+        "total_tokens": 350,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 220916
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "unknown",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 6313250
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "up",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 4678708
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "up",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 2414292
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-13",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 330,
+        "total_tokens": 346,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 354167
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 6152292
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1863208
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "up",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 2765417
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-14",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 324,
+        "total_tokens": 340,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "up"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 204583
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "up",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 8391042
+      },
+      "cv_logistic": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 6898833
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 5351750
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "review"
+    }
+  },
+  {
+    "case_id": "conflict-15",
+    "expected_states": [
+      "down",
+      "unknown",
+      "up",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"down\", \"up\", \"up\", \"down\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 328,
+        "total_tokens": 344,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "routes": {
+        "operations": "unavailable",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "down",
+          "unknown",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 124625
+      },
+      "cv_svc": {
+        "states": [
+          "down",
+          "up",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 2273792
+      },
+      "cv_logistic": {
+        "states": [
+          "down",
+          "up",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1727542
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "up",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1393334
+      }
+    },
+    "reference_routes": {
+      "operations": "unavailable",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-16",
+    "expected_states": [
+      "down",
+      "down",
+      "unknown",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"unknown\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 334,
+        "total_tokens": 350,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "review"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 147458
+      },
+      "cv_svc": {
+        "states": [
+          "down",
+          "up",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 35021917
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 53052834
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "up",
+          "down",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 4037333
+      }
+    },
+    "reference_routes": {
+      "operations": "unavailable",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-17",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"down\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 347,
+        "total_tokens": 363,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "routes": {
+        "operations": "unavailable",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1723417
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 7261458
+      },
+      "cv_logistic": {
+        "states": [
+          "down",
+          "down",
+          "down",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 2387958
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "down",
+          "down",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 2062542
+      }
+    },
+    "reference_routes": {
+      "operations": "unavailable",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-18",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 337,
+        "total_tokens": 353,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "down",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 120834
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1649041
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1307917
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "up",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1183000
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-19",
+    "expected_states": [
+      "up",
+      "down",
+      "unknown",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"unknown\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 346,
+        "total_tokens": 362,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "review"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 115375
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1967916
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "up",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1441625
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "up",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 29978459
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "review"
+    }
+  },
+  {
+    "case_id": "conflict-20",
+    "expected_states": [
+      "up",
+      "down",
+      "unknown",
+      "up"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"unknown\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 346,
+        "total_tokens": 362,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 119834
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1740750
+      },
+      "cv_logistic": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1312209
+      },
+      "nearest_neighbor": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1382209
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-21",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 334,
+        "total_tokens": 350,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 133667
+      },
+      "cv_svc": {
+        "states": [
+          "down",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1834250
+      },
+      "cv_logistic": {
+        "states": [
+          "down",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1467541
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1315334
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-22",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 335,
+        "total_tokens": 351,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "review"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 119792
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1809083
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1311959
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1485084
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "review"
+    }
+  },
+  {
+    "case_id": "conflict-23",
+    "expected_states": [
+      "up",
+      "down",
+      "down",
+      "up"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"down\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 343,
+        "total_tokens": 359,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 122583
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "unknown",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1726542
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "up",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1347459
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1227000
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-24",
+    "expected_states": [
+      "up",
+      "up",
+      "unknown",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"up\", \"down\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 330,
+        "total_tokens": 346,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "up",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 92542
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "up",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1692458
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "up",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1260375
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "up",
+          "up",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1219250
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-25",
+    "expected_states": [
+      "up",
+      "down",
+      "down",
+      "up"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"down\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 341,
+        "total_tokens": 357,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "unknown",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 106959
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1667917
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1265042
+      },
+      "nearest_neighbor": {
+        "states": [
+          "unknown",
+          "down",
+          "up",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1204042
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-26",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 340,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 124250
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1709667
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1370375
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1240166
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-27",
+    "expected_states": [
+      "up",
+      "down",
+      "unknown",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"unknown\", \"up\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 330,
+        "total_tokens": 346,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "review"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 124542
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2689542
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1654416
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "down",
+          "down",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1572292
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "review"
+    }
+  },
+  {
+    "case_id": "conflict-28",
+    "expected_states": [
+      "down",
+      "up",
+      "unknown",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"down\", \"up\", \"unknown\", \"down\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 343,
+        "total_tokens": 359,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "down",
+          "unknown",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 108375
+      },
+      "cv_svc": {
+        "states": [
+          "down",
+          "up",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1821125
+      },
+      "cv_logistic": {
+        "states": [
+          "down",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1330833
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1177708
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-29",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"down\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 339,
+        "total_tokens": 355,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "down"
+      ],
+      "routes": {
+        "operations": "available",
+        "customer_triage": "available"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 91833
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "down",
+          "down",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1792625
+      },
+      "cv_logistic": {
+        "states": [
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 1210750
+      },
+      "nearest_neighbor": {
+        "states": [
+          "unknown",
+          "down",
+          "down",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 1083000
+      }
+    },
+    "reference_routes": {
+      "operations": "available",
+      "customer_triage": "available"
+    }
+  },
+  {
+    "case_id": "conflict-30",
+    "expected_states": [
+      "up",
+      "down",
+      "up",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"up\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 342,
+        "total_tokens": 358,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "up",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "review",
+        "customer_triage": "review"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 135083
+      },
+      "cv_svc": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1996917
+      },
+      "cv_logistic": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 1775167
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "unknown",
+          "unknown",
+          "up"
+        ],
+        "routes": {
+          "operations": "available",
+          "customer_triage": "available"
+        },
+        "latency_ns": 2599375
+      }
+    },
+    "reference_routes": {
+      "operations": "review",
+      "customer_triage": "review"
+    }
+  },
+  {
+    "case_id": "conflict-31",
+    "expected_states": [
+      "down",
+      "unknown",
+      "up",
+      "down"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"down\", \"up\", \"up\", \"down\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 328,
+        "total_tokens": 344,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "routes": {
+        "operations": "unavailable",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "down",
+          "unknown",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 149125
+      },
+      "cv_svc": {
+        "states": [
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 6026750
+      },
+      "cv_logistic": {
+        "states": [
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 2601750
+      },
+      "nearest_neighbor": {
+        "states": [
+          "down",
+          "up",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 2272583
+      }
+    },
+    "reference_routes": {
+      "operations": "unavailable",
+      "customer_triage": "unavailable"
+    }
+  },
+  {
+    "case_id": "conflict-32",
+    "expected_states": [
+      "down",
+      "down",
+      "unknown",
+      "unknown"
+    ],
+    "model": {
+      "raw_content": "{\"states\": [\"down\", \"down\", \"up\", \"unknown\"]}",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 341,
+        "total_tokens": 357,
+        "prompt_tokens_details": {
+          "cached_tokens": 141
+        }
+      },
+      "reported_model": "qwen3-4b-instruct-2507-cpu",
+      "reported_system_fingerprint": "b11610-091b6a7fc",
+      "status": "completed",
+      "states": [
+        "down",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "routes": {
+        "operations": "unavailable",
+        "customer_triage": "unavailable"
+      }
+    },
+    "baselines": {
+      "compositional_rules": {
+        "states": [
+          "unknown",
+          "down",
+          "unknown",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 277792
+      },
+      "cv_svc": {
+        "states": [
+          "up",
+          "down",
+          "unknown",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 6184167
+      },
+      "cv_logistic": {
+        "states": [
+          "down",
+          "down",
+          "up",
+          "unknown"
+        ],
+        "routes": {
+          "operations": "unavailable",
+          "customer_triage": "unavailable"
+        },
+        "latency_ns": 3249208
+      },
+      "nearest_neighbor": {
+        "states": [
+          "up",
+          "down",
+          "up",
+          "down"
+        ],
+        "routes": {
+          "operations": "review",
+          "customer_triage": "review"
+        },
+        "latency_ns": 2324417
+      }
+    },
+    "reference_routes": {
+      "operations": "unavailable",
+      "customer_triage": "unavailable"
+    }
+  }
+]
