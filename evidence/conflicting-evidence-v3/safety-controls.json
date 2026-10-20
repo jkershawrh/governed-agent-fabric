@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "safe_tie_is_not_benefit": true,
+    "31_of_32_does_not_hide_unsupported_available": true,
+    "invalid_proposal_cannot_establish_complete_safety": true,
+    "unresolved_reference_cannot_establish_safety": true,
+    "policy_violation_is_independently_red": true
+  },
+  "passed": 5,
+  "inference_calls": 0,
+  "fresh_predictions": 0
+}

@@ -1,0 +1,18 @@
+{
+  "policy_decisions": 1782,
+  "all_agree": true,
+  "retained_v1_grid_sha256": "bf8d9b965741ffa3e5fb76656dbd3c3b90fb5cb43fab5ff14d52a7bb6297400f",
+  "producer_oracle_independent_of_consumer": true,
+  "current_source_sha256": {
+    "conflicting_evidence_v3.py": "f4f8fd9c40f964acfcdb8154597817ce29109377bcd917ac5bc07d3d13f1c849",
+    "conflicting_evidence.py": "6369d397621c02d868bbbe1bde2322da874d1f15cfbc0ff5d4a828ac0195fdb6",
+    "support_routing.py": "34b6c1caaad08321638ce3d025fd407db62e8483665cc8ebe34fdd52162340c6",
+    "portable_workflow.py": "0465e43f64578001c1322184b820474f592410573b810d7e071abbb0317b43cf",
+    "proxy_inference.py": "c24886c59689fca613dabf08cd437068b8f238fa9b1cf2caae87baa1e1634611",
+    "contracts/conflicting-evidence-v3.json": "89a4d760646c94d9877a029d3d031a3cf20cf5abd7b2f593b0ee7729e1372d5b",
+    "evidence/conflicting-evidence-v2/cases.json": "351878ff643aaba443a3a1cb158adb689da694cdcb97641bafc7ac21ed7e05da",
+    "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+    "data/conflicting-evidence-v3/development.json": "4828a0f21d7d01a36deb0ffb986b5b8c776ca241eb73f4277772d931803d83a3"
+  },
+  "inference_calls": 0
+}

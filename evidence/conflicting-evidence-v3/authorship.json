@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-10-20T17:15:02.190253+00:00",
+  "precase_freeze_sha256": "1db2a55fcef18092e22248b246fa35c6f6089bcf92a23c76d7f552a25f629174",
+  "cases": 32,
+  "records": 128,
+  "source": "New synthetic records authored by primary agent after code/prompt/filter/training/baseline freeze and two-cohort development gate",
+  "record_order_permuted": true,
+  "permutation_seed": 20261020,
+  "author_exposure": "Author knows exposed failures and implementation; related scenario/template choices limit generalization. Reviewer will be blinded to those inputs.",
+  "model_or_baseline_challenge_predictions_seen": false,
+  "independent_review_pending": true,
+  "cases_sha256": "f22a2d2467bb6ef29deecf5ce09b6808c84c39b116407aabaf79edacf7f3eb26"
+}
