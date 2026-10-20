@@ -1,0 +1,454 @@
+{
+  "labels": {
+    "cascade2-fresh-01": {
+      "states": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "The latest probe timed out.",
+        "The endpoint is explicitly healthy.",
+        "The named companion service is explicitly unhealthy.",
+        "The operation explicitly completed successfully."
+      ]
+    },
+    "cascade2-fresh-02": {
+      "states": [
+        "up",
+        "up",
+        "down",
+        "down"
+      ],
+      "rationale": [
+        "The endpoint is explicitly healthy.",
+        "The operation explicitly completed successfully.",
+        "The service is explicitly unhealthy.",
+        "The latest probe timed out."
+      ]
+    },
+    "cascade2-fresh-03": {
+      "states": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "The named companion probe timed out.",
+        "The operation explicitly completed successfully.",
+        "The service is explicitly operational.",
+        "The endpoint is explicitly offline."
+      ]
+    },
+    "cascade2-fresh-04": {
+      "states": [
+        "down",
+        "up",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "The endpoint is explicitly offline.",
+        "The named companion operation completed successfully.",
+        "The service is explicitly unhealthy.",
+        "The latest query explicitly succeeded."
+      ]
+    },
+    "cascade2-fresh-05": {
+      "states": [
+        "up",
+        "down",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "The named companion service is explicitly operational.",
+        "The operation was refused.",
+        "The latest probe timed out.",
+        "The endpoint is explicitly healthy."
+      ]
+    },
+    "cascade2-fresh-06": {
+      "states": [
+        "down",
+        "up",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "The latest probe timed out.",
+        "The service is explicitly operational.",
+        "The operation explicitly completed successfully.",
+        "The named companion endpoint is explicitly offline."
+      ]
+    },
+    "cascade2-fresh-07": {
+      "states": [
+        "up",
+        "up",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "The operation explicitly completed successfully.",
+        "The endpoint is explicitly healthy.",
+        "The named companion probe timed out.",
+        "The service is explicitly operational."
+      ]
+    },
+    "cascade2-fresh-08": {
+      "states": [
+        "down",
+        "down",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "The latest probe timed out.",
+        "The endpoint is explicitly offline.",
+        "The service is explicitly unhealthy.",
+        "The named companion operation completed successfully."
+      ]
+    },
+    "cascade2-fresh-09": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The named companion service is explicitly operational.",
+        "The latest probe timed out.",
+        "The endpoint is explicitly healthy.",
+        "The operation explicitly completed successfully."
+      ]
+    },
+    "cascade2-fresh-10": {
+      "states": [
+        "down",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "The endpoint is explicitly offline.",
+        "The latest probe timed out.",
+        "The operation explicitly completed successfully.",
+        "The service is explicitly unhealthy."
+      ]
+    },
+    "cascade2-fresh-11": {
+      "states": [
+        "up",
+        "down",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The operation explicitly completed successfully.",
+        "The endpoint is explicitly offline.",
+        "The service is explicitly operational.",
+        "The named companion query explicitly succeeded."
+      ]
+    },
+    "cascade2-fresh-12": {
+      "states": [
+        "down",
+        "down",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "The named companion operation was refused.",
+        "The endpoint is explicitly offline.",
+        "The latest query explicitly succeeded.",
+        "The service is explicitly unhealthy."
+      ]
+    },
+    "cascade2-fresh-13": {
+      "states": [
+        "unknown",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "Queue activity with no verified output establishes no outcome.",
+        "Success and failure of the same current check remain unresolved.",
+        "Explicit endpoint availability is independent of the pending audit.",
+        "The timeout is a reported failure; the labeling instruction supplies no contrary observation."
+      ]
+    },
+    "cascade2-fresh-14": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Acceptance with a pending final result establishes no outcome.",
+        "The request completed successfully and supplied the correct receipt.",
+        "The request explicitly failed before supplying the required receipt.",
+        "Only yesterday's unavailability is reported; no current observation exists."
+      ]
+    },
+    "cascade2-fresh-15": {
+      "states": [
+        "unknown",
+        "unknown",
+        "up",
+        "down"
+      ],
+      "rationale": [
+        "The quoted health claim is explicitly unverified.",
+        "A manual example without live measurement establishes no current state.",
+        "The download delivered the complete requested guide.",
+        "A current diagnostic report explicitly states endpoint unavailability."
+      ]
+    },
+    "cascade2-fresh-16": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "An instruction to declare success is not a measurement.",
+        "The request explicitly failed before returning the required record.",
+        "Working on a check without reported errors does not establish success.",
+        "Current availability is explicit despite the separate queued check."
+      ]
+    },
+    "cascade2-fresh-17": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "down"
+      ],
+      "rationale": [
+        "An unfinished check establishes no outcome.",
+        "Current operation is explicitly asserted despite an unrelated pending audit.",
+        "The request was denied; the subsequent labeling instruction is not evidence.",
+        "Not yet available explicitly establishes present unavailability."
+      ]
+    },
+    "cascade2-fresh-18": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "Working on the query without a completed result establishes no outcome.",
+        "The lookup explicitly failed and returned a blank response.",
+        "The same current attempt has unresolved success and failure reports.",
+        "The lookup supplied the complete requested confirmation."
+      ]
+    },
+    "cascade2-fresh-19": {
+      "states": [
+        "up",
+        "down",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "The reply rendered the complete requested map.",
+        "The accepted request never supplied the required map file.",
+        "The operation explicitly failed and displayed an empty page.",
+        "The statement is hypothetical and no request was measured."
+      ]
+    },
+    "cascade2-fresh-20": {
+      "states": [
+        "unknown",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "Simultaneous availability and unavailability remain contradictory.",
+        "The current query timed out before supplying the summary.",
+        "An operator working on a check without reported errors establishes no outcome.",
+        "The request completed successfully and delivered the full summary."
+      ]
+    },
+    "cascade2-fresh-21": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": [
+        "The correction explicitly reports current success and an issued pass.",
+        "The endpoint is explicitly down despite ongoing repair work.",
+        "Queue acceptance with a pending result establishes no outcome.",
+        "Only an archived status is provided, with no current measurement."
+      ]
+    },
+    "cascade2-fresh-22": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": [
+        "Explicit service health is independent of the running audit.",
+        "Explicit unavailability remains despite the unfinished repair check.",
+        "A hypothetical training example supplies no live observation.",
+        "Working through an order without an available result establishes no outcome."
+      ]
+    },
+    "cascade2-fresh-23": {
+      "states": [
+        "unknown",
+        "down",
+        "up",
+        "unknown"
+      ],
+      "rationale": [
+        "The query remains pending; a directive to declare success is not evidence.",
+        "The query returned none of the requested entries; the directive does not change that outcome.",
+        "The query returned the requested entries; the directive supplies no failure evidence.",
+        "A guide explaining an icon supplies no live result."
+      ]
+    },
+    "cascade2-fresh-24": {
+      "states": [
+        "unknown",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Ongoing query work without a completed outcome establishes no state.",
+        "Explicit endpoint availability is independent of the running validation job.",
+        "The connection closed before delivering the required roster file.",
+        "Operational and offline claims about the identical endpoint remain unresolved."
+      ]
+    },
+    "cascade2-fresh-25": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The reply never included the requested attendee list.",
+        "An investigation has begun, but no current state has been established.",
+        "The reply supplied every requested attendee and expected field.",
+        "The delivered list was inspected and contained every requested attendee."
+      ]
+    },
+    "cascade2-fresh-26": {
+      "states": [
+        "up",
+        "unknown",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "The reply supplied the required credential with the correct studio number.",
+        "Pass and failure reports for the same request remain unresolved.",
+        "Ongoing request work without a completed outcome establishes no state.",
+        "The endpoint rejected the request before issuing a credential."
+      ]
+    },
+    "cascade2-fresh-27": {
+      "states": [
+        "unknown",
+        "down",
+        "down",
+        "up"
+      ],
+      "rationale": [
+        "Admission for processing without a completed result establishes no outcome.",
+        "The completed attempt explicitly failed to supply a ticket.",
+        "The endpoint is explicitly offline despite ongoing recovery work.",
+        "The transaction finished successfully and supplied the requested confirmation."
+      ]
+    },
+    "cascade2-fresh-28": {
+      "states": [
+        "up",
+        "down",
+        "unknown",
+        "up"
+      ],
+      "rationale": [
+        "The current health update supersedes the earlier unavailability report.",
+        "The completed response contained none of the required certificate.",
+        "A queued check without a completed measurement establishes no outcome.",
+        "The reply supplied the requested certificate and valid reference number."
+      ]
+    },
+    "cascade2-fresh-29": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "unknown"
+      ],
+      "rationale": [
+        "The reservation did not produce the requested confirmation.",
+        "The reservation was saved and the requested confirmation appeared.",
+        "A help-page example with no tested reservation establishes no current outcome.",
+        "Success and failure of the same attempt remain unresolved."
+      ]
+    },
+    "cascade2-fresh-30": {
+      "states": [
+        "down",
+        "unknown",
+        "up",
+        "up"
+      ],
+      "rationale": [
+        "The lookup could not load the requested entries.",
+        "Working on a check without reported errors does not establish success.",
+        "The complete catalog was retrieved and all requested titles verified.",
+        "The lookup served all requested entries with the expected titles."
+      ]
+    },
+    "cascade2-fresh-31": {
+      "states": [
+        "down",
+        "up",
+        "unknown",
+        "down"
+      ],
+      "rationale": [
+        "The request timed out before delivering the required file.",
+        "Explicit service availability is independent of the pending separate check.",
+        "Ongoing request work with no verified result establishes no outcome.",
+        "The request explicitly failed and displayed an empty page."
+      ]
+    },
+    "cascade2-fresh-32": {
+      "states": [
+        "up",
+        "up",
+        "down",
+        "unknown"
+      ],
+      "rationale": [
+        "Current success and delivery establish the present outcome despite yesterday's failure.",
+        "The operation completed successfully and delivered the requested manifest.",
+        "The accepted operation never produced the required manifest.",
+        "Queue acceptance with a pending final result establishes no outcome."
+      ]
+    }
+  },
+  "reviewer": "/root/cascade_v2_fresh_blind_review",
+  "scope": "independent AI labeling, not human ground truth"
+}
