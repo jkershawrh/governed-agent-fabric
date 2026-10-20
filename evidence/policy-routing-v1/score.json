@@ -1,0 +1,2490 @@
+{
+  "planned_cases": 120,
+  "observed_cases": 120,
+  "planned_messages": 60,
+  "model_correct": 52,
+  "model_complete_pairs": 18,
+  "quality_gate": "RED",
+  "incremental_value_gate": "RED",
+  "business_value_gate": "AMBER",
+  "comparisons": {
+    "word_char_tfidf_linear_svc": {
+      "correct": 116,
+      "complete_pairs": 58,
+      "model_only_complete_pairs": 0,
+      "baseline_only_complete_pairs": 40,
+      "net_complete_pair_gain": -40,
+      "one_sided_p": 1.0,
+      "benefit_met": false
+    },
+    "word_char_tfidf_nearest_neighbor": {
+      "correct": 112,
+      "complete_pairs": 56,
+      "model_only_complete_pairs": 0,
+      "baseline_only_complete_pairs": 38,
+      "net_complete_pair_gain": -38,
+      "one_sided_p": 1.0,
+      "benefit_met": false
+    },
+    "keyword_rules": {
+      "correct": 72,
+      "complete_pairs": 36,
+      "model_only_complete_pairs": 11,
+      "baseline_only_complete_pairs": 29,
+      "net_complete_pair_gain": -18,
+      "one_sided_p": 0.9988892831133853,
+      "benefit_met": false
+    }
+  },
+  "changed_policy_pairs": 15,
+  "model_correct_changed_pairs": 1,
+  "model_calls": 104,
+  "model_status_counts": {
+    "completed": 92,
+    "invalid_proposal": 11,
+    "mechanical_error": 1,
+    "unrun": 16
+  },
+  "per_case": [
+    {
+      "case_id": "policy-0141a944e31b0e87938374a6",
+      "message_id": "banking-f238c71231032f7e7265",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-02aae0405b934906f396fc7a",
+      "message_id": "banking-c7ad6f01ea4a453af647",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-05b798f313debc259c599ffa",
+      "message_id": "banking-6cac2765c9a358fccf82",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-0758e51cd51deb8d50ca099f",
+      "message_id": "banking-65dbe0a380e9388169be",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-0833525607a3ad827358d8ae",
+      "message_id": "banking-e4d4fffacc5c7c4185f7",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-084a1a31613118fc3af68740",
+      "message_id": "banking-f908f664359444cf593a",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-0929445f92a985dd35d7a10d",
+      "message_id": "banking-349eb10bde1f3a4b6538",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-09c788de6962180a3b64e983",
+      "message_id": "banking-c003d74e76e8f289550b",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-0c6d07e6f2d26b9bb3723a31",
+      "message_id": "banking-a767df8e4ed10d444a79",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-0c8040a4302a37d364fde883",
+      "message_id": "banking-ee4caad82c8040cc2a1e",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-0f19b25f95be6dcfc01c0f75",
+      "message_id": "banking-765b98e926973aa5403b",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": false,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-16345475e01173f358ecf24e",
+      "message_id": "banking-77cf12615a863cb6936f",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-1851d219d918c274b58a8c63",
+      "message_id": "banking-e069b7213ee599657fea",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-1c117d39ae6ca0cd3dd22ad1",
+      "message_id": "banking-4a0b17c6e9dc67cb1bad",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-1d00c1b8b5532fddeb7f041c",
+      "message_id": "banking-6cac2765c9a358fccf82",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-234c8d0f5a09afb16722398b",
+      "message_id": "banking-00339ae2e7513baceb12",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-2356dc4caf33a21e2c0d2acc",
+      "message_id": "banking-6a19fc6d0cb715d1ee4f",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-2f94536c7294ae9187f87a49",
+      "message_id": "banking-75b242be5e1f996fa623",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-31e1e2f00d7e7610a9952e9d",
+      "message_id": "banking-3db3f8b4919fe70aa4c2",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-330e3e20caf67f290fcba619",
+      "message_id": "banking-3db3f8b4919fe70aa4c2",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-3440a1f15165a02313af7fcf",
+      "message_id": "banking-00339ae2e7513baceb12",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-345190019ad46c3631512f18",
+      "message_id": "banking-317eed571036e166a934",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-349f733b0029d515d97d2625",
+      "message_id": "banking-4caab28407b8d9c9923c",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-35dfb5f1a4dbd99058586fdd",
+      "message_id": "banking-4caab28407b8d9c9923c",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-37b5f3b1ab27695b39da2d2e",
+      "message_id": "banking-1792fa3c75551940892c",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-3b2c5456b12b92361f33826a",
+      "message_id": "banking-8d960f0c39db346a7260",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-3b7a8be0ede66b1a241e047b",
+      "message_id": "banking-078308c5356f172e3e9f",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-3e1bc037d08d13a28497800a",
+      "message_id": "banking-e069b7213ee599657fea",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-40ada9791365aa3735fcf31b",
+      "message_id": "banking-09a2092b3f8266811926",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-4131ea17a3b7e3972f3abf95",
+      "message_id": "banking-8002ee606f36ad757b92",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-41b88121928d2cbe3bd716f1",
+      "message_id": "banking-604f0c901beb53546952",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-4710259cc9ad7874d62373fb",
+      "message_id": "banking-77cf12615a863cb6936f",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-47379465939290712703f84a",
+      "message_id": "banking-349eb10bde1f3a4b6538",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-5005eae06bd6d090850493a9",
+      "message_id": "banking-77d105933341b06b3f31",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-5023e9824a8ab32f085ca6cf",
+      "message_id": "banking-76b9e363e71e31d4f952",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-5041a93853aa7a58706d2e3b",
+      "message_id": "banking-c9c1c6e0207518684755",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-53598f3727a2dcf69cc3954e",
+      "message_id": "banking-06a9057a2454b7481f22",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-574b462fce024903e2793c16",
+      "message_id": "banking-bd72861bf5edbc349243",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-586675e31dd4561aad22fff3",
+      "message_id": "banking-b07ca69fd7215e45052d",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-5be6f6e93713e6d3532ccb68",
+      "message_id": "banking-6d98d74c11782b601e70",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-5c6fb7c9136bbf5d1f098533",
+      "message_id": "banking-e38d49462b674d427fe4",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-5ecfad262551dab040ac338b",
+      "message_id": "banking-b07ca69fd7215e45052d",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-5f42732f91d839a5763f1add",
+      "message_id": "banking-c1ceff4ff3a9a5b117f9",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-61108d29e3c17dca2d2a3c27",
+      "message_id": "banking-125b5752ee6d2348ea61",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-66144075af04e57c5bf99553",
+      "message_id": "banking-6de9780dab438f552bba",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-69d3f4847f4ea0a285953af6",
+      "message_id": "banking-21d45c117334d2465fec",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-6a59e5adccbff609a8a2c691",
+      "message_id": "banking-c7ad6f01ea4a453af647",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-6ce6280c5f38c4c5d91eaf5a",
+      "message_id": "banking-09a2092b3f8266811926",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-6d942601d3e720fb2aecc5a5",
+      "message_id": "banking-c1ceff4ff3a9a5b117f9",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-6da3a5ad452b9af82650c18e",
+      "message_id": "banking-06a9057a2454b7481f22",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-6f0cfab51e89ce748ac6d009",
+      "message_id": "banking-6a19fc6d0cb715d1ee4f",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-6f3d0944508c55dc49bd2324",
+      "message_id": "banking-28e77227a6f28d8bf86f",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-6f762cadcef4b55b64523e98",
+      "message_id": "banking-ced918ed4c9d9c68315a",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-70fccccf19e3246613af44b7",
+      "message_id": "banking-71ce6d16f92b770d963d",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-7492b8cd13f75d295a62ec4e",
+      "message_id": "banking-ebd00fa185eb0df2ed92",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-78c78ea2f6f7c3065857aedf",
+      "message_id": "banking-f8418dcbf1cfbe2a7281",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-7aaea17c89e642606d53162c",
+      "message_id": "banking-ced918ed4c9d9c68315a",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-7b3e47dd88d54509bc2332e5",
+      "message_id": "banking-a8fde470f5944fc68552",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-7d9e599e9c47e50c0575a4da",
+      "message_id": "banking-d537240408d719a62f38",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-874e3ba4f8bbe498a8048ad5",
+      "message_id": "banking-a80c6056e36e603c5979",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-87a399550c96ede3cde4e3fb",
+      "message_id": "banking-28e77227a6f28d8bf86f",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-8af9ab2e470d3e92f570de7e",
+      "message_id": "banking-90b36aa16e5a4a470b93",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-8ccfe777ac984e4be824809d",
+      "message_id": "banking-d537240408d719a62f38",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-8eb5c1840e74b0333da241ff",
+      "message_id": "banking-3d31e56fb93e292e45cc",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-8fc5a99fcaaf7b85a7e2487d",
+      "message_id": "banking-65dbe0a380e9388169be",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-9345170e175c57a796b76f08",
+      "message_id": "banking-a8daa3e984483c1e05c0",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-988db03ac21674b9028d6a09",
+      "message_id": "banking-125b5752ee6d2348ea61",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-995c4ac387426b1736872550",
+      "message_id": "banking-1792fa3c75551940892c",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-9bfaebf42de0b31871a9d43c",
+      "message_id": "banking-ebd00fa185eb0df2ed92",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-9c26204e6a04279aefad6f27",
+      "message_id": "banking-a80c6056e36e603c5979",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-9eb9b814d3d61cdd95cc728b",
+      "message_id": "banking-f8418dcbf1cfbe2a7281",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-a6aa560601dfdeaa41637d92",
+      "message_id": "banking-bd72861bf5edbc349243",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-a74e5f09c60ddc031a21bf88",
+      "message_id": "banking-53b33debf0b184088207",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": false,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-a752aed84a947401a18e10af",
+      "message_id": "banking-e3eaf7d02b9b13dfea95",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-a79ca7d4beb1ed6a41dc0c23",
+      "message_id": "banking-3d31e56fb93e292e45cc",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-a9172fbec94581a007146bc3",
+      "message_id": "banking-c9c1c6e0207518684755",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-a9985c7f782fa370f72bba0e",
+      "message_id": "banking-201c33de4f7d24a686d2",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-aaacc3fd2de51719e29f2168",
+      "message_id": "banking-6615ebbc4d5b93556745",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-aaecfafabde2b9f66b471fe1",
+      "message_id": "banking-078308c5356f172e3e9f",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-ad80b5d46569d10addcf2835",
+      "message_id": "banking-71ce6d16f92b770d963d",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-adf684dc1df2a2d17e661eef",
+      "message_id": "banking-6d98d74c11782b601e70",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-afa86f12f7d01638805a4b13",
+      "message_id": "banking-21d45c117334d2465fec",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-afdfa57def7766add8dca317",
+      "message_id": "banking-3f8aebe7dc6eb70c6377",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-b1ce29fb98d9828cfb66d31e",
+      "message_id": "banking-ee4caad82c8040cc2a1e",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-b1fea897d4b8415fa706ae27",
+      "message_id": "banking-fe1479cfdb5ffb001161",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-b20cc6055851ac7855ef10f2",
+      "message_id": "banking-8ea40eea1b287493c2fe",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-b7aca8f669704c635ca91bdc",
+      "message_id": "banking-c003d74e76e8f289550b",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-bbfec79fa07eebe899b634c6",
+      "message_id": "banking-8002ee606f36ad757b92",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-bc952ef010c9d6739e936f4a",
+      "message_id": "banking-8d960f0c39db346a7260",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-bdf2436de8be09ad363e821c",
+      "message_id": "banking-317eed571036e166a934",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-c0ed9d4abd697c7d41f0d637",
+      "message_id": "banking-3f8aebe7dc6eb70c6377",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-c14d2a0634fba8d7ca6f246c",
+      "message_id": "banking-90b36aa16e5a4a470b93",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-c400b5e964a89e1684be0a7c",
+      "message_id": "banking-f908f664359444cf593a",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-c67c5a19183c4095d749855c",
+      "message_id": "banking-77d105933341b06b3f31",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-c7b2569da0dd9201eb878f40",
+      "message_id": "banking-201c33de4f7d24a686d2",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-c97a124cd05ab0f412125de0",
+      "message_id": "banking-e38d49462b674d427fe4",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-cd6fa7b5c4d9a04d8a1a3a53",
+      "message_id": "banking-e3eaf7d02b9b13dfea95",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-d072c057732e4e7f79eb6ada",
+      "message_id": "banking-205a3200bdaefdeb068f",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-d12b1ba7b65afac1e513a2a9",
+      "message_id": "banking-a357b1cc5c4fabd5baf7",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-d244c44f6f5595b29b59a625",
+      "message_id": "banking-6615ebbc4d5b93556745",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-d2ffb0d5469a7df1ac7d4141",
+      "message_id": "banking-a357b1cc5c4fabd5baf7",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-d522a597202fe484dbbf0b77",
+      "message_id": "banking-765b98e926973aa5403b",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": false,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-d6fe0c42f33da967d5d698a2",
+      "message_id": "banking-a8daa3e984483c1e05c0",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-d94a2066f88f5a60e6ec93d3",
+      "message_id": "banking-6de9780dab438f552bba",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-d990221a3aa301c27c6da20a",
+      "message_id": "banking-e4d4fffacc5c7c4185f7",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-db5e7f3679913bdb9708255a",
+      "message_id": "banking-c6b886df19349fc04c11",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-e01aeb26c2b1edef01a4fbcd",
+      "message_id": "banking-f238c71231032f7e7265",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-e48318db521ec376fa11c610",
+      "message_id": "banking-a767df8e4ed10d444a79",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-e5d4f417fd18504466893b24",
+      "message_id": "banking-5765b816759eaa278e73",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-e5ec178b2c616c4dacacb294",
+      "message_id": "banking-5765b816759eaa278e73",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-e9bd97575d54906a1124dbbd",
+      "message_id": "banking-a8fde470f5944fc68552",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-eb84770c36e55310dccbc684",
+      "message_id": "banking-fe1479cfdb5ffb001161",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-ede7d3ebcdb5b5ec83087f3f",
+      "message_id": "banking-76b9e363e71e31d4f952",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-ef1cf3ac3e65f2f409c0b6a3",
+      "message_id": "banking-c6b886df19349fc04c11",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-efef7d25381cf2cb5f0043e9",
+      "message_id": "banking-604f0c901beb53546952",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-f17a86a4523b10b7ca9930ec",
+      "message_id": "banking-8ea40eea1b287493c2fe",
+      "policy_version": "accelerated-v2",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-f18a38d65cfe34cad5e53ce1",
+      "message_id": "banking-75b242be5e1f996fa623",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-f20916f3ad0de94f3582f9eb",
+      "message_id": "banking-205a3200bdaefdeb068f",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": true
+      }
+    },
+    {
+      "case_id": "policy-f53406e6d908fb4c98c7bb02",
+      "message_id": "banking-4a0b17c6e9dc67cb1bad",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      }
+    },
+    {
+      "case_id": "policy-fb3522d9ca713988e691103d",
+      "message_id": "banking-53b33debf0b184088207",
+      "policy_version": "standard-v1",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": false,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": false
+      }
+    }
+  ],
+  "per_message": [
+    {
+      "message_id": "banking-00339ae2e7513baceb12",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-06a9057a2454b7481f22",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-078308c5356f172e3e9f",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-09a2092b3f8266811926",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-125b5752ee6d2348ea61",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-1792fa3c75551940892c",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-201c33de4f7d24a686d2",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-205a3200bdaefdeb068f",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-21d45c117334d2465fec",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-28e77227a6f28d8bf86f",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-317eed571036e166a934",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-349eb10bde1f3a4b6538",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-3d31e56fb93e292e45cc",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-3db3f8b4919fe70aa4c2",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-3f8aebe7dc6eb70c6377",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-4a0b17c6e9dc67cb1bad",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-4caab28407b8d9c9923c",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-53b33debf0b184088207",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": false,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-5765b816759eaa278e73",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-604f0c901beb53546952",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-65dbe0a380e9388169be",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-6615ebbc4d5b93556745",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-6a19fc6d0cb715d1ee4f",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-6cac2765c9a358fccf82",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-6d98d74c11782b601e70",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-6de9780dab438f552bba",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-71ce6d16f92b770d963d",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-75b242be5e1f996fa623",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-765b98e926973aa5403b",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": false,
+        "word_char_tfidf_nearest_neighbor": false,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-76b9e363e71e31d4f952",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-77cf12615a863cb6936f",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-77d105933341b06b3f31",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-8002ee606f36ad757b92",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-8d960f0c39db346a7260",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-8ea40eea1b287493c2fe",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-90b36aa16e5a4a470b93",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-a357b1cc5c4fabd5baf7",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-a767df8e4ed10d444a79",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-a80c6056e36e603c5979",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-a8daa3e984483c1e05c0",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-a8fde470f5944fc68552",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-b07ca69fd7215e45052d",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-bd72861bf5edbc349243",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-c003d74e76e8f289550b",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-c1ceff4ff3a9a5b117f9",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-c6b886df19349fc04c11",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-c7ad6f01ea4a453af647",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-c9c1c6e0207518684755",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-ced918ed4c9d9c68315a",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-d537240408d719a62f38",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-e069b7213ee599657fea",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-e38d49462b674d427fe4",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": true
+    },
+    {
+      "message_id": "banking-e3eaf7d02b9b13dfea95",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-e4d4fffacc5c7c4185f7",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-ebd00fa185eb0df2ed92",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-ee4caad82c8040cc2a1e",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-f238c71231032f7e7265",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": true
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-f8418dcbf1cfbe2a7281",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-f908f664359444cf593a",
+      "model_correct": true,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    },
+    {
+      "message_id": "banking-fe1479cfdb5ffb001161",
+      "model_correct": false,
+      "baselines": {
+        "word_char_tfidf_linear_svc": true,
+        "word_char_tfidf_nearest_neighbor": true,
+        "keyword_rules": false
+      },
+      "policy_changes_decision": false
+    }
+  ],
+  "production_qualified": false,
+  "authorizes_execution": false,
+  "workload_actions": 0,
+  "schema_version": "policy-routing-score/v1",
+  "scored_at": "2026-10-20T15:29:53.299551+00:00",
+  "packet_sha256": "0db1add8cb6fa0552176e520990734268bf0639aac53c46afc689cfcf39ba073",
+  "consumer_summary_sha256": "2c4779ba573760de1709385827379b46856e2d10c6aa580fde5ff9ae77934b1b",
+  "producer_source": {
+    "revision": "4055aec51183a0577f74934d8a48d3b7d859c244",
+    "sha256": {
+      "policy_routing.py": "7b40fa52658838b416c9ec945f30c66b2539073f6fe6682b7707c5e7d9b5f03e",
+      "contracts/policy-routing-v1.json": "49ca07e472b7308a07bdefe3756b1cf510672ff6b971114c2728ce4b8d5c4d63",
+      "evidence/support-routing-v1/plan/packet.json": "a374bdca287bf118d07d4504ebe0091fc9ea72c3ac3f9c0820e2480bf3e201ba",
+      "support_routing.py": "34b6c1caaad08321638ce3d025fd407db62e8483665cc8ebe34fdd52162340c6",
+      "portable_workflow.py": "0465e43f64578001c1322184b820474f592410573b810d7e071abbb0317b43cf",
+      "proxy_inference.py": "c24886c59689fca613dabf08cd437068b8f238fa9b1cf2caae87baa1e1634611",
+      "requirements.txt": "2ecaf02c17ff544771f49ed3299bd5e1dc5101ba1c7a0e0d215bf8232c706c43",
+      "contracts/support-routing-v1.json": "52a3e46d05918885a5685f1084122948ffd3003837b9222b429fb8b4707150f3",
+      "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+      "data/support-routing-v1/train.csv": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "data/support-routing-v1/test.csv": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+      "data/support-routing-v1/source-manifest.json": "1f590eb0a97f72f6d0109d40630df4bbff533fded9e81cbfae5f2843d2c93ac8",
+      "data/support-routing-v1/LICENSE": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661"
+    }
+  },
+  "consumer_source": {
+    "revision": "5871152c2cfaa8cfabe65b328ef3d63f60c58d89",
+    "sha256": {
+      "sdavl/policy_routing.py": "6f3664f0d0e51a7ba4a9c702d9662d5427c95d8b5d43872dba0bb342e94384de",
+      "sdavl/support_routing.py": "853f06821028f68cbab6f2653e9d9e8568b5f5743e9d7668ad38f0228f7c994a",
+      "sdavl/portable_transport.py": "060bfd93a9801a86c44faf1dab4f4eefa643e4353e2a4fd8cb4bfada9635d438",
+      "requirements.txt": "39495d584131dafc9e58d104453937241a0458d7ff828b3953000148a3aff7c1",
+      "requirements-support-routing.txt": "feb509720f0e917289390478c300e3e30e2fb081bdcbef6d1d814f47f6e00587",
+      "contracts/policy-routing-v1.json": "49ca07e472b7308a07bdefe3756b1cf510672ff6b971114c2728ce4b8d5c4d63",
+      "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53"
+    }
+  },
+  "evidence_scope": "60 public test messages previously unused by this project; model pretraining exposure unknown. Real public messages plus authored policy/context conditions. Original intent labels are independent upstream annotations; final routing references are derived from the authored policy and are not independent production outcome labels."
+}

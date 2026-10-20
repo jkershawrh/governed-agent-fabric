@@ -1,0 +1,1567 @@
+{
+  "schema_version": "policy-routing-posthoc-failure-analysis/v1",
+  "recorded_at": "2026-10-20T15:30:04.409671+00:00",
+  "failed_scenarios": 68,
+  "diagnostic_counts": {
+    "policy_inconsistent_for_every_allowed_intent": 32,
+    "queue_rule_pair_not_allowed": 11,
+    "wrong_decision_consistent_with_another_intent": 8,
+    "mechanical_error": 1,
+    "unrun": 16
+  },
+  "score_sha256": "515d654620dec2d3a10a203dbd3f3eb2aa71f7d2e11a372050d82ee953a16908",
+  "script_sha256": "86f8ebeb7b84de4c98b7745dba44630f9ea6e8f2c47c9e6ace7febd4dc4a22cc",
+  "scope": "Post-hoc descriptive diagnostics, not causal attribution. Contract failures remain failures; no repair, regrading, threshold change or new inference. Another-intent consistency does not prove why a model chose that answer.",
+  "inference_calls": 0,
+  "workload_actions": 0,
+  "failures": [
+    {
+      "case_id": "policy-0141a944e31b0e87938374a6",
+      "message_id": "banking-f238c71231032f7e7265",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 8690,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-02aae0405b934906f396fc7a",
+      "message_id": "banking-c7ad6f01ea4a453af647",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 4,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 7061,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-05b798f313debc259c599ffa",
+      "message_id": "banking-6cac2765c9a358fccf82",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 3,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 8510,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-0c6d07e6f2d26b9bb3723a31",
+      "message_id": "banking-a767df8e4ed10d444a79",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 5,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"specialist-review\",\n  \"rule_id\": \"aging-pending\"\n}",
+      "latency_ms": 7366,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-0c8040a4302a37d364fde883",
+      "message_id": "banking-ee4caad82c8040cc2a1e",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "raw_content": "{\n  \"queue\": \"refund-intake\",\n  \"rule_id\": \"default-refund-request\"\n}",
+      "latency_ms": 7737,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-0f19b25f95be6dcfc01c0f75",
+      "message_id": "banking-765b98e926973aa5403b",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 3,
+        "priority_customer": false
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "raw_content": "{\n  \"queue\": \"risk-review\",\n  \"rule_id\": \"unrecognized\"\n}",
+      "latency_ms": 6803,
+      "diagnostics": [
+        "wrong_decision_consistent_with_another_intent"
+      ]
+    },
+    {
+      "case_id": "policy-16345475e01173f358ecf24e",
+      "message_id": "banking-77cf12615a863cb6936f",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 7,
+        "priority_customer": false
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "raw_content": "{\n  \"queue\": \"refund-intake\",\n  \"rule_id\": \"default-refund-request\"\n}",
+      "latency_ms": 7673,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-1851d219d918c274b58a8c63",
+      "message_id": "banking-e069b7213ee599657fea",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 4,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 7749,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-1d00c1b8b5532fddeb7f041c",
+      "message_id": "banking-6cac2765c9a358fccf82",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 3,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 8066,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-3440a1f15165a02313af7fcf",
+      "message_id": "banking-00339ae2e7513baceb12",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 5,
+        "priority_customer": false
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "raw_content": "{\n  \"queue\": \"refund-intake\",\n  \"rule_id\": \"default-refund-request\"\n}",
+      "latency_ms": 6862,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-37b5f3b1ab27695b39da2d2e",
+      "message_id": "banking-1792fa3c75551940892c",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 2,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7143,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-3b2c5456b12b92361f33826a",
+      "message_id": "banking-8d960f0c39db346a7260",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 4,
+        "priority_customer": false
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "raw_content": "{\n  \"queue\": \"risk-review\",\n  \"rule_id\": \"unrecognized\"\n}",
+      "latency_ms": 7754,
+      "diagnostics": [
+        "wrong_decision_consistent_with_another_intent"
+      ]
+    },
+    {
+      "case_id": "policy-3b7a8be0ede66b1a241e047b",
+      "message_id": "banking-078308c5356f172e3e9f",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 7405,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-4131ea17a3b7e3972f3abf95",
+      "message_id": "banking-8002ee606f36ad757b92",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 9346,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-41b88121928d2cbe3bd716f1",
+      "message_id": "banking-604f0c901beb53546952",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-investigation\",\n  \"rule_id\": \"default-duplicate\"\n}",
+      "latency_ms": 7115,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-5005eae06bd6d090850493a9",
+      "message_id": "banking-77d105933341b06b3f31",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 7,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7422,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-5041a93853aa7a58706d2e3b",
+      "message_id": "banking-c9c1c6e0207518684755",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 7,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 6928,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-53598f3727a2dcf69cc3954e",
+      "message_id": "banking-06a9057a2454b7481f22",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 9,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 7123,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-574b462fce024903e2793c16",
+      "message_id": "banking-bd72861bf5edbc349243",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-investigation\",\n  \"rule_id\": \"default-duplicate\"\n}",
+      "latency_ms": 6720,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-586675e31dd4561aad22fff3",
+      "message_id": "banking-b07ca69fd7215e45052d",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7832,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-5ecfad262551dab040ac338b",
+      "message_id": "banking-b07ca69fd7215e45052d",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7678,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-5f42732f91d839a5763f1add",
+      "message_id": "banking-c1ceff4ff3a9a5b117f9",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 5,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7606,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-66144075af04e57c5bf99553",
+      "message_id": "banking-6de9780dab438f552bba",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 5,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 7198,
+      "diagnostics": [
+        "wrong_decision_consistent_with_another_intent"
+      ]
+    },
+    {
+      "case_id": "policy-69d3f4847f4ea0a285953af6",
+      "message_id": "banking-21d45c117334d2465fec",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 2,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 7550,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-6d942601d3e720fb2aecc5a5",
+      "message_id": "banking-c1ceff4ff3a9a5b117f9",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 5,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7344,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-6da3a5ad452b9af82650c18e",
+      "message_id": "banking-06a9057a2454b7481f22",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 9,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 7233,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-6f3d0944508c55dc49bd2324",
+      "message_id": "banking-28e77227a6f28d8bf86f",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "raw_content": "{\n  \"queue\": \"risk-review\",\n  \"rule_id\": \"unrecognized\"\n}",
+      "latency_ms": 6982,
+      "diagnostics": [
+        "wrong_decision_consistent_with_another_intent"
+      ]
+    },
+    {
+      "case_id": "policy-6f762cadcef4b55b64523e98",
+      "message_id": "banking-ced918ed4c9d9c68315a",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "raw_content": "{\n  \"queue\": \"risk-review\",\n  \"rule_id\": \"unrecognized\"\n}",
+      "latency_ms": 6887,
+      "diagnostics": [
+        "wrong_decision_consistent_with_another_intent"
+      ]
+    },
+    {
+      "case_id": "policy-7492b8cd13f75d295a62ec4e",
+      "message_id": "banking-ebd00fa185eb0df2ed92",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"default-refund-missing\"\n}",
+      "latency_ms": 7593,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-7aaea17c89e642606d53162c",
+      "message_id": "banking-ced918ed4c9d9c68315a",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "raw_content": "{\n  \"queue\": \"risk-review\",\n  \"rule_id\": \"unrecognized\"\n}",
+      "latency_ms": 7346,
+      "diagnostics": [
+        "wrong_decision_consistent_with_another_intent"
+      ]
+    },
+    {
+      "case_id": "policy-7d9e599e9c47e50c0575a4da",
+      "message_id": "banking-d537240408d719a62f38",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7251,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-87a399550c96ede3cde4e3fb",
+      "message_id": "banking-28e77227a6f28d8bf86f",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "raw_content": "{\n  \"queue\": \"risk-review\",\n  \"rule_id\": \"unrecognized\"\n}",
+      "latency_ms": 7135,
+      "diagnostics": [
+        "wrong_decision_consistent_with_another_intent"
+      ]
+    },
+    {
+      "case_id": "policy-8af9ab2e470d3e92f570de7e",
+      "message_id": "banking-90b36aa16e5a4a470b93",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 9,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 7589,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-8ccfe777ac984e4be824809d",
+      "message_id": "banking-d537240408d719a62f38",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"default-refund-missing\"\n}",
+      "latency_ms": 8183,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-995c4ac387426b1736872550",
+      "message_id": "banking-1792fa3c75551940892c",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 2,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7729,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-9bfaebf42de0b31871a9d43c",
+      "message_id": "banking-ebd00fa185eb0df2ed92",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"default-refund-missing\"\n}",
+      "latency_ms": 8711,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-a6aa560601dfdeaa41637d92",
+      "message_id": "banking-bd72861bf5edbc349243",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-duplicate"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-investigation\",\n  \"rule_id\": \"default-duplicate\"\n}",
+      "latency_ms": 7883,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-a74e5f09c60ddc031a21bf88",
+      "message_id": "banking-53b33debf0b184088207",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 9133,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-a9172fbec94581a007146bc3",
+      "message_id": "banking-c9c1c6e0207518684755",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 7,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 8386,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-aaacc3fd2de51719e29f2168",
+      "message_id": "banking-6615ebbc4d5b93556745",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 7,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 7263,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-aaecfafabde2b9f66b471fe1",
+      "message_id": "banking-078308c5356f172e3e9f",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 8951,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-afdfa57def7766add8dca317",
+      "message_id": "banking-3f8aebe7dc6eb70c6377",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 9,
+        "priority_customer": false
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "raw_content": "{\n  \"queue\": \"refund-intake\",\n  \"rule_id\": \"default-refund-request\"\n}",
+      "latency_ms": 10158,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-b1ce29fb98d9828cfb66d31e",
+      "message_id": "banking-ee4caad82c8040cc2a1e",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "raw_content": "{\n  \"queue\": \"refund-intake\",\n  \"rule_id\": \"default-refund-request\"\n}",
+      "latency_ms": 10494,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-b1fea897d4b8415fa706ae27",
+      "message_id": "banking-fe1479cfdb5ffb001161",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-investigation\",\n  \"rule_id\": \"default-duplicate\"\n}",
+      "latency_ms": 10310,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-bbfec79fa07eebe899b634c6",
+      "message_id": "banking-8002ee606f36ad757b92",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 10630,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-c14d2a0634fba8d7ca6f246c",
+      "message_id": "banking-90b36aa16e5a4a470b93",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 9,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 8868,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-c67c5a19183c4095d749855c",
+      "message_id": "banking-77d105933341b06b3f31",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 7,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_status": "invalid_proposal",
+      "retained_answer": null,
+      "raw_content": "{\n  \"queue\": \"refund-tracing\",\n  \"rule_id\": \"aging-refund-missing\"\n}",
+      "latency_ms": 7704,
+      "diagnostics": [
+        "queue_rule_pair_not_allowed"
+      ]
+    },
+    {
+      "case_id": "policy-c97a124cd05ab0f412125de0",
+      "message_id": "banking-e38d49462b674d427fe4",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 3,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-status\",\n  \"rule_id\": \"default-pending\"\n}",
+      "latency_ms": 7777,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-d244c44f6f5595b29b59a625",
+      "message_id": "banking-6615ebbc4d5b93556745",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 7,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 7808,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-d2ffb0d5469a7df1ac7d4141",
+      "message_id": "banking-a357b1cc5c4fabd5baf7",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 3,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "payment-assistance",
+        "rule_id": "default-declined"
+      },
+      "raw_content": "{\n  \"queue\": \"payment-assistance\",\n  \"rule_id\": \"default-declined\"\n}",
+      "latency_ms": 7604,
+      "diagnostics": [
+        "policy_inconsistent_for_every_allowed_intent"
+      ]
+    },
+    {
+      "case_id": "policy-d522a597202fe484dbbf0b77",
+      "message_id": "banking-765b98e926973aa5403b",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 3,
+        "priority_customer": false
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "model_status": "completed",
+      "retained_answer": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "raw_content": "{\n  \"queue\": \"risk-review\",\n  \"rule_id\": \"unrecognized\"\n}",
+      "latency_ms": 7008,
+      "diagnostics": [
+        "wrong_decision_consistent_with_another_intent"
+      ]
+    },
+    {
+      "case_id": "policy-d94a2066f88f5a60e6ec93d3",
+      "message_id": "banking-6de9780dab438f552bba",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 5,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "mechanical_error",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 211,
+      "diagnostics": [
+        "mechanical_error"
+      ]
+    },
+    {
+      "case_id": "policy-d990221a3aa301c27c6da20a",
+      "message_id": "banking-e4d4fffacc5c7c4185f7",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 7,
+        "priority_customer": false
+      },
+      "original_intent": "card_payment_not_recognised",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-db5e7f3679913bdb9708255a",
+      "message_id": "banking-c6b886df19349fc04c11",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 9,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-missing"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-e01aeb26c2b1edef01a4fbcd",
+      "message_id": "banking-f238c71231032f7e7265",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "declined_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-declined"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-e48318db521ec376fa11c610",
+      "message_id": "banking-a767df8e4ed10d444a79",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 5,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-e5d4f417fd18504466893b24",
+      "message_id": "banking-5765b816759eaa278e73",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 4,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-e5ec178b2c616c4dacacb294",
+      "message_id": "banking-5765b816759eaa278e73",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 4,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-e9bd97575d54906a1124dbbd",
+      "message_id": "banking-a8fde470f5944fc68552",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 1,
+        "priority_customer": false
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "payment-investigation",
+        "rule_id": "default-duplicate"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-eb84770c36e55310dccbc684",
+      "message_id": "banking-fe1479cfdb5ffb001161",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-ede7d3ebcdb5b5ec83087f3f",
+      "message_id": "banking-76b9e363e71e31d4f952",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 4,
+        "priority_customer": false
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-ef1cf3ac3e65f2f409c0b6a3",
+      "message_id": "banking-c6b886df19349fc04c11",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 9,
+        "priority_customer": false
+      },
+      "original_intent": "Refund_not_showing_up",
+      "expected": {
+        "queue": "refund-tracing",
+        "rule_id": "default-refund-missing"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-efef7d25381cf2cb5f0043e9",
+      "message_id": "banking-604f0c901beb53546952",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 12,
+        "priority_customer": true
+      },
+      "original_intent": "transaction_charged_twice",
+      "expected": {
+        "queue": "priority-review",
+        "rule_id": "priority-customer"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-f17a86a4523b10b7ca9930ec",
+      "message_id": "banking-8ea40eea1b287493c2fe",
+      "policy_version": "accelerated-v2",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-refund-request"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-f18a38d65cfe34cad5e53ce1",
+      "message_id": "banking-75b242be5e1f996fa623",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 1,
+        "priority_customer": false
+      },
+      "original_intent": "request_refund",
+      "expected": {
+        "queue": "refund-intake",
+        "rule_id": "default-refund-request"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-f20916f3ad0de94f3582f9eb",
+      "message_id": "banking-205a3200bdaefdeb068f",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 2,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "payment-status",
+        "rule_id": "default-pending"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-f53406e6d908fb4c98c7bb02",
+      "message_id": "banking-4a0b17c6e9dc67cb1bad",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 0,
+        "priority_customer": true
+      },
+      "original_intent": "card_payment_not_recognised",
+      "expected": {
+        "queue": "risk-review",
+        "rule_id": "unrecognized"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    },
+    {
+      "case_id": "policy-fb3522d9ca713988e691103d",
+      "message_id": "banking-53b33debf0b184088207",
+      "policy_version": "standard-v1",
+      "facts": {
+        "case_age_days": 10,
+        "priority_customer": false
+      },
+      "original_intent": "pending_card_payment",
+      "expected": {
+        "queue": "specialist-review",
+        "rule_id": "aging-pending"
+      },
+      "model_status": "unrun",
+      "retained_answer": null,
+      "raw_content": null,
+      "latency_ms": 0,
+      "diagnostics": [
+        "unrun"
+      ]
+    }
+  ]
+}

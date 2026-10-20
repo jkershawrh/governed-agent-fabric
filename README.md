@@ -16,7 +16,9 @@ Implemented experiments include operational evidence classification, synthetic i
 
 The [current status](docs/status.md) records the latest results and remaining gates. The [review repairs](docs/review-repairs-v1.md) distinguish corrected software from unavailable qualification features. Historical protocols and results retain their original bytes.
 
-The latest [fresh payment-support evaluation](docs/support-routing-results-v1.md) scored **72/72 for both the model and the strongest trained deterministic classifier**. Model quality passed for that cohort, but incremental value remains AMBER. The separate repositories completed the research handoff without an application dependency; the result favors retaining the deterministic classifier for this bounded task. General workload sizing, business value and production qualification remain unproved.
+The latest [policy-dependent routing evaluation](docs/policy-routing-results-v1.md) used **60 new public messages across two policies (120 scenarios)**. The model scored **52/120 decisions and 18/60 complete pairs**; the trained deterministic classifier plus policy engine scored **116/120 and 58/60**. Model quality is **RED** and incremental value is **RED**. The tested model procedure did not establish added value over the trained classifier plus explicit policy engine. Policies and case facts are authored test conditions. The separate repositories completed the research handoff; general workload sizing, production readiness, scale and full business value remain unproved.
+
+The earlier [message-only support-routing study](docs/support-routing-results-v1.md) remains unchanged: model and strongest trained baseline both scored **72/72**, leaving incremental value AMBER.
 
 ## Two separate responsibilities
 
