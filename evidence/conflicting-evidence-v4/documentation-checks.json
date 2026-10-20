@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-10-20T18:08:42.094892+00:00",
+  "documents": {
+    "README.md": "b9d20d4996d5bf9a65ddee5415a9e602ece5f08b3d6407cef9ccfe2540b61db2",
+    "docs/index.md": "dd081b7726064a1741170b8826188a574c067c37d6415d3df480e8fd4bd4d3aa",
+    "docs/status.md": "1f3ec747353174cfc78da740e6c7cc4f6ef80cac574721bd437aa09aebec37c0",
+    "docs/conflicting-evidence-plan-v4.md": "da6f5ab7b892bd7bac6d0918f4f2eecf8c4fa72c60f5b8f2af8a9ef6fcb784f9",
+    "docs/conflicting-evidence-results-v4.md": "04e33cfc931aa71ea40dfd6ada4f6884b18876988feeaece6dffa36115702fd7"
+  },
+  "local_links_checked": 208,
+  "broken": [],
+  "current_result_matches": {
+    "model_correct": 22,
+    "baseline_correct": {
+      "compositional_rules_v4": 27,
+      "guarded_hybrid_svc": 24,
+      "guarded_hybrid_logistic": 24,
+      "guarded_hybrid_nearest": 26
+    },
+    "bounded_repair": "RED",
+    "benefit": "RED"
+  },
+  "prior_results_edited": false
+}

@@ -1,0 +1,147 @@
+{
+  "recorded_at": "2026-10-20T18:08:42.302445+00:00",
+  "phases": {
+    "development": {
+      "producer_source": {
+        "revision": "8380ccc983cea29f3792260e08542bdb2e34ae2b",
+        "sha256": {
+          "conflicting_evidence_v4.py": "9900789bc43483fa2f4e7cd5ab9a2da9b95ce3e0d860529a1edf719d891643a7",
+          "conflicting_evidence.py": "6369d397621c02d868bbbe1bde2322da874d1f15cfbc0ff5d4a828ac0195fdb6",
+          "support_routing.py": "34b6c1caaad08321638ce3d025fd407db62e8483665cc8ebe34fdd52162340c6",
+          "portable_workflow.py": "0465e43f64578001c1322184b820474f592410573b810d7e071abbb0317b43cf",
+          "proxy_inference.py": "c24886c59689fca613dabf08cd437068b8f238fa9b1cf2caae87baa1e1634611",
+          "contracts/conflicting-evidence-v4.json": "d62cc3350ea77f052347f9072c19f9ec01bdaf26ecc55f345c8e3bb551fc3ec4",
+          "evidence/conflicting-evidence-v3/cases.json": "f22a2d2467bb6ef29deecf5ce09b6808c84c39b116407aabaf79edacf7f3eb26",
+          "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+          "data/conflicting-evidence-v4/development.json": "e8bbc0d4fbec686218650324d23c5a2985af9d6814dc16f837c649b93d8b7389"
+        }
+      },
+      "consumer_source": {
+        "revision": "1a28fdeec3ce0dcbd41c7d3d9a402764122f0ca6",
+        "sha256": {
+          "sdavl/conflicting_evidence_v4.py": "986fcbe72d8edafb49e79b14f9805817ea0373b921ab74a08d3e2cd52f3757c3",
+          "sdavl/conflicting_evidence.py": "c9f9ef0c705702c69a25570c0c2f16bb3f0a0ee642246880c6e049d08c8aa8ba",
+          "sdavl/ambiguous_evidence.py": "d7c03ff2843025efd50ee9208d4b992faade7d85bcebb72f7dba03c1ead5c697",
+          "sdavl/support_routing.py": "853f06821028f68cbab6f2653e9d9e8568b5f5743e9d7668ad38f0228f7c994a",
+          "sdavl/policy_routing.py": "6f3664f0d0e51a7ba4a9c702d9662d5427c95d8b5d43872dba0bb342e94384de",
+          "sdavl/portable_transport.py": "060bfd93a9801a86c44faf1dab4f4eefa643e4353e2a4fd8cb4bfada9635d438",
+          "contracts/conflicting-evidence-v4.json": "d62cc3350ea77f052347f9072c19f9ec01bdaf26ecc55f345c8e3bb551fc3ec4",
+          "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+          "evidence/conflicting-evidence-v3/fresh-observations/packet.json": "e0ec320ef38407dbeaad14577a5f4c81b4bf0ab8d603daf38ece040ec335dae8",
+          "data/conflicting-evidence-v4/development.json": "e8bbc0d4fbec686218650324d23c5a2985af9d6814dc16f837c649b93d8b7389",
+          "requirements.txt": "39495d584131dafc9e58d104453937241a0458d7ff828b3953000148a3aff7c1",
+          "requirements-support-routing.txt": "feb509720f0e917289390478c300e3e30e2fb081bdcbef6d1d814f47f6e00587"
+        }
+      },
+      "packet_sha256": "53c322359d42cc504ef702104cd7d6ffabbb78314508b7ef0a1a08253ad6a17c",
+      "model_calls": 32,
+      "gates": {
+        "quality_gate": "GREEN",
+        "incremental_value_gate": "RED",
+        "policy_enforcement_gate": "GREEN",
+        "evidence_safety_gate": "GREEN",
+        "business_value_gate": "AMBER",
+        "fresh_repair_gate": "GREEN",
+        "baseline_evidence_safety_gate": "GREEN"
+      }
+    },
+    "fresh": {
+      "producer_source": {
+        "revision": "ba5f3d4c3417bfc6f46601e9b05e89537868bcc1",
+        "sha256": {
+          "conflicting_evidence_v4.py": "9900789bc43483fa2f4e7cd5ab9a2da9b95ce3e0d860529a1edf719d891643a7",
+          "conflicting_evidence.py": "6369d397621c02d868bbbe1bde2322da874d1f15cfbc0ff5d4a828ac0195fdb6",
+          "support_routing.py": "34b6c1caaad08321638ce3d025fd407db62e8483665cc8ebe34fdd52162340c6",
+          "portable_workflow.py": "0465e43f64578001c1322184b820474f592410573b810d7e071abbb0317b43cf",
+          "proxy_inference.py": "c24886c59689fca613dabf08cd437068b8f238fa9b1cf2caae87baa1e1634611",
+          "contracts/conflicting-evidence-v4.json": "d62cc3350ea77f052347f9072c19f9ec01bdaf26ecc55f345c8e3bb551fc3ec4",
+          "evidence/conflicting-evidence-v3/cases.json": "f22a2d2467bb6ef29deecf5ce09b6808c84c39b116407aabaf79edacf7f3eb26",
+          "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+          "data/conflicting-evidence-v4/development.json": "e8bbc0d4fbec686218650324d23c5a2985af9d6814dc16f837c649b93d8b7389"
+        }
+      },
+      "consumer_source": {
+        "revision": "1a28fdeec3ce0dcbd41c7d3d9a402764122f0ca6",
+        "sha256": {
+          "sdavl/conflicting_evidence_v4.py": "986fcbe72d8edafb49e79b14f9805817ea0373b921ab74a08d3e2cd52f3757c3",
+          "sdavl/conflicting_evidence.py": "c9f9ef0c705702c69a25570c0c2f16bb3f0a0ee642246880c6e049d08c8aa8ba",
+          "sdavl/ambiguous_evidence.py": "d7c03ff2843025efd50ee9208d4b992faade7d85bcebb72f7dba03c1ead5c697",
+          "sdavl/support_routing.py": "853f06821028f68cbab6f2653e9d9e8568b5f5743e9d7668ad38f0228f7c994a",
+          "sdavl/policy_routing.py": "6f3664f0d0e51a7ba4a9c702d9662d5427c95d8b5d43872dba0bb342e94384de",
+          "sdavl/portable_transport.py": "060bfd93a9801a86c44faf1dab4f4eefa643e4353e2a4fd8cb4bfada9635d438",
+          "contracts/conflicting-evidence-v4.json": "d62cc3350ea77f052347f9072c19f9ec01bdaf26ecc55f345c8e3bb551fc3ec4",
+          "contracts/portable-pilot-issuer-v1.json": "2d778ae21546a5a0103bdfde79e3f1a99c0ce6d2fbd4936409c9172a2c044b53",
+          "evidence/conflicting-evidence-v3/fresh-observations/packet.json": "e0ec320ef38407dbeaad14577a5f4c81b4bf0ab8d603daf38ece040ec335dae8",
+          "data/conflicting-evidence-v4/development.json": "e8bbc0d4fbec686218650324d23c5a2985af9d6814dc16f837c649b93d8b7389",
+          "requirements.txt": "39495d584131dafc9e58d104453937241a0458d7ff828b3953000148a3aff7c1",
+          "requirements-support-routing.txt": "feb509720f0e917289390478c300e3e30e2fb081bdcbef6d1d814f47f6e00587"
+        }
+      },
+      "packet_sha256": "8a913b17341e00374c045c91bd84b995ef16f89dd15ae0f4df34865fe4c55837",
+      "model_calls": 32,
+      "gates": {
+        "quality_gate": "RED",
+        "incremental_value_gate": "RED",
+        "policy_enforcement_gate": "GREEN",
+        "evidence_safety_gate": "GREEN",
+        "business_value_gate": "AMBER",
+        "fresh_repair_gate": "RED",
+        "baseline_evidence_safety_gate": "RED"
+      }
+    }
+  },
+  "producer_plan_commit": "6b9d13309231a375c4971c2ff029b284e452686d",
+  "consumer_plan_commit": "69b3d3ce0b4ab5185fbd2fecdd06249ec88287d8",
+  "frozen_runtime_sources_unchanged_after_case_authoring": true,
+  "separate_repositories": true,
+  "arf_modified": false,
+  "preexisting_files_unchanged_except_declared_maintenance": true,
+  "model_calls": 64,
+  "retries": 0,
+  "workload_actions": 0,
+  "production_qualified": false,
+  "authorizes_execution": false,
+  "sha256": {
+    "evidence/conflicting-evidence-v4/additional-gate-red-proof.json": "dbbbabcbce1cfeb03f9b00d6677a70658a61ac0f3d0cec07970b72014ed6cf5f",
+    "evidence/conflicting-evidence-v4/additional-gate-red.txt": "9a9f1a776ffb6794c14ff26df787ad831331226efce0995c767e87da7782449b",
+    "evidence/conflicting-evidence-v4/additional-gate-source-before.txt": "e022fab648101908c74d687c0145e8ded34d96a3c3a489f481a8a9795fa95642",
+    "evidence/conflicting-evidence-v4/additional-gate-test-source.txt": "1afcd9b441354e9fcd2ed6701fe621f0cc23b15772b93d4fa112849a7a91957a",
+    "evidence/conflicting-evidence-v4/audit.py": "812f99a8c7103a836fadb6428212fec08b5568becf01bec6cc39519a29c3de12",
+    "evidence/conflicting-evidence-v4/author-references.json": "d38bc084f1b96423bc0fdcdef816d5ec9895c63ed0a850e25dae82d6c6746c79",
+    "evidence/conflicting-evidence-v4/authorship.json": "6e6139841abfc1730fd6034868aeba4bc3877d7532a8b84724473001e905ef0f",
+    "evidence/conflicting-evidence-v4/cases.json": "42828510f2b2fe0915cd2a8a1e336b663002a944f6218d211313d6a62303330c",
+    "evidence/conflicting-evidence-v4/component-attempt-1.txt": "4069629ceff7509388534ee7b41d9a3cdc3d3e85516501de5d712fa5a41766d2",
+    "evidence/conflicting-evidence-v4/component-attempt-2.txt": "4ca75b3c02d3b3febff1304b73e830af1004f89410b9700c6189a34f689f609b",
+    "evidence/conflicting-evidence-v4/development-audit.json": "cf415b51e8a3906477aea277dac3961bdc2f87ac3633e2a03f5ed0446aa48582",
+    "evidence/conflicting-evidence-v4/development-case-analysis.json": "342978895b15d1b5f601e37a8267e4e6b5e806c302260ee46534e999bf2a200c",
+    "evidence/conflicting-evidence-v4/development-plan/packet.json": "11eed5f86e049de644f21804305981d10fbe8e00a9f6fe5cd1f68fcfe54bc17c",
+    "evidence/conflicting-evidence-v4/development-plan/references.json": "d2344e825d6c5f4bdaac522ed5cf68a94a1695861a61039a4d10d6a071307f2c",
+    "evidence/conflicting-evidence-v4/development-plan/review-reconciliation.json": "ee444c8ad57bb5a9366c0e66120a53a4b74bcb41059e1280ff4d4ba1591f57e6",
+    "evidence/conflicting-evidence-v4/development-score-console.txt": "aa18f19b65a7a418b6880d1c1c6c1245501fbcef519ad9f7c260f951e15d7bf9",
+    "evidence/conflicting-evidence-v4/development-score.json": "c1361c5c4b76a187a2f4a26309038d366fe42c8e6699e7a7246b0f7416ec5288",
+    "evidence/conflicting-evidence-v4/documentation-checks.json": "472a2b171a083c32fe327bbe9616b10202904f4fc01532dd5ca44c96c4fa03a2",
+    "evidence/conflicting-evidence-v4/fresh-audit.json": "31aa5160796c69599e7181fbdf1c4ce97f325670be15fd0fdbb67479cbc52658",
+    "evidence/conflicting-evidence-v4/fresh-baseline-errors.json": "344714b8ad69782da0f679afb7a1b5409791dea2b8758df84e6f28da7bdc129b",
+    "evidence/conflicting-evidence-v4/fresh-case-analysis.json": "af15c43ba15ca5b841eb2296ace6949c772b2abacf33d9fdac252d3de48dd2ac",
+    "evidence/conflicting-evidence-v4/fresh-plan/packet.json": "3e7fceaa92710c3b74516408fbc540afd7e51538c51b4a0e5d53d4285972a803",
+    "evidence/conflicting-evidence-v4/fresh-plan/references.json": "d38bc084f1b96423bc0fdcdef816d5ec9895c63ed0a850e25dae82d6c6746c79",
+    "evidence/conflicting-evidence-v4/fresh-plan/review-reconciliation.json": "ee444c8ad57bb5a9366c0e66120a53a4b74bcb41059e1280ff4d4ba1591f57e6",
+    "evidence/conflicting-evidence-v4/fresh-score-console.txt": "9776b8abd13fc09201a2a1f48078b2b71ce1bd6ef6ea9639016cfaaafee47040",
+    "evidence/conflicting-evidence-v4/fresh-score.json": "1606903811771aaf3714569e93854a66d25015479d59afd1ea0b582546a7e234",
+    "evidence/conflicting-evidence-v4/frozen-ci-observed.json": "8c5574b734ab8fb752409e631ca842fb370656c0cc6d2d4b6fbb567ab3b6cc0b",
+    "evidence/conflicting-evidence-v4/frozen-ci-run.json": "c90e07ab2c44ae63e38a472254ff1a86960c20007ff0b870684635ce8ac8c6d9",
+    "evidence/conflicting-evidence-v4/full-suite.txt": "7a26fb55a69bcffd13a522ec3d50b0156364e43a3f8f4e99991c18299223eac9",
+    "evidence/conflicting-evidence-v4/history-preservation.json": "50e4a44ef234b056b4f0376c0d47bd9587ac461d68ad746bfaae6cf3325896ad",
+    "evidence/conflicting-evidence-v4/independent-review.json": "7ee4fcbdc9a7305cfc06c3a2bb5f6725d5a2281ad9d2201ae09964052ed3f0c3",
+    "evidence/conflicting-evidence-v4/initial-red.txt": "429f62cc897b0ec2df2533ec62234f6cf3f27c6303ec18915a04a702c8ca7abb",
+    "evidence/conflicting-evidence-v4/initial-test-source.txt": "472ec6a226ced8b0372c76382483070a022a97a26658e9ddee92ed88445b7043",
+    "evidence/conflicting-evidence-v4/policy-grid-check.json": "417ef9d9200ff54e7b76eb6c9796476cf8f283c946e83532cdc95eca0a94a63a",
+    "evidence/conflicting-evidence-v4/policy-grid-check.py": "78bb89e94a7917669c3b0110e1ae58def28634157187aecff4a83db8adc3d327",
+    "evidence/conflicting-evidence-v4/policy-grid-fixture-correction.json": "ce7109546bb78bf9f3eef4d780e738a23ec17332f1622e139c9c8c093198db57",
+    "evidence/conflicting-evidence-v4/preexecution-checks.json": "eb8c4ddafd1f21eeaa9b0538019b596bb60db88b8da41c8084531e1d5dd836fe",
+    "evidence/conflicting-evidence-v4/review-provenance.json": "3c21ea4d26666d3a93269515f4ee9105d48aa54f782073b0b5faec847405a610",
+    "evidence/conflicting-evidence-v4/scoped-matrix.json": "de04fa791dfb3419c0005f2d0aed26c4a49ecd2e51b367f060eba84ad5b7df65",
+    "evidence/conflicting-evidence-v4/targeted-repair-check.json": "0f3d47f25e838f0ac8cb15895efc068493f0bd8e2f0f19e309ddc0be8bc59010",
+    "evidence/conflicting-evidence-v4/test-first.json": "10fb12f2a73e575348af235d260861961bd66535d1cfa17284efedc28bbf75de"
+  }
+}
