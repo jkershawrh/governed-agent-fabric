@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-10-20T15:38:29.528528+00:00",
+  "baseline_revision": "7ea1184271b47a97b9a4c32554d35e0de8f2326d",
+  "command": "python -m unittest discover -s tests -p test_ambiguous_evidence.py -v",
+  "exit_code": 1,
+  "scope": "Initial missing-module interface failure only, before implementation. This is not a demonstrated prior production behavior bug.",
+  "sha256": {
+    "tests/test_ambiguous_evidence.py": "33b15ffefcbc494627a9ac7efd0df6ee9beb773fbf09c26c35f62fce6ce22626",
+    "contracts/ambiguous-evidence-v1.json": "2e3ab65ab8ea04db202cbb14881c793de747ef8fbedd129b069a3d0f3dd7b3a8",
+    "evidence/ambiguous-evidence-v1/component-red.txt": "76a14576f129752d92d4620bfec58a4de38194dd284ba6d25d28ae8b0ea80523"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-10-20T15:42:53.178368+00:00",
+  "initial_red": "red-provenance.json",
+  "component_green": "component-green.txt",
+  "component_tests": 5,
+  "attempt1": "Producer passed.",
+  "component_green_sha256": "b10c9d843cc8799d94ee5776d5e809e6f323198976a8e4fd23af25ccd33f9a26",
+  "scope": "TDD interface absence, EDD frozen gates, CDD intent-only boundary, BDD refusal/stop scenarios, independent producer/consumer component tests. Full-suite results recorded separately."
+}

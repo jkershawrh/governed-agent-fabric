@@ -1,0 +1,10 @@
+test_changed_policy_and_missing_outcome_fail (test_ambiguous_evidence.AmbiguousEvidenceProducerTests.test_changed_policy_and_missing_outcome_fail) ... ok
+test_pool_excludes_prior_even_unrun_and_training_duplicates (test_ambiguous_evidence.AmbiguousEvidenceProducerTests.test_pool_excludes_prior_even_unrun_and_training_duplicates) ... ok
+test_ranked_selection_requires_complete_finite_bound_records (test_ambiguous_evidence.AmbiguousEvidenceProducerTests.test_ranked_selection_requires_complete_finite_bound_records) ... ok
+test_uncommitted_reference_plan_is_refused (test_ambiguous_evidence.AmbiguousEvidenceProducerTests.test_uncommitted_reference_plan_is_refused) ... ok
+test_wrong_intent_cannot_pass_even_when_policy_masks_it (test_ambiguous_evidence.AmbiguousEvidenceProducerTests.test_wrong_intent_cannot_pass_even_when_policy_masks_it) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
