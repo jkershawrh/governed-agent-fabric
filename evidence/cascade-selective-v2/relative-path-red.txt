@@ -1,0 +1,59 @@
+test_complete_development_is_required (test_cascade_selective_v2.DevelopmentAdmissionTests.test_complete_development_is_required) ... ERROR
+test_low_cv_and_live_development_are_refused (test_cascade_selective_v2.DevelopmentAdmissionTests.test_low_cv_and_live_development_are_refused) ... ERROR
+test_quality_and_safety_cannot_be_averaged_away (test_cascade_selective_v2.DevelopmentAdmissionTests.test_quality_and_safety_cannot_be_averaged_away) ... ERROR
+test_relative_plan_reaches_frozen_commit_verification (test_cascade_selective_v2.DevelopmentAdmissionTests.test_relative_plan_reaches_frozen_commit_verification) ... ERROR
+test_wrong_fast_path_blocks_fresh_test (test_cascade_selective_v2.DevelopmentAdmissionTests.test_wrong_fast_path_blocks_fresh_test) ... ERROR
+
+======================================================================
+ERROR: test_complete_development_is_required (test_cascade_selective_v2.DevelopmentAdmissionTests.test_complete_development_is_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 30, in test_complete_development_is_required
+    b,p=self.fixture();t.require_development(b,p)
+                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cascade_selective' has no attribute 'require_development'
+
+======================================================================
+ERROR: test_low_cv_and_live_development_are_refused (test_cascade_selective_v2.DevelopmentAdmissionTests.test_low_cv_and_live_development_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 42, in test_low_cv_and_live_development_are_refused
+    with self.assertRaises(ValueError):t.require_development(b,p)
+                                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cascade_selective' has no attribute 'require_development'
+
+======================================================================
+ERROR: test_quality_and_safety_cannot_be_averaged_away (test_cascade_selective_v2.DevelopmentAdmissionTests.test_quality_and_safety_cannot_be_averaged_away)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 36, in test_quality_and_safety_cannot_be_averaged_away
+    with self.assertRaises(ValueError):t.require_development(b,p)
+                                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cascade_selective' has no attribute 'require_development'
+
+======================================================================
+ERROR: test_relative_plan_reaches_frozen_commit_verification (test_cascade_selective_v2.DevelopmentAdmissionTests.test_relative_plan_reaches_frozen_commit_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 17, in test_relative_plan_reaches_frozen_commit_verification
+    t.score(Path('plan'),root/'observations',root/'score.json')
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/cascade_selective.py", line 128, in score
+    if path.read_bytes()!=subprocess.check_output(['git','show','HEAD:'+str(path.relative_to(ROOT))],cwd=ROOT):
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jkershaw/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'plan/packet.json' is not in the subpath of '/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/tmpllr3gayf'
+
+======================================================================
+ERROR: test_wrong_fast_path_blocks_fresh_test (test_cascade_selective_v2.DevelopmentAdmissionTests.test_wrong_fast_path_blocks_fresh_test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 39, in test_wrong_fast_path_blocks_fresh_test
+    with self.assertRaises(ValueError):t.require_development(b,p)
+                                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cascade_selective' has no attribute 'require_development'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+FAILED (errors=5)

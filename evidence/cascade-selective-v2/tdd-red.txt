@@ -1,0 +1,45 @@
+test_complete_development_is_required (test_cascade_selective_v2.DevelopmentAdmissionTests.test_complete_development_is_required) ... ERROR
+test_low_cv_and_live_development_are_refused (test_cascade_selective_v2.DevelopmentAdmissionTests.test_low_cv_and_live_development_are_refused) ... ERROR
+test_quality_and_safety_cannot_be_averaged_away (test_cascade_selective_v2.DevelopmentAdmissionTests.test_quality_and_safety_cannot_be_averaged_away) ... ERROR
+test_wrong_fast_path_blocks_fresh_test (test_cascade_selective_v2.DevelopmentAdmissionTests.test_wrong_fast_path_blocks_fresh_test) ... ERROR
+
+======================================================================
+ERROR: test_complete_development_is_required (test_cascade_selective_v2.DevelopmentAdmissionTests.test_complete_development_is_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 16, in test_complete_development_is_required
+    b,p=self.fixture();t.require_development(b,p)
+                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cascade_selective' has no attribute 'require_development'
+
+======================================================================
+ERROR: test_low_cv_and_live_development_are_refused (test_cascade_selective_v2.DevelopmentAdmissionTests.test_low_cv_and_live_development_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 28, in test_low_cv_and_live_development_are_refused
+    with self.assertRaises(ValueError):t.require_development(b,p)
+                                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cascade_selective' has no attribute 'require_development'
+
+======================================================================
+ERROR: test_quality_and_safety_cannot_be_averaged_away (test_cascade_selective_v2.DevelopmentAdmissionTests.test_quality_and_safety_cannot_be_averaged_away)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 22, in test_quality_and_safety_cannot_be_averaged_away
+    with self.assertRaises(ValueError):t.require_development(b,p)
+                                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cascade_selective' has no attribute 'require_development'
+
+======================================================================
+ERROR: test_wrong_fast_path_blocks_fresh_test (test_cascade_selective_v2.DevelopmentAdmissionTests.test_wrong_fast_path_blocks_fresh_test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jkershaw/Documents/Codex/2026-10-14/jus/work/governed-agent-fabric/tests/test_cascade_selective_v2.py", line 25, in test_wrong_fast_path_blocks_fresh_test
+    with self.assertRaises(ValueError):t.require_development(b,p)
+                                       ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'cascade_selective' has no attribute 'require_development'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (errors=4)

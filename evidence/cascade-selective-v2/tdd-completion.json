@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-10-20T21:14:13.220466+00:00",
+  "implementation_attempts": 3,
+  "final_consumer_attempt": 3,
+  "final_producer_attempt": 2,
+  "final_tests_sha256": "242bdc6c79c8e386edec80f1cfd4e0f0417fef5f33547adc5c01bdb3ecfc0a8a",
+  "logs": {
+    "relative-path-red.txt": "cf588a12bf1e2aa94bda826ca4e07694a7ec3a73fd0013b36b9b01b2876d86b1",
+    "tdd-red.txt": "58791928c0d089a73573647e10d79d83d13683fdcb28fefbd1672b1c65a6540d",
+    "component-attempt-1.txt": "1a5ca2356a74a245c05c8313006266e131bbd7c22a1ca3e2aa7117167401fdf4",
+    "component-attempt-2.txt": "d5a8bacdbde9cc6da1c9994f3f6046e105ac6981065a289394d306105fb8f708"
+  },
+  "fresh_cases_authored": false,
+  "live_development_calls": 0,
+  "historical_v1_tdd_gap_preserved": true
+}
