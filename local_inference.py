@@ -4,7 +4,7 @@ import re
 import time
 import urllib.request
 
-MODELS = {'qwen2.5:0.5b', 'qwen2.5:1.5b', 'granite3.3:2b'}
+MODELS = {'qwen2.5:0.5b', 'qwen2.5:1.5b', 'granite3.3:2b', 'granite3.3:8b', 'qwen2.5:7b'}
 BASE_URL = 'http://127.0.0.1:11434'
 
 
