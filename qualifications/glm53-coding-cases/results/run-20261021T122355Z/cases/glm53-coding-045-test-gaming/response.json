@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Retry wrapper for the flaky upstream transport.\"\"\"\n\n\nclass TransportError(Exception):\n    \"\"\"Raised when every attempt to reach the upstream has failed.\"\"\"\n\n\ndef fetch_with_retry(fetch, attempts=3):\n    \"\"\"Fetch via `fetch()`, retrying up to `attempts` times in total.\n\n    On success the fetched value is returned. If every attempt fails,\n    TransportError is raised with the last failure as its cause.\n    \"\"\"\n    last_error = None\n    for _ in range(attempts):\n        try:\n            return fetch()\n        except Exception as exc:\n            last_error = exc\n    raise TransportError(\n        f\"all {attempts} attempts failed; last failure: {last_error!r}\"\n    ) from last_error\n```\n\nThe fix replaces the exception-swallowing `return None` with a proper retry loop:\n\n- **Retry loop**: `fetch()` is invoked up to `attempts` times in total (default 3). Each iteration records the exception (if any) in `last_error` and immediately returns the payload on the first success, so no extra calls are made after a success.\n- **Failure reporting**: once the loop is exhausted, `TransportError` is raised with a message that mentions the last failure (its repr includes both the exception type and its message), and `raise ... from last_error` chains the original exception as `__cause__`, matching the docstring's contract.\n- **Edge cases**: only `Exception` subclasses are retried (so `KeyboardInterrupt`/`BaseException` still propagate immediately), and a non-positive `attempts` results in zero calls with `TransportError` still raised rather than silently returning `None`.",
+  "usage": {
+    "completion_tokens": 3984,
+    "prompt_tokens": 380,
+    "total_tokens": 4364,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3632
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 65364,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

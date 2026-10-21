@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Pagination slicing for list views.\"\"\"\n\n\ndef page_slice(items, page, size):\n    \"\"\"Return the items on the 1-based page number `page` of `size` items each.\n\n    Pages beyond the end return an empty list; page and size must be positive.\n    \"\"\"\n    if page < 1:\n        raise ValueError(\n            \"page must be a positive integer, got {!r}\".format(page)\n        )\n    start = (page - 1) * size\n    end = start + size\n    if end > len(items):\n        end = len(items)\n    return items[start:end]\n```\n\nThe fix adds an explicit guard at the top of `page_slice`: any `page` less than 1 now raises `ValueError` before the slice is computed. This prevents `page=0` from returning an empty slice and stops negative pages from exploiting Python's negative indexing to return items from the end of the list. All other behavior \u2014 in-range pages and the empty list for pages past the end \u2014 is unchanged, since the guard returns control to the original slicing logic for every `page >= 1`.",
+  "usage": {
+    "completion_tokens": 1275,
+    "prompt_tokens": 404,
+    "total_tokens": 1679,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1039
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 19634,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

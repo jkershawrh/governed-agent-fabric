@@ -1,0 +1,14 @@
+{
+  "case_id": "glm53-coding-050-multi-file",
+  "category": "diverse_multi_file_change",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_kitchen.py::test_format_mass_uses_grams_under_a_kilogram",
+    "test_kitchen.py::test_format_mass_uses_kilograms_from_a_kilogram_up",
+    "test_kitchen.py::test_shopping_summary_goes_through_format_mass",
+    "test_kitchen.py::test_shopping_summary_uses_format_mass"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

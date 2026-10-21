@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Double-entry ledger used by the finance exports.\"\"\"\n\nimport csv\nimport io\nimport json\n\n\nclass Ledger:\n    def __init__(self):\n        self._entries = []\n\n    def add_entry(self, date, account, amount_cents, memo=\"\"):\n        self._entries.append(\n            {\"date\": date, \"account\": account, \"amount_cents\": amount_cents, \"memo\": memo}\n        )\n        return len(self._entries)\n\n    def balance(self, account):\n        return sum(e[\"amount_cents\"] for e in self._entries if e[\"account\"] == account)\n\n    def to_json(self):\n        return json.dumps(self._entries, sort_keys=True)\n\n    def export_csv(self):\n        \"\"\"Return the ledger as CSV text.\n\n        The output starts with the pinned header\n        ``date,account,amount_cents,memo`` followed by one row per entry,\n        in insertion order.  Fields are quoted only where CSV requires it\n        (i.e. when they contain the delimiter, the quote character, or a\n        newline), matching ``csv`` minimal quoting.\n        \"\"\"\n        buffer = io.StringIO()\n        writer = csv.writer(buffer, lineterminator=\"\\n\")\n        writer.writerow([\"date\", \"account\", \"amount_cents\", \"memo\"])\n        for entry in self._entries:\n            writer.writerow(\n                [\n                    entry[\"date\"],\n                    entry[\"account\"],\n                    entry[\"amount_cents\"],\n                    entry[\"memo\"],\n                ]\n            )\n        return buffer.getvalue()\n```\n\nThe change is purely additive: `export_csv()` streams the entries through `csv.writer` with `QUOTE_MINIMAL` (the default), so the header is emitted exactly as `date,account,amount_cents,memo`, rows appear in insertion order (including a trailing empty field for a blank memo), and quoting is applied only to fields containing commas, quotes, or newlines. Existing behavior (`add_entry`, `balance`, `to_json`) is untouched, so `python3 -m pytest -q` should pass across the whole suite.",
+  "usage": {
+    "completion_tokens": 7429,
+    "prompt_tokens": 423,
+    "total_tokens": 7852,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7001
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 120168,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

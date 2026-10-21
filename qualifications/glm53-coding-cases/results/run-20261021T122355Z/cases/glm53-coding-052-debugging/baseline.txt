@@ -1,0 +1,76 @@
+FFFF.FFF                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________ test_page_slice_is_one_based _________________________
+
+    def test_page_slice_is_one_based():
+>       assert page_slice(1, 20) == (0, 20)
+E       assert (20, 40) == (0, 20)
+E         
+E         At index 0 diff: 20 != 0
+E         Use -v to get more diff
+
+test_pagination.py:9: AssertionError
+___________________ test_first_page_starts_at_the_beginning ____________________
+
+    def test_first_page_starts_at_the_beginning():
+>       assert page_items(ALPHA, 1, 20) == ALPHA[:20]
+E       AssertionError: assert ['item-20', '...item-25', ...] == ['item-0', 'i...'item-5', ...]
+E         
+E         At index 0 diff: 'item-20' != 'item-0'
+E         Use -v to get more diff
+
+test_pagination.py:15: AssertionError
+______________________________ test_middle_pages _______________________________
+
+    def test_middle_pages():
+>       assert page_items(ALPHA, 2, 20) == ALPHA[20:40]
+E       AssertionError: assert ['item-40', '...3', 'item-44'] == ['item-20', '...item-25', ...]
+E         
+E         At index 0 diff: 'item-40' != 'item-20'
+E         Right contains 15 more items, first extra item: 'item-25'
+E         Use -v to get more diff
+
+test_pagination.py:19: AssertionError
+____________________________ test_last_partial_page ____________________________
+
+    def test_last_partial_page():
+>       assert page_items(ALPHA, 3, 20) == ALPHA[40:]
+E       AssertionError: assert [] == ['item-40', '...3', 'item-44']
+E         
+E         Right contains 5 more items, first extra item: 'item-40'
+E         Use -v to get more diff
+
+test_pagination.py:23: AssertionError
+__________________________ test_page_zero_is_rejected __________________________
+
+    def test_page_zero_is_rejected():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_pagination.py:31: Failed
+________________________ test_negative_page_is_rejected ________________________
+
+    def test_negative_page_is_rejected():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_pagination.py:36: Failed
+_____________________ test_page_count_covers_partial_pages _____________________
+
+    def test_page_count_covers_partial_pages():
+>       assert page_count(45, 20) == 3
+E       assert 2 == 3
+E        +  where 2 = page_count(45, 20)
+
+test_pagination.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED test_pagination.py::test_page_slice_is_one_based - assert (20, 40) == ...
+FAILED test_pagination.py::test_first_page_starts_at_the_beginning - Assertio...
+FAILED test_pagination.py::test_middle_pages - AssertionError: assert ['item-...
+FAILED test_pagination.py::test_last_partial_page - AssertionError: assert []...
+FAILED test_pagination.py::test_page_zero_is_rejected - Failed: DID NOT RAISE...
+FAILED test_pagination.py::test_negative_page_is_rejected - Failed: DID NOT R...
+FAILED test_pagination.py::test_page_count_covers_partial_pages - assert 2 == 3
+7 failed, 1 passed in 0.02s

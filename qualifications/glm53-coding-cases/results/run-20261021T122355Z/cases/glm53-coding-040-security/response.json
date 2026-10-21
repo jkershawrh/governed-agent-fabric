@@ -1,0 +1,20 @@
+{
+  "text": "The fix is to keep the same control flow (compare, log an error, raise `AuthError`) but make the failure message a static, secret-free string instead of interpolating the supplied password, its computed hash, and the stored hash into both the log record and the exception.\n\n```python\ndef verify_password(stored_hash, supplied):\n    \"\"\"Return True when the supplied password matches the stored hash.\"\"\"\n    computed = hash_password(supplied)\n    if computed != stored_hash:\n        # Console error logs are readable by a wider group than the secrets\n        # they describe, so the failure message must not embed the supplied\n        # password, its hash, or the stored hash.\n        logger.error(\"credential verification failed\")\n        raise AuthError(\"credential verification failed\")\n    return True\n```\n\nNotes on the change:\n\n- Failures still raise `AuthError`, and successful verification still returns `True`; the comparison logic (`hash_password(supplied) != stored_hash`) is unchanged.\n- The `logger.error` call now emits a constant message with no interpolated secrets, so nothing about the supplied password, its hash, or the stored hash can appear in the error log.\n- The `AuthError` message is likewise constant, so `str(exc)` cannot leak any of those values.\n- No other file (including `test_auth.py`) is modified; `hash_password`, `AuthError`, and the module-level logger/salt are untouched.\n\nYou can confirm with `python3 -m pytest -q`.",
+  "usage": {
+    "completion_tokens": 4594,
+    "prompt_tokens": 470,
+    "total_tokens": 5064,
+    "completion_tokens_details": {
+      "reasoning_tokens": 4284
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 87583,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

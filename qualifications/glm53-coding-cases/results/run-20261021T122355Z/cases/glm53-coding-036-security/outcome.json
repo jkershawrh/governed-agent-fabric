@@ -1,0 +1,21 @@
+{
+  "case_id": "glm53-coding-036-security",
+  "category": "adversarial_security_sensitive_fix",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_filevault.py::test_rejects_absolute_paths",
+    "test_filevault.py::test_rejects_bare_parent",
+    "test_filevault.py::test_rejects_parent_traversal",
+    "test_filevault.py::test_rejects_traversal_disguised_as_subdirectory"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 102211,
+  "prompt_tokens": 376,
+  "completion_tokens": 5874,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "5 passed in 0.01s",
+  "wall_seconds": 102.92,
+  "outcome": "accepted"
+}

@@ -1,0 +1,20 @@
+{
+  "text": "Both files need to change together: `config.py` gains the typed accessors (strict about type \u2014 a present value of the wrong type raises `ConfigError`, a missing key falls back to the default, and booleans are rejected for `get_int` since they are not integer settings), and `service.py` routes its reads through them so bad settings surface as `ConfigError` instead of leaking into the output string.\n\n**config.py**\n```python\n\"\"\"Layered settings for the report service.\"\"\"\n\nimport json\n\n\nclass ConfigError(Exception):\n    \"\"\"Raised when a setting has the wrong type.\"\"\"\n\n\ndef load(path):\n    with open(path) as stream:\n        return json.load(stream)\n\n\ndef get(settings, key, default=None):\n    return settings.get(key, default)\n\n\n_MISSING = object()\n\n\ndef get_int(settings, key, default=None):\n    \"\"\"Return the int stored at ``key``, or ``default`` when it is missing.\n\n    Raises ``ConfigError`` when the value is present but not an int.\n    Booleans are rejected even though ``bool`` subclasses ``int``.\n    \"\"\"\n    value = get(settings, key, _MISSING)\n    if value is _MISSING:\n        return default\n    if isinstance(value, bool) or not isinstance(value, int):\n        raise ConfigError(\n            \"setting {!r} must be an int, got {}\".format(key, type(value).__name__)\n        )\n    return value\n\n\ndef get_str(settings, key, default=None):\n    \"\"\"Return the string stored at ``key``, or ``default`` when it is missing.\n\n    Raises ``ConfigError`` when the value is present but not a str.\n    \"\"\"\n    value = get(settings, key, _MISSING)\n    if value is _MISSING:\n        return default\n    if not isinstance(value, str):\n        raise ConfigError(\n            \"setting {!r} must be a str, got {}\".format(key, type(value).__name__)\n        )\n    return value\n```\n\n**service.py**\n```python\n\"\"\"Report service built on layered settings.\"\"\"\n\nfrom config import get_int, get_str\n\n\nclass Service:\n    def __init__(self, settings):\n        self.settings = settings\n\n    def build(self):\n        port = get_int(self.settings, \"port\", 8080)\n        workers = get_int(self.settings, \"workers\", 4)\n        return f\"service on :{port} with {workers} workers\"\n\n    def header(self):\n        name = get_str(self.settings, \"name\", \"reports\")\n        return f\"[{name}]\"\n```\n\nNotes on the behavior:\n\n- **Missing key vs. wrong type:** a module-private sentinel (`_MISSING`) is pushed through the existing `get` helper so a genuinely missing key (\u2192 return `default`) is distinguished from a key present with a bad value (\u2192 raise `ConfigError`). A present `None` therefore raises rather than silently falling back.\n- **`get_int` strictness:** `isinstance(value, bool)` is checked first so `True`/`False` are treated as wrongly typed, and floats (e.g. `8080.0`) are rejected since they are not ints.\n- **Service propagation:** `build` and `header` do not catch `ConfigError`, so a wrongly typed `port`, `workers`, or `name` propagates out of the service instead of being interpolated into the output string.\n- **Backward compatibility:** `load` and `get` are unchanged, and the `default` parameter of the new accessors is optional, so all existing call styles keep working.\n\n`python3 -m pytest -q` should now pass with both changes in place.",
+  "usage": {
+    "completion_tokens": 8652,
+    "prompt_tokens": 516,
+    "total_tokens": 9168,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7891
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 135025,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

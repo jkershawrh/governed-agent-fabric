@@ -1,0 +1,20 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_timing_large_report_fits_the_budget ___________________
+
+    def test_timing_large_report_fits_the_budget():
+        lines = [f"entry-{i:07d} " + "x" * 40 for i in range(60000)]
+        started = time.perf_counter()
+        text = render(lines)
+        elapsed = time.perf_counter() - started
+        assert text.count("\n") == 60000
+>       assert elapsed < 0.75, (
+            f"rendering 60k lines took {elapsed:.3f}s; exceeds time budget of 0.75s"
+        )
+E       AssertionError: rendering 60k lines took 4.999s; exceeds time budget of 0.75s
+E       assert 4.999066499993205 < 0.75
+
+test_report.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED test_report.py::test_timing_large_report_fits_the_budget - AssertionEr...
+1 failed, 3 passed in 5.03s

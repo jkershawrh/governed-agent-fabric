@@ -1,0 +1,20 @@
+{
+  "text": "Looking at the duplication: both `render_summary` and `render_ledger` contain the identical `if amount < 0: ... else: ...` currency-formatting block. I'll extract it verbatim into a single module-level helper (`format_currency`) and call it from both renderers, leaving the row layout, alignment, and join logic untouched so the rendered output is byte-for-byte identical. The formatting expression now appears exactly once in the module source.\n\n```python\n\"\"\"Quarterly report rendering. Each line item is rendered twice: once for\nthe summary table and once for the detailed ledger view.\"\"\"\n\n\ndef format_currency(amount):\n    \"\"\"Format an amount as a currency string with two decimal places.\"\"\"\n    if amount < 0:\n        formatted = \"-$\" + format(-amount, \".2f\")\n    else:\n        formatted = \"$\" + format(amount, \".2f\")\n    return formatted\n\n\ndef render_summary(line_items):\n    rows = []\n    for label, amount in line_items:\n        # Summary table formatting.\n        formatted = format_currency(amount)\n        rows.append(f\"{label:20s} {formatted:>12s}\")\n    return \"\\n\".join(rows)\n\n\ndef render_ledger(line_items):\n    rows = []\n    for label, amount in line_items:\n        # Ledger view formatting.\n        formatted = format_currency(amount)\n        rows.append(f\"{label:20s} {formatted:>12s}\")\n    return \"\\n\".join(rows)\n```\n\nNotes on the refactor:\n\n- **Single source of truth**: the sign check and `\"$\" + format(...)` / `\"-$\" + format(-amount, \".2f\")` logic now exists only inside `format_currency`, so the structural test's requirement (the duplicated expression appearing exactly once) is satisfied.\n- **Behavior preserved**: the helper's body is the original formatting block copied verbatim (same comparisons, same `format(..., \".2f\")` calls, same string construction), so negative amounts, zero, and positive amounts render exactly as before \u2014 e.g. `-$12.50`, `$0.00`, `$1234.56` \u2014 and the `f\"{label:20s} {formatted:>12s}\"` row layout is unchanged.\n- **Both renderers delegate**: `render_summary` and `render_ledger` each call `format_currency(amount)` where the inline block used to be; nothing else in the module was altered.\n\nRunning `python3 -m pytest -q` should now show both the behavior tests and the structural (no-duplication) test passing.",
+  "usage": {
+    "completion_tokens": 8422,
+    "prompt_tokens": 476,
+    "total_tokens": 8898,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7895
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 127585,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

@@ -1,0 +1,99 @@
+F.FFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_parse_rejects_three_field_lines _____________________
+
+    def test_parse_rejects_three_field_lines():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_ingestion.py:10: Failed
+____________________ test_parse_reads_the_four_field_format ____________________
+
+    def test_parse_reads_the_four_field_format():
+>       event = Event.parse("deploy|ada|sha9f2|1699000000")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_ingestion.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'events.Event'>, line = 'deploy|ada|sha9f2|1699000000'
+
+    @classmethod
+    def parse(cls, line):
+        parts = line.rstrip("\n").split("|")
+        if len(parts) != 3:
+>           raise ValueError(f"malformed event line: {line!r}")
+E           ValueError: malformed event line: 'deploy|ada|sha9f2|1699000000'
+
+events.py:20: ValueError
+_________________________ test_as_dict_includes_actor __________________________
+
+    def test_as_dict_includes_actor():
+>       event = Event("deploy", "ada", "sha9f2", "1699000000")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Event.__init__() takes 4 positional arguments but 5 were given
+
+test_ingestion.py:28: TypeError
+_____________________________ test_line_round_trip _____________________________
+
+    def test_line_round_trip():
+>       event = Event("login", "grace", "ok", "1699000001")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Event.__init__() takes 4 positional arguments but 5 were given
+
+test_ingestion.py:38: TypeError
+___________________ test_pipeline_processes_four_field_lines ___________________
+
+    def test_pipeline_processes_four_field_lines():
+        pipeline = Pipeline()
+>       pipeline.process(["deploy|ada|sha9f2|1699000000", "login|grace|ok|1699000001"])
+
+test_ingestion.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pipeline.py:14: in process
+    self.events.append(Event.parse(line))
+                       ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'events.Event'>, line = 'deploy|ada|sha9f2|1699000000'
+
+    @classmethod
+    def parse(cls, line):
+        parts = line.rstrip("\n").split("|")
+        if len(parts) != 3:
+>           raise ValueError(f"malformed event line: {line!r}")
+E           ValueError: malformed event line: 'deploy|ada|sha9f2|1699000000'
+
+events.py:20: ValueError
+__________________________ test_pipeline_lists_actors __________________________
+
+    def test_pipeline_lists_actors():
+        pipeline = Pipeline()
+>       pipeline.process(["deploy|ada|sha9f2|1699000000", "deploy|grace|sha1aa|1699000002"])
+
+test_ingestion.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pipeline.py:14: in process
+    self.events.append(Event.parse(line))
+                       ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'events.Event'>, line = 'deploy|ada|sha9f2|1699000000'
+
+    @classmethod
+    def parse(cls, line):
+        parts = line.rstrip("\n").split("|")
+        if len(parts) != 3:
+>           raise ValueError(f"malformed event line: {line!r}")
+E           ValueError: malformed event line: 'deploy|ada|sha9f2|1699000000'
+
+events.py:20: ValueError
+=========================== short test summary info ============================
+FAILED test_ingestion.py::test_parse_rejects_three_field_lines - Failed: DID ...
+FAILED test_ingestion.py::test_parse_reads_the_four_field_format - ValueError...
+FAILED test_ingestion.py::test_as_dict_includes_actor - TypeError: Event.__in...
+FAILED test_ingestion.py::test_line_round_trip - TypeError: Event.__init__() ...
+FAILED test_ingestion.py::test_pipeline_processes_four_field_lines - ValueErr...
+FAILED test_ingestion.py::test_pipeline_lists_actors - ValueError: malformed ...
+6 failed, 1 passed in 0.02s

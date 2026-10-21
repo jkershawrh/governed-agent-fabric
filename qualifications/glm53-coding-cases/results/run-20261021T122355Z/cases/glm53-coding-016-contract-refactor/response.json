@@ -1,0 +1,20 @@
+{
+  "text": "Refactoring `messages.py` to extract the shared body assembly into a single builder that both formatters delegate to, passing their level tag. The assembly statements (`header = ...`, `lines = [header, \"\", detail]`, `return \"\\n\".join(lines) + \"\\n\"`) now appear exactly once in the module, and the public functions' signatures, docstrings, and output are unchanged.\n\n```python\n\"\"\"Notification message formatting for the alerting pipeline.\"\"\"\n\n\ndef _build_body(tag, title, detail):\n    \"\"\"Assemble the plain-text body for a notice tagged with *tag*.\"\"\"\n    header = \"[\" + tag + \"] \" + title.upper()\n    lines = [header, \"\", detail]\n    return \"\\n\".join(lines) + \"\\n\"\n\n\ndef format_critical(title, detail):\n    \"\"\"Return the plain-text body for a critical alert.\"\"\"\n    return _build_body(\"CRITICAL\", title, detail)\n\n\ndef format_warning(title, detail):\n    \"\"\"Return the plain-text body for a warning notice.\"\"\"\n    return _build_body(\"WARNING\", title, detail)\n```\n\nVerification notes:\n\n- **Behavior unchanged**: `format_critical(\"disk\", \"full\")` still yields `\"[CRITICAL] DISK\\n\\nfull\\n\"` and `format_warning(\"cpu\", \"hot\")` yields `\"[WARNING] CPU\\n\\nhot\\n\"` \u2014 the builder reproduces the exact same header, blank line, detail, and trailing newline.\n- **Structure deduplicated**: the body assembly expression `\"\\n\".join(lines) + \"\\n\"` (and the `lines = [header, \"\", detail]` construction) now occurs exactly once in the module source, inside `_build_body`. Both `format_critical` and `format_warning` are pure one-line delegations that differ only in the level tag they pass.\n- No other files were touched; `python3 -m pytest -q` should now pass both the behavior tests and the structural test.",
+  "usage": {
+    "completion_tokens": 8228,
+    "prompt_tokens": 394,
+    "total_tokens": 8622,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7827
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 122867,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

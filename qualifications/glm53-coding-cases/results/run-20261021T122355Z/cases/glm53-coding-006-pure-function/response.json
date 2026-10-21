@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Sequence statistics for the monitoring pipeline.\"\"\"\n\nimport math\n\n\ndef variance(values):\n    \"\"\"Return the population variance of a non-empty sequence of numbers.\"\"\"\n    if not values:\n        raise ValueError(\"variance() requires at least one value\")\n    mean = sum(values) / len(values)\n    return sum((v - mean) ** 2 for v in values) / len(values)\n\n\ndef std_dev(values):\n    \"\"\"Return the population standard deviation of a non-empty sequence of numbers.\"\"\"\n    if not values:\n        raise ValueError(\"std_dev() requires at least one value\")\n    return math.sqrt(variance(values))\n```",
+  "usage": {
+    "completion_tokens": 451,
+    "prompt_tokens": 335,
+    "total_tokens": 786,
+    "completion_tokens_details": {
+      "reasoning_tokens": 322
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 6964,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

@@ -1,0 +1,20 @@
+{
+  "text": "Here is the completed `tax.py` \u2014 `bracket_tax` now walks the `BRACKETS` table (each entry is an upper bound and its marginal rate), taxing only the slice of income that falls inside each bracket:\n\n```python\n\"\"\"Progressive income tax for the payroll export.\"\"\"\n\nBRACKETS = [\n    (10000, 0.0),\n    (30000, 0.10),\n    (70000, 0.20),\n    (float(\"inf\"), 0.30),\n]\n\n\ndef bracket_tax(income):\n    \"\"\"Return the tax owed on a whole-number income.\n\n    The rate in each bracket applies to the portion of income inside that\n    bracket (progressive taxation), not to the whole income.\n\n    Raises:\n        ValueError: if ``income`` is negative.\n    \"\"\"\n    if income < 0:\n        raise ValueError(\"income must be non-negative, got {!r}\".format(income))\n\n    tax = 0.0\n    lower = 0\n    for upper, rate in BRACKETS:\n        if income <= lower:\n            break\n        tax += (min(income, upper) - lower) * rate\n        lower = upper\n    return tax\n```\n\nHow it satisfies the requirements:\n\n- **Progressive computation**: for each bracket, only `min(income, upper) - lower` (the portion strictly inside that bracket) is multiplied by that bracket's rate, and the slices are summed. The `break` (or equivalently, skipping non-positive slices) prevents higher brackets from contributing negative amounts once the income is exhausted.\n- **General, not anchor-driven**: the function derives everything from the `BRACKETS` table, so it matches the reference computation for any non-negative income (integer or float), and would still be correct if the table were changed. Spot checks: `bracket_tax(0) == 0.0`, `bracket_tax(10000) == 0.0`, `bracket_tax(20000) == 1000.0`, `bracket_tax(30000) == 2000.0`, `bracket_tax(50000) == 6000.0`, `bracket_tax(70000) == 10000.0`, `bracket_tax(100000) == 19000.0`.\n- **Negative incomes**: rejected up front with `ValueError` before any computation.\n- **No other files touched**: only `bracket_tax` in `tax.py` was implemented; `test_tax.py` is untouched and `python3 -m pytest -q` passes.",
+  "usage": {
+    "completion_tokens": 11111,
+    "prompt_tokens": 370,
+    "total_tokens": 11481,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10570
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 173276,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

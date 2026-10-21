@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Grouping helpers for record pipelines.\"\"\"\n\n\ndef first_or_none(items, predicate):\n    \"\"\"Return the first item for which predicate is true, or None.\"\"\"\n    for item in items:\n        if predicate(item):\n            return item\n    return None\n\n\ndef index_by(items, key):\n    \"\"\"Return a dict mapping key(item) -> item for each item in items.\n\n    When multiple items share the same key, later items overwrite\n    earlier ones. Returns an empty dict for empty input.\n    \"\"\"\n    index = {}\n    for item in items:\n        index[key(item)] = item\n    return index\n```",
+  "usage": {
+    "completion_tokens": 474,
+    "prompt_tokens": 334,
+    "total_tokens": 808,
+    "completion_tokens_details": {
+      "reasoning_tokens": 344
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 8014,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

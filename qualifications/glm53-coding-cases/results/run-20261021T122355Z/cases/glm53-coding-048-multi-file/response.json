@@ -1,0 +1,20 @@
+{
+  "text": "Both modules are updated to complete the actor migration: `Event` now carries `actor` as its second field (matching the `type|actor|payload|timestamp` wire order), `parse` enforces exactly four pipe-separated fields, `as_dict` includes the actor, and `Pipeline.actors()` returns the sorted unique actors. `process` still routes every line through `Event.parse`.\n\n**events.py**\n```python\n\"\"\"Audit event records for the ingestion pipeline.\n\nWire format: ``type|actor|payload|timestamp`` (four pipe-separated fields).\n\"\"\"\n\n\nclass Event:\n    def __init__(self, type, actor, payload, timestamp):\n        self.type = type\n        self.actor = actor\n        self.payload = payload\n        self.timestamp = timestamp\n\n    def to_line(self):\n        return f\"{self.type}|{self.actor}|{self.payload}|{self.timestamp}\"\n\n    @classmethod\n    def parse(cls, line):\n        parts = line.rstrip(\"\\n\").split(\"|\")\n        if len(parts) != 4:\n            raise ValueError(f\"malformed event line: {line!r}\")\n        return cls(parts[0], parts[1], parts[2], parts[3])\n\n    def as_dict(self):\n        return {\n            \"type\": self.type,\n            \"actor\": self.actor,\n            \"payload\": self.payload,\n            \"timestamp\": self.timestamp,\n        }\n\n    def __eq__(self, other):\n        return isinstance(other, Event) and self.as_dict() == other.as_dict()\n```\n\n**pipeline.py**\n```python\n\"\"\"Ingestion pipeline over audit events.\"\"\"\n\nfrom collections import Counter\n\nfrom events import Event\n\n\nclass Pipeline:\n    def __init__(self):\n        self.events = []\n\n    def process(self, lines):\n        for line in lines:\n            self.events.append(Event.parse(line))\n        return len(self.events)\n\n    def counts_by_type(self):\n        return dict(Counter(e.type for e in self.events))\n\n    def actors(self):\n        return sorted({e.actor for e in self.events})\n```\n\nNotes on the changes:\n- `Event.parse` now rejects lines that don't split into exactly four fields (including the old three-field format) with `ValueError`, and `to_line` round-trips the new format.\n- `__eq__` needed no change since it compares via `as_dict`, which now includes `actor`.\n- `Pipeline.actors()` derives its result from `self.events`, so it reflects only the events processed so far and returns them deduplicated and sorted.",
+  "usage": {
+    "completion_tokens": 1230,
+    "prompt_tokens": 622,
+    "total_tokens": 1852,
+    "completion_tokens_details": {
+      "reasoning_tokens": 707
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 18357,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

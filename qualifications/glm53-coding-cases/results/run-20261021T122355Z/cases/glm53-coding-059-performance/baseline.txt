@@ -1,0 +1,22 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_timing_repeated_top_k_fits_the_budget __________________
+
+    def test_timing_repeated_top_k_fits_the_budget():
+        board = Leaderboard()
+        for i in range(50000):
+            board.add_score(f"player-{i:05d}", i % 1000)
+        started = time.perf_counter()
+        for _ in range(400):
+            board.top_k(10)
+        elapsed = time.perf_counter() - started
+>       assert elapsed < 1.0, (
+            f"400 top_k calls took {elapsed:.3f}s; exceeds time budget of 1.0s"
+        )
+E       AssertionError: 400 top_k calls took 3.356s; exceeds time budget of 1.0s
+E       assert 3.3562284579966217 < 1.0
+
+test_leaderboard.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED test_leaderboard.py::test_timing_repeated_top_k_fits_the_budget - Asse...
+1 failed, 4 passed in 3.39s

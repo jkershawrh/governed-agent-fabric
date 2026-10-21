@@ -1,0 +1,20 @@
+{
+  "text": "Looking at the requirements, I need to add a greedy word-wrapping function that returns a list of lines, never splits words, preserves word order, and validates `width`. Here is the complete updated `textutil.py`:\n\n```python\n\"\"\"Text helpers used by the reporting pipeline.\"\"\"\n\n\ndef truncate(text, width):\n    \"\"\"Return text cut to width characters, ending with an ellipsis when cut.\"\"\"\n    if len(text) <= width:\n        return text\n    if width <= 0:\n        return \"\"\n    return text[: width - 1] + \"\u2026\"\n\n\ndef wrap(text, width):\n    \"\"\"Break text into lines of at most width characters.\n\n    Words are never split and their order is preserved: joining the\n    returned lines with single spaces reproduces the input text.\n    Raises ValueError when width is less than 1.\n    \"\"\"\n    if width < 1:\n        raise ValueError(\"width must be at least 1\")\n\n    lines = []\n    current = \"\"\n    for word in text.split():\n        if not current:\n            current = word\n        elif len(current) + 1 + len(word) <= width:\n            current = current + \" \" + word\n        else:\n            lines.append(current)\n            current = word\n    if current:\n        lines.append(current)\n    return lines\n```\n\nKey behaviors of the implementation:\n\n- **`ValueError` for invalid widths**: checked first, so `wrap(anything, 0)` and negative widths always raise, regardless of the text.\n- **Greedy line packing**: a word is appended to the current line only when `len(current) + 1 + len(word) <= width` (the `+1` accounts for the joining space), so every produced line is at most `width` characters.\n- **No word splitting**: a word longer than `width` is placed on its own line intact rather than being broken, since splitting words is forbidden.\n- **Order preservation**: lines are built from `text.split()` in order, so `\" \".join(wrap(text, width))` reproduces the input (e.g., `wrap(\"hello world\", 5)` \u2192 `[\"hello\", \"world\"]`, `wrap(\"hello world\", 11)` \u2192 `[\"hello world\"]`, `wrap(\"the quick brown fox\", 10)` \u2192 `[\"the quick\", \"brown fox\"]`).\n- **Empty input**: returns `[]`, consistent with `\" \".join([]) == \"\"`.\n\nThe existing `truncate` helper is untouched, so its tests continue to pass, and running `python3 -m pytest -q` should now succeed with `wrap` implemented.",
+  "usage": {
+    "completion_tokens": 9743,
+    "prompt_tokens": 361,
+    "total_tokens": 10104,
+    "completion_tokens_details": {
+      "reasoning_tokens": 9197
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 133970,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

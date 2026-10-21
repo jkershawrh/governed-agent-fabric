@@ -1,0 +1,23 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_timing_large_join_fits_the_budget ____________________
+
+    def test_timing_large_join_fits_the_budget():
+        customers = [{"id": i, "name": f"customer-{i:05d}"} for i in range(8000)]
+        orders = [{"id": i, "customer_id": (i * 13) % 8000} for i in range(16000)]
+        started = time.perf_counter()
+        enriched = enrich_orders(orders, customers)
+        elapsed = time.perf_counter() - started
+        assert len(enriched) == 16000
+        assert all(e["customer_name"] is not None for e in enriched)
+>       assert elapsed < 0.6, (
+            f"joining 16000 orders with 8000 customers took {elapsed:.3f}s; "
+            "exceeds time budget of 0.6s"
+        )
+E       AssertionError: joining 16000 orders with 8000 customers took 1.120s; exceeds time budget of 0.6s
+E       assert 1.1202036249887897 < 0.6
+
+test_fulfillment.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED test_fulfillment.py::test_timing_large_join_fits_the_budget - Assertio...
+1 failed, 4 passed in 1.14s

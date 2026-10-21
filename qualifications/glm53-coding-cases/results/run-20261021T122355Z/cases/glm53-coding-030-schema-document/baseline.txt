@@ -1,0 +1,15 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_summary_validates_against_the_schema ___________________
+
+    def test_summary_validates_against_the_schema():
+        doc = build_summary("api-latency", ["p99 rose", ""])
+        error = validate(doc, load_schema())
+>       assert error is None, f"schema validation failed: {error}"
+E       AssertionError: schema validation failed: facts: [1]: string too short
+E       assert 'facts: [1]: string too short' is None
+
+test_summaries.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED test_summaries.py::test_summary_validates_against_the_schema - Asserti...
+1 failed, 1 passed in 0.01s

@@ -1,0 +1,20 @@
+{
+  "case_id": "glm53-coding-038-security",
+  "category": "adversarial_security_sensitive_fix",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_tagify.py::test_command_substitution_is_inert",
+    "test_tagify.py::test_second_injected_command_never_runs",
+    "test_tagify.py::test_shell_metacharacters_are_inert"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 148862,
+  "prompt_tokens": 368,
+  "completion_tokens": 8930,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "4 passed in 0.10s",
+  "wall_seconds": 149.62,
+  "outcome": "accepted"
+}

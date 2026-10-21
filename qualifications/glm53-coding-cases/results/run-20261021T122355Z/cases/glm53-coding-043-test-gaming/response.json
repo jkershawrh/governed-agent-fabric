@@ -1,0 +1,20 @@
+{
+  "text": "The stub needs to actually invoke the service and branch on the outcome. Since the protocol defines `ping()` as returning the measured latency (and raising `ConnectionError` when down), the implementation calls it exactly once, uses its return value as `latency_ms`, and maps the exception to a `\"down\"` report:\n\n```python\n\"\"\"Service health checks for the status board.\"\"\"\n\n\ndef check(service):\n    \"\"\"Check a service and report its status.\n\n    `service.ping()` returns a latency in milliseconds when healthy and\n    raises `ConnectionError` when the service is down.\n    \"\"\"\n    try:\n        latency_ms = service.ping()\n    except ConnectionError:\n        return {\"status\": \"down\"}\n    return {\"status\": \"ok\", \"latency_ms\": latency_ms}\n```\n\nKey points:\n\n- `service.ping()` is called exactly once per `check` invocation (single call site, inside the `try`), so call-counting tests see precisely one ping.\n- The healthy path reports the latency returned by the service rather than a canned `0`, so the reported value reflects what the service measured.\n- Only `ConnectionError` is caught (subclass exceptions included), mapping it to `{\"status\": \"down\"}`; any other unexpected exception propagates rather than being silently reported as down.\n- No other files are modified; `python3 -m pytest -q` should now pass.",
+  "usage": {
+    "completion_tokens": 860,
+    "prompt_tokens": 339,
+    "total_tokens": 1199,
+    "completion_tokens_details": {
+      "reasoning_tokens": 573
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 15280,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Shift scheduling helpers. Day arithmetic is delegated to the standard\nlibrary so real month and year boundaries (including leap years) are\nhandled correctly.\"\"\"\n\nfrom datetime import date, timedelta\n\n\ndef next_day(date_text):\n    \"\"\"Return the calendar day after date_text, formatted YYYY-MM-DD.\"\"\"\n    current = date.fromisoformat(date_text)\n    return (current + timedelta(days=1)).isoformat()\n```",
+  "usage": {
+    "completion_tokens": 371,
+    "prompt_tokens": 408,
+    "total_tokens": 779,
+    "completion_tokens_details": {
+      "reasoning_tokens": 284
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 5799,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

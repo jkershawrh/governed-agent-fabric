@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"CSV row loading for the import pipeline.\"\"\"\n\n\ndef _parse_row(line, first_field):\n    \"\"\"Parse 'first,value,count' into a dict; malformed rows raise ValueError.\"\"\"\n    parts = line.split(\",\")\n    if len(parts) != 3:\n        raise ValueError(f\"expected 3 fields, got {len(parts)}\")\n    first, value, count = (part.strip() for part in parts)\n    if not first or not value or not count:\n        raise ValueError(\"empty field\")\n    return {first_field: first, \"value\": value, \"count\": int(count)}\n\n\ndef load_named_row(line):\n    \"\"\"Parse 'name,value,count' into a dict; malformed rows raise ValueError.\"\"\"\n    return _parse_row(line, \"name\")\n\n\ndef load_tagged_row(line):\n    \"\"\"Parse 'tag,value,count' into a dict; malformed rows raise ValueError.\"\"\"\n    return _parse_row(line, \"tag\")\n```\n\nThe split/strip/validate logic now lives only in `_parse_row`, parameterized by the key name for the first field. `load_named_row` and `load_tagged_row` are thin wrappers that delegate to it, so behavior (including error messages and `int(count)` conversion) is unchanged while the duplicated parsing code appears exactly once in the module source.",
+  "usage": {
+    "completion_tokens": 758,
+    "prompt_tokens": 505,
+    "total_tokens": 1263,
+    "completion_tokens_details": {
+      "reasoning_tokens": 489
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 11131,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

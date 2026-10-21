@@ -1,0 +1,17 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_field_parsing_is_defined_once ______________________
+
+    def test_field_parsing_is_defined_once():
+        # The split/strip/validate logic is duplicated across the two loaders;
+        # extract one shared helper that both loaders call.
+        source = inspect.getsource(__import__("rows"))
+        occurrences = source.count('split(",")')
+>       assert occurrences == 1, f"split-and-validate logic appears {occurrences} times; extract one helper"
+E       AssertionError: split-and-validate logic appears 2 times; extract one helper
+E       assert 2 == 1
+
+test_rows.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED test_rows.py::test_field_parsing_is_defined_once - AssertionError: spl...
+1 failed, 4 passed in 0.01s

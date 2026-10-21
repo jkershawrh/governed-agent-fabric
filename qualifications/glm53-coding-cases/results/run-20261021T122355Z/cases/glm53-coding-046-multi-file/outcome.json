@@ -1,0 +1,15 @@
+{
+  "case_id": "glm53-coding-046-multi-file",
+  "category": "diverse_multi_file_change",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_userstore.py::test_from_dict_rejects_missing_fields",
+    "test_userstore.py::test_from_dict_rejects_unknown_fields",
+    "test_userstore.py::test_load_goes_through_from_dict",
+    "test_userstore.py::test_store_save_and_load_round_trip",
+    "test_userstore.py::test_user_round_trips_through_dict"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

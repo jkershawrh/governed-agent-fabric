@@ -1,0 +1,21 @@
+{
+  "case_id": "glm53-coding-033-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_ledger.py::test_export_csv_has_the_pinned_header",
+    "test_ledger.py::test_export_csv_of_empty_ledger_is_just_the_header",
+    "test_ledger.py::test_export_csv_returns_text",
+    "test_ledger.py::test_export_csv_rows_round_trip_through_csv_reader"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 120168,
+  "prompt_tokens": 423,
+  "completion_tokens": 7429,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "6 passed in 0.01s",
+  "wall_seconds": 120.73,
+  "outcome": "accepted"
+}

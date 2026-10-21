@@ -1,0 +1,20 @@
+{
+  "text": "```python\nimport re\n\n# Single source of truth for the address validation pattern, shared by\n# is_valid() and normalize().\nEMAIL_PATTERN = re.compile(r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\")\n\n\ndef is_valid(email):\n    \"\"\"Return True when email is a syntactically valid work address.\"\"\"\n    return EMAIL_PATTERN.match(email) is not None\n\n\ndef normalize(email):\n    \"\"\"Return the normalized (trimmed, lowercased) form of a valid address.\"\"\"\n    candidate = email.strip()\n    if not EMAIL_PATTERN.match(candidate):\n        raise ValueError(\"invalid address\")\n    return candidate.lower()\n```\n\nExplanation of the refactor:\n\n- The regex literal `r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\"` now appears exactly once in the module, compiled at import time into the module-level `EMAIL_PATTERN`.\n- `is_valid` uses `EMAIL_PATTERN.match(email) is not None`, which is equivalent to the original `re.match(pattern, email)` truthiness check (including raising `TypeError` for non-string input).\n- `normalize` still trims first, then validates against the same shared pattern and raises `ValueError(\"invalid address\")` on failure, returning the lowercased candidate otherwise \u2014 identical observable behavior to before.\n- Compiling once at module level also avoids repeated cache lookups on each call.",
+  "usage": {
+    "completion_tokens": 1153,
+    "prompt_tokens": 409,
+    "total_tokens": 1562,
+    "completion_tokens_details": {
+      "reasoning_tokens": 871
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 18266,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

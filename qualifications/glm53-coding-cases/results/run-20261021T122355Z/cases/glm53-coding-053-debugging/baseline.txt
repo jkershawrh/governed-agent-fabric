@@ -1,0 +1,34 @@
+..F.F.                                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_tags_do_not_leak_between_registrations __________________
+
+    def test_tags_do_not_leak_between_registrations():
+        registry = Registry()
+        registry.register("billing-v2")
+        registry.add_tag("billing-v2", "finance")
+        registry.register("search-v3")
+>       assert registry.tags("search-v3") == []
+E       AssertionError: assert ['finance'] == []
+E         
+E         Left contains one more item: 'finance'
+E         Use -v to get more diff
+
+test_registry.py:21: AssertionError
+____________________ test_registry_copies_the_callers_list _____________________
+
+    def test_registry_copies_the_callers_list():
+        registry = Registry()
+        caller_tags = ["finance"]
+        registry.register("billing-v2", caller_tags)
+        caller_tags.append("mutated-after-register")
+>       assert registry.tags("billing-v2") == ["finance"]
+E       AssertionError: assert ['finance', '...ter-register'] == ['finance']
+E         
+E         Left contains one more item: 'mutated-after-register'
+E         Use -v to get more diff
+
+test_registry.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED test_registry.py::test_tags_do_not_leak_between_registrations - Assert...
+FAILED test_registry.py::test_registry_copies_the_callers_list - AssertionErr...
+2 failed, 4 passed in 0.01s

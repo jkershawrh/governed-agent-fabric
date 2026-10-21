@@ -1,0 +1,21 @@
+{
+  "case_id": "glm53-coding-031-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_utils.py::test_parse_date_reads_iso_dates",
+    "test_utils.py::test_parse_date_rejects_datetime_with_time",
+    "test_utils.py::test_parse_date_rejects_garbage",
+    "test_utils.py::test_parse_date_round_trips_with_format_date"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 86759,
+  "prompt_tokens": 385,
+  "completion_tokens": 5461,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "6 passed in 0.01s",
+  "wall_seconds": 87.19,
+  "outcome": "accepted"
+}

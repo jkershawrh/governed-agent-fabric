@@ -1,0 +1,24 @@
+{
+  "case_id": "glm53-coding-052-debugging",
+  "category": "diverse_debugging",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_pagination.py::test_first_page_starts_at_the_beginning",
+    "test_pagination.py::test_last_partial_page",
+    "test_pagination.py::test_middle_pages",
+    "test_pagination.py::test_negative_page_is_rejected",
+    "test_pagination.py::test_page_count_covers_partial_pages",
+    "test_pagination.py::test_page_slice_is_one_based",
+    "test_pagination.py::test_page_zero_is_rejected"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 33562,
+  "prompt_tokens": 501,
+  "completion_tokens": 2219,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "8 passed in 0.01s",
+  "wall_seconds": 34.12,
+  "outcome": "accepted"
+}

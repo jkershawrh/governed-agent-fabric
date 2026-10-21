@@ -1,0 +1,52 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+________________ test_repeated_calls_are_served_from_the_cache _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10688b2c0>
+
+    def test_repeated_calls_are_served_from_the_cache(monkeypatch):
+        calls = []
+        original = weather._compute
+    
+        def counting_compute(city):
+            calls.append(city)
+            return original(city)
+    
+        monkeypatch.setattr(weather, "_compute", counting_compute)
+        first = weather.fetch_forecast("Bergen")
+        second = weather.fetch_forecast("Bergen")
+        assert first == second
+>       assert calls == ["Bergen"]
+E       AssertionError: assert ['Bergen', 'Bergen'] == ['Bergen']
+E         
+E         Left contains one more item: 'Bergen'
+E         Use -v to get more diff
+
+test_weather.py:26: AssertionError
+_______________________ test_cache_distinguishes_cities ________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1068a0d40>
+
+    def test_cache_distinguishes_cities(monkeypatch):
+        calls = []
+        original = weather._compute
+    
+        def counting_compute(city):
+            calls.append(city)
+            return original(city)
+    
+        monkeypatch.setattr(weather, "_compute", counting_compute)
+        weather.fetch_forecast("Tromso")
+        weather.fetch_forecast("Narvik")
+        weather.fetch_forecast("Tromso")
+>       assert calls == ["Tromso", "Narvik"]
+E       AssertionError: assert ['Tromso', 'Narvik', 'Tromso'] == ['Tromso', 'Narvik']
+E         
+E         Left contains one more item: 'Tromso'
+E         Use -v to get more diff
+
+test_weather.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED test_weather.py::test_repeated_calls_are_served_from_the_cache - Asser...
+FAILED test_weather.py::test_cache_distinguishes_cities - AssertionError: ass...
+2 failed, 2 passed in 0.01s

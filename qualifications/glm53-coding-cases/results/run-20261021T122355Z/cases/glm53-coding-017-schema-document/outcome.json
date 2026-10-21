@@ -1,0 +1,18 @@
+{
+  "case_id": "glm53-coding-017-schema-document",
+  "category": "schema_validated_document_generation",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_runbooks.py::test_runbook_validates_against_the_schema"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 8297,
+  "prompt_tokens": 523,
+  "completion_tokens": 518,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "2 passed in 0.00s",
+  "wall_seconds": 8.68,
+  "outcome": "accepted"
+}

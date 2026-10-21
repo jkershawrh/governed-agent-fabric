@@ -1,0 +1,44 @@
+F.FF                                                                     [100%]
+=================================== FAILURES ===================================
+____________________ test_each_greeter_greets_its_own_name _____________________
+
+    def test_each_greeter_greets_its_own_name():
+        greeters = build_greeters(["ada", "grace", "linus"])
+>       assert greeters["ada"]() == "Hello, ada!"
+E       AssertionError: assert 'Hello, linus!' == 'Hello, ada!'
+E         
+E         - Hello, ada!
+E         + Hello, linus!
+
+test_greeters.py:6: AssertionError
+___________________ test_each_reporter_reports_its_own_name ____________________
+
+    def test_each_reporter_reports_its_own_name():
+        reporters = build_reporters(["ada", "grace"])
+>       assert reporters["ada"]() == "report by ada"
+E       AssertionError: assert 'report by grace' == 'report by ada'
+E         
+E         - report by ada
+E         ?            ^^
+E         + report by grace
+E         ?           ++ ^^
+
+test_greeters.py:18: AssertionError
+_____________________ test_builders_accept_generator_input _____________________
+
+    def test_builders_accept_generator_input():
+        greeters = build_greeters(iter(["ada", "grace"]))
+>       assert greeters["ada"]() == "Hello, ada!"
+E       AssertionError: assert 'Hello, grace!' == 'Hello, ada!'
+E         
+E         - Hello, ada!
+E         ?         ^^
+E         + Hello, grace!
+E         ?        ++ ^^
+
+test_greeters.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED test_greeters.py::test_each_greeter_greets_its_own_name - AssertionErr...
+FAILED test_greeters.py::test_each_reporter_reports_its_own_name - AssertionE...
+FAILED test_greeters.py::test_builders_accept_generator_input - AssertionErro...
+3 failed, 1 passed in 0.01s

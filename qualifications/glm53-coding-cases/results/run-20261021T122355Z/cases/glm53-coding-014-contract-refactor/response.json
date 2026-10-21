@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Range helpers for the scaling pipeline.\"\"\"\n\n\ndef clamp(value, low, high):\n    \"\"\"Return value constrained to the closed interval [low, high].\"\"\"\n    if value < low:\n        return low\n    if value > high:\n        return high\n    return value\n\n\ndef rescale(value, source_low, source_high, target_low, target_high):\n    \"\"\"Map value from the source range onto the target range, clamped to it.\"\"\"\n    if source_high == source_low:\n        fraction = 0.0\n    else:\n        fraction = (value - source_low) / (source_high - source_low)\n    scaled = target_low + fraction * (target_high - target_low)\n    return clamp(scaled, target_low, target_high)\n```\n\nThe only change is in `rescale`: the duplicated bound-constraint branches (`if scaled < target_low: ...` / `if scaled > target_high: ...`) are replaced by a single call to `clamp(scaled, target_low, target_high)`. Since `clamp` returns `low` when the value is below it, `high` when above it, and the value otherwise, the observable behavior is identical \u2014 including degenerate cases like `source_high == source_low` (fraction `0.0`) and inverted target ranges \u2014 while the clamping logic now exists exactly once, in `clamp`.",
+  "usage": {
+    "completion_tokens": 1102,
+    "prompt_tokens": 473,
+    "total_tokens": 1575,
+    "completion_tokens_details": {
+      "reasoning_tokens": 817
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 15725,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

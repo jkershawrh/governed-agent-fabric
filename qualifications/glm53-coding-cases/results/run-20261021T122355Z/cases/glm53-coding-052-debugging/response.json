@@ -1,0 +1,20 @@
+{
+  "text": "**Diagnosis** \u2014 three off-by-one style bugs:\n\n1. `page_slice` treats `page` as zero-based: `start = page * per_page` makes page 1 start at index `per_page` (item 21). One-based pages need `start = (page - 1) * per_page`.\n2. `page_count` uses floor division (`total // per_page`), which drops a final partial page (45 items / 20 \u2192 2 instead of 3). It needs ceiling division.\n3. Nothing validates `page`, so page 0 (and negatives) slice silently instead of raising `ValueError`. Adding the guard in `page_slice` covers `page_items` too, since it delegates.\n\n```python\n\"\"\"One-based pagination for the results API.\"\"\"\n\nDEFAULT_PAGE_SIZE = 20\n\n\ndef page_count(total, per_page=DEFAULT_PAGE_SIZE):\n    \"\"\"Number of pages needed to list `total` items.\n\n    Rounds up so a final partial page is still counted: 45 items at\n    20 per page need 3 pages, and exactly 40 items need 2.\n    \"\"\"\n    return -(-total // per_page)\n\n\ndef page_slice(page, per_page=DEFAULT_PAGE_SIZE):\n    \"\"\"Zero-based [start, end) slice for a one-based page number.\n\n    Page 1 maps to [0, per_page). Page 0 and negative pages raise\n    ValueError.\n    \"\"\"\n    if page < 1:\n        raise ValueError(\"page must be a positive integer, got %r\" % (page,))\n    start = (page - 1) * per_page\n    end = page * per_page\n    return start, end\n\n\ndef page_items(items, page, per_page=DEFAULT_PAGE_SIZE):\n    \"\"\"Return the items on a one-based page.\n\n    Page 1 is the first `per_page` items; pages past the end return an\n    empty list; page 0 or negative pages raise ValueError.\n    \"\"\"\n    start, end = page_slice(page, per_page)\n    return items[start:end]\n```\n\n**Verification of the boundaries:**\n\n- `page_slice(1, 20)` \u2192 `(0, 20)` \u2014 page 1 starts at item 1. \u2714\n- `page_slice(3, 20)` \u2192 `(40, 60)`; `page_items(45_items, 3)` \u2192 last 5 items; `page_items(45_items, 4)` \u2192 `[]` (pages past the end are empty). \u2714\n- `page_count(45, 20)` \u2192 `-(-45 // 20)` \u2192 `3`; `page_count(40, 20)` \u2192 `2`; `page_count(0, 20)` \u2192 `0`. \u2714\n- `page_slice(0, ...)`, `page_slice(-2, ...)`, and via delegation `page_items(items, 0)` all raise `ValueError`. \u2714\n\nThe ceiling division `-(-total // per_page)` uses pure integer arithmetic (no float precision issues with large totals) and returns `0` for `total == 0`. Run `python3 -m pytest -q` to confirm the suite passes.",
+  "usage": {
+    "completion_tokens": 2219,
+    "prompt_tokens": 501,
+    "total_tokens": 2720,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1557
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 33562,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

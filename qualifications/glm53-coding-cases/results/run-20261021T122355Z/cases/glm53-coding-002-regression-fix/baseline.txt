@@ -1,0 +1,16 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+__________________________ test_next_day_in_february ___________________________
+
+    def test_next_day_in_february():
+        # 2027 is not a leap year; February has 28 days.
+>       assert next_day("2027-02-28") == "2027-03-01"
+E       AssertionError: assert '2027-02-29' == '2027-03-01'
+E         
+E         - 2027-03-01
+E         + 2027-02-29
+
+test_shifts.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED test_shifts.py::test_next_day_in_february - AssertionError: assert '20...
+1 failed, 3 passed in 0.01s

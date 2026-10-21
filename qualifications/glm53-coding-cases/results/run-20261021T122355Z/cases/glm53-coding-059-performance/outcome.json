@@ -1,0 +1,11 @@
+{
+  "case_id": "glm53-coding-059-performance",
+  "category": "diverse_performance",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_leaderboard.py::test_timing_repeated_top_k_fits_the_budget"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

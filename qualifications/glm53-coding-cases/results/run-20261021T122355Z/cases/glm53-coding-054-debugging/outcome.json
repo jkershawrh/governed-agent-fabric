@@ -1,0 +1,20 @@
+{
+  "case_id": "glm53-coding-054-debugging",
+  "category": "diverse_debugging",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_greeters.py::test_builders_accept_generator_input",
+    "test_greeters.py::test_each_greeter_greets_its_own_name",
+    "test_greeters.py::test_each_reporter_reports_its_own_name"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 27053,
+  "prompt_tokens": 381,
+  "completion_tokens": 1524,
+  "finish_reason": "stop",
+  "verifier_failing": [],
+  "verifier_output": "4 passed in 0.01s",
+  "wall_seconds": 27.56,
+  "outcome": "accepted"
+}
