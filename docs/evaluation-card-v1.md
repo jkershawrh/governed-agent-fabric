@@ -65,8 +65,8 @@ Card level: `construct`, `evaluation` binding digests (plan/freeze and report/re
 - `card_sha256` (digest of the card body) supports later notarization, for example into the are-immutable-ledger, but the card itself is unsigned in pipeline mode. Pilot mode verifies the measured record's signature; the issuer remains responsible for truth.
 - No card grants execution authority, production eligibility or fleet capacity.
 
-## Next wiring
+## Wiring status
 
-- `value-evidence-framework` consumption: `vef validate/score` over emitted cards.
-- `are-immutable-ledger` notarization of `card_sha256` per qualification run.
-- Launchpad and platform-dashboard display of the card as the standard qualification artifact.
+- `value-evidence-framework` consumption exists on its `codex/evaluation-card-v1` branch (unmerged): `vef evalcard <card> --uri <uri>` validates the card against a pinned schema copy and derives a structured evidence source. A RED verdict derives `rejected`/`unverified`; a LIVE card with claimable pass-all-k for every system derives `candidate` at `medium` at most. Cards cannot make a claim `accepted`.
+- `are-immutable-ledger` notarization exists on its `codex/evaluation-card-v1` branch (unmerged): `adapters/evalcard/evalcard_to_ledger.py notarize` chains the card bytes with the card digest as both idempotency key and input hash, and `verify` checks the proof receipt against the ledger.
+- Display in Launchpad or platform-dashboard remains unwired.
