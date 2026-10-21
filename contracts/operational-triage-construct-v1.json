@@ -1,0 +1,7 @@
+{
+  "schema_version": "fabric.construct-statement/v1",
+  "workload": "operational-triage",
+  "statement": "Whether a candidate can interpret one bounded operational snapshot - receipt, rule and evaluation time - into the frozen access-triage decision of class, state and evidence identifiers, without any execution authority.",
+  "metric": "Exact-output GREEN grade per case against frozen references within the declared per-trial deadline, reported as single-attempt rate, pass@k and pass-and-k over cases with Wilson 95% intervals.",
+  "gaming_analysis": "A lookup table keyed to input digests could satisfy exact-output grading without interpretation capability; replay candidates are therefore labeled REHEARSAL and deterministic controls are reported as their own systems rather than merged with model results. Schema-valid but incorrect decisions remain RED, and deadlines are enforced per trial, so truncation and stalling cannot pass. Residual risk: frozen references are operational snapshots with imported grades, not independent human ground truth; passing does not establish field generalization, and a digest-keyed replay of previously exposed cases would pass this metric, which is why evidence labels and split disclosure are part of the card."
+}
