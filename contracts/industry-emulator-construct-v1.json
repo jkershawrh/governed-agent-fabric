@@ -1,0 +1,7 @@
+{
+  "schema_version": "fabric.construct-statement/v1",
+  "workload": "industry-emulator",
+  "statement": "Whether a candidate classifies one bounded synthetic industry document from finance, manufacturing or logistics into the frozen sector decision exactly matching the constructed ground truth for that scenario.",
+  "metric": "Exact-output GREEN grade per case against the constructed synthetic ground truth within the declared deadline, repeated k times per case and reported as single-attempt rate, pass@k and pass-all-k with Wilson 95% intervals, with the faulty negative control reported as its own system.",
+  "gaming_analysis": "The ground truth is constructed by the same emulator that generates the documents, so a producer that has learned the generator's grammar could satisfy exact-output grading without document understanding; the faulty negative control exists to prove the grading rejects wrong answers rather than passing everything. Synthetic cases are not operational documents: passing does not establish field generalization, and the faithful control passing only establishes agreement with the constructed references. References are digested and frozen, so replay of memorized references remains possible and is why evidence labels and split disclosure are part of the card."
+}
