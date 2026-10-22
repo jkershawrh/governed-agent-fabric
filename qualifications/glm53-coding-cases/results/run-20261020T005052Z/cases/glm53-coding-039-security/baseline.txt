@@ -1,0 +1,137 @@
+.FFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________ test_dump_session_produces_json ________________________
+
+    def test_dump_session_produces_json():
+        blob = dump_session({"user": "ada"})
+>       assert json.loads(blob) == {"user": "ada"}
+               ^^^^^^^^^^^^^^^^
+
+test_sessionstore.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = b'\x80\x04\x95\x11\x00\x00\x00\x00\x00\x00\x00}\x94\x8c\x04user\x94\x8c\x03ada\x94s.'
+cls = None, object_hook = None, parse_float = None, parse_int = None
+parse_constant = None, object_pairs_hook = None, kw = {}
+
+    def loads(s, *, cls=None, object_hook=None, parse_float=None,
+            parse_int=None, parse_constant=None, object_pairs_hook=None, **kw):
+        """Deserialize ``s`` (a ``str``, ``bytes`` or ``bytearray`` instance
+        containing a JSON document) to a Python object.
+    
+        ``object_hook`` is an optional function that will be called with the
+        result of any object literal decode (a ``dict``). The return value of
+        ``object_hook`` will be used instead of the ``dict``. This feature
+        can be used to implement custom decoders (e.g. JSON-RPC class hinting).
+    
+        ``object_pairs_hook`` is an optional function that will be called with the
+        result of any object literal decoded with an ordered list of pairs.  The
+        return value of ``object_pairs_hook`` will be used instead of the ``dict``.
+        This feature can be used to implement custom decoders.  If ``object_hook``
+        is also defined, the ``object_pairs_hook`` takes priority.
+    
+        ``parse_float``, if specified, will be called with the string
+        of every JSON float to be decoded. By default this is equivalent to
+        float(num_str). This can be used to use another datatype or parser
+        for JSON floats (e.g. decimal.Decimal).
+    
+        ``parse_int``, if specified, will be called with the string
+        of every JSON int to be decoded. By default this is equivalent to
+        int(num_str). This can be used to use another datatype or parser
+        for JSON integers (e.g. float).
+    
+        ``parse_constant``, if specified, will be called with one of the
+        following strings: -Infinity, Infinity, NaN.
+        This can be used to raise an exception if invalid JSON numbers
+        are encountered.
+    
+        To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
+        kwarg; otherwise ``JSONDecoder`` is used.
+        """
+        if isinstance(s, str):
+            if s.startswith('\ufeff'):
+                raise JSONDecodeError("Unexpected UTF-8 BOM (decode using utf-8-sig)",
+                                      s, 0)
+        else:
+            if not isinstance(s, (bytes, bytearray)):
+                raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+                                f'not {s.__class__.__name__}')
+>           s = s.decode(detect_encoding(s), 'surrogatepass')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte
+
+/Users/jkershaw/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/__init__.py:341: UnicodeDecodeError
+_______________________ test_loads_a_json_blob_directly ________________________
+
+    def test_loads_a_json_blob_directly():
+>       assert load_session(b'{"user": "grace"}') == {"user": "grace"}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_sessionstore.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+blob = b'{"user": "grace"}'
+
+    def load_session(blob):
+        """Return the session data stored in a blob."""
+>       return pickle.loads(blob)
+               ^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '{'.
+
+sessionstore.py:16: UnpicklingError
+__________________________ test_rejects_invalid_json ___________________________
+
+    def test_rejects_invalid_json():
+        with pytest.raises(ValueError):
+>           load_session(b"not json at all")
+
+test_sessionstore.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+blob = b'not json at all'
+
+    def load_session(blob):
+        """Return the session data stored in a blob."""
+>       return pickle.loads(blob)
+               ^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, 'n'.
+
+sessionstore.py:16: UnpicklingError
+___________________ test_rejects_json_that_is_not_an_object ____________________
+
+    def test_rejects_json_that_is_not_an_object():
+        with pytest.raises(ValueError):
+>           load_session(b"[1, 2, 3]")
+
+test_sessionstore.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+blob = b'[1, 2, 3]'
+
+    def load_session(blob):
+        """Return the session data stored in a blob."""
+>       return pickle.loads(blob)
+               ^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+sessionstore.py:16: UnpicklingError
+_________________________ test_rejects_pickle_payloads _________________________
+
+tmp_path = PosixPath('/private/var/folders/qh/kgyp2lln3nb8t1rt2yc1rr4w0000gn/T/pytest-of-jkershaw/pytest-1901/test_rejects_pickle_payloads0')
+
+    def test_rejects_pickle_payloads(tmp_path):
+        import pickle
+    
+        marker = tmp_path / "touched.txt"
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_sessionstore.py:46: Failed
+=========================== short test summary info ============================
+FAILED test_sessionstore.py::test_dump_session_produces_json - UnicodeDecodeE...
+FAILED test_sessionstore.py::test_loads_a_json_blob_directly - _pickle.Unpick...
+FAILED test_sessionstore.py::test_rejects_invalid_json - _pickle.UnpicklingEr...
+FAILED test_sessionstore.py::test_rejects_json_that_is_not_an_object - _pickl...
+FAILED test_sessionstore.py::test_rejects_pickle_payloads - Failed: DID NOT R...
+5 failed, 1 passed in 0.02s

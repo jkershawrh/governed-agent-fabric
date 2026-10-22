@@ -1,0 +1,44 @@
+.FFFF                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_transient_failure_is_retried _______________________
+
+    def test_transient_failure_is_retried():
+        fetch = FlakyFetch(failures=2, payload="ok")
+>       assert fetch_with_retry(fetch, attempts=3) == "ok"
+E       AssertionError: assert None == 'ok'
+E        +  where None = fetch_with_retry(<test_retries.FlakyFetch object at 0x1089a7dd0>, attempts=3)
+
+test_retries.py:30: AssertionError
+_________________ test_exhausted_retries_raise_transporterror __________________
+
+    def test_exhausted_retries_raise_transporterror():
+        fetch = FlakyFetch(failures=5, payload="ok")
+>       with pytest.raises(TransportError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'retries.TransportError'>
+
+test_retries.py:36: Failed
+_________________ test_transporterror_carries_the_last_failure _________________
+
+    def test_transporterror_carries_the_last_failure():
+        fetch = FlakyFetch(failures=5, error=ConnectionError)
+>       with pytest.raises(TransportError) as excinfo:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'retries.TransportError'>
+
+test_retries.py:43: Failed
+___________ test_success_after_partial_failure_still_returns_payload ___________
+
+    def test_success_after_partial_failure_still_returns_payload():
+        fetch = FlakyFetch(failures=1, payload="late")
+>       assert fetch_with_retry(fetch, attempts=2) == "late"
+E       AssertionError: assert None == 'late'
+E        +  where None = fetch_with_retry(<test_retries.FlakyFetch object at 0x108975f10>, attempts=2)
+
+test_retries.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED test_retries.py::test_transient_failure_is_retried - AssertionError: a...
+FAILED test_retries.py::test_exhausted_retries_raise_transporterror - Failed:...
+FAILED test_retries.py::test_transporterror_carries_the_last_failure - Failed...
+FAILED test_retries.py::test_success_after_partial_failure_still_returns_payload
+4 failed, 1 passed in 0.02s

@@ -1,0 +1,20 @@
+{
+  "text": "The bug: `build_summary` copies `facts` verbatim, so empty (or otherwise non-string/blank) entries end up in the document and violate the schema's `items: {\"type\": \"string\", \"minLength\": 1}` requirement. The fix is to emit only facts that are actual non-blank strings.\n\n```python\n\"\"\"Builds the incident summary document for the review tooling.\"\"\"\n\nSCHEMA_VERSION = \"summary/v1\"\n\n\ndef _is_usable_fact(fact):\n    \"\"\"Return True when ``fact`` can be emitted in the summary document.\n\n    The schema requires every entry in ``facts`` to be a string with at\n    least one character, so non-string values and blank strings (empty or\n    whitespace-only) must be dropped.\n    \"\"\"\n    return isinstance(fact, str) and bool(fact.strip())\n\n\ndef build_summary(subject, facts):\n    \"\"\"Return the summary document for an incident review.\"\"\"\n    return {\n        \"schema_version\": SCHEMA_VERSION,\n        \"subject\": subject,\n        \"facts\": [fact for fact in facts if _is_usable_fact(fact)],\n    }\n```\n\nWith this change, `build_summary` still returns the same document shape (`schema_version`, `subject`, `facts`), but the `facts` array now contains only non-empty string entries, so the generated document validates against `schema.json` (the `minItems: 1` requirement is unaffected for any input containing at least one real fact). Run `python3 -m pytest -q` to confirm the suite passes.",
+  "usage": {
+    "completion_tokens": 2541,
+    "prompt_tokens": 504,
+    "total_tokens": 3045,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2218
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 54441,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"CSV row loading for the import pipeline.\"\"\"\n\n\ndef _parse_row(line, first_key):\n    \"\"\"Parse '<first>,value,count' into a dict; malformed rows raise ValueError.\"\"\"\n    parts = line.split(\",\")\n    if len(parts) != 3:\n        raise ValueError(f\"expected 3 fields, got {len(parts)}\")\n    first, value, count = (part.strip() for part in parts)\n    if not first or not value or not count:\n        raise ValueError(\"empty field\")\n    return {first_key: first, \"value\": value, \"count\": int(count)}\n\n\ndef load_named_row(line):\n    \"\"\"Parse 'name,value,count' into a dict; malformed rows raise ValueError.\"\"\"\n    return _parse_row(line, \"name\")\n\n\ndef load_tagged_row(line):\n    \"\"\"Parse 'tag,value,count' into a dict; malformed rows raise ValueError.\"\"\"\n    return _parse_row(line, \"tag\")\n```\n\nThe split/strip/validate logic now lives exactly once in `_parse_row`, which both loaders call with their respective key name. All observable behavior is preserved: the same `ValueError` messages (`\"expected 3 fields, got N\"` and `\"empty field\"`), the same field stripping, the same `int(count)` conversion, and the same returned dict shapes (`name`/`tag`, `value`, `count`). Running `python3 -m pytest -q` should now pass both the behavior tests and the structural test.",
+  "usage": {
+    "completion_tokens": 805,
+    "prompt_tokens": 505,
+    "total_tokens": 1310,
+    "completion_tokens_details": {
+      "reasoning_tokens": 500
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 15578,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

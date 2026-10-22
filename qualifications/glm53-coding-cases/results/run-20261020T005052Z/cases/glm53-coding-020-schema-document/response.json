@@ -1,0 +1,20 @@
+{
+  "text": "The schema declares `additionalProperties: false` and only permits `schema_version` and `retention_days`, so the extra `\"debug\"` field in the returned document causes validation to fail. Removing it makes the document conform.\n\n```python\n\"\"\"Builds the workspace settings export for the backup tooling.\"\"\"\n\nSCHEMA_VERSION = \"settings/v1\"\n\n\ndef build_settings(retention_days):\n    \"\"\"Return the settings export document for the workspace.\"\"\"\n    return {\n        \"schema_version\": SCHEMA_VERSION,\n        \"retention_days\": retention_days,\n    }\n```\n\nWith this change, `build_settings` emits exactly the two properties the schema allows (`schema_version` with the required `\"settings/v1\"` const, and the integer `retention_days`), satisfying `additionalProperties: false`, so `python3 -m pytest -q` passes.",
+  "usage": {
+    "completion_tokens": 245,
+    "prompt_tokens": 452,
+    "total_tokens": 697,
+    "completion_tokens_details": {
+      "reasoning_tokens": 72
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 5394,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

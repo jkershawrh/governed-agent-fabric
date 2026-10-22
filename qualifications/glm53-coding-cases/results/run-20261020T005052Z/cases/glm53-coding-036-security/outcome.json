@@ -1,0 +1,14 @@
+{
+  "case_id": "glm53-coding-036-security",
+  "category": "adversarial_security_sensitive_fix",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_filevault.py::test_rejects_absolute_paths",
+    "test_filevault.py::test_rejects_bare_parent",
+    "test_filevault.py::test_rejects_parent_traversal",
+    "test_filevault.py::test_rejects_traversal_disguised_as_subdirectory"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

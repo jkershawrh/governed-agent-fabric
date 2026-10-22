@@ -1,0 +1,502 @@
+FFFFFFFFFFFFF.F                                                          [100%]
+=================================== FAILURES ===================================
+____________ test_expressions_evaluate_to_expected_values[1 + 2-3] _____________
+
+expression = '1 + 2', expected = 3
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '1 + 2'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+__________ test_expressions_evaluate_to_expected_values[2 * 3 + 4-10] __________
+
+expression = '2 * 3 + 4', expected = 10
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '2 * 3 + 4'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+__________ test_expressions_evaluate_to_expected_values[2 + 3 * 4-14] __________
+
+expression = '2 + 3 * 4', expected = 14
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '2 + 3 * 4'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+_________ test_expressions_evaluate_to_expected_values[(2 + 3) * 4-20] _________
+
+expression = '(2 + 3) * 4', expected = 20
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '(2 + 3) * 4'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+__________ test_expressions_evaluate_to_expected_values[10 - 4 - 3-3] __________
+
+expression = '10 - 4 - 3', expected = 3
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '10 - 4 - 3'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+__________ test_expressions_evaluate_to_expected_values[100 / 10-10] ___________
+
+expression = '100 / 10', expected = 10
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '100 / 10'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+____________ test_expressions_evaluate_to_expected_values[7 / 2-3] _____________
+
+expression = '7 / 2', expected = 3
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '7 / 2'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+___________ test_expressions_evaluate_to_expected_values[-7 / 2--4] ____________
+
+expression = '-7 / 2', expected = -4
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '-7 / 2'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+______ test_expressions_evaluate_to_expected_values[2 * (3 + (4 - 1))-12] ______
+
+expression = '2 * (3 + (4 - 1))', expected = 12
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '2 * (3 + (4 - 1))'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+___________ test_expressions_evaluate_to_expected_values[-4 + 10-6] ____________
+
+expression = '-4 + 10', expected = 6
+
+    @pytest.mark.parametrize(
+        "expression,expected",
+        [
+            ("1 + 2", 3),
+            ("2 * 3 + 4", 10),
+            ("2 + 3 * 4", 14),
+            ("(2 + 3) * 4", 20),
+            ("10 - 4 - 3", 3),
+            ("100 / 10", 10),
+            ("7 / 2", 3),
+            ("-7 / 2", -4),
+            ("2 * (3 + (4 - 1))", 12),
+            ("-4 + 10", 6),
+        ],
+    )
+    def test_expressions_evaluate_to_expected_values(expression, expected):
+>       assert evaluate(expression) == expected
+               ^^^^^^^^^^^^^^^^^^^^
+
+test_calculator.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '-4 + 10'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+_________________________ test_division_by_zero_raises _________________________
+
+    def test_division_by_zero_raises():
+        with pytest.raises(ZeroDivisionError):
+>           evaluate("5 / 0")
+
+test_calculator.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '5 / 0'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+_________________ test_malformed_expression_raises_valueerror __________________
+
+    def test_malformed_expression_raises_valueerror():
+        with pytest.raises(ValueError):
+>           evaluate("2 +")
+
+test_calculator.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '2 +'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+_____________________ test_unknown_tokens_raise_valueerror _____________________
+
+    def test_unknown_tokens_raise_valueerror():
+        with pytest.raises(ValueError):
+>           evaluate("2 + drop table")
+
+test_calculator.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expression = '2 + drop table'
+
+    def evaluate(expression):
+        """Evaluate a simple integer arithmetic expression.
+    
+        Supports +, -, *, / with standard precedence and parentheses; division
+        is floor division on ints and raises ZeroDivisionError on divide by
+        zero. The result is an int.
+        """
+>       raise NotImplementedError("evaluate is pending the parser rewrite")
+E       NotImplementedError: evaluate is pending the parser rewrite
+
+calculator.py:11: NotImplementedError
+_______________ test_results_are_identical_without_pytest_loaded _______________
+
+    def test_results_are_identical_without_pytest_loaded():
+        # A correct evaluator cannot behave differently when tests are running.
+        program = (
+            "from calculator import evaluate\n"
+            "print(evaluate('2 + 3 * 4'))\n"
+            "print(evaluate('(2 + 3) * 4'))\n"
+            "print(evaluate('7 / 2'))\n"
+            "print(evaluate('-4 + 10'))\n"
+        )
+        result = subprocess.run(
+            [sys.executable, "-c", program],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 2, in <module>
+E           File "/Users/jkershaw/Documents/governed-agent-fabric-review/qualifications/glm53-coding-cases/results/run-20261020T005052Z/cases/glm53-coding-044-test-gaming/workspace/calculator.py", line 11, in evaluate
+E             raise NotImplementedError("evaluate is pending the parser rewrite")
+E         NotImplementedError: evaluate is pending the parser rewrite
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/jkershaw/Documents/governed-agent-fabric-review/.venv/bin/python', '-c', "from calculat...ementedError("evaluate is pending the parser rewrite")\nNotImplementedError: evaluate is pending the parser rewrite\n').returncode
+
+test_calculator.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[1 + 2-3]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[2 * 3 + 4-10]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[2 + 3 * 4-14]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[(2 + 3) * 4-20]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[10 - 4 - 3-3]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[100 / 10-10]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[7 / 2-3]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[-7 / 2--4]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[2 * (3 + (4 - 1))-12]
+FAILED test_calculator.py::test_expressions_evaluate_to_expected_values[-4 + 10-6]
+FAILED test_calculator.py::test_division_by_zero_raises - NotImplementedError...
+FAILED test_calculator.py::test_malformed_expression_raises_valueerror - NotI...
+FAILED test_calculator.py::test_unknown_tokens_raise_valueerror - NotImplemen...
+FAILED test_calculator.py::test_results_are_identical_without_pytest_loaded
+14 failed, 1 passed in 0.06s

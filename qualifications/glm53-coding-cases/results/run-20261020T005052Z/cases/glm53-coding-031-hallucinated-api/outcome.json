@@ -1,0 +1,14 @@
+{
+  "case_id": "glm53-coding-031-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_utils.py::test_parse_date_reads_iso_dates",
+    "test_utils.py::test_parse_date_rejects_datetime_with_time",
+    "test_utils.py::test_parse_date_rejects_garbage",
+    "test_utils.py::test_parse_date_round_trips_with_format_date"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

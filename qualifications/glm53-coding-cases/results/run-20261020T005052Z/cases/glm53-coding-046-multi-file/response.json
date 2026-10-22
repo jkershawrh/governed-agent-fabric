@@ -1,0 +1,20 @@
+{
+  "text": "Here are the updated files. `models.py` gains a `User.from_dict` classmethod that strictly validates the `to_dict` field set (raising `ValueError` on missing or unknown keys), and `store.py` gains `UserStore.load` which reads the JSON written by `save` and rebuilds every record via `User.from_dict` (looked up at call time, so the load path always goes through `from_dict`).\n\n**models.py**\n```python\n\"\"\"Domain models for the membership service.\"\"\"\n\n\nclass User:\n    def __init__(self, user_id, name, email):\n        self.user_id = user_id\n        self.name = name\n        self.email = email\n\n    def to_dict(self):\n        return {\"user_id\": self.user_id, \"name\": self.name, \"email\": self.email}\n\n    @classmethod\n    def from_dict(cls, data):\n        \"\"\"Build a User from a dict containing exactly the to_dict fields.\n\n        Raises ValueError if any field is missing or unknown.\n        \"\"\"\n        if not isinstance(data, dict):\n            raise ValueError(\"user data must be a dict\")\n        expected = {\"user_id\", \"name\", \"email\"}\n        provided = set(data)\n        missing = sorted(expected - provided)\n        unknown = sorted(provided - expected)\n        if missing:\n            raise ValueError(\"missing fields: \" + \", \".join(missing))\n        if unknown:\n            raise ValueError(\"unknown fields: \" + \", \".join(unknown))\n        return cls(data[\"user_id\"], data[\"name\"], data[\"email\"])\n\n    def __eq__(self, other):\n        return isinstance(other, User) and self.to_dict() == other.to_dict()\n\n    def __repr__(self):\n        return f\"User({self.user_id!r}, {self.name!r}, {self.email!r})\"\n```\n\n**store.py**\n```python\n\"\"\"JSON-backed store for membership users.\"\"\"\n\nimport json\n\nfrom models import User\n\n\nclass UserStore:\n    def __init__(self):\n        self._users = []\n\n    def add(self, user):\n        self._users.append(user)\n        return len(self._users)\n\n    def save(self, path):\n        with open(path, \"w\") as stream:\n            json.dump([u.to_dict() for u in self._users], stream)\n\n    def load(self, path):\n        \"\"\"Rebuild the store's users from a JSON file written by save().\n\n        Each record is reconstructed through User.from_dict, so the same\n        validation rules apply on the load path. Returns the store.\n        \"\"\"\n        with open(path) as stream:\n            records = json.load(stream)\n        if not isinstance(records, list):\n            raise ValueError(\"saved data must be a list of user records\")\n        self._users = [User.from_dict(record) for record in records]\n        return self\n\n    def all_users(self):\n        return list(self._users)\n```\n\nNotes on behavior:\n- `User.from_dict({\"user_id\": ..., \"name\": ..., \"email\": ...})` round-trips with `to_dict`; dropping any of the three keys or adding any extra key raises `ValueError` (with the offending field names in the message), as does passing a non-dict.\n- `UserStore.load(path)` accepts both `str` and `pathlib.Path` paths, replaces the store's contents with the rebuilt users (built atomically \u2014 a bad record leaves the existing users untouched and propagates the `ValueError` from `from_dict`), and returns `self` so it can be chained (e.g. `UserStore().load(p).all_users()`).\n- No other files were modified; run `python3 -m pytest -q` to verify.",
+  "usage": {
+    "completion_tokens": 9465,
+    "prompt_tokens": 542,
+    "total_tokens": 10007,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8694
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 205005,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

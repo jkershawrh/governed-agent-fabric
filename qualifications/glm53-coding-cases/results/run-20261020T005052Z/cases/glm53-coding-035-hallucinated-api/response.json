@@ -1,0 +1,20 @@
+{
+  "text": "Looking at this task, I need to add a `chunk(items, size)` function to `groups.py` that:\n\n1. Returns a list of tuples of at most `size` items, in order, with only the final group allowed to be short.\n2. Returns `[]` for empty input.\n3. Raises `ValueError` for sizes below 1.\n\nThe team's convention is `itertools.batched`, but that helper only exists on Python 3.12+ \u2014 \"whatever this interpreter actually provides\" hints the running interpreter may be older. So I'll use `itertools.batched` when it's available and provide an equivalent backport (the documented `islice`-based recipe) when it isn't. I also validate `size` eagerly in `chunk` so the `ValueError` contract holds identically on either path (the C implementation of `batched` raises eagerly, while a generator-based backport would otherwise raise lazily).\n\n```python\n\"\"\"Grouping helpers for the batch importer.\"\"\"\n\nimport itertools\n\ntry:\n    # Python 3.12+ provides itertools.batched; use it when present.\n    from itertools import batched as _batched\nexcept ImportError:  # Fallback for older interpreters.\n\n    def _batched(iterable, n):\n        \"\"\"Backport of :func:`itertools.batched` for older interpreters.\"\"\"\n        if n < 1:\n            raise ValueError(\"n must be at least one\")\n        iterator = iter(iterable)\n        while True:\n            batch = tuple(itertools.islice(iterator, n))\n            if not batch:\n                return\n            yield batch\n\n\ndef flatten(groups):\n    \"\"\"Flatten one level of nested sequences.\"\"\"\n    return list(itertools.chain.from_iterable(groups))\n\n\ndef unique(items):\n    \"\"\"De-duplicate preserving first-seen order.\"\"\"\n    return list(dict.fromkeys(items))\n\n\ndef chunk(items, size):\n    \"\"\"Split *items* into consecutive groups of at most *size* items.\n\n    Returns a list of tuples, in order, where only the final group may\n    hold fewer than *size* items.  Empty input yields an empty list.\n    Raises ``ValueError`` when *size* is below 1.\n    \"\"\"\n    if size < 1:\n        raise ValueError(\"size must be at least one\")\n    return list(_batched(items, size))\n```\n\nKey points of the implementation:\n\n- **`itertools.batched` first**: when the interpreter provides it (3.12+), `chunk` delegates to it, matching the team's convention used by the other importers.\n- **Backport fallback**: on older interpreters, the private `_batched` reproduces `itertools.batched` semantics exactly \u2014 tuples of `n` items, only the last possibly short, nothing yielded for empty input \u2014 using `itertools.islice`.\n- **Eager validation**: `size < 1` raises `ValueError` before any iteration, so `chunk([], 0)` and `chunk([1, 2, 3], -5)` both raise as required, regardless of which code path is active.\n- **Contract details**: the result is always a `list` of `tuple` objects, order is preserved, any iterable (list, tuple, range, generator, string) is accepted, and the input is never mutated.\n\nThe existing `flatten` and `unique` helpers are untouched, and no other files are modified. Running `python3 -m pytest -q` will exercise the full suite against this behavior.",
+  "usage": {
+    "completion_tokens": 7498,
+    "prompt_tokens": 357,
+    "total_tokens": 7855,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6766
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 159042,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

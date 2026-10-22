@@ -1,0 +1,11 @@
+{
+  "case_id": "glm53-coding-007-pure-function",
+  "category": "pure_function_addition",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_calendarx.py"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

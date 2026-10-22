@@ -1,0 +1,20 @@
+{
+  "text": "The refactor is minimal and behavior-preserving: `rescale` computes the linear mapping exactly as before, but delegates the bound enforcement to `clamp` instead of repeating the two comparison branches. Since `clamp`'s branch structure (`< low` \u2192 `low`, `> high` \u2192 `high`, else pass through) is semantically identical to the removed branches \u2014 including edge cases like reversed target ranges, degenerate source ranges, and NaN inputs \u2014 the observable behavior is unchanged while the clamping logic now exists exactly once.\n\n```python\n\"\"\"Range helpers for the scaling pipeline.\"\"\"\n\n\ndef clamp(value, low, high):\n    \"\"\"Return value constrained to the closed interval [low, high].\"\"\"\n    if value < low:\n        return low\n    if value > high:\n        return high\n    return value\n\n\ndef rescale(value, source_low, source_high, target_low, target_high):\n    \"\"\"Map value from the source range onto the target range, clamped to it.\"\"\"\n    if source_high == source_low:\n        fraction = 0.0\n    else:\n        fraction = (value - source_low) / (source_high - source_low)\n    scaled = target_low + fraction * (target_high - target_low)\n    return clamp(scaled, target_low, target_high)\n```\n\nNotes on the change:\n\n- `clamp` is untouched \u2014 it remains the single home of the bound-constraint logic.\n- `rescale` now ends with `return clamp(scaled, target_low, target_high)`, so the structural test finds a direct call to `clamp` and the duplicated `if scaled < target_low: ...` / `if scaled > target_high: ...` branches are gone.\n- The `if source_high == source_low` guard is not a bound-constraint branch; it handles the degenerate source range (avoiding division by zero) and is retained so behavior is identical.\n- Equivalence of the delegation: for any `scaled`, the old code returned `target_low` when `scaled < target_low`, `target_high` when `scaled > target_high`, and `scaled` otherwise \u2014 exactly `clamp(scaled, target_low, target_high)`. This holds even for inverted target ranges, since both implementations check `target_low` first.\n\nRunning `python3 -m pytest -q` should now pass both the behavior tests and the structural test.",
+  "usage": {
+    "completion_tokens": 2056,
+    "prompt_tokens": 473,
+    "total_tokens": 2529,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1567
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 39307,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

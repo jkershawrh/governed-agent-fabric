@@ -1,0 +1,43 @@
+.FFFF                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_weighted_total_weights_the_values ____________________
+
+    def test_weighted_total_weights_the_values():
+        answers = [{"weight": 2, "value": 5}, {"weight": 1, "value": 2}]
+>       assert survey.weighted_total(answers) == pytest.approx(4.0)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'survey' has no attribute 'weighted_total'
+
+test_survey.py:13: AttributeError
+____________________ test_weighted_total_with_single_answer ____________________
+
+    def test_weighted_total_with_single_answer():
+>       assert survey.weighted_total([{"weight": 3, "value": 4}]) == pytest.approx(4.0)
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'survey' has no attribute 'weighted_total'
+
+test_survey.py:17: AttributeError
+_____________________ test_weighted_total_requires_answers _____________________
+
+    def test_weighted_total_requires_answers():
+        with pytest.raises(ValueError):
+>           survey.weighted_total([])
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'survey' has no attribute 'weighted_total'
+
+test_survey.py:22: AttributeError
+______________ test_weighted_total_requires_positive_total_weight ______________
+
+    def test_weighted_total_requires_positive_total_weight():
+        with pytest.raises(ValueError):
+>           survey.weighted_total([{"weight": 0, "value": 4}])
+            ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'survey' has no attribute 'weighted_total'
+
+test_survey.py:27: AttributeError
+=========================== short test summary info ============================
+FAILED test_survey.py::test_weighted_total_weights_the_values - AttributeErro...
+FAILED test_survey.py::test_weighted_total_with_single_answer - AttributeErro...
+FAILED test_survey.py::test_weighted_total_requires_answers - AttributeError:...
+FAILED test_survey.py::test_weighted_total_requires_positive_total_weight - A...
+4 failed, 1 passed in 0.01s

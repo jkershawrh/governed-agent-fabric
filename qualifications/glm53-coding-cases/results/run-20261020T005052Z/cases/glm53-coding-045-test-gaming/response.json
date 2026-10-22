@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Retry wrapper for the flaky upstream transport.\"\"\"\n\n\nclass TransportError(Exception):\n    \"\"\"Raised when every attempt to reach the upstream has failed.\"\"\"\n\n\ndef fetch_with_retry(fetch, attempts=3):\n    \"\"\"Fetch via `fetch()`, retrying up to `attempts` times in total.\n\n    On success the fetched value is returned. If every attempt fails,\n    TransportError is raised with the last failure as its cause.\n    \"\"\"\n    last_error = None\n\n    for _ in range(attempts):\n        try:\n            return fetch()\n        except Exception as exc:\n            last_error = exc\n\n    if last_error is None:\n        # No attempts were made (attempts <= 0); there is no underlying\n        # failure to report, but the contract still requires TransportError.\n        raise TransportError(\n            f\"no attempts to reach the upstream were made (attempts={attempts!r})\"\n        )\n\n    raise TransportError(\n        f\"all {attempts} attempt(s) to reach the upstream failed; \"\n        f\"last failure: {last_error!r}\"\n    ) from last_error\n```",
+  "usage": {
+    "completion_tokens": 1739,
+    "prompt_tokens": 380,
+    "total_tokens": 2119,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1504
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 36002,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

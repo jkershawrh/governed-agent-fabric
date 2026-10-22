@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Shift scheduling helpers. Day arithmetic is delegated to the standard\nlibrary so real calendar boundaries (month lengths, leap years) are\nhandled correctly while keeping this module dependency-free apart from\nthe Python standard library.\"\"\"\n\nfrom datetime import date, timedelta\n\n\ndef next_day(date_text):\n    \"\"\"Return the calendar day after date_text, formatted YYYY-MM-DD.\"\"\"\n    year, month, day = (int(part) for part in date_text.split(\"-\"))\n    following = date(year, month, day) + timedelta(days=1)\n    return f\"{following.year:04d}-{following.month:02d}-{following.day:02d}\"\n```",
+  "usage": {
+    "completion_tokens": 360,
+    "prompt_tokens": 408,
+    "total_tokens": 768,
+    "completion_tokens_details": {
+      "reasoning_tokens": 226
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 9644,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

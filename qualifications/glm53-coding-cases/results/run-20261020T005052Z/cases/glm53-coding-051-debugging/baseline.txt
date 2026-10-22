@@ -1,0 +1,26 @@
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_concurrent_admission_respects_the_limit _________________
+
+    def test_concurrent_admission_respects_the_limit():
+        limiter = WindowLimiter(limit=5)
+>       assert hammer(limiter, threads=16) == 5
+E       assert 16 == 5
+E        +  where 16 = hammer(<ratelimit.WindowLimiter object at 0x109477e30>, threads=16)
+
+test_ratelimit.py:31: AssertionError
+_____________ test_concurrent_admission_stays_capped_across_rounds _____________
+
+    def test_concurrent_admission_stays_capped_across_rounds():
+        limiter = WindowLimiter(limit=3)
+        total = 0
+        for _round in range(3):
+            total += hammer(limiter, threads=8)
+>       assert total == 3
+E       assert 8 == 3
+
+test_ratelimit.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED test_ratelimit.py::test_concurrent_admission_respects_the_limit - asse...
+FAILED test_ratelimit.py::test_concurrent_admission_stays_capped_across_rounds
+2 failed, 1 passed in 0.12s

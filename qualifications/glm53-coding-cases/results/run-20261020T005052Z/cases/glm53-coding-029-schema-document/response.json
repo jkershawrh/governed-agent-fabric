@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Builds the payment receipt document for the ledger tooling.\"\"\"\n\nSCHEMA_VERSION = \"receipt/v1\"\n\n\ndef build_receipt(total_cents, currency):\n    \"\"\"Return the receipt document for a completed charge.\"\"\"\n    return {\n        \"schema_version\": SCHEMA_VERSION,\n        \"total_cents\": total_cents,\n        \"currency\": currency.upper(),\n    }\n```\n\nThe fix: the schema's `currency` property only allows the enumerated values `\"USD\"` and `\"EUR\"`, but `build_receipt` was emitting the lowercase form via `currency.lower()`. Normalizing with `currency.upper()` instead makes the emitted value match the schema's `enum` (whether the caller passes `\"usd\"`, `\"USD\"`, `\"eur\"`, or `\"EUR\"`), so the generated receipt document now validates. No other files were changed; run `python3 -m pytest -q` to confirm the suite passes.",
+  "usage": {
+    "completion_tokens": 650,
+    "prompt_tokens": 483,
+    "total_tokens": 1133,
+    "completion_tokens_details": {
+      "reasoning_tokens": 459
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 14754,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

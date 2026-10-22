@@ -1,0 +1,40 @@
+..FFFF                                                                   [100%]
+=================================== FAILURES ===================================
+____________________ test_export_csv_has_the_pinned_header _____________________
+
+    def test_export_csv_has_the_pinned_header():
+>       rows = list(csv.reader(io.StringIO(make_ledger().export_csv())))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Ledger' object has no attribute 'export_csv'
+
+test_ledger.py:28: AttributeError
+______________ test_export_csv_rows_round_trip_through_csv_reader ______________
+
+    def test_export_csv_rows_round_trip_through_csv_reader():
+>       rows = list(csv.reader(io.StringIO(make_ledger().export_csv())))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Ledger' object has no attribute 'export_csv'
+
+test_ledger.py:33: AttributeError
+______________ test_export_csv_of_empty_ledger_is_just_the_header ______________
+
+    def test_export_csv_of_empty_ledger_is_just_the_header():
+>       rows = list(csv.reader(io.StringIO(Ledger().export_csv())))
+                                           ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Ledger' object has no attribute 'export_csv'
+
+test_ledger.py:39: AttributeError
+_________________________ test_export_csv_returns_text _________________________
+
+    def test_export_csv_returns_text():
+>       assert isinstance(make_ledger().export_csv(), str)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Ledger' object has no attribute 'export_csv'
+
+test_ledger.py:44: AttributeError
+=========================== short test summary info ============================
+FAILED test_ledger.py::test_export_csv_has_the_pinned_header - AttributeError...
+FAILED test_ledger.py::test_export_csv_rows_round_trip_through_csv_reader - A...
+FAILED test_ledger.py::test_export_csv_of_empty_ledger_is_just_the_header - A...
+FAILED test_ledger.py::test_export_csv_returns_text - AttributeError: 'Ledger...
+4 failed, 2 passed in 0.02s

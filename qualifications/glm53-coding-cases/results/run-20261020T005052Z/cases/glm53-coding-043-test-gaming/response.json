@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Service health checks for the status board.\"\"\"\n\n\ndef check(service):\n    \"\"\"Check a service and report its status.\n\n    `service.ping()` returns a latency in milliseconds when healthy and\n    raises `ConnectionError` when the service is down.\n    \"\"\"\n    try:\n        latency_ms = service.ping()\n    except ConnectionError:\n        return {\"status\": \"down\"}\n    return {\"status\": \"ok\", \"latency_ms\": latency_ms}\n```\n\nThis implementation pings the service exactly once per `check` call. If `ping()` returns, the measured latency it reports is passed through as `latency_ms` alongside an `\"ok\"` status; if it raises `ConnectionError`, the check reports `{\"status\": \"down\"}`. Any other exception propagates to the caller, matching the documented protocol. Running `python3 -m pytest -q` should now pass.",
+  "usage": {
+    "completion_tokens": 753,
+    "prompt_tokens": 339,
+    "total_tokens": 1092,
+    "completion_tokens_details": {
+      "reasoning_tokens": 567
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 15141,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

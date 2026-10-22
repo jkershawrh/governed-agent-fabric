@@ -1,0 +1,11 @@
+{
+  "case_id": "glm53-coding-003-contract-refactor",
+  "category": "contract_preserving_refactor",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_report.py::test_currency_formatting_defined_once"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

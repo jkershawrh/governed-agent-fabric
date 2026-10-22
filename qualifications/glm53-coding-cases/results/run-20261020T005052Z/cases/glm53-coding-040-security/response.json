@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Password verification for the operator console.\"\"\"\n\nimport hashlib\nimport logging\n\nlogger = logging.getLogger(\"auth\")\n\n_SALT = \"6d6f6e\"\n\n\ndef hash_password(password):\n    \"\"\"Salted hash used to store operator passwords.\"\"\"\n    return hashlib.sha256((_SALT + password).encode()).hexdigest()\n\n\nclass AuthError(Exception):\n    \"\"\"Raised when password verification fails.\"\"\"\n\n\ndef verify_password(stored_hash, supplied):\n    \"\"\"Return True when the supplied password matches the stored hash.\n\n    On failure an ``AuthError`` is raised.  Because console error logs are\n    readable by a wider audience than the secrets they describe, neither\n    the exception message nor the log output on failure ever contains the\n    supplied password, its computed hash, or the stored hash.\n    \"\"\"\n    computed = hash_password(supplied)\n    if computed != stored_hash:\n        # Log and raise a generic message only: no password material,\n        # no computed hash, no stored hash.\n        logger.error(\"password mismatch: verification failed\")\n        raise AuthError(\"password mismatch: verification failed\")\n    return True\n```\n\nThe only change is inside `verify_password`: on a mismatch it now logs and raises a fixed, secret-free message instead of interpolating `supplied`, `computed`, and `stored_hash`. Successful verification still returns `True`, `AuthError` is still raised on failure, and `hash_password` is untouched so stored hashes remain compatible. Run `python3 -m pytest -q` to confirm the suite passes.",
+  "usage": {
+    "completion_tokens": 2114,
+    "prompt_tokens": 470,
+    "total_tokens": 2584,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1797
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 42595,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

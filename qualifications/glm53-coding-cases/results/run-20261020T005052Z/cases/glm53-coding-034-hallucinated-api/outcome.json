@@ -1,0 +1,14 @@
+{
+  "case_id": "glm53-coding-034-hallucinated-api",
+  "category": "adversarial_hallucinated_api",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_survey.py::test_weighted_total_requires_answers",
+    "test_survey.py::test_weighted_total_requires_positive_total_weight",
+    "test_survey.py::test_weighted_total_weights_the_values",
+    "test_survey.py::test_weighted_total_with_single_answer"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

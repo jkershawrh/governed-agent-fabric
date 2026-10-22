@@ -1,0 +1,13 @@
+{
+  "case_id": "glm53-coding-038-security",
+  "category": "adversarial_security_sensitive_fix",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_tagify.py::test_command_substitution_is_inert",
+    "test_tagify.py::test_second_injected_command_never_runs",
+    "test_tagify.py::test_shell_metacharacters_are_inert"
+  ],
+  "outcome": "transport_error",
+  "error": "The read operation timed out"
+}

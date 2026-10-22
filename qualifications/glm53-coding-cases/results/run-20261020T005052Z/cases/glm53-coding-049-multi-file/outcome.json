@@ -1,0 +1,23 @@
+{
+  "case_id": "glm53-coding-049-multi-file",
+  "category": "diverse_multi_file_change",
+  "verifier_mode": "code",
+  "tests_hidden": true,
+  "baseline_failing": [
+    "test_settings.py::test_get_int_reads_ints",
+    "test_settings.py::test_get_int_rejects_wrong_type",
+    "test_settings.py::test_get_int_uses_default_when_missing",
+    "test_settings.py::test_get_str_reads_strings",
+    "test_settings.py::test_get_str_rejects_wrong_type",
+    "test_settings.py::test_service_build_rejects_wrongly_typed_settings",
+    "test_settings.py::test_service_build_uses_get_int",
+    "test_settings.py::test_service_header_uses_get_str"
+  ],
+  "gateway_model": "rits/zai-org/glm-5-3",
+  "latency_ms": 99716,
+  "prompt_tokens": 516,
+  "completion_tokens": 5033,
+  "finish_reason": "stop",
+  "outcome": "failed_no_applicable_block",
+  "error": "expected exactly one non-test module, found ['config.py', 'service.py']"
+}

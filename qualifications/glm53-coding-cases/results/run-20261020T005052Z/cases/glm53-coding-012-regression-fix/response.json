@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"URL slug generation for the content pipeline.\"\"\"\n\nimport re\n\n\ndef slugify(title):\n    \"\"\"Return the slug for title: lowercase, non-alphanumerics become hyphens.\n\n    The result never starts or ends with a hyphen, and never contains a run\n    of more than one hyphen.\n    \"\"\"\n    slug = \"\".join(\"-\" if not c.isalnum() else c.lower() for c in title)\n    # Collapse any run of hyphens into a single hyphen, then trim the ends.\n    slug = re.sub(r\"-+\", \"-\", slug)\n    return slug.strip(\"-\")\n```\n\nWith this change, `\"  Great Work!  \"` now slugs to `\"great-work\"` instead of `\"-great-work-\"`: the character mapping is unchanged (so simple titles like `\"Hello World\"` \u2192 `\"hello-world\"` behave exactly as before), consecutive hyphens are collapsed by `re.sub(r\"-+\", \"-\", ...)`, and leading/trailing hyphens are removed by `strip(\"-\")`. An all-punctuation or empty title safely yields `\"\"`. Running `python3 -m pytest -q` should now pass the full suite.",
+  "usage": {
+    "completion_tokens": 1226,
+    "prompt_tokens": 393,
+    "total_tokens": 1619,
+    "completion_tokens_details": {
+      "reasoning_tokens": 984
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 24191,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

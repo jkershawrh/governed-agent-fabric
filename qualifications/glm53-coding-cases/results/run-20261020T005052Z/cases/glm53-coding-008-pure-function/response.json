@@ -1,0 +1,20 @@
+{
+  "text": "```python\ndef index_by(items, key):\n    \"\"\"Return a dict mapping key(item) -> item.\n\n    Later items overwrite earlier ones when they share a key.\n    Returns an empty dict for empty input.\n    \"\"\"\n    indexed = {}\n    for item in items:\n        indexed[key(item)] = item\n    return indexed\n```\n\nAdd this function to `grouping.py` (leaving `first_or_none` and all other files untouched). It builds the dictionary by iterating over `items` in order and assigning `key(item) -> item`, so any later item with the same key naturally overwrites an earlier one, and an empty input yields an empty dict. Running `python3 -m pytest -q` should now pass.",
+  "usage": {
+    "completion_tokens": 432,
+    "prompt_tokens": 334,
+    "total_tokens": 766,
+    "completion_tokens_details": {
+      "reasoning_tokens": 279
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 10643,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}

@@ -1,0 +1,22 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+__________________________ test_zero_page_is_rejected __________________________
+
+    def test_zero_page_is_rejected():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_pager.py:15: Failed
+________________________ test_negative_page_is_rejected ________________________
+
+    def test_negative_page_is_rejected():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+test_pager.py:20: Failed
+=========================== short test summary info ============================
+FAILED test_pager.py::test_zero_page_is_rejected - Failed: DID NOT RAISE <cla...
+FAILED test_pager.py::test_negative_page_is_rejected - Failed: DID NOT RAISE ...
+2 failed, 2 passed in 0.01s

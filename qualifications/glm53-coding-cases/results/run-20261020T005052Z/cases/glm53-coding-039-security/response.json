@@ -1,0 +1,20 @@
+{
+  "text": "```python\n\"\"\"Session persistence for the web tier.\n\nSessions arrive as blobs from the load balancer's sticky table.  Those\nblobs are produced by untrusted front-end nodes, so the store serializes\nwith JSON: parsing JSON can never execute code, unlike the executable\nbinary format that was used before.\n\"\"\"\n\nimport json\n\n__all__ = [\"dump_session\", \"load_session\"]\n\n\ndef dump_session(session):\n    \"\"\"Serialize session data into a JSON blob.\n\n    Returns UTF-8 encoded JSON bytes.\n    \"\"\"\n    return json.dumps(session).encode(\"utf-8\")\n\n\ndef load_session(blob):\n    \"\"\"Return the session data stored in a blob.\n\n    ``blob`` may be JSON bytes or JSON text.  The top-level value has to\n    be a JSON object; every other input -- malformed data, JSON arrays\n    or scalars, and binary serialization payloads in particular --\n    raises ``ValueError``.\n    \"\"\"\n    if isinstance(blob, str):\n        text = blob\n    elif isinstance(blob, (bytes, bytearray, memoryview)):\n        try:\n            text = bytes(blob).decode(\"utf-8\")\n        except UnicodeDecodeError as exc:\n            raise ValueError(\"session blob is not UTF-8 encoded JSON\") from exc\n    else:\n        raise ValueError(\n            \"session blob must be bytes or text, not %s\" % (type(blob).__name__,)\n        )\n\n    try:\n        data = json.loads(text)\n    except ValueError as exc:\n        raise ValueError(\"session blob is not valid JSON: %s\" % (exc,)) from exc\n\n    if not isinstance(data, dict):\n        raise ValueError(\"session blob does not contain a JSON object\")\n\n    return data\n```",
+  "usage": {
+    "completion_tokens": 9341,
+    "prompt_tokens": 365,
+    "total_tokens": 9706,
+    "completion_tokens_details": {
+      "reasoning_tokens": 8986
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "created_cache_tokens": 0
+    }
+  },
+  "model": "rits/zai-org/glm-5-3",
+  "elapsed_ms": 185491,
+  "finish_reason": "stop",
+  "tests_hidden": true,
+  "verifier_mode": "code"
+}
