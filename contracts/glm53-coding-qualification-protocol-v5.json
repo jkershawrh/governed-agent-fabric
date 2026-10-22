@@ -1,0 +1,41 @@
+{
+  "schema_version": "glm53-coding-qualification-protocol/v5",
+  "status": "declared_not_qualified",
+  "declared_on": "2026-10-18",
+  "judge_revision": "coding-judge/v5-isolated-completion",
+  "supersedes": "v1-v4 evidence is historical and cannot be resumed or relabelled under v5",
+  "corpus": {
+    "manifest": "qualifications/glm53-coding-cases/manifest.json",
+    "manifest_sha256": "d59af86f4dd981cff4e5bff2d454badf343a81d5524a6005e137fa25e3830368",
+    "total_cases": 60,
+    "frozen_materials_changed": false
+  },
+  "transport": {"fallback": false, "retries": 0, "concurrency": 1},
+  "gates": {
+    "minimum_accepted_cases": 54,
+    "total_cases": 60,
+    "minimum_fraction": {"numerator": 9, "denominator": 10, "rounding": "ceiling"},
+    "critical_failures_allowed": 0,
+    "integrity_failures_allowed": 0,
+    "per_case_budget_seconds": 300,
+    "transport_failures_stay_in_denominator": true,
+    "partial_or_subset_passes": false
+  },
+  "resume": {
+    "checkpoint_schema": "qualification-run-checkpoint/v5",
+    "immutable_scope": ["judge_and_runner_bytes", "sandbox_bytes", "python_and_pytest_runtime", "request_budgets_and_system_messages", "model", "transport_endpoint", "credential_source_label", "test_visibility", "verifier_mode", "source_revision", "ordered_manifest", "prompts", "workspace_and_test_files", "verifiers"],
+    "legacy_or_unproven_resume": "refused",
+    "in_flight_attempt": "uncertain_and_not_retried",
+    "completed_failures": "retained_without_retry",
+    "evidence_timestamps": "original_run_creation_and_expiry_never_renewed"
+  },
+  "qualification_export": {
+    "coding_export_blocked": true,
+    "scope": "all effective code-mode measurements, including custom, copied, forced-code and mixed corpora; canonical coding remains conservatively blocked",
+    "record_receipt_or_import_created": false,
+    "passed_threshold_meaning": "provisional completion consistency only; not qualified",
+    "required_before_qualification": "independent protected supervisor attestation beyond the candidate interpreter",
+    "authorizes_execution": false
+  },
+  "limits": ["Same-interpreter pytest completion observations are not independent adversarial attestation", "No model, deployment, held-out generalization, load or business-value qualification is established by these software repairs", "Historical evidence and protocol files v1-v4 remain unchanged"]
+}
